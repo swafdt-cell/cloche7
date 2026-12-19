@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.28</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.31</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))
@@ -946,7 +946,101 @@ body .app.app>.footer #endBtn{font-size:clamp(12px,1.58vw,18px)!important;paddin
 body .app.app>.footer #endBtn:after{flex:none}
 body #overlay #modal .cod128 .row117{border-radius:0!important}
 
-.cod128:after{content:"";background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='t'%3E%3CfeTurbulence baseFrequency='.44' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23t)' opacity='.27' d='M0 0h300v300H0z'/%3E%3C/svg%3E");filter:grayscale(1);mix-blend-mode:multiply;position:absolute;inset:0;pointer-events:none;z-index:6}</style></head><body><svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+.cod128:after{content:"";background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='t'%3E%3CfeTurbulence baseFrequency='.44' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23t)' opacity='.27' d='M0 0h300v300H0z'/%3E%3C/svg%3E");filter:grayscale(1);mix-blend-mode:multiply;position:absolute;inset:0;pointer-events:none;z-index:6}</style><style>body #overlay #modal[data-page=goals63]{display:flex;flex-direction:column;overflow:hidden;padding-bottom:12px!important}
+body #overlay #modal[data-page=goals63] header{flex:none;position:static!important;border-bottom:1px solid #99582088!important}
+body #overlay #modal[data-page=goals63] header>div{min-width:0}
+body #overlay #modal[data-page=goals63] header h2{font-size:clamp(16px,5vh,22px)!important;line-height:1.04}
+body #overlay #modal[data-page=goals63] .roll129{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-color:#95632d transparent;scrollbar-width:thin;padding:5px 0 10px}
+@media(max-height:360px){body #overlay #modal[data-page=goals63] header{display:flex!important;align-items:center;justify-content:space-between;flex-wrap:wrap}body #overlay #modal[data-page=goals63] header>div{flex:1}}
+body #overlay #modal[data-page=barracks]{border:none!important;background:transparent!important;box-shadow:none!important}
+body #overlay #modal .army129>div{justify-content:flex-start;gap:.8cqw;padding:3.3cqw 3.1cqw 2.8cqw!important}
+body #overlay #modal .army129 :is(#popupArmy,#roster129){min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#905622 transparent;touch-action:pan-y}
+body #overlay #modal .army129 .eyebrow{font:bold max(12px,1.35cqw) Georgia;color:#772415;letter-spacing:.06em}
+body #overlay #modal .army129 #popupArmy #recruitCard{display:block!important;background:none!important;border:none!important;box-shadow:none!important;padding:.5cqw!important;overflow:visible!important}
+body #overlay #modal .army129 #popupArmy #recruitCard h2{display:flex;justify-content:space-evenly;align-items:baseline;margin:0 0 .8cqw}
+body #overlay #modal .army129 :is(.muted,small,.gold,summary,.traitBook33,.talents33>div){font:normal max(12px,1.45cqw)/1.2 Georgia!important;color:#53301b!important;background:none!important;border:0!important;box-shadow:none!important}
+body #overlay #modal .army129 summary{cursor:pointer;font-style:italic!important;padding:5px 0}
+body #overlay #modal .army129 .sex12{margin:.5cqw 0;border-block:1px solid #90481866;gap:0}
+body #overlay #modal .army129 .sex12 button{font-size:max(13px,1.65cqw);min-height:36px}
+body #overlay #modal .army129 .sex12 button.active{color:#912614!important;font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+body #overlay #modal .army129 #recallBtn{color:#7b2113!important;font:bold max(14px,1.76cqw) Georgia}
+body #overlay #modal .army129 #leaveArmy{font:italic bold max(15px,2cqw) Georgia;color:#802319!important}
+#roster129 .recruit{display:grid;grid-template-columns:1fr;gap:0}
+body #overlay #modal .army129 #roster129 [data-role]{display:flex;align-items:center;gap:1.1cqw;padding:.6cqw .8cqw!important;text-align:left;width:100%;height:auto;min-height:62px!important;border-top:1px solid #90481855!important;font:bold max(15px,1.9cqw)/1.05 Georgia}
+body #overlay #modal #roster129 [data-role] svg{width:clamp(50px,7cqw,82px);height:clamp(50px,7cqw,82px);flex:none}
+body #overlay #modal .army129 #roster129 .gold{color:#7a2c14!important;font-weight:bold!important}
+body #overlay #modal .army129 #roster129 button:hover{background:#a3520b14!important;text-decoration:none}
+body #overlay #modal .army129 button:disabled{opacity:.62;filter:grayscale(.7)}
+body #overlay #modal .army129 .line{background:#985b2555;margin:.5cqw 0}
+@media(max-width:620px){body #overlay #modal .army129 :is(#popupArmy,#roster129){flex:auto;max-height:70vh}}
+
+body #overlay #modal[data-page=recall]{background:radial-gradient(ellipse,#fff1ce,#e6c997 78%,#b58855)!important;border:4px double #6d3819!important;box-shadow:inset 0 0 18px #80420c66,0 8px 26px #0009!important;color:#38200e;font:16px Georgia;scrollbar-color:#95632d transparent}
+body #overlay #modal[data-page=recall] :is(.eyebrow,h2,b,.gold){color:#772415!important;text-shadow:none;font-family:Georgia}
+body #overlay #modal[data-page=recall] :is(.muted,.talents33>div,.portrait,.veteranRow){color:#523019!important;background:transparent!important;box-shadow:none;border-color:#97633e66!important}
+body #overlay #modal[data-page=recall] button{background:none!important;color:#782617!important;font:italic bold 16px Georgia;border:none!important;box-shadow:none;text-shadow:none}
+body #overlay #modal[data-page=recall] button:hover{text-decoration:underline}
+
+</style><style>body #overlay #modal .army129 #popupArmy .vets130{margin:1cqw 0;padding:.6cqw 0;border-block:1px solid #90481855}
+body #overlay #modal .army129 #popupArmy .vets130 .eye117{padding:.5cqw 0}
+body #overlay #modal .army129 #popupArmy .vets130 p{font-style:italic!important;margin:1.6cqw auto}
+body #overlay #modal .army129 #popupArmy .vets130 [data-recall]{display:flex;align-items:center;gap:1.1cqw;padding:.6cqw .8cqw!important;text-align:left;width:100%;height:auto;min-height:62px!important;border-top:1px solid #90481855!important;font:bold max(15px,1.9cqw)/1.05 Georgia}
+body #overlay #modal #popupArmy .vets130 [data-recall] svg{width:clamp(50px,7cqw,82px);height:clamp(50px,7cqw,82px);flex:none}
+body #overlay #modal .army129 #popupArmy .vets130 .gold{color:#7a2c14!important;font-weight:bold!important}
+body #overlay #modal .army129 #popupArmy .vets130 button:hover{background:#a3520b14!important;text-decoration:none}
+body #overlay #modal .army129 #popupArmy .vets130 .muted{margin:6px auto}
+body #overlay #modal .army129 #popupArmy .vets130 small{overflow-wrap:anywhere}
+
+</style><style>body #sound25 .cod128{display:flex!important;position:relative;gap:0;align-items:stretch;width:100%;isolation:isolate;border-radius:1cqw;background:linear-gradient(90deg,#502219,#39140e 48%,#180a06 50%,#39140e 52%,#58281a)!important;padding:1cqw 1.4cqw 1.6cqw!important;box-shadow:inset 0 0 .4cqw .15cqw #130904,inset 0 0 0 .36cqw #955830!important;perspective:460cqw;color:#392211;text-align:center;border:0!important;font-family:Georgia,serif}
+#sound25 .cod128>div{box-sizing:border-box;width:50%;height:44cqw;position:relative;text-align:center;padding:3.1cqw 3.8cqw 2.9cqw!important;background:linear-gradient(90deg,transparent 82%,#80511f26 94%,#4a28198c),radial-gradient(ellipse at 60% 48%,#fff3ca,#efd7a3 67%,#c0975b)!important;box-shadow:inset 0 0 2cqw #93491199,0 .22cqw #7d512d,0 .35cqw #e3c88a,0 .48cqw #80522d,0 .62cqw #ceb47b!important;display:flex;flex-direction:column;justify-content:space-evenly;overflow:auto;scrollbar-width:thin;border:0!important;border-radius:1% 5% 2% 1% / 2%;transform-origin:right center}
+#sound25 .cod128>div.east128{transform-origin:left center;background:linear-gradient(90deg,#35150099,#82512733 6%,transparent 19%),radial-gradient(ellipse at 40% 40%,#fff3ca,#efd7a3 67%,#c0975b)!important;border-radius:5% 1% 1% 2% / 2%}
+#sound25 .cod128>div:before{content:"";position:absolute;inset:1.55cqw;border:1px solid #91511c78;outline:.2cqw double #97521b80;outline-offset:.26cqw;pointer-events:none}
+#sound25 .cod128>div>*{flex-shrink:0}
+
+body dialog#sound25{width:min(97vw,1130px,204dvh);max-width:98vw;max-height:97dvh;overflow:hidden;padding:0;border:0;background:transparent;box-shadow:0 12px 40px #000a;container-type:inline-size}
+body dialog#sound25::backdrop{background:#0d0906de}
+body #sound25 .options131>div{justify-content:flex-start;gap:.7cqw;overflow:hidden;padding:3.3cqw 3.8cqw 2.8cqw!important}
+body #sound25 .options131 header{display:block;text-align:center;line-height:1.15}
+body #sound25 .options131 .eye117{font:bold max(11px,1.3cqw) Georgia;letter-spacing:.13em;color:#772415;text-transform:uppercase}
+body #sound25 .options131 :is(h2,h3){color:#752218;font:bold max(18px,2.7cqw)/1.1 Georgia;margin:0;text-shadow:none}
+body #sound25 .options131 h2{margin-top:.5cqw;font-size:max(20px,3cqw)}
+body #sound25 .options131 .east128>h3:before,body #sound25 .options131 .east128>h3:after{content:"✦";color:#925221;font-size:1.4cqw;margin:0 1.4cqw;vertical-align:middle}
+body #sound25 .options131 :is(nav,section){flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-color:#95632d transparent;scrollbar-width:thin;margin:0;padding:0 .6cqw}
+body #sound25 .options131 nav{display:flex;flex-direction:column;align-items:stretch;gap:0;justify-content:space-evenly}
+body #sound25 .options131 button{background:none;color:#752218;font:italic bold max(14px,1.8cqw) Georgia;min-height:34px;border:none;box-shadow:none;text-shadow:none;padding:.35cqw .6cqw}
+body #sound25 .options131 button:enabled:hover{text-decoration:underline;text-underline-offset:3px}
+body #sound25 .options131 :focus-visible{outline:2px solid #903d1a;outline-offset:-2px}
+body #sound25 .options131 nav button{display:flex;align-items:center;text-align:left;gap:1.6cqw;border-block-start:1px solid #91551c55;border-radius:0;color:#452615;font:normal max(17px,2.45cqw) Georgia;flex:1 0 34px;padding:0 2cqw}
+body #sound25 .options131 nav button:last-child{border-bottom:1px solid #91551c55}
+body #sound25 .options131 nav button[aria-pressed=true]{color:#8e2416;font-weight:bold}
+body #sound25 .options131 nav button[aria-pressed=true]:after{content:"✦";margin-left:auto;font-size:2cqw}
+body #sound25 .options131 nav svg{width:3.75cqw;height:3.75cqw;color:#772415}
+body #sound25 .options131 #done25{display:flex;align-items:center;justify-content:center;flex:none;gap:1cqw;font-size:max(17px,2.25cqw)}
+body #sound25 .options131 .wax128{display:inline-grid;gap:0}
+body #sound25 .options131 section{text-align:left;color:#392211;font-family:Georgia,serif}
+body #sound25 .options131 section:not([hidden]){display:block}
+body #sound25 .options131 #play462 label,body #sound25 .options131 #audio462 label{font:normal max(14px,1.7cqw)/1.15 Georgia;min-height:max(34px,4.1cqw);border-bottom:1px solid #91551c55;gap:1cqw;padding:.35cqw 0}
+body #sound25 .options131 #audio462 label{grid-template-columns:30% 1fr 16%;min-height:7cqw}
+body #sound25 .options131 input{accent-color:#892816}
+body #sound25 .options131 input[type=checkbox]{appearance:none;border:1.5px solid #935326;background:#ffedc145;border-radius:3px;display:grid;place-items:center}
+body #sound25 .options131 input[type=checkbox]:checked:after{content:"✓";color:#8a2116;font:bold 21px/16px Georgia;transform:rotate(-8deg)}
+body #sound25 .options131 select{color:#772415;background:#f4dca6;border:1px solid #9a5d30;font:bold max(13px,1.6cqw) Georgia;padding:2px;min-height:30px}
+body #sound25 .options131 :is(p,small,output){font:normal max(12px,1.49cqw)/1.23 Georgia;color:#58321e}
+body #sound25 .options131 p{font-style:italic;margin:.65cqw 0}
+body #sound25 .options131 #message462{color:#782617;font-weight:bold;margin:0}
+body #sound25 .options131 article{display:grid;grid-template-columns:1fr 1fr;gap:0;border-color:#91551c55;padding:.6cqw 0;font:normal max(14px,1.7cqw) Georgia}
+body #sound25 .options131 article span{grid-column:1/-1}
+body #sound25 .options131 #slots462 button{font-size:max(14px,1.65cqw)}
+body #sound25 .options131 button:disabled{opacity:.54}
+@media(max-width:650px){body #sound25 .options131>div{height:min(64cqw,94dvh)}body dialog#sound25{width:97vw}body #sound25 .options131 #audio462 label{grid-template-columns:1fr 45px}body #sound25 .options131 #audio462 input{grid-row:2;grid-column:span 2}}
+
+body #sound25 .options131 #play462 label{min-height:max(31px,3.8cqw);padding:.22cqw 0}
+body #sound25 .options131 #play462 p{margin-bottom:0}
+body #sound25 .options131 #play462 select{min-height:27px}
+body #sound25 .options131 #audio462 input[type=range]{appearance:none;background:transparent;cursor:pointer}
+body #sound25 .options131 #audio462 input::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(#6f3a18,#bd8946);box-shadow:0 1px #fff1bd}
+body #sound25 .options131 #audio462 input::-webkit-slider-thumb{appearance:none;width:19px;height:19px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle at 42% 32%,#d05837,#831911 56%,#60100b 60%,#c2974a 68%);box-shadow:0 1px 2px #411905aa}
+
+</style></head><body><svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
 <symbol id="curl128" viewBox="0 0 60 60"><path fill="currentColor" d="M1 1H59L17 4Q5 5 5 17L1 59ZM12 12Q38 4 41 16C44 26 26 27 32 16C28 25 46 22 37 15Q30 9 12 12M12 12Q4 38 16 41C26 44 27 26 16 32C25 28 22 46 15 37Q9 30 12 12M14 14Q28 17 30 30Q17 28 14 14M34 34l5 2 2 5-5-2Z"/></symbol>
 <symbol id="bell128" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="24" cy="7" r="4"/><path d="M6 35Q12 30 12 22Q12 10 24 10T36 22Q36 30 42 35Q24 31 6 35ZM6 35Q24 42 42 35M20 39Q24 49 28 39M12 29Q24 26 36 29M17 25Q16 16 22 14"/></g></symbol>
 <symbol id="sword128" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="2" fill="none"><path id="blade128" d="M5 5L14 8 35 33 32 36 8 14ZM26 40L40 26M34 34L43 43M31 38L39 45M38 31L45 39"/><use href="#blade128" transform="translate(48) scale(-1 1)"/></g></symbol>
@@ -956,18 +1050,21 @@ body #overlay #modal .cod128 .row117{border-radius:0!important}
 <svg viewBox="0 0 480 28" aria-hidden="true" fill="currentColor">
 <path d="M240 0Q241 12 253 14Q241 16 240 28Q239 16 227 14Q239 12 240 0M0 14L178 13L184 10L191 14L184 18L178 15ZM480 14L302 13L296 10L289 14L296 18L302 15Z"/>
 <path fill="none" stroke="currentColor" stroke-width="1.5" d="M190 14Q201 14 216 20C234 27 230 1 217 11S202 21 199 14M290 14Q279 14 264 20C246 27 250 1 263 11S278 21 281 14"/>
-</svg></div></div><dialog id="gallery28" aria-label="Spécialisations"><header><div><small>CARNET DES ÉVOLUTIONS</small><select id="people29" aria-label="Peuple"><option value="0">Elfes</option><option value="1">Orques</option><option value="2">Humains</option><option value="3">Nains</option><option value="4">Morts-vivants</option><option value="5">Drakes</option></select></div><button id="close28" class="primary">Retour</button></header><div id="list28"></div></dialog><dialog id="overwrite26" aria-labelledby="ask26"><h2 id="ask26">Remplacer la partie ?</h2><p id="warning26"></p><button id="keep26" class="primary" autofocus>Conserver ma partie</button><button id="replace26">Remplacer et commencer</button></dialog><dialog id="sound25" aria-labelledby="head25"><header><h2 id="head25">Options</h2><button id="done25">Retour</button></header>
-<nav aria-label="Options"><button data-tab462="play462">Confort</button><button data-tab462="audio462">Son</button><button data-tab462="slots462">Sauvegardes</button><button id="rules121">Règles</button></nav>
-<section id="play462">
+</svg></div></div><dialog id="gallery28" aria-label="Spécialisations"><header><div><small>CARNET DES ÉVOLUTIONS</small><select id="people29" aria-label="Peuple"><option value="0">Elfes</option><option value="1">Orques</option><option value="2">Humains</option><option value="3">Nains</option><option value="4">Morts-vivants</option><option value="5">Drakes</option></select></div><button id="close28" class="primary">Retour</button></header><div id="list28"></div></dialog><dialog id="overwrite26" aria-labelledby="ask26"><h2 id="ask26">Remplacer la partie ?</h2><p id="warning26"></p><button id="keep26" class="primary" autofocus>Conserver ma partie</button><button id="replace26">Remplacer et commencer</button></dialog><dialog id="sound25" aria-labelledby="head25"><div class="cod128 options131"><div class="west128"><svg aria-hidden="true" class="corner128 a128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 b128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 c128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 d128" viewBox="0 0 60 60"><use href="#curl128"/></svg>
+ <header><span class="eye117">Les Terres Fracturées</span><h2 id="head25">Options</h2></header>
+ <nav aria-label="Options"><button data-tab462="play462"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8H12M18 8H35M5 20H23M29 20H35M5 32H10M16 32H35"/><circle cx="15" cy="8" r="3"/><circle cx="26" cy="20" r="3"/><circle cx="13" cy="32" r="3"/></svg>Confort</button><button data-tab462="audio462"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 30V10L32 5V26M14 15L32 10"/><ellipse cx="9" cy="31" rx="5" ry="3.5"/><ellipse cx="27" cy="27" rx="5" ry="3.5"/></svg>Son</button><button data-tab462="slots462"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 5H31V34H7Q3 30 7 26H31M7 5Q3 5 4 12V30M11 5V25M19 5V18L23 14L27 18V5M9 30H29"/></svg>Sauvegardes</button><button id="rules121"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#book128" width="40" height="40"/></svg>Règles</button></nav>
+ <button id="done25"><span class="wax128" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#bell128"/></svg></span>Retour</button></div>
+ <div class="east128"><svg aria-hidden="true" class="corner128 a128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 b128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 c128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 d128" viewBox="0 0 60 60"><use href="#curl128"/></svg><h3 id="rubric131" aria-live="polite">Confort</h3>
+ <section id="play462" aria-labelledby="rubric131">
 <label>Confirmer la fin du tour si une unité peut encore agir<input id="ask462" type="checkbox"></label>
 <label>Animations des batailles<input id="fx462" type="checkbox"></label>
 <label>Dialogues sur parchemin<input id="paper55" type="checkbox"></label><label>Effets de combat allégés<input id="light52" type="checkbox"></label>
 <label>Vitesse des animations<select id="pace462"><option value="1">×1</option><option value="2">×2</option><option value="4">×4</option></select></label>
 <label>Taille du panneau et du texte<select id="size462"><option value="normal">Normale</option><option value="large">Grande</option></select></label>
 <label>Mode daltonien<input id="contrast462" type="checkbox"></label>
-<p>En mode daltonien, les alliés ont un cercle bleu et les ennemis un losange orange. Les villages et les unités gardent des symboles distincts sur la mini-carte.</p>
+<p>Cercle bleu pour les alliés, losange orange pour les ennemis. Symboles distincts sur la mini-carte.</p>
 </section>
-<section id="slots462" hidden></section><section id="audio462" hidden><label for="music25">Musique<input type="range" min="0" max="100" step="1" id="music25"><output id="musicOut25"></output></label><label for="air25">Ambiance<input type="range" min="0" max="100" step="1" id="air25"><output id="airOut25"></output></label><label for="fx25">Bruitages<input type="range" min="0" max="100" step="1" id="fx25"><output id="fxOut25"></output></label><p id="state25"></p><div><button id="mute25">Couper le son</button></div></section><p role="status" id="message462"></p></dialog><div id="stage24" hidden role="dialog" aria-modal="true" aria-live="polite" aria-label="Dialogue de campagne"></div><div id="rotate17"><img alt="" id="mascot17"><h2>Tourne ton téléphone</h2><p id="rotateHint">Le jeu se joue en paysage. Tourne ton écran ou essaie le plein écran.</p><button id="wide17" class="primary">Passer en plein écran</button></div><div class="app"><header class="top"><div class="brand"><div class="crest">⚑</div><div><div class="eyebrow">Les marches de Brume · V0.38</div><h1>Les Terres Fracturées</h1></div></div><div class="actions"><button id="barracks">Renforts</button><button id="codexBtn">Unités</button><button data-sound25>♫ Son</button><button id="goals63">Objectifs</button><button id="helpBtn">Règles</button><button id="resultBtn" hidden>Bilan</button><button id="newBtn">Menu</button></div></header><div class="hud" id="hud"></div><main class="main"><section class="boardwrap" id="boardwrap"><div class="boardhead"><strong id="mapName"></strong><span class="small muted" id="objective">Éliminez le chef adverse</span></div><div class="boardscroll" id="boardscroll"><svg class="board" id="board" role="img" aria-label="Plateau de stratégie hexagonal"></svg></div><div class="toast" id="toast" aria-live="polite"></div><div class="boardfoot"><svg id="radar" aria-label="Mini-carte interactive, toucher pour déplacer la vue"></svg><div id="scout"></div><div class="legend"><span><i class="dot" style="background:#43d4ff"></i>Déplacement</span><span><i class="dot" style="background:#e89b79"></i>Attaque</span><span><i class="dot" style="background:#d4b77a"></i>Village</span></div><div class="actions"><button id="dangerBtn" aria-pressed="false">Menaces</button><button id="zoomBtn">Zoom +</button></div></div></section><aside class="side"><section class="card" id="selection"></section><section class="card" id="recruitCard"></section><section class="card"><h2>Journal de bataille</h2><div class="log" id="log"></div></section></aside></main><footer class="footer"><div><div id="turnLabel" class="gold" style="font-weight:700"></div><div class="small muted" id="footerHint"></div></div><div class="actions"><button id="undo451" aria-label="Annuler la dernière action" title="Annuler la dernière action" disabled>↶</button><button id="nextBtn" title="Unité suivante">Suivante</button><button class="primary" id="endBtn">Terminer le tour</button></div></footer></div><div class="overlay" id="overlay" hidden><div class="modal" id="modal"></div></div>
+<section id="slots462" aria-labelledby="rubric131" hidden></section><section id="audio462" aria-labelledby="rubric131" hidden><label for="music25">Musique<input type="range" min="0" max="100" step="1" id="music25"><output id="musicOut25"></output></label><label for="air25">Ambiance<input type="range" min="0" max="100" step="1" id="air25"><output id="airOut25"></output></label><label for="fx25">Bruitages<input type="range" min="0" max="100" step="1" id="fx25"><output id="fxOut25"></output></label><p id="state25"></p><div><button id="mute25">Couper le son</button></div></section><p role="status" id="message462"></p></div></div></dialog><div id="stage24" hidden role="dialog" aria-modal="true" aria-live="polite" aria-label="Dialogue de campagne"></div><div id="rotate17"><img alt="" id="mascot17"><h2>Tourne ton téléphone</h2><p id="rotateHint">Le jeu se joue en paysage. Tourne ton écran ou essaie le plein écran.</p><button id="wide17" class="primary">Passer en plein écran</button></div><div class="app"><header class="top"><div class="brand"><div class="crest">⚑</div><div><div class="eyebrow">Les marches de Brume · V0.38</div><h1>Les Terres Fracturées</h1></div></div><div class="actions"><button id="barracks">Renforts</button><button id="codexBtn">Unités</button><button data-sound25>♫ Son</button><button id="goals63">Objectifs</button><button id="helpBtn">Règles</button><button id="resultBtn" hidden>Bilan</button><button id="newBtn">Menu</button></div></header><div class="hud" id="hud"></div><main class="main"><section class="boardwrap" id="boardwrap"><div class="boardhead"><strong id="mapName"></strong><span class="small muted" id="objective">Éliminez le chef adverse</span></div><div class="boardscroll" id="boardscroll"><svg class="board" id="board" role="img" aria-label="Plateau de stratégie hexagonal"></svg></div><div class="toast" id="toast" aria-live="polite"></div><div class="boardfoot"><svg id="radar" aria-label="Mini-carte interactive, toucher pour déplacer la vue"></svg><div id="scout"></div><div class="legend"><span><i class="dot" style="background:#43d4ff"></i>Déplacement</span><span><i class="dot" style="background:#e89b79"></i>Attaque</span><span><i class="dot" style="background:#d4b77a"></i>Village</span></div><div class="actions"><button id="dangerBtn" aria-pressed="false">Menaces</button><button id="zoomBtn">Zoom +</button></div></div></section><aside class="side"><section class="card" id="selection"></section><section class="card" id="recruitCard"></section><section class="card"><h2>Journal de bataille</h2><div class="log" id="log"></div></section></aside></main><footer class="footer"><div><div id="turnLabel" class="gold" style="font-weight:700"></div><div class="small muted" id="footerHint"></div></div><div class="actions"><button id="undo451" aria-label="Annuler la dernière action" title="Annuler la dernière action" disabled>↶</button><button id="nextBtn" title="Unité suivante">Suivante</button><button class="primary" id="endBtn">Terminer le tour</button></div></footer></div><div class="overlay" id="overlay" hidden><div class="modal" id="modal"></div></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);let W=12,H=10;const R=32,SQ=Math.sqrt(3),SAVE='terres_fracturees_v049';
@@ -1031,9 +1128,9 @@ function initArmies(){
  const layouts=[[[5,4,'b'],[4,5,'s'],[7,1,'l']],[[5,4,'s'],[6,5,'s']],[[5,1,'b'],[6,1,'b'],[3,5,'s'],[4,5,'b'],[5,8,'b'],[6,8,'b'],[7,4,'l'],[4,7,'l'],[5,0,'l'],[6,9,'l']],[[5,4,'b'],[4,5,'s'],[3,6,'l']]]
  layouts.forEach((arr,i)=>arr.forEach(([q,r,k])=>{let rows=MAPS[i].rows;rows[r]=rows[r].slice(0,q)+k+rows[r].slice(q+1)}))
 }
-let sexPick=-1,bookSex=0,speed=1
-function newPerson(side,role,id){
- const f=faction(side),sex=side===0&&sexPick>=0?sexPick:((s.units.filter(a=>a.side===side).length+f)%2)
+let bookSex=0,speed=1
+function newPerson(side,role,id,recruiting=false){
+ const f=faction(side),sex=side===0&&recruiting&&s.nextRecruit130!=null?s.nextRecruit130:((s.units.filter(a=>a.side===side).length+f)%2)
  return {sex,first:identity(f,id,sex),baseTitle:extra(role)||f>=4||sex?TYPES[f][role][0]:variants[f][allRoles.indexOf(role)]}
 }
 function returnSpot78(side){
@@ -1492,14 +1589,14 @@ function addGuide69(q,r){
  if(!cells.length)return false
  if(q===undefined)[q,r]=cells[0]
  if(!cells.some(([x,y])=>q===x&&r===y))return false
- const a=makeUnit(0,'bow',q,r,false)
+ const a=makeUnit(0,'bow',q,r,false,true)
  Object.assign(a,{guide69:true,baseTitle:a.sex?'Trappeur nain':'Trappeuse naine',hp:26,maxHp:26,atk:10,maxMp:5,range:2,perks:{}})
  s.units.push(recruitTraits33(a));s.gold[0]-=16;s.stats.recruited++;audio25.cue('recruit')
  log(a.first+' rejoint les guides des Veilleurs.')
  return true
 }
 function guideCard69(cells,canPlay){
- const a={...newPerson(0,'bow',s.uid),guide69:true}
+ const a={...newPerson(0,'bow',s.uid,true),guide69:true}
  return '<button data-role="guide69" '+(!canPlay||!cells.length||s.gold[0]<16?'disabled':'')+'>'+icon('bow',0,a)+'<span>'+(a.sex?'Trappeur nain':'Trappeuse naine')+'<br><span class="gold">16 or · 5 pas · 26 PV</span><br><small>Guides des Veilleurs · Filet entravant</small></span></button>'
 }
 function onCourt69(){
@@ -2854,7 +2951,7 @@ function home117(){
  $('skirmish117').onclick=()=>{setup(!live117());for(const id of ['start53','start68','elf28','arena16','original37'])if($(id))$(id).hidden=true
   const b=document.createElement('button');b.className='wide';b.id='home117back';b.textContent='‹ Accueil';b.onclick=home117;$('modeChoices').before(b)}
  $('modes117').onclick=modes117
- $('sound117').onclick=()=>{closeModal();document.querySelector('header [data-sound25]')?.click()}
+ $('sound117').onclick=()=>{document.querySelector('header [data-sound25]')?.click()}
  $('saves117').onclick=()=>saves112(home117)
  $('install117').onclick=()=>installer117(home117)
 }
@@ -3763,7 +3860,7 @@ function aura(u,k,q=u.q,r=u.r){return Math.max(0,...living(u.side).filter(a=>a.i
 let dangerView=0, s=null,selected=null,target=null,reach=null,modalMode='',busy=false,runId=0,toastTimer,zoom=matchMedia('(max-width:740px), (max-height:450px)').matches;const key=(q,r)=>q+','+r;const inside=(q,r)=>q>=0&&q<W&&r>=0&&r<H;const parse=k=>k.split(',').map(Number);const center=(q,r)=>[R+4+q*R*1.5, R*SQ/2+12+(r+(q%2)/2)*R*SQ];const poly=(x,y,r=R-1)=>Array.from({length:6},(_,i)=>`${(x+r*Math.cos(i*Math.PI/3)).toFixed(2)},${(y+r*Math.sin(i*Math.PI/3)).toFixed(2)}`).join(' ');
 const neighbors=(q,r)=>[[q,r-1],[q,r+1],[q-1,r-1+q%2],[q-1,r+q%2],[q+1,r-1+q%2],[q+1,r+q%2]].filter(([a,b])=>inside(a,b));const distance=(q,r,a,b)=>{let z=r-(q-(q&1))/2,zz=b-(a-(a&1))/2;return (Math.abs(q-a)+Math.abs(z-zz)+Math.abs(q+z-a-zz))/2};
 const at=(q,r)=>s.units.find(u=>u.q===q&&u.r===r&&u.hp>0);const by=id=>s.units.find(u=>u.id===id&&u.hp>0);const tile=(q,r)=>s.tiles[key(q,r)];const faction=side=>s.factions[side];const defType=u=>TYPES[origin53(u)][u.role];const unitName=u=>(u.guide69&&u.rankName?'Guide · ':'')+(u.office53?u.office53+' · ':'')+(u.rankName||u.baseTitle||defType(u)[0]);const living=side=>s.units.filter(u=>u.side===side&&u.hp>0);const villages=side=>Object.values(s.tiles).filter(t=>t.kind==='v'&&t.owner===side).length;const income=side=>siege66()&&!villages(side)?0:Math.max(2,5+villages(side)*3-Math.max(0,living(side).filter(u=>!has33(u,'loyal')).length-4)+living(side).reduce((n,u)=>n+perk(u,'supply'),0));const maxXp=u=>Math.max(1,Math.round(threshold(u)*(has33(u,'clever')?.8:1)));const leader=side=>living(side).find(u=>chief66(u));const color=side=>shade62(side);const log=msg=>{if(s.fog27&&s.side>0&&s.winner===null&&!s.audible27)return;s.log.unshift(msg);s.log=s.log.slice(0,30)};
-function makeUnit(side,role,q,r,ready=true){let d=TYPES[faction(side)][role];return {...newPerson(side,role,s.uid),id:s.uid++,side,role,q,r,hp:d[2],maxHp:d[2],atk:d[3],range:d[4],maxMp:d[5],mp:ready?d[5]:0,heal:d[6],armor:0,xp:0,level:1,acted:!ready,walked:!ready,rankName:null,branch:null,perks:basePerks(faction(side),role),slow:false,poison:false};}
+function makeUnit(side,role,q,r,ready=true,recruiting=false){let d=TYPES[faction(side)][role];return {...newPerson(side,role,s.uid,recruiting),id:s.uid++,side,role,q,r,hp:d[2],maxHp:d[2],atk:d[3],range:d[4],maxMp:d[5],mp:ready?d[5]:0,heal:d[6],armor:0,xp:0,level:1,acted:!ready,walked:!ready,rankName:null,branch:null,perks:basePerks(faction(side),role),slow:false,poison:false};}
 // Vision courante séparée des souvenirs persistants des deux camps.
 let sight27=[new Set(),new Set()],fogStamp27='',observing27=false;
 function scout27(u){return !!u.guide69||u.role==='rider'||skirmisher(u)||u.role==='bat'||u.role==='wolf'}
@@ -4090,7 +4187,7 @@ function newCampaign(fac,difficulty,fog27=false,original=false){startCampaign({s
 function startCampaign(cp){start(cp.seals?chapter53(cp).map:MISSIONS[cp.index].map,cp.fac,cp.difficulty,cp);checkModal();}
 const recallGoldPerLevel79=12;
 function recallCost(u){if(s.campaign?.index===1&&s.campaign.recalled===0&&book24().choices.bell===0)return 0;return recallGoldPerLevel79*u.level;}
-function recall(id){if(!(s.hild68||s.campaign)||busy||s.side!==0||s.winner!==null)return false;let u=(s.hild68||s.campaign).reserve.find(v=>v.id===id),cells=recruitCells(0);if(!u||!cells.length||s.gold[0]<recallCost(u))return false;let [q,r]=cells[0];s.gold[0]-=recallCost(u);s.units.push({...copy(u),pack108:null,moved108:false,q,r,hp:u.maxHp,mp:0,acted:true,walked:true,poison:false,slow:false});(s.hild68||s.campaign).reserve=(s.hild68||s.campaign).reserve.filter(v=>v.id!==id);audio25.cue('recruit');(s.hild68||s.campaign).called24??=u.id;(s.hild68||s.campaign).recalled++;log(`${unitName(u)} rejoint votre armée (rappel).`);return true;}
+function recall(id,spot=null){if(!(s.hild68||s.campaign)||busy||s.side!==0||s.winner!==null)return false;let u=(s.hild68||s.campaign).reserve.find(v=>v.id===id),cells=recruitCells(0);if(!u||!cells.length||s.gold[0]<recallCost(u))return false;let [q,r]=spot&&cells.some(([x,y])=>x===spot[0]&&y===spot[1])?spot:cells[0];s.gold[0]-=recallCost(u);s.units.push({...copy(u),pack108:null,moved108:false,q,r,hp:u.maxHp,mp:0,acted:true,walked:true,poison:false,slow:false});(s.hild68||s.campaign).reserve=(s.hild68||s.campaign).reserve.filter(v=>v.id!==id);audio25.cue('recruit');(s.hild68||s.campaign).called24??=u.id;(s.hild68||s.campaign).recalled++;log(`${unitName(u)} rejoint votre armée (rappel).`);return true;}
 // Only explicit scenario events may remove an inhabited village. No combat or evacuation triggers.
 function scenarioLoss612(){
  if(!s.campaign||s.winner!==null)return
@@ -4270,7 +4367,12 @@ visualEvents.push({kind:"strike",rank52:a.level,hp,status,source:origin53(a),for
  strike(t.a?e:u,t.a?u:e,t.n,last?(t.a?p.counterStatus:p.status):null,t.h,last);
 }if(p.xpA)gain(u,p.xpA);if(p.xpB)gain(e,p.xpB);for(let id of [...s.pending]){let v=by(id);if(v&&v.side>0)promote(v,aiPromotion(v));}return true;}
 function recruitCells(side,l=leader(side)){if(!l||tile(l.q,l.r).kind!=='c')return [];let result=[],seen=new Set([key(l.q,l.r)]),queue=[[l.q,l.r]];while(queue.length){let [q,r]=queue.shift();for(let [a,b] of neighbors(q,r)){let k=key(a,b);if(seen.has(k)||tile(a,b).kind!=='c')continue;seen.add(k);queue.push([a,b]);if(!at(a,b))result.push([a,b]);}}return result;}
-function recruit(side,role,q,r,commander=leader(side)){if(role==='guide69')return side===0&&addGuide69(q,r);if(s.hild68&&!pool90(side).includes(role))return false;if(!side&&seals()){if(!roster53().includes(role))return false;if(role==='azure')return pact53(q,r)}if(s.gold[side]<TYPES[faction(side)][role][1])return false;let cells=recruitCells(side,commander);if(!cells.length)return false;if(q===undefined){[q,r]=cells[0]}if(!cells.some(([a,b])=>a===q&&b===r))return false;s.gold[side]-=TYPES[faction(side)][role][1];const recruit33=recruitTraits33(makeUnit(side,role,q,r,false));s.units.push(recruit33);if(side===0){s.stats.recruited++;audio25.cue('recruit')}log(`${side===0?'Vous recrutez':'L’ennemi recrute'} : ${TYPES[faction(side)][role][0]} · ${names33(recruit33)}.`);return true;}
+function recruit(side,role,q,r,commander=leader(side)){
+ const ok=hire130(side,role,q,r,commander)
+ if(ok&&side===0)s.nextRecruit130=1-Number(s.units.at(-1).sex)
+ return ok
+}
+function hire130(side,role,q,r,commander){if(role==='guide69')return side===0&&addGuide69(q,r);if(s.hild68&&!pool90(side).includes(role))return false;if(!side&&seals()){if(!roster53().includes(role))return false;if(role==='azure')return pact53(q,r)}if(s.gold[side]<TYPES[faction(side)][role][1])return false;let cells=recruitCells(side,commander);if(!cells.length)return false;if(q===undefined){[q,r]=cells[0]}if(!cells.some(([a,b])=>a===q&&b===r))return false;s.gold[side]-=TYPES[faction(side)][role][1];const recruit33=recruitTraits33(makeUnit(side,role,q,r,false,true));s.units.push(recruit33);if(side===0){s.stats.recruited++;audio25.cue('recruit')}log(`${side===0?'Vous recrutez':'L’ennemi recrute'} : ${TYPES[faction(side)][role][0]} · ${names33(recruit33)}.`);return true;}
 function begin(side){delete s.trails108;for(const a of s.units){delete a.pack108;if(a.side===side)delete a.moved108}if(side===0)audio25.cue('turn');s.brand21=[];s.side=side;const revenue42=(side===1&&kitchen81())||lake95()&&!!s.hild68.secure&&!living(1).length||s.turn===1&&!s.campaign?0:income(side);s.gold[side]+=revenue42;if(side===1&&camps97())begin97(revenue42>0);returnSoldier(side);let credited=new Set();for(let u of living(side)){let prior=u.hp;u.mp=Math.max(1,u.maxMp-(u.slow?(u.slow===3?3:2):0));u.slow=false;u.acted=false;u.walked=false;let village=tile(u.q,u.r).kind==='v'&&tile(u.q,u.r).owner===side,heal=village?7:0,medic=null;for(let a of living(side)){if(a.id!==u.id&&a.heal&&distance(u.q,u.r,a.q,a.r)<=(perk(a,'healRadius')||1)&&a.heal>heal){medic=a;heal=a.heal}}if(medic&&(u.poison||prior<u.maxHp))credited.add(medic);if(u.poison){if(heal){u.poison=false;log(`${unitName(u)} est guéri du poison (sans soin ce tour).`);}else{u.hp=Math.max(1,u.hp-5);log(`${unitName(u)} subit le poison.`);}}else u.hp=Math.min(u.maxHp,u.hp+heal+perk(u,'regen')+(has33(u,'resilient')?2:0));if(u.hp!==prior)visualEvents.push({kind:'heal',n:u.hp-prior,to:center(u.q,u.r)})}
 for(let a of credited){gain(a,2);log(unitName(a)+' • soin utile +2 XP');if(side>0&&s.pending.includes(a.id))promote(a,aiPromotion(a))}
 log(`Tour ${s.turn} · ${phase()} · ${side===0?'À vous':name62(side)} (+${revenue42} or).`);}
@@ -5421,7 +5523,7 @@ function badge12(u){
  const shape=u.level===5?'M-5 -3L-3 3H3L5 -3L1 0L0 -4L-1 0Z':u.level===4?'M-4 -1L0 -5 4 -1 M-4 3L0 -1 4 3':u.level===2?'M-4 0H4M0 -4V4':second?'M-4 2L0 -3 4 2 M-4 -1L0 -6 4 -1':'M-4 0L0 -4 4 0 0 4Z'
  return `<g transform="translate(-18 10) scale(.84)"><path d="M-7 -7H7V2L0 8 -7 2Z" fill="${u.branch===2?'#a33726':u.branch?'#6c3488':'#175c65'}" stroke="#ffdf94" stroke-width="1"/><path d="${shape}" stroke="#fff4cc" stroke-width="1.7" fill="none"/></g>`
 }
-function icon(role,side,u=null){return `<svg viewBox="-25 -32 50 51" aria-hidden="true">${sprite(u?.guide69?"guide69":role,side,0,0,1,u?.origin53??faction(side),u?.level||1,u?.branch||0,u?.rankName,u?.sex??(sexPick===1?1:0),Infinity,u?.hero60)}${badge12(u)}</svg>`}
+function icon(role,side,u=null){return `<svg viewBox="-25 -32 50 51" aria-hidden="true">${sprite(u?.guide69?"guide69":role,side,0,0,1,u?.origin53??faction(side),u?.level||1,u?.branch||0,u?.rankName,u?.sex??0,Infinity,u?.hero60)}${badge12(u)}</svg>`}
 function axis22(q,r){
  const [x,y]=center(q,r),options=[-Math.PI/6,Math.PI/6,Math.PI/2];
  let best=0,score=-1;
@@ -6238,9 +6340,9 @@ function renderBoard(){scan27();fogEvents27();$('dangerBtn').setAttribute('aria-
  $('sky40').setAttribute('fill',light40[3]);$('sky40').setAttribute('opacity',light40[4]);
  b.classList.toggle('night40',light40[2]<0);
  let html='';let stamps=[];
- const sites61=places61();for(let r=0;r<H;r++)for(let q=0;q<W;q++){let t=tile(q,r),[x,y]=center(q,r),k=key(q,r),lit=known27(0,q,r),occ=lit?at(q,r):null,isSel=u&&u.q===q&&u.r===r,isTarget=e&&e.q===q&&e.r===r,can=occ&&canAttack(u,occ,plan451?.q,plan451?.r)&&u.side===0&&!busy,walk=reach[k]!==undefined,threatened=threatCells.has(k),pin=walk&&!takes452(u,q,r)&&weapons(u).some(w=>w.mode==='melee')&&neighbors(q,r).some(([a,b])=>hostile62(0,at(a,b)?.side)&&pincer19(u,a,b,q,r));if(!lit)t=recalled80(k);
+ const sites61=places61();for(let r=0;r<H;r++)for(let q=0;q<W;q++){let t=tile(q,r),[x,y]=center(q,r),k=key(q,r),lit=known27(0,q,r),occ=lit?at(q,r):null,isSel=u&&u.q===q&&u.r===r,isTarget=e&&e.q===q&&e.r===r,can=occ&&canAttack(u,occ,plan451?.q,plan451?.r)&&u.side===0&&!busy,walk=!plan451&&reach[k]!==undefined,threatened=threatCells.has(k),pin=walk&&!takes452(u,q,r)&&weapons(u).some(w=>w.mode==='melee')&&neighbors(q,r).some(([a,b])=>hostile62(0,at(a,b)?.side)&&pincer19(u,a,b,q,r));if(!lit)t=recalled80(k);
  const linked=can&&link46(u,occ)
- const site61=!lit?'':t.ruin612?place61(q,r):sites61.filter(a=>a.q===q&&a.r===r).map(a=>a.name+' · '+a.tip).join(' / ');const state=[site61,linked,lit,s.hild68&&relicAt95(q,r)?.id,t.kind,t.owner,occ?.id,occ?.level,isSel,isTarget,can,reach[k],foe126[k],threatened,pin,walk&&zoc(u,q,r)].join(':');
+ const site61=!lit?'':t.ruin612?place61(q,r):sites61.filter(a=>a.q===q&&a.r===r).map(a=>a.name+' · '+a.tip).join(' / ');const state=[site61,linked,lit,s.hild68&&relicAt95(q,r)?.id,t.kind,t.owner,occ?.id,occ?.level,isSel,isTarget,can,walk,reach[k],foe126[k],threatened,pin,walk&&zoc(u,q,r)].join(':');
  const old=b.tiles23.get(k);
  if(!fresh&&old?.state===state)continue;
  let markup=`<g class="tile" data-k="${k}" aria-label="${site61||(lit||Object.hasOwn(s.memory27[0],k)?TERR[t.kind].name:'Inexploré')}${occ?', '+unitName(occ):''}"><polygon class="base" points="${poly(x,y,R)}" fill="transparent" stroke="${station71()?"#392d29":"#588055"}" stroke-width="1.3"/>${terrainArt(t,q,r,x,y)}${threatened?`<polygon points="${poly(x,y,R-3)}" fill="#df8555" fill-opacity=".25" stroke="#e9a277" stroke-dasharray="3 4"/>`: ''}${foe126[k]!==undefined&&!occ?`<polygon points="${poly(x,y,R-3)}" fill="#e0453a" fill-opacity=".24" stroke="#ff9a8a" stroke-width="1.3" stroke-dasharray="5 3"/>`:''}${walk?`<polygon points="${poly(x,y,R-3)}" fill="${pin?'#e4ad34':'#25beee'}" fill-opacity=".19" stroke="${pin?'#ffc86e':'#bcf2fa'}" stroke-width="1.15"/><text x="${x}" y="${y+19}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" stroke="#1b2b39" stroke-width="2.7" paint-order="stroke">${reach[k]}${zoc(u,q,r)?'!':''}</text>${pin?`<text class="pin19" x="${x}" y="${y-3}" text-anchor="middle" fill="#ffe38b" font-size="13" font-weight="900" stroke="#382706" stroke-width="3" paint-order="stroke">+25%</text>`:''}`:''}${can?`<polygon points="${poly(x,y,R-2)}" fill="#ff9b80" fill-opacity=".19" class="enemyTarget462" stroke="${linked?'#d3bbff':'#ffb39c'}" stroke-width="${linked?3.5:2.5}"/>`:''}${isSel||isTarget?`<polygon points="${poly(x,y,R-2)}" fill="none" stroke="${isSel?'#ffffff':'#ff967e'}" stroke-width="3"/>`:''}</g>`;
@@ -6365,9 +6467,10 @@ $('mapName').textContent=s.hild68?chapters68[s.hild68.index].name:mission()?miss
 if(u){let d=defType(u),t=tile(u.q,u.r),own=u.side===0;let info=`<div class="unithead"><button id="portrait39" aria-label="Fiche complète" class="portrait">${icon(u.role,u.side,u)}</button><div><div class="small ${own?'blue':'red'}">${own?'Votre armée':relation62(u.side)+' · '+name62(u.side)} · Niv. ${u.level}</div><strong>${unitName(u)}</strong><a class="small gold" href="#" id="info39">Fiche ›</a></div><button id="deselect39" aria-label="Désélectionner">×</button></div><div class="bars"><div class="spread small"><span>Vie</span><b>${u.hp} / ${u.maxHp}</b></div><div class="bar"><i style="width:${100*u.hp/u.maxHp}%"></i></div><div class="spread small">${xp40(u)}${badge40(u)}</div></div><div class="chips">${s.fog27?`<span class="chip">${scout27(u)?'Éclaireur · ':''}Vue ${range27(u)}</span>`:''}<span class="chip">PM ${u.mp}/${u.maxMp}</span><span class="chip">Protection ${Math.min(75,groundDefense(u,u.q,u.r)+u.armor+(origin53(u)===2&&living(u.side).some(a=>distance(u.q,u.r,a.q,a.r)===1)?8:0)+aura(u,'ward'))}%</span></div><div class="small muted">${TERR[t.kind].name} · ${own?(u.acted?'Tour terminé':u.walked?'Attaque encore possible':'Prêt à agir') :relation62(u.side)}</div>${compact39(u)}`;if(e&&canAttack(u,e)&&own&&canPlay){info+=`<div class="attackbox"><div class="spread"><b>${unitName(e)}</b><span class="small">${e.hp} PV</span></div><button id="attackBtn" class="primary">Choisir une attaque</button></div>`;
 }$('selection').innerHTML=info;$('info39').onclick=$('portrait39').onclick=ev=>{ev.preventDefault();sheet39(u)};let ab=$('attackBtn');if(ab)ab.onclick=()=>{if(canPlay)openAttack(by(selected),by(target));};
 }else{$('selection').innerHTML=`<h2>Ordres</h2><div class="hint">${s.hild68?chapters68[s.hild68.index].text:mission()?mission().story:s.rule23==='relay'?'Gardez les deux villages étoilés pendant deux fins de tour ou battez le chef adverse.':s.rule23==='majority'?'Gardez au moins '+goal23()+' villages pendant deux fins de tour ou battez le chef adverse.':'Sélectionnez une unité bleue. Touchez une case turquoise pour prévoir le trajet. Touchez-la à nouveau pour avancer, ou touchez une cible pour voir le duel. ↶ annule le trajet ou la dernière action du tour. Éliminez le chef adverse.'}</div><div class="line"></div><div class="small muted">${s.fog27?'Noir · terrain inconnu. Pénombre · dernier état observé. Seules vos unités révèlent les ennemis.<br>':''}Double toucher sur le château pour recruter. Pincez pour zoomer.</div>`;}
-let cells=recruitCells(0);$('recruitCard').innerHTML=`<h2>Recrutement <span class="muted" style="float:right">${cells.length} place(s)</span></h2>${book33()}${faction(0)===4?'<small>Variante du vampire</small>':''}<div class="sex12" ${faction(0)===5?'style="display:none"':''}>${["Alterné","Féminin","Masculin"].map((t,i)=>`<button data-sex="${i-1}" class="${sexPick===i-1?"active":""}">${t}</button>`).join("")}</div><div class="recruit">${(guides69()?['guide69',...pool90(0)]:seals()?roster53():pool90(0)).map(role=>{if(role==='guide69')return guideCard69(cells,canPlay);if(role==='azure'){let d=TYPES[5].spear;return '<button data-role="azure" '+(!canPlay||!cells.length||s.gold[0]<d[1]?'disabled':'')+'>'+icon('spear',0,{origin53:5,role:'spear',side:0,level:1,sex:0})+'<span>Lancier d’azur<br><span class="gold">'+d[1]+' or · '+d[5]+' pas</span><br><small>Pacte de Syr · '+d[2]+' PV</small></span></button>'}let d=TYPES[faction(0)][role];return `<button data-role="${role}" ${!canPlay||!cells.length||s.gold[0]<d[1]?'disabled':''}>${icon(role,0,newPerson(0,role,s.uid))}<span><span title="${affinity44(faction(0),role)}">${icons44[affinity44(faction(0),role)]}</span> ${newPerson(0,role,s.uid).baseTitle}<br><span class="gold">${d[1]} or · ${d[5]} pas</span><br><small>${s.fog27&&scout27({role,side:0,perks:{}})?'Éclaireur · ':''}${d[2]} PV · ${weapons({role,side:0,atk:d[3]}).map(w=>w.count+" coups · "+w.power).join('/')} dég.</small></span></button>`;}).join('')}</div><div class="small muted" style="margin-top:5px">${!l?'Chef perdu.':tile(l.q,l.r).kind!=='c'?'Ramenez votre chef dans une forteresse.':!cells.length?'Libérez une case de forteresse.':'Les recrues agissent au tour suivant.'}</div>`;$('recruitCard').querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{if(s.side===0&&!busy&&s.winner===null&&order451(()=>recruit(0,b.dataset.role,...(modalMode==='barracks'&&recruitSpot?recruitSpot:[])),"Recrutement")){recruitSpot=null;if(modalMode==='barracks')closeModal();const soldier=s.units.at(-1);selected=soldier.id;target=null;notify(unitName(soldier)+' · '+names33(soldier));save();render();focusUnit(soldier);}});
-$('recruitCard').querySelectorAll('[data-sex]').forEach(b=>b.onclick=()=>{sexPick=+b.dataset.sex;render()});
-if((s.hild68||s.campaign)){$('recruitCard').insertAdjacentHTML('beforeend',`<div class="line"></div><button class="wide" id="recallBtn" ${!canPlay?'disabled':''}>Rappeler un vétéran · ${(s.hild68||s.campaign).reserve.length} en réserve</button><div class="small muted">Rappels : ${(s.hild68||s.campaign).recalled} · ${s.stats.lost} perte(s) dans cette bataille</div>`);$('recallBtn').onclick=recallDialog;}
+let cells=recruitCells(0);$('recruitCard').innerHTML=`<h2>Recrutement <span class="muted" style="float:right">${cells.length} place(s)</span></h2>${book33()}<div class="recruit">${(guides69()?['guide69',...pool90(0)]:seals()?roster53():pool90(0)).map(role=>{if(role==='guide69')return guideCard69(cells,canPlay);if(role==='azure'){let d=TYPES[5].spear;return '<button data-role="azure" '+(!canPlay||!cells.length||s.gold[0]<d[1]?'disabled':'')+'>'+icon('spear',0,{origin53:5,role:'spear',side:0,level:1,sex:0})+'<span>Lancier d’azur<br><span class="gold">'+d[1]+' or · '+d[5]+' pas</span><br><small>Pacte de Syr · '+d[2]+' PV</small></span></button>'}let d=TYPES[faction(0)][role];return `<button data-role="${role}" ${!canPlay||!cells.length||s.gold[0]<d[1]?'disabled':''}>${icon(role,0,newPerson(0,role,s.uid,true))}<span><span title="${affinity44(faction(0),role)}">${icons44[affinity44(faction(0),role)]}</span> ${newPerson(0,role,s.uid,true).baseTitle}<br><span class="gold">${d[1]} or · ${d[5]} pas</span><br><small>${s.fog27&&scout27({role,side:0,perks:{}})?'Éclaireur · ':''}${d[2]} PV · ${weapons({role,side:0,atk:d[3]}).map(w=>w.count+" coups · "+w.power).join('/')} dég.</small></span></button>`;}).join('')}</div><div class="small muted" style="margin-top:5px">${!l?'Chef perdu.':tile(l.q,l.r).kind!=='c'?'Ramenez votre chef dans une forteresse.':!cells.length?'Libérez une case de forteresse.':'Les recrues agissent au tour suivant.'}</div>`;$('recruitCard').querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{if(s.side===0&&!busy&&s.winner===null&&order451(()=>recruit(0,b.dataset.role,...(modalMode==='barracks'&&recruitSpot?recruitSpot:[])),"Recrutement")){recruitSpot=null;if(modalMode==='barracks')closeModal();const soldier=s.units.at(-1);selected=soldier.id;target=null;notify(unitName(soldier)+' · '+names33(soldier));save();render();focusUnit(soldier);}});
+
+
+if(modalMode==='barracks')roster129();
 $('log').innerHTML=s.log.slice(0,8).map(x=>`<div>${x}</div>`).join('');if(!u&&s.fronts62)$('selection').insertAdjacentHTML('beforeend',brief62());controls451(u,canPlay);status46(u);turn462();renderBoard();}
 function pickTile17(k){
  if(k&&!busy&&!modalMode&&s.side===0&&s.winner===null&&seals()){
@@ -6376,7 +6479,7 @@ function pickTile17(k){
   if(info&&!(plan451&&key(plan451.q,plan451.r)===k))notify(info)
  }
  if(!k||busy||s.side!==0||s.winner!==null||modalMode)return;let [q,r]=parse(k),occ=at(q,r),u=by(selected);
- if(u?.side===0&&q===u.q&&r===u.r){
+ if(u&&((q===u.q&&r===u.r)||(!known27(0,q,r)||(!occ&&(u.side!==0||reach[k]===undefined))))){
   drop17()
   selected=null
   cancel451()
@@ -6409,7 +6512,7 @@ function open128(mode,html){
  if(animate)prev.querySelectorAll('.moving128').forEach(p=>{p.getAnimations({subtree:true}).forEach(a=>a.cancel());p.querySelector('.shade128')?.remove();p.classList.remove('moving128')})
  const old=animate?[...prev.children].slice(0,2):null
  m.innerHTML=html
- if(!['home117','cloche117','pause117','sheet39'].includes(mode))return
+ if(!['home117','cloche117','pause117','sheet39','barracks'].includes(mode))return
  const book=m.firstElementChild
  if(mode==='pause117'){
  const head=book.querySelector('.head117'),go=$('resume117')
@@ -6488,12 +6591,12 @@ function alignNames128(){
 
 
 function showModal(mode,html){if(mode==='result')audio25.cue(s.winner===0?'win':'loss');if(mode==='promotion')audio25.cue('rise');drop17();$('modal').dataset.page=mode;remount();modalMode=mode;$('modal').classList.remove('closing128');open128(mode,html);audio25.sync();$('overlay').hidden=false;$('modal').scrollTop=0;}
-function remount(){if($('popupArmy')&&$('popupArmy').contains($('recruitCard')))$('selection').after($('recruitCard'))}
+function remount(){if($('roster129')?.firstElementChild)$('recruitCard').append($('roster129').firstElementChild);if($('popupArmy')&&$('popupArmy').contains($('recruitCard')))$('selection').after($('recruitCard'))}
 function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.28</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.31</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 10 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -6554,7 +6657,7 @@ function setup(initial=false){if(!initial)remember26();
  $('elf28').onclick=()=>gallery28(pick);$('arena16').onclick=()=>{window.menu16={original,variant:$('variant36').value,fog:$('fogChoice27').checked,mode,pick,enemy,diff:$('diffSelect').value,size:$('size23').value,rule:$('rule23').value,map:$('mapSelect').value};demo16(0,initial)};
  $('launch').onclick=()=>{
  const saved=mode==='campaign'?savedC:savedS;
- const launch=()=>{preview26=false;sexPick=-1;if(mode==='campaign')newCampaign(pick,$('diffSelect').value,$('fogChoice27').checked,true);else start(+$('mapSelect').value,pick,$('diffSelect').value,null,enemy,+$('size23').value,$('rule23').value,$('fogChoice27').checked,+$('variant36').value,$('doctrine67').value)};
+ const launch=()=>{preview26=false;if(mode==='campaign')newCampaign(pick,$('diffSelect').value,$('fogChoice27').checked,true);else start(+$('mapSelect').value,pick,$('diffSelect').value,null,enemy,+$('size23').value,$('rule23').value,$('fogChoice27').checked,+$('variant36').value,$('doctrine67').value)};
  if(!saved||!saved.campaign&&saved.winner!==null)return launch();
  const panel=$('overwrite26');$('warning26').textContent=(saved.campaign?'Campagne':MAPS[saved.map].name)+' · Tour '+saved.turn+(saved.campaign?'. Seule cette campagne sera remplacée.':'. Cette escarmouche sera remplacée.');
  $('keep26').onclick=()=>panel.close();$('replace26').onclick=()=>{panel.close();launch()};panel.showModal()
@@ -6563,7 +6666,56 @@ function setup(initial=false){if(!initial)remember26();
  update()
 }
 function checkModal(){if(busy||modalMode||!s)return;if(check24())return;let u=s.pending.map(by).find(v=>v&&v.side===0);if(u&&s.winner!==1){promotionDialog(u);return;}if(talk100()||offer81()||offer69()||offer90()||offer95())return;if(s.winner===null)return;if(s.hild68)return end68();if(seals())return result53();let c=s.campaign,win=s.winner===0,final=!!c&&c.index===MISSIONS.length-1,cp=win&&c?nextCheckpoint():null;let reason=c?.reason||s.reason23||(win?'Le commandant ennemi est tombé.':!leader(0)?'Votre commandant est tombé.':'Le temps imparti est écoulé.');showModal('result',`<div class="eyebrow">${c?title37()+' · '+mission().name:'Fin de bataille'}</div><h2>${win?(final?'Campagne remportée !':'Victoire !'):'Votre armée a été vaincue'}</h2><p>${reason}</p>${quest38()?`<div class="campaignNote"><b>◆ ${info38().title} · ${state38(quest38())}</b><div>${quest38().status==='open'?'La mission principale est terminée.':quest38().report}</div></div>`:''}<div class="choices"><div class="card"><span class="small muted">Tours</span><div class="resultnum">${s.turn}</div></div><div class="card"><span class="small muted">Ennemis vaincus</span><div class="resultnum">${s.stats.kills}</div></div><div class="card"><span class="small muted">Soldats perdus</span><div class="resultnum">${s.stats.lost}</div></div><div class="card"><span class="small muted">Promotions</span><div class="resultnum">${s.stats.promoted}</div></div></div>${c&&win?`<div class="campaignNote"><b>${cp.reserve.length} soldats conservés</b><div>${cp.reserve.filter(u=>u.level>1).length} soldats promus · chef conservé</div><div>Les morts ne rejoignent pas la réserve. Les survivants retrouvent tous leurs PV au rappel.</div>${!final?`<div>Report d’or : +${cp.carry} pour la prochaine mission.</div>`:`<div class="line"></div><b>Bilan de campagne</b>${quest38()?`<div>Objectifs facultatifs réussis · ${cp.history.filter(h=>h.optional38).length} / ${cp.history.filter(h=>h.offered38).length}</div>`:''}<div>${cp.history.reduce((n,h)=>n+h.lost,0)} pertes · ${cp.history.reduce((n,h)=>n+h.kills,0)} ennemis vaincus · ${cp.history.reduce((n,h)=>n+h.turns,0)} tours</div>`}</div>`:''}${c&&!win?'<p class="small muted">Recommencer restaure l’armée et l’or du début de cette mission. Les pertes des missions déjà remportées restent définitives.</p>':''}${c&&win&&!final?'<button class="primary wide" id="advance">Mission suivante</button>':c&&!win?'<button class="primary wide" id="retry">Recommencer la mission</button>':''}<button class="${c&&!final?'':'primary '}wide" id="replay">Menu principal</button><button class="wide" id="review">Revoir le champ de bataille</button>${c?'<button class="wide" id="read24">Carnet de route</button>':''}`);if($('read24'))$('read24').onclick=journal24;if($('advance'))$('advance').onclick=nextMission;if($('retry'))$('retry').onclick=()=>startCampaign(copy(c.checkpoint));$('replay').onclick=()=>setup(false);$('review').onclick=closeModal;}
-$('barracks').onclick=()=>{recruitSpot=null;openRecruit17()};function openRecruit17(){if(busy||modalMode||s.side!==0||s.winner!==null)return;showModal('barracks','<div class="eyebrow">Trésor · '+s.gold[0]+' or</div><div id="popupArmy"></div><button id="leaveArmy" class="wide primary">Retour au plateau</button>');$('popupArmy').append($('recruitCard'));if(recruitSpot)$('modal').querySelector('.eyebrow').textContent+=' · Arrivée sur la case choisie';$('leaveArmy').onclick=()=>{closeModal();checkModal()}}
+$('barracks').onclick=()=>{recruitSpot=null;openRecruit17()};function veterans130(){
+ const campaign=s.hild68||s.campaign,card=$('recruitCard')
+ card.querySelector('.vets130')?.remove()
+ if(!campaign)return
+ const group=document.createElement('div')
+ group.className='vets130'
+ const veterans=campaign.reserve.slice().sort((a,b)=>b.level-a.level||b.xp-a.xp)
+ const slots=recruitCells(0)
+ group.innerHTML='<div class="eye117">Rappeler un vétéran</div>'
+ if(!veterans.length)group.insertAdjacentHTML('beforeend','<p class="muted">Aucun vétéran en réserve.</p>')
+ for(const u of veterans){
+  const btn=document.createElement('button'),cost=recallCost(u)
+  btn.type='button';btn.dataset.recall=u.id
+  btn.disabled=!slots.length||s.gold[0]<cost||s.winner!==null||s.side!==0||busy
+  btn.innerHTML=icon(u.role,0,u)+'<span><b></b><br><span class="gold"></span><br><small></small></span>'
+  const text=btn.lastElementChild
+  text.querySelector('b').textContent=unitName(u)+' · '+u.first
+  text.querySelector('.gold').textContent=cost+' or · Niv. '+u.level+' · '+u.maxHp+' PV'
+  text.querySelector('small').textContent=['XP '+(u.level>=cap(u)?'soin ':'')+u.xp+'/'+maxXp(u),u.service24?u.service24+' victoire(s)':'',names33(u),...perkText(perks(u))].filter(Boolean).join(' · ')
+  btn.onclick=()=>{
+   if(modalMode!=='barracks'||!order451(()=>recall(u.id,recruitSpot),'Rappel'))return
+   recruitSpot=null;closeModal()
+   const soldier=s.units.at(-1)
+   selected=soldier.id;target=null;save();render();focusUnit(soldier)
+  }
+  group.append(btn)
+ }
+ const info=document.createElement('div')
+ info.className='muted'
+ info.textContent='Réserve '+veterans.length+' · Rappels '+campaign.recalled+' · Pertes '+s.stats.lost
+ group.append(info)
+ if(veterans.length){
+  const details=document.createElement('details')
+  details.className='traitBook33'
+  details.innerHTML='<summary>Conditions de rappel</summary>Le rappel restaure les PV et conserve les niveaux, les traits et l’expérience. Coût habituel de '+recallGoldPerLevel79+' or par niveau.'
+  group.append(details)
+ }
+ card.querySelector('h2').after(group)
+}
+
+function roster129(){
+ const list=$('recruitCard').querySelector('.recruit'),page=$('roster129')
+ if(page&&list&&modalMode==='barracks'){
+  const y=page.scrollTop
+  page.replaceChildren(list)
+  veterans130()
+  page.scrollTop=y
+ }
+}
+function openRecruit17(){if(busy||modalMode||s.side!==0||s.winner!==null)return;showModal('barracks','<div class="army129"><div><div class="eyebrow">Trésor · '+s.gold[0]+' or</div><div id="popupArmy"></div><button id="leaveArmy" class="wide primary">Retour au plateau</button></div><div><div class="eye117">Nouvelles recrues</div><div id="roster129" tabindex="0" aria-label="Recrues disponibles"></div></div></div>');$('popupArmy').append($('recruitCard'));roster129();if(recruitSpot)$('modal').querySelector('.eyebrow').textContent+=' · Arrivée sur la case choisie';$('leaveArmy').onclick=()=>{closeModal();checkModal()}}
 $('codexBtn').onclick=()=>{if(!busy&&!modalMode)codex();};$('helpBtn').onclick=()=>{showModal('help',`<div class="eyebrow">Guide de terrain</div><h2>Comment jouer</h2><p>Fin du tour · Rouge avant la première action d’une unité, orange pendant le tour, vert quand il ne reste au plus que le recrutement et le déplacement du chef. Une attaque directe du chef compte encore.</p><details class="traitBook33"><summary>Caméra et repères des unités</summary><p>La couronne recentre la caméra sur le chef. Touchez le nom en bas pour retrouver l’unité sélectionnée. Faites glisser la mini-carte pour explorer et utilisez le bouton en bas à droite pour replier le panneau.</p><p>La barre de vie est divisée en quarts. Le chiffre indique le niveau. Une couronne blanche désigne le chef. Deux chevrons violets vers le haut annoncent une évolution proche.</p><p>Point bleu · déplacement disponible. Point orange · déplacement terminé, attaque encore possible. Coche · actions terminées. Goutte violette · poison. Flèches bleues vers le bas · entrave.</p><p>Un contour violet indique qu’au moins une attaque profite d’une synergie de faction. Vérifiez le bonus dans le détail de chaque attaque.</p></details><details class="traitBook33" id="atlas45"><summary>V0.45 · Terrains et passages</summary><p><b>${MAPS[s.map].name} · Tracé ${s.variant36||'ancien'}</b><br>${MAPS[s.map].title}</p><p>En escarmouche, retrouvez un terrain avec la même région, la même taille et le même numéro. Les recrues gardent leurs propres tirages. En campagne, le terrain est tiré au début du chapitre et conservé en cas de nouvelle tentative.</p><p>◆ <b>Galerie</b> · 2 pas et 30 % de protection de base. Les Nains y avancent en 1 pas et gagnent 10 points de protection. Près d’un allié, ils y bénéficient de l’Ancrage.</p><p>◈ <b>Gouffre</b> · Seuls les volants peuvent franchir le vide ou y stationner. Aucune protection de terrain. Un ennemi tombé dans le vide ne laisse pas de squelette.</p><p><b>Wagonnet abandonné</b> · Infranchissable, mais ne coupe pas la vue.</p><p>Les objectifs restent accessibles par voie terrestre. Le cycle jour et nuit reste actif sous terre.</p></details><details class="traitBook33"><summary>V0.44.1 · Bilan des 540 batailles</summary><section class="study42"><p><b>6 factions sur 6 entre 45 et 55 %.</b> Chaque faction a joué 90 fois en premier et 90 fois en second. Sur les 540 batailles, 106 changent de vainqueur.</p>
 <div class="scroll42"><table><thead><tr><th>Faction</th><th>V0.44</th><th>V0.44.1</th><th>Gagnées</th><th>Cible</th></tr></thead><tbody><tr><th>Elfes</th><td>57,2 %</td><td>55,0 %</td><td>99/180</td><td>Oui</td></tr><tr><th>Orques</th><td>46,7 %</td><td>47,2 %</td><td>85/180</td><td>Oui</td></tr><tr><th>Humains</th><td>50,0 %</td><td>49,4 %</td><td>89/180</td><td>Oui</td></tr><tr><th>Nains</th><td>57,2 %</td><td>53,3 %</td><td>96/180</td><td>Oui</td></tr><tr><th>Morts-vivants</th><td>46,1 %</td><td>45,0 %</td><td>81/180</td><td>Oui</td></tr><tr><th>Drakes</th><td>42,8 %</td><td>50,0 %</td><td>90/180</td><td>Oui</td></tr></tbody></table></div>
 <h3>Ajustements retenus</h3><p><b>Elfes</b> · La Traque sylvestre récompense l’initiative. Le bonus de mêlée exige toujours un allié en forêt au contact de l’ennemi et ne fonctionne plus en riposte.</p>
@@ -7077,10 +7229,12 @@ function tab462(id){
  }
  message462('')
  if(id==='slots462')slots462()
+ $('rubric131').textContent=dialog462.querySelector('[aria-pressed="true"][data-tab462]').textContent
+ $(id).scrollTop=0
  dialog462.scrollTop=0
 }
 for(const b of dialog462.querySelectorAll('[data-tab462]'))b.onclick=()=>tab462(b.dataset.tab462)
- $('rules121').onclick=()=>{dialog462.close();$('helpBtn').click()}
+ $('rules121').onclick=()=>{dialog462.close();if(modalMode==='home117')closeModal();$('helpBtn').click()}
 function open462(){$('paper55').checked=paper55;
  $('ask462').checked=prefs462.ask
  $('contrast462').checked=prefs462.contrast
@@ -7123,8 +7277,8 @@ function slots462(){
    if(data?.state)game=decode26(JSON.stringify(data.state),data.state.campaign?'campaign':'skirmish')
   }catch{}
   const row=document.createElement('article')
-  const description=game?(game.campaign?'Campagne':'Escarmouche')+' · '+FACTIONS[game.factions[0]].name+' · Tour '+game.turn:raw?'Sauvegarde illisible':'Emplacement libre'
-  const stamp=game?MAPS[game.map].name+' · '+new Date(data.time).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):''
+  const description=game?where117(game).eye+(game.hild68?'':' · '+FACTIONS[game.factions[0]].name)+' · Tour '+game.turn:raw?'Sauvegarde illisible':'Emplacement libre'
+  const stamp=game?(game.hild68?where117(game).title:MAPS[game.map].name)+' · '+new Date(data.time).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):''
   row.innerHTML='<span><b>'+i+' · '+description+'</b><small>'+stamp+'</small></span><button data-save462 '+(canStore462()?'':'disabled')+'>Enregistrer</button><button data-load462 '+(game&&!busy?'':'disabled')+'>Charger</button>'
   box.append(row)
   function confirm(text,label,action){
@@ -7147,6 +7301,7 @@ function slots462(){
   row.querySelector('[data-load462]').onclick=()=>confirm(description+'. La sauvegarde automatique de cette partie sera remplacée.','Charger',()=>{
    if(!game||busy)return
    dialog462.close()
+   if(modalMode==='home117')closeModal()
    visualEvents.length=0
    plan451=undo451=null
    resumeGame462(game)
@@ -7267,7 +7422,7 @@ function chapter53(cp){if(cp.index>=4)return chapter60(cp);
  return {name:'I II III IV'.split(' ')[i]+' · '+name,story,limit,opp,gold,enemy,map,kind:'seals',variant:1453+i}
 }
 function launch53(){
- preview26=false;sexPick=-1
+ preview26=false
  startCampaign({seals:true,fac:2,index:0,difficulty:$('level53').value,reserve:[],history:[],carry:0,nextId:1,seed45:1453,flags:{}})
 }
 function pins64(cp){
@@ -7599,6 +7754,13 @@ function objectives63(){
  if(lake95()&&s.hild68.secure&&s.winner===null){$('back63').insertAdjacentHTML('beforebegin','<button class="primary" id="leave95b">Quitter le lac</button>');$('leave95b').onclick=finish95}
  if(crossing69()&&s.hild68.secure&&s.winner===null){$('back63').insertAdjacentHTML('beforebegin','<button class="primary" id="leave69">Terminer le chapitre</button>');$('leave69').onclick=finish69}
  if(d?.ready64&&s.winner===null){$('back63').insertAdjacentHTML('beforebegin','<button class="primary" id="leave64">Terminer le chapitre</button>');$('leave64').onclick=leave64}
+ const roll129=document.createElement('div')
+ roll129.className='roll129'
+ roll129.tabIndex=0
+ roll129.setAttribute('aria-label','Détail des objectifs')
+ const header129=$('back63').closest('header')
+ while(header129.nextSibling)roll129.append(header129.nextSibling)
+ $('modal').append(roll129)
  $('back63').onclick=closeRoll128;$('back63').textContent='⌃ Enrouler';audio25.cue('paper128')
 }
 $('goals63').onclick=objectives63; $('overlay').addEventListener('click',ev=>{if(modalMode==='goals63'&&ev.target===$('overlay'))closeRoll128()},true)
@@ -8289,7 +8451,7 @@ function pact53(q,r){
  if(!cells.some(([x,y])=>q===x&&r===y))return false
  let u
  const old=s.factions[0]
- try{s.factions[0]=5;u=makeUnit(0,'spear',q,r,false)}finally{s.factions[0]=old}
+ try{s.factions[0]=5;u=makeUnit(0,'spear',q,r,false,true)}finally{s.factions[0]=old}
  u.origin53=5;s.units.push(recruitTraits33(u));s.gold[0]-=cost;s.stats.recruited++
  log('Pacte de Syr · '+unitName(u)+' rejoint la garde.');audio25.cue('recruit');return true
 }

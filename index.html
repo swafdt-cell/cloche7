@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.20</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.21</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))
@@ -762,8 +762,33 @@ body #modal .parch117 .p117[data-on117]:hover{background:#86361f!important}
 .cloche117 .story117{color:#a9b5b4;font-size:13.5px;margin:0}
 @media (max-width:700px){.home117,.cloche117{grid-template-columns:1fr;gap:12px}}
 @media (max-height:460px){.art117{aspect-ratio:3/1}.cloche117 .story117{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+</style><style>
+/* V1.21 · fenêtre de fin de tour sur parchemin */
+.overlay:has(#modal[data-page="end462"]){background:#05090d99!important}
+#modal[data-page="end462"]{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;width:min(420px,100%);overflow:auto}
+.who121{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.who121 span{display:flex;align-items:center;gap:5px;padding:2px 9px 2px 2px;border-radius:20px;background:#f6ead0;border:1px solid #a8824a;font-size:12.5px;color:#2e2418}
+.who121 svg{width:30px;height:30px}
+#modal[data-page="end462"] .go117{margin-top:12px!important}
+/* V1.21 · la carte passe sous les bandeaux */
+@media (orientation:landscape){
+ body .app #boardwrap{grid-area:1/1/4/2!important}
+ body .app>.top{grid-row:1;grid-column:1/-1}
+ body .app .side{grid-row:2;grid-column:2}
+ body .app>.footer{grid-row:3;grid-column:1/-1}
+ body .app>.top,body .app>.footer{position:relative;z-index:6;background:transparent!important;border:0!important;box-shadow:none!important;pointer-events:none}
+ body .app>.top{background:linear-gradient(#090d12b0,#090d1200)!important}
+ body .app>.footer{background:linear-gradient(#090d1200,#090d12b0)!important}
+ body .app>.top *,body .app>.footer *{pointer-events:auto}
+ body .app>.top>div,body .app>.top .actions,body .app>.footer .actions,body .app>.footer>div{pointer-events:none}
+ body .app>.top button,body .app>.footer button{box-shadow:0 2px 6px #000a}
+ #strip17>*:not(button){background:#101820d0;border-radius:8px;padding:3px 8px;box-shadow:0 2px 6px #000a}
+ body .app .footer #playing17{flex:0 1 auto!important;margin:0 auto!important;background:#101820d0;border-radius:8px;padding:2px 12px!important;box-shadow:0 2px 6px #000a}
+ body .app .footer #brief46{flex:0 1 auto!important;margin:0 auto!important;background:#101820d8!important;border:0!important;border-radius:8px;padding:2px 14px!important;box-shadow:0 2px 6px #000a}
+}
+body .app .top #helpBtn{display:none!important}
 </style></head><body><dialog id="gallery28" aria-label="Spécialisations"><header><div><small>CARNET DES ÉVOLUTIONS</small><select id="people29" aria-label="Peuple"><option value="0">Elfes</option><option value="1">Orques</option><option value="2">Humains</option><option value="3">Nains</option><option value="4">Morts-vivants</option><option value="5">Drakes</option></select></div><button id="close28" class="primary">Retour</button></header><div id="list28"></div></dialog><dialog id="overwrite26" aria-labelledby="ask26"><h2 id="ask26">Remplacer la partie ?</h2><p id="warning26"></p><button id="keep26" class="primary" autofocus>Conserver ma partie</button><button id="replace26">Remplacer et commencer</button></dialog><dialog id="sound25" aria-labelledby="head25"><header><h2 id="head25">Options</h2><button id="done25">Retour</button></header>
-<nav aria-label="Options"><button data-tab462="play462">Confort</button><button data-tab462="audio462">Son</button><button data-tab462="slots462">Sauvegardes</button></nav>
+<nav aria-label="Options"><button data-tab462="play462">Confort</button><button data-tab462="audio462">Son</button><button data-tab462="slots462">Sauvegardes</button><button id="rules121">Règles</button></nav>
 <section id="play462">
 <label>Confirmer la fin du tour si une unité peut encore agir<input id="ask462" type="checkbox"></label>
 <label>Animations des batailles<input id="fx462" type="checkbox"></label>
@@ -6206,7 +6231,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.20</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.21</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 10 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -6536,7 +6561,7 @@ function status46(u){
   $('selection').querySelector('.chips')?.insertAdjacentHTML('beforeend','<span class="chip link46">'+links44[faction(0)][0]+' · +1 sur cible violette</span>')
  }
  brief46.title='Centrer sur '+unitName(u)
- const line=u.side>1?relation62(u.side):plan451?(take?'Capture · fin des actions':zoc(u,plan451.q,plan451.r)?'Zone de contrôle · arrêt':plan451.cost+' PM · reste '+left+' PM'):u.hp+'/'+u.maxHp+' PV'+(u.side?'':u.acted?' · Tour terminé':' · '+u.mp+' PM')
+ const line=u.side>1?relation62(u.side):plan451?(take?'Capture · fin des actions':zoc(u,plan451.q,plan451.r)?'Zone de contrôle · arrêt':plan451.cost+' PM · reste '+left+' PM'):u.hp+'/'+u.maxHp+' PV · '+(u.xp|0)+'/'+maxXp(u)+' XP'+(u.side?'':u.acted?' · Tour terminé':' · '+u.mp+' PM')
  brief46.innerHTML='<strong class="'+(u.side?'red':'blue')+'">'+unitName(u)+'</strong><span>'+line+'</span>'
 }
 function seek46(u){
@@ -6740,7 +6765,7 @@ function end462(){
  const pass=()=>{undo451=null;enemyTurn()}
  if(!prefs462.ask||!units.length)return pass()
  const n=units.length
- showModal('end462','<h2>Terminer le tour ?</h2><p>'+(n===1?'Une unité peut':n+' unités peuvent')+' encore agir.</p><p class="muted">'+units.map(u=>unitName(u)).join(' · ')+'</p><div class="duelactions"><button id="stay462">Continuer à jouer</button><button id="pass462" class="primary">Terminer le tour</button></div>')
+ showModal('end462','<div class="parch117"><div class="eye117">Tour '+s.turn+'</div><h2>Terminer le tour ?</h2><p>'+(n===1?'Une unité peut':n+' unités peuvent')+' encore agir.</p><div class="who121">'+units.map(u=>'<span>'+icon(u.role,u.side,u)+'<b>'+unitName(u)+'</b></span>').join('')+'</div><button id="pass462" class="go117">Terminer le tour</button><button id="stay462" class="p117">Continuer à jouer</button></div>')
  $('stay462').onclick=closeModal
  $('pass462').onclick=()=>{closeModal();pass()}
 }
@@ -6788,6 +6813,7 @@ function tab462(id){
  dialog462.scrollTop=0
 }
 for(const b of dialog462.querySelectorAll('[data-tab462]'))b.onclick=()=>tab462(b.dataset.tab462)
+ $('rules121').onclick=()=>{dialog462.close();$('helpBtn').click()}
 function open462(){$('paper55').checked=paper55;
  $('ask462').checked=prefs462.ask
  $('contrast462').checked=prefs462.contrast

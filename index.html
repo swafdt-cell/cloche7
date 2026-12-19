@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.31</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.38</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))
@@ -777,8 +777,8 @@ body #modal .parch117 .p117[data-on117]:hover{background:#86361f!important}
  body .app .side{grid-row:2;grid-column:2}
  body .app>.footer{grid-row:3;grid-column:1/-1}
  body .app>.top,body .app>.footer{position:relative;z-index:6;background:transparent!important;border:0!important;box-shadow:none!important;pointer-events:none}
- body .app>.top{background:linear-gradient(#090d12b0,#090d1200)!important}
- body .app>.footer{background:linear-gradient(#090d1200,#090d12b0)!important}
+ body .app>.top{background:transparent!important}
+ body .app>.footer{background:transparent!important}
  body .app>.top *,body .app>.footer *{pointer-events:auto}
  body .app>.top>div,body .app>.top .actions,body .app>.footer .actions,body .app>.footer>div{pointer-events:none}
  body .app>.top button,body .app>.footer button{box-shadow:0 2px 6px #000a}
@@ -925,8 +925,8 @@ body #overlay #modal[data-page=goals63] :is(section,li,ul){background:none!impor
 body #overlay #modal[data-page=goals63] #back63{background:transparent!important;color:#812616!important;border:none!important;box-shadow:none!important;font:italic bold 16px Georgia;min-height:32px}
 @media(prefers-reduced-motion:reduce){body #overlay #modal[data-page=goals63],body #overlay:has([data-page=goals63]):after{animation-duration:1ms!important}}
 @media(orientation:landscape){
-body .app>.top,body .app>.footer{background:linear-gradient(#080e17db,transparent)!important;box-shadow:none!important;border:0!important}
-body .app>.footer{background:linear-gradient(transparent,#080e17e8)!important}
+body .app>.top,body .app>.footer{background:transparent!important;box-shadow:none!important;border:0!important}
+body .app>.footer{background:transparent!important}
 body .app.app>.top button,body .app.app>.footer button:not(#never128):not(#unused128),body .app.app>.footer #playing17,body .app.app>.footer #brief46{border:none!important;background:transparent!important;color:#ffefcb!important;box-shadow:none!important;font-family:Georgia!important;font-weight:bold;text-shadow:0 1px 3px black,0 1px 2px #140b00!important}
 body .app.app>.top button *,body .app.app>.footer button:not(#endBtn) *,body .app.app>.footer #playing17 *,body .app.app>.footer #brief46 span{color:#ffefcb!important;text-shadow:0 1px 3px black,0 1px 2px #140b00!important}
 body .app.app>.top button svg,body .app.app>.footer button:not(#endBtn) svg{filter:drop-shadow(0 1px 2px #120900)!important;color:#ffde92!important}
@@ -1040,6 +1040,130 @@ body #sound25 .options131 #audio462 input[type=range]{appearance:none;background
 body #sound25 .options131 #audio462 input::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(#6f3a18,#bd8946);box-shadow:0 1px #fff1bd}
 body #sound25 .options131 #audio462 input::-webkit-slider-thumb{appearance:none;width:19px;height:19px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle at 42% 32%,#d05837,#831911 56%,#60100b 60%,#c2974a 68%);box-shadow:0 1px 2px #411905aa}
 
+</style><style>/* Registre de recrutement */
+body #overlay #modal .army129 :is(#popupArmy .vets130,#roster129) button:is([data-role],[data-recall]){
+ display:grid!important;grid-template-columns:clamp(43px,6.6cqw,76px) minmax(0,1fr) max-content;gap:.8cqw;align-items:center;padding:.7cqw .15cqw!important;opacity:1;filter:none
+}
+body #overlay #modal .army129 :is(#popupArmy .vets130,#roster129) button:is([data-role],[data-recall])>svg{width:100%;height:auto;max-height:76px}
+body #overlay #modal .army129 :is(#popupArmy .vets130,#roster129) button>span{min-width:0;overflow-wrap:anywhere}
+body #overlay #modal .army129 button .cost132{display:flex;align-items:baseline;justify-content:flex-end;gap:.23em;white-space:nowrap;line-height:1;font:bold max(19px,2.4cqw) Georgia;color:#642b09;min-width:3.1em;padding:.35em .1em .35em .32em;border-left:1px solid #995a2380;font-variant-numeric:tabular-nums}
+body #overlay #modal .army129 button .cost132 span{font-size:.77em;font-style:italic}
+body #overlay #modal .army129 :is(#popupArmy,#roster129) button:disabled>:is(svg,span){opacity:.6;filter:grayscale(.8)}
+body #overlay #modal .army129 button .cost132.short132{color:#9e1d13}
+body #overlay #modal .army129 :is(#popupArmy,#roster129) button:disabled{cursor:not-allowed}
+body #overlay #modal .army129 :is(#popupArmy,#roster129) button:disabled:hover{background:none!important}
+/* Feuillets et registres */
+body #overlay #modal#modal:has(.ledger132){display:block!important;max-width:97vw!important;width:min(97vw,1140px,206dvh)!important;box-shadow:none;background:none!important;border:none!important;overflow:auto}
+body #overlay #modal .ledger132>div{justify-content:flex-start;padding:3.4cqw 3.2cqw 3cqw!important;overflow:hidden}
+body #overlay #modal .ledger132 .leaf132{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-color:#95632d transparent;scrollbar-width:thin;padding:0 .6cqw;text-align:left}
+body #overlay #modal.paper132,body dialog:is(#gallery28,#overwrite26){
+ color:#392211!important;background:linear-gradient(90deg,#975b2729,transparent 6%,transparent 94%,#975b2729),radial-gradient(ellipse at 42% 42%,#fff0c8,#efd5a2 68%,#d1a96c)!important;
+ border:4px double #724221!important;border-radius:6px!important;box-shadow:inset 0 0 18px #80420c66,0 12px 30px #000b!important;
+ font-family:Georgia,serif;text-shadow:none;scrollbar-color:#95632d transparent;padding:clamp(12px,2vw,24px)!important
+}
+body #overlay #modal.paper132{max-height:94dvh}
+body dialog#gallery28{padding:0!important}
+body dialog#gallery28 header{background:linear-gradient(#f7e4ba,#e6c690);border-bottom:3px double #824926}
+body dialog#gallery28 #list28{padding:12px}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) :is(h2,h3,h4,b,strong,summary,.gold,.eyebrow){font-family:Georgia,serif;color:#732016!important;text-shadow:none}
+body #overlay #modal.paper132 h2,body #overlay #modal .ledger132 h2{color:#752218!important;font:bold clamp(18px,2.4vw,25px)/1.1 Georgia!important;text-align:center;margin:5px 0 10px}
+body #overlay #modal.paper132>.eyebrow,body #overlay #modal .ledger132 .eyebrow{text-align:center;font:bold 12px Georgia;letter-spacing:.1em;color:#80411b!important}
+body #overlay #modal.paper132>.eyebrow:before,body #overlay #modal.paper132>.eyebrow:after{content:'✦';margin:0 .8em;color:#90571f}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) :is(.small,small,.muted,label,p,li,.pair33,.effects39,.calc,.table40,.spread,td,th,.campaignNote,.combo21,.book39,.noCounter,.arm39,.seed36,summary+div,.tactic44){color:#422711!important;text-shadow:none;font-family:Georgia,serif}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) :is(.small,small,p){font-size:max(13px,1em);line-height:1.28}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) :is(details,summary,table,td,th,.campaignNote,.unithead,.arm39,.book39>div,.mode27,.combo21,.calc,.noCounter,.portrait,.army44,.seed36,.effects39,.talents33>div,.combatdetail>div,.top54,.banner,.banner h2,.duel .blue,.duel .red,#panel67,#banner44 details,#hint67){background:transparent!important;box-shadow:none!important;border-color:#94572666!important}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) :is(select,textarea,input:not([type=checkbox])){background:#ffedc17a!important;color:#412511!important;border:1px solid #986231!important;border-radius:3px;font:normal 14px Georgia;box-shadow:none;max-width:100%;min-width:0}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) option{background:#fae3b5;color:#422711}
+body :is(#modal.paper132,#modal .ledger132) input{accent-color:#932315}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) :is(.good,.good *, .green){color:#28551f!important}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) :is(.bad,.red,.red *, .danger){color:#942119!important}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) :is(.blue,.blue *){color:#164977!important}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) button{
+ background:transparent!important;color:#622812!important;box-shadow:none!important;text-shadow:none!important;font-family:Georgia,serif!important;border:0!important;border-radius:0!important;min-height:34px;font-size:15px
+}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) button:enabled:hover{color:#962316!important;background:#90421810!important;text-decoration:underline;text-underline-offset:.2em}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) button:disabled{opacity:.55}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) button:is(.active,[aria-pressed=true]){
+ background:#a84b151a!important;color:#7a1510!important;box-shadow:inset 3px 0 #922619,inset 0 -1px #8f4d2766!important
+}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) button:is(.wide,.primary,[data-branch],[data-weapon]){border-top:1px solid #88502166!important}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) button.primary{font:bold italic 17px Georgia!important;color:#892117!important}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) button.primary:before{content:'✦';color:#912415;margin-right:.45em}
+body :is(#modal.paper132,#modal .ledger132,#gallery28,#overwrite26) :focus-visible{outline:2px solid #8e3b17;outline-offset:-2px}
+body #overlay #modal .ledger132 button{padding:5px;font:normal 15px Georgia}
+body #overlay #modal .ledger132 :is(.codexroles,.choices,.fac12){gap:2px}
+body #overlay #modal .ledger132 .codexroles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+body #overlay #modal .ledger132 :is(.codexroles,.fac12) button{font-size:13px;border-top:1px solid #91551c55!important;overflow-wrap:anywhere}
+body #overlay #modal .ledger132 #launch{background:#edcf98!important;border-block:3px double #905230!important}
+body #overlay #modal .ledger132 .banner{height:60px}
+body #overlay #modal .ledger132 .banner h2{font-size:20px!important}
+body #overlay #modal .ledger132 .mode27 small{font-size:12px}
+body #overlay #modal .ledger132 #mapChoice{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+body #overlay #modal .ledger132 .seed36{display:flex;flex-wrap:wrap;align-items:center}
+body #overlay #modal .ledger132 .seed36 button{flex:1;font-size:13px}
+body #overlay #modal .ledger132 #variant36{width:7em}
+body #overlay #modal.paper132 .duelactions,body #overlay #modal.paper132 .top54{background:#efd5a2!important;border-color:#98521b!important}
+body #overlay #modal.paper132 .duelactions button{flex:1}
+body #overlay #modal.paper132 .series18 :is(.red18,.blue18){color:white!important}
+body #overlay #modal.paper132 .paths39 button{border-left:1px solid #96532266!important}
+body #overlay #modal.paper132 .paths39 button span{color:#402610}
+body #overlay #modal.paper132 #testFx{color:#fff3d3}
+body #overlay #modal.paper132 #testFx :is(b,small,span){color:inherit!important}
+body #overlay #modal.paper132 textarea{width:100%;padding:6px}
+body #overlay #modal.paper132 .table40 :is(td,th){border-color:#91551c66!important}
+@media(max-width:620px){body #overlay #modal .ledger132 .leaf132{flex:auto;max-height:75dvh}}
+
+body #overlay #modal:is(.paper132,:has(.ledger132)) :is(.chip,.evoPassive,.talents33,.talents33>div,.army44>div,.desc36,.goal36,.hint,.tag,.pair33,.banner,#preview23,.duel .blue,.duel .red,.mode27,.paths39 span,.unithead .muted,.banner:before,.campaignNote){background:none!important;color:#442914!important;border-color:#94572666!important;box-shadow:none!important;text-shadow:none!important}
+body #overlay #modal .ledger132 #preview23 :is(span,b),body #overlay #modal .ledger132 :is(.mode27 small,#trait,#banner44 p,.fac12 b,.codexroles span){color:#492e18!important}
+body #overlay #modal .ledger132 .banner .eyebrow{display:none}
+body #overlay #modal .ledger132 .banner{overflow:visible}
+body #overlay #modal .ledger132 button:is(.active,[aria-pressed=true]){background:#a84b151a!important;color:#7a1510!important;box-shadow:inset 3px 0 #922619,inset 0 -1px #8f4d2766!important}
+body #overlay #modal .ledger132 .leaf132 .banner h2{margin:0!important}
+body #overlay #modal .ledger132 #mapChoice>label{font-weight:bold;font-size:14px}
+body #overlay #modal.paper132 .duelactions #confirmAttack{background:none!important;color:#852215!important;border-top:1px solid #88421866!important}
+body #overlay #modal.paper132 .duel>span{color:#714118}
+body #overlay #modal.paper132 .table40 .now40{background:#ba772d29!important;box-shadow:inset 3px 0 #8e2c19}
+body #overlay #modal.paper132 .table40 .now40 td{color:#7c2116!important;font-weight:bold}
+body #overlay #modal.paper132 .duel .blue .chip{color:#164977!important}
+body #overlay #modal.paper132 .duel .red .chip{color:#852215!important}
+body #overlay #modal.paper132 .line,body #overlay #modal .ledger132 .line{background:#8d522348!important}
+body #overlay #modal.paper132 .duelactions :is(button,b){white-space:normal}
+body #overlay #modal .ledger132 :is(.small,small){font:normal max(13px,1.58cqw)/1.22 Georgia}
+body #overlay #modal .ledger132 .codexroles button{display:flex;flex-direction:column;align-items:center}
+body #overlay #modal .ledger132 .codexroles svg{width:45px;height:45px}
+body #overlay #modal .ledger132 #codexClose{position:sticky;bottom:0;background:#edd09a!important;border-block:3px double #905230!important}
+body #overlay #modal .ledger132 .leaf132:has(.codexroles){display:flex;flex-direction:column}
+body #overlay #modal .ledger132 .leaf132:has(.codexroles)>*{flex:none}
+body #overlay #modal .ledger132 .leaf132:has(.codexroles)>:is(p,details){order:2}
+body #overlay #modal .ledger132 .leaf132:has(.codexroles) #bookSex{order:1}
+body #overlay #modal .ledger132 .leaf132:has(.codexroles) .choices{margin:2px 0}
+body #overlay #modal.paper132 .paths39 button[aria-pressed=true]{border:2px solid #9c4a18!important}
+body #overlay #modal:is(.paper132,:has(.ledger132)) :is(.portrait,.book39 img,.codexroles svg){filter:drop-shadow(0 1px 1px #754a2777)}
+
+body #overlay #modal.paper132 .calc span{color:#422711!important}
+body #overlay #modal.paper132 .calc .total,body #overlay #modal.paper132 .calc :is(.total18,.sum18){color:#772415!important}
+body #overlay #modal.paper132 .paths39 button:hover{text-decoration:none}
+body .app aside#side46{background:linear-gradient(90deg,#8451233d,transparent 7%,transparent 93%,#84512322),radial-gradient(ellipse at 42% 42%,#fff0c8,#efd5a2 68%,#d1a96c)!important;box-shadow:inset 0 0 10px #854b2388;border-inline:3px double #6f431d!important;color:#392211;scrollbar-color:#95632d transparent}
+body .app aside#side46 :is(.card,.boardhead,#rail17,.arm39,.chip,.unithead,.log,.log>div,.portrait,.evoPassive,.talents33>div,details,summary){background:none!important;box-shadow:none!important;border-color:#94572666!important}
+body .app aside#side46 :is(.card,.card div,.card b,.card span,.card small,.boardhead,.boardhead span,.small,.muted,.arm39 small,.log,.log>div,.evoPassive,.talents33,details,summary){color:#402610!important;text-shadow:none!important;font-family:Georgia,serif}
+body .app aside#side46 :is(h2,h3,strong,.gold,.xp40,.talents33 b){color:#722515!important;text-shadow:none;font-family:Georgia,serif}
+body .app aside#side46 :is(.red,.bad){color:#992018!important}
+body .app aside#side46 :is(.blue,.xp40){color:#164977!important}
+body .app aside#side46 :is(.ready40,.good){color:#235e26!important}
+body .app aside#side46 button,body .app aside#side46 #selection #deselect39{background:none!important;color:#762315!important;border:0!important;box-shadow:none!important;text-shadow:none!important;font-family:Georgia,serif}
+body .app aside#side46 button:hover{text-decoration:underline}
+body .app aside#side46 .line{background:#96562159!important}
+body #overlay #modal.paper132 .duelactions button:enabled:hover{background:#97430c14!important}
+body #overlay #modal .army129 #popupArmy .vets130 [data-recall] b{color:#422711}
+
+</style><style>
+@media(orientation:landscape){
+body .app>.top #strip17>*:not(button),body .app>.top #strip17>*:not(button) *{text-shadow:-1px 0 1px #20160d,1px 0 1px #20160d,0 -1px 1px #20160d,0 1px 1px #20160d!important}
+body .app>.top #strip17 svg,body .app>.top #strip17 button,body .app>.top .actions button,body .app>.footer button:not(#endBtn){filter:drop-shadow(0 0 1px #211708) drop-shadow(0 1px 1px #211708)!important}
+}
+</style><style>
+/* V1.37 · l'île et le nom apparaissent ensemble */
+#intro124 .seal124 .ink124{transition:none;opacity:1}
 </style></head><body><svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
 <symbol id="curl128" viewBox="0 0 60 60"><path fill="currentColor" d="M1 1H59L17 4Q5 5 5 17L1 59ZM12 12Q38 4 41 16C44 26 26 27 32 16C28 25 46 22 37 15Q30 9 12 12M12 12Q4 38 16 41C26 44 27 26 16 32C25 28 22 46 15 37Q9 30 12 12M14 14Q28 17 30 30Q17 28 14 14M34 34l5 2 2 5-5-2Z"/></symbol>
 <symbol id="bell128" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="24" cy="7" r="4"/><path d="M6 35Q12 30 12 22Q12 10 24 10T36 22Q36 30 42 35Q24 31 6 35ZM6 35Q24 42 42 35M20 39Q24 49 28 39M12 29Q24 26 36 29M17 25Q16 16 22 14"/></g></symbol>
@@ -1050,7 +1174,10 @@ body #sound25 .options131 #audio462 input::-webkit-slider-thumb{appearance:none;
 <svg viewBox="0 0 480 28" aria-hidden="true" fill="currentColor">
 <path d="M240 0Q241 12 253 14Q241 16 240 28Q239 16 227 14Q239 12 240 0M0 14L178 13L184 10L191 14L184 18L178 15ZM480 14L302 13L296 10L289 14L296 18L302 15Z"/>
 <path fill="none" stroke="currentColor" stroke-width="1.5" d="M190 14Q201 14 216 20C234 27 230 1 217 11S202 21 199 14M290 14Q279 14 264 20C246 27 250 1 263 11S278 21 281 14"/>
-</svg></div></div><dialog id="gallery28" aria-label="Spécialisations"><header><div><small>CARNET DES ÉVOLUTIONS</small><select id="people29" aria-label="Peuple"><option value="0">Elfes</option><option value="1">Orques</option><option value="2">Humains</option><option value="3">Nains</option><option value="4">Morts-vivants</option><option value="5">Drakes</option></select></div><button id="close28" class="primary">Retour</button></header><div id="list28"></div></dialog><dialog id="overwrite26" aria-labelledby="ask26"><h2 id="ask26">Remplacer la partie ?</h2><p id="warning26"></p><button id="keep26" class="primary" autofocus>Conserver ma partie</button><button id="replace26">Remplacer et commencer</button></dialog><dialog id="sound25" aria-labelledby="head25"><div class="cod128 options131"><div class="west128"><svg aria-hidden="true" class="corner128 a128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 b128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 c128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 d128" viewBox="0 0 60 60"><use href="#curl128"/></svg>
+</svg></div></div><script>
+// V1.37 · logo et nom dès le début du chargement.
+{const el=document.getElementById('intro124');Promise.all(Array.from(el.querySelectorAll('img'),im=>im.decode())).then(()=>{if(el.isConnected){el.dataset.t137=performance.now();el.classList.add('ready124')}},()=>{})}
+</script><dialog id="gallery28" aria-label="Spécialisations"><header><div><small>CARNET DES ÉVOLUTIONS</small><select id="people29" aria-label="Peuple"><option value="0">Elfes</option><option value="1">Orques</option><option value="2">Humains</option><option value="3">Nains</option><option value="4">Morts-vivants</option><option value="5">Drakes</option></select></div><button id="close28" class="primary">Retour</button></header><div id="list28"></div></dialog><dialog id="overwrite26" aria-labelledby="ask26"><h2 id="ask26">Remplacer la partie ?</h2><p id="warning26"></p><button id="keep26" class="primary" autofocus>Conserver ma partie</button><button id="replace26">Remplacer et commencer</button></dialog><dialog id="sound25" aria-labelledby="head25"><div class="cod128 options131"><div class="west128"><svg aria-hidden="true" class="corner128 a128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 b128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 c128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 d128" viewBox="0 0 60 60"><use href="#curl128"/></svg>
  <header><span class="eye117">Les Terres Fracturées</span><h2 id="head25">Options</h2></header>
  <nav aria-label="Options"><button data-tab462="play462"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8H12M18 8H35M5 20H23M29 20H35M5 32H10M16 32H35"/><circle cx="15" cy="8" r="3"/><circle cx="26" cy="20" r="3"/><circle cx="13" cy="32" r="3"/></svg>Confort</button><button data-tab462="audio462"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 30V10L32 5V26M14 15L32 10"/><ellipse cx="9" cy="31" rx="5" ry="3.5"/><ellipse cx="27" cy="27" rx="5" ry="3.5"/></svg>Son</button><button data-tab462="slots462"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 5H31V34H7Q3 30 7 26H31M7 5Q3 5 4 12V30M11 5V25M19 5V18L23 14L27 18V5M9 30H29"/></svg>Sauvegardes</button><button id="rules121"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#book128" width="40" height="40"/></svg>Règles</button></nav>
  <button id="done25"><span class="wax128" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#bell128"/></svg></span>Retour</button></div>
@@ -1597,7 +1724,7 @@ function addGuide69(q,r){
 }
 function guideCard69(cells,canPlay){
  const a={...newPerson(0,'bow',s.uid,true),guide69:true}
- return '<button data-role="guide69" '+(!canPlay||!cells.length||s.gold[0]<16?'disabled':'')+'>'+icon('bow',0,a)+'<span>'+(a.sex?'Trappeur nain':'Trappeuse naine')+'<br><span class="gold">16 or · 5 pas · 26 PV</span><br><small>Guides des Veilleurs · Filet entravant</small></span></button>'
+ return '<button data-role="guide69" '+(!canPlay||!cells.length||s.gold[0]<16?'disabled':'')+'>'+icon('bow',0,a)+'<span>'+(a.sex?'Trappeur nain':'Trappeuse naine')+'<br><span class="gold">5 pas · 26 PV</span><br><small>Guides des Veilleurs · Filet entravant</small></span>'+price132(16)+'</button>'
 }
 function onCourt69(){
  const h=leader(0)
@@ -6467,7 +6594,7 @@ $('mapName').textContent=s.hild68?chapters68[s.hild68.index].name:mission()?miss
 if(u){let d=defType(u),t=tile(u.q,u.r),own=u.side===0;let info=`<div class="unithead"><button id="portrait39" aria-label="Fiche complète" class="portrait">${icon(u.role,u.side,u)}</button><div><div class="small ${own?'blue':'red'}">${own?'Votre armée':relation62(u.side)+' · '+name62(u.side)} · Niv. ${u.level}</div><strong>${unitName(u)}</strong><a class="small gold" href="#" id="info39">Fiche ›</a></div><button id="deselect39" aria-label="Désélectionner">×</button></div><div class="bars"><div class="spread small"><span>Vie</span><b>${u.hp} / ${u.maxHp}</b></div><div class="bar"><i style="width:${100*u.hp/u.maxHp}%"></i></div><div class="spread small">${xp40(u)}${badge40(u)}</div></div><div class="chips">${s.fog27?`<span class="chip">${scout27(u)?'Éclaireur · ':''}Vue ${range27(u)}</span>`:''}<span class="chip">PM ${u.mp}/${u.maxMp}</span><span class="chip">Protection ${Math.min(75,groundDefense(u,u.q,u.r)+u.armor+(origin53(u)===2&&living(u.side).some(a=>distance(u.q,u.r,a.q,a.r)===1)?8:0)+aura(u,'ward'))}%</span></div><div class="small muted">${TERR[t.kind].name} · ${own?(u.acted?'Tour terminé':u.walked?'Attaque encore possible':'Prêt à agir') :relation62(u.side)}</div>${compact39(u)}`;if(e&&canAttack(u,e)&&own&&canPlay){info+=`<div class="attackbox"><div class="spread"><b>${unitName(e)}</b><span class="small">${e.hp} PV</span></div><button id="attackBtn" class="primary">Choisir une attaque</button></div>`;
 }$('selection').innerHTML=info;$('info39').onclick=$('portrait39').onclick=ev=>{ev.preventDefault();sheet39(u)};let ab=$('attackBtn');if(ab)ab.onclick=()=>{if(canPlay)openAttack(by(selected),by(target));};
 }else{$('selection').innerHTML=`<h2>Ordres</h2><div class="hint">${s.hild68?chapters68[s.hild68.index].text:mission()?mission().story:s.rule23==='relay'?'Gardez les deux villages étoilés pendant deux fins de tour ou battez le chef adverse.':s.rule23==='majority'?'Gardez au moins '+goal23()+' villages pendant deux fins de tour ou battez le chef adverse.':'Sélectionnez une unité bleue. Touchez une case turquoise pour prévoir le trajet. Touchez-la à nouveau pour avancer, ou touchez une cible pour voir le duel. ↶ annule le trajet ou la dernière action du tour. Éliminez le chef adverse.'}</div><div class="line"></div><div class="small muted">${s.fog27?'Noir · terrain inconnu. Pénombre · dernier état observé. Seules vos unités révèlent les ennemis.<br>':''}Double toucher sur le château pour recruter. Pincez pour zoomer.</div>`;}
-let cells=recruitCells(0);$('recruitCard').innerHTML=`<h2>Recrutement <span class="muted" style="float:right">${cells.length} place(s)</span></h2>${book33()}<div class="recruit">${(guides69()?['guide69',...pool90(0)]:seals()?roster53():pool90(0)).map(role=>{if(role==='guide69')return guideCard69(cells,canPlay);if(role==='azure'){let d=TYPES[5].spear;return '<button data-role="azure" '+(!canPlay||!cells.length||s.gold[0]<d[1]?'disabled':'')+'>'+icon('spear',0,{origin53:5,role:'spear',side:0,level:1,sex:0})+'<span>Lancier d’azur<br><span class="gold">'+d[1]+' or · '+d[5]+' pas</span><br><small>Pacte de Syr · '+d[2]+' PV</small></span></button>'}let d=TYPES[faction(0)][role];return `<button data-role="${role}" ${!canPlay||!cells.length||s.gold[0]<d[1]?'disabled':''}>${icon(role,0,newPerson(0,role,s.uid,true))}<span><span title="${affinity44(faction(0),role)}">${icons44[affinity44(faction(0),role)]}</span> ${newPerson(0,role,s.uid,true).baseTitle}<br><span class="gold">${d[1]} or · ${d[5]} pas</span><br><small>${s.fog27&&scout27({role,side:0,perks:{}})?'Éclaireur · ':''}${d[2]} PV · ${weapons({role,side:0,atk:d[3]}).map(w=>w.count+" coups · "+w.power).join('/')} dég.</small></span></button>`;}).join('')}</div><div class="small muted" style="margin-top:5px">${!l?'Chef perdu.':tile(l.q,l.r).kind!=='c'?'Ramenez votre chef dans une forteresse.':!cells.length?'Libérez une case de forteresse.':'Les recrues agissent au tour suivant.'}</div>`;$('recruitCard').querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{if(s.side===0&&!busy&&s.winner===null&&order451(()=>recruit(0,b.dataset.role,...(modalMode==='barracks'&&recruitSpot?recruitSpot:[])),"Recrutement")){recruitSpot=null;if(modalMode==='barracks')closeModal();const soldier=s.units.at(-1);selected=soldier.id;target=null;notify(unitName(soldier)+' · '+names33(soldier));save();render();focusUnit(soldier);}});
+let cells=recruitCells(0);$('recruitCard').innerHTML=`<h2>Recrutement <span class="muted" style="float:right">${cells.length} place(s)</span></h2>${book33()}<div class="recruit">${(guides69()?['guide69',...pool90(0)]:seals()?roster53():pool90(0)).map(role=>{if(role==='guide69')return guideCard69(cells,canPlay);if(role==='azure'){let d=TYPES[5].spear;return '<button data-role="azure" '+(!canPlay||!cells.length||s.gold[0]<d[1]?'disabled':'')+'>'+icon('spear',0,{origin53:5,role:'spear',side:0,level:1,sex:0})+'<span>Lancier d’azur<br><span class="gold">'+d[5]+' pas</span><br><small>Pacte de Syr · '+d[2]+' PV</small></span>'+price132(d[1])+'</button>'}let d=TYPES[faction(0)][role];return `<button data-role="${role}" ${!canPlay||!cells.length||s.gold[0]<d[1]?'disabled':''}>${icon(role,0,newPerson(0,role,s.uid,true))}<span><span title="${affinity44(faction(0),role)}">${icons44[affinity44(faction(0),role)]}</span> ${newPerson(0,role,s.uid,true).baseTitle}<br><span class="gold">${d[5]} pas</span><br><small>${s.fog27&&scout27({role,side:0,perks:{}})?'Éclaireur · ':''}${d[2]} PV · ${weapons({role,side:0,atk:d[3]}).map(w=>w.count+" coups · "+w.power).join('/')} dég.</small></span>${price132(d[1])}</button>`;}).join('')}</div><div class="small muted" style="margin-top:5px">${!l?'Chef perdu.':tile(l.q,l.r).kind!=='c'?'Ramenez votre chef dans une forteresse.':!cells.length?'Libérez une case de forteresse.':'Les recrues agissent au tour suivant.'}</div>`;$('recruitCard').querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{if(s.side===0&&!busy&&s.winner===null&&order451(()=>recruit(0,b.dataset.role,...(modalMode==='barracks'&&recruitSpot?recruitSpot:[])),"Recrutement")){recruitSpot=null;if(modalMode==='barracks')closeModal();const soldier=s.units.at(-1);selected=soldier.id;target=null;notify(unitName(soldier)+' · '+names33(soldier));save();render();focusUnit(soldier);}});
 
 
 if(modalMode==='barracks')roster129();
@@ -6507,12 +6634,34 @@ function pickTile17(k){
  }else if(!u&&quest38()?.status==='open'&&key(...position38(quest38()))===k){details38();return}else{target=null;if(relicAt95(q,r))notify(relicText95(q,r,by(selected)));else if(!place61(q,r))notify(`${TERR[tile(q,r).kind].name} · ${u?'Protection '+groundDefense(u,q,r)+'% · coût '+costLabel45(u,q,r) :tile(q,r).kind==='x'?'Vol requis':'Protection de base '+TERR[tile(q,r).kind].def+'%'}`);}render();if(s.campaign)checkModal();}
 function open128(mode,html){
  const m=$('modal'),prev=m.querySelector('.cod128')
- const animate=prev&&!$('overlay').hidden&&!matchMedia('(prefers-reduced-motion: reduce),(orientation:portrait)').matches
+ const animate=prev&&mode!=='codex'&&mode!=='setup'&&!$('overlay').hidden&&!matchMedia('(prefers-reduced-motion: reduce),(orientation:portrait)').matches
  const reverse=mode==='home117'
  if(animate)prev.querySelectorAll('.moving128').forEach(p=>{p.getAnimations({subtree:true}).forEach(a=>a.cancel());p.querySelector('.shade128')?.remove();p.classList.remove('moving128')})
  const old=animate?[...prev.children].slice(0,2):null
  m.innerHTML=html
- if(!['home117','cloche117','pause117','sheet39','barracks'].includes(mode))return
+ const split=mode==='setup'||mode==='codex'
+ const paper=!split&&!['home117','cloche117','pause117','sheet39','barracks','goals63','talk54','recall','attack'].includes(mode)&&!m.querySelector('.parch117')
+ m.classList.toggle('paper132',paper)
+ if(split){
+  const pages=document.createElement('div')
+  pages.className='ledger132'
+  const columns=[document.createElement('div'),document.createElement('div')]
+  if(mode==='setup'){
+   const sections=[...m.children]
+   sections.forEach((section,i)=>columns[i].append(section))
+  }else{
+   const pivot=m.querySelector('.unithead')
+   let i=0
+   for(const node of [...m.childNodes]){if(node===pivot)i=1;columns[i].append(node)}
+  }
+  for(const col of columns){
+   const scroll=document.createElement('div')
+   scroll.className='leaf132'
+   scroll.append(...col.childNodes);col.append(scroll)
+  }
+  pages.append(...columns);m.replaceChildren(pages)
+ }
+ if(!split&&!['home117','cloche117','pause117','sheet39','barracks'].includes(mode))return
  const book=m.firstElementChild
  if(mode==='pause117'){
  const head=book.querySelector('.head117'),go=$('resume117')
@@ -6596,7 +6745,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.31</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.38</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 10 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -6683,7 +6832,8 @@ $('barracks').onclick=()=>{recruitSpot=null;openRecruit17()};function veterans13
   btn.innerHTML=icon(u.role,0,u)+'<span><b></b><br><span class="gold"></span><br><small></small></span>'
   const text=btn.lastElementChild
   text.querySelector('b').textContent=unitName(u)+' · '+u.first
-  text.querySelector('.gold').textContent=cost+' or · Niv. '+u.level+' · '+u.maxHp+' PV'
+  btn.insertAdjacentHTML('beforeend',price132(cost))
+  text.querySelector('.gold').textContent='Niv. '+u.level+' · '+u.maxHp+' PV'
   text.querySelector('small').textContent=['XP '+(u.level>=cap(u)?'soin ':'')+u.xp+'/'+maxXp(u),u.service24?u.service24+' victoire(s)':'',names33(u),...perkText(perks(u))].filter(Boolean).join(' · ')
   btn.onclick=()=>{
    if(modalMode!=='barracks'||!order451(()=>recall(u.id,recruitSpot),'Rappel'))return
@@ -6706,6 +6856,9 @@ $('barracks').onclick=()=>{recruitSpot=null;openRecruit17()};function veterans13
  card.querySelector('h2').after(group)
 }
 
+function price132(cost){
+ return '<strong class="cost132'+(s.gold[0]<cost?' short132':'')+'">'+cost+' <span>or</span></strong>'
+}
 function roster129(){
  const list=$('recruitCard').querySelector('.recruit'),page=$('roster129')
  if(page&&list&&modalMode==='barracks'){
@@ -8826,8 +8979,7 @@ addEventListener('pointerdown',landscape123,{once:true,capture:true})
        el.classList.add('end124')
        setTimeout(finish,950)
      }
-     el.querySelector('.ink124').addEventListener('transitionend',()=>setTimeout(fade124,1100),{once:true})
-     setTimeout(fade124,3200)
+     setTimeout(fade124,Math.max(0,(+el.dataset.t137||performance.now())+2200-performance.now()))
    }))
  },finish)
 })()

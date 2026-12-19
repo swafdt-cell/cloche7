@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.49</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.51</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))
@@ -2868,7 +2868,9 @@ function chief87(i){
  s.units[s.units.indexOf(old)]=boss
  const near=living(1).filter(a=>!chief66(a)&&distance(a.q,a.r,boss.q,boss.r)<=2)
  const lt=near.find(a=>a.lieutenant66)
- if(lt)s.units[s.units.indexOf(lt)]=Object.assign(veteran66(lt,c.lieutenant,i===0?1:2,'Lieutenant'),{id:lt.id,first:lt.first,sex:lt.sex,lieutenant66:true})
+ // V1.50 · chapitre II sans lieutenant.
+ if(lt&&i===1){s.units.splice(s.units.indexOf(lt),1);near.splice(near.indexOf(lt),1)}
+ else if(lt)s.units[s.units.indexOf(lt)]=Object.assign(veteran66(lt,c.lieutenant,i===0?1:2,'Lieutenant'),{id:lt.id,first:lt.first,sex:lt.sex,lieutenant66:true})
  const esc=near.find(a=>!a.lieutenant66)
  if(esc){const a=makeUnit(1,c.escort,esc.q,esc.r);Object.assign(a,{id:esc.id,first:esc.first,sex:esc.sex});s.units[s.units.indexOf(esc)]=a}
 }
@@ -2881,7 +2883,7 @@ function deploy68(cp){
  if(i!==7){Object.assign(leader(1),{first:def.boss,office53:def.boss+' · '+profile67()[0]});chief87(i)}
  rename87(cp.reserve,3);rename87(s.hild68.reserve,3);rename87(living(0).filter(a=>a!==h),3)
  if(i)s.units=s.units.filter(a=>a.side!==0||a===h)
- s.gold=[[42,65,84,108,92,112,120,88,100,120][i]+(cp.bonus86||0),Math.round([40,60,50,45,60,65,38,0,80,70][i]*({easy:.75,hard:1.25}[s.difficulty]||1))];if(cp.bonus86)log('Prime de rapidité du chapitre précédent : +'+cp.bonus86+' pièces.');deploy69();twins98(true);if(i===7)company81();if(i===9)picket103setup()
+ s.gold=[[42,65,84,108,92,112,120,88,100,120][i]+(cp.bonus86||0)+(cp.savings151||0),Math.round([40,30,50,45,60,65,38,0,80,70][i]*({easy:.75,hard:1.25}[s.difficulty]||1))];if(cp.bonus86)log('Prime de rapidité du chapitre précédent : +'+cp.bonus86+' pièces.');if(cp.savings151)log('Or économisé au chapitre précédent : +'+cp.savings151+' pièces (moins 10 %).');deploy69();twins98(true);if(i===7)company81();if(i===9)picket103setup()
  if(i===1)s.hild68.pasture91=true
  if(i===2)s.hild68.sun92=true
  if(i===3)s.hild68.toll93=true
@@ -3009,10 +3011,12 @@ function talk100(){
  read54();return true
 }
 const rush86=h=>ref86[h.index]==null?0:Math.min(30,3*Math.max(0,ref86[h.index]-(h.at86||s.turn)))
+// V1.51 · or économisé reporté au chapitre suivant, moins 10 %.
+function save151(){return Math.max(0,Math.floor((s.gold[0]||0)*.9))}
 function next68(){
  const reserve=living(0).filter(a=>!chief66(a)&&!a.summoned).map(a=>({...a,service24:(a.service24||0)+1}))
  const h=s.hild68
- launch68({index:h.index+1,history:[...h.history||[],{name:chapters68[h.index].name,total:!!h.total,turn:s.turn,bonus86:rush86(h),fallen87:(h.fallen87||[]).map(a=>a.name)}],bonus86:rush86(h),difficulty:s.difficulty,reserve:[...h.reserve,...reserve],hero:copy(leader(0)),nextId:s.uid})
+ launch68({index:h.index+1,history:[...h.history||[],{name:chapters68[h.index].name,total:!!h.total,turn:s.turn,bonus86:rush86(h),fallen87:(h.fallen87||[]).map(a=>a.name)}],bonus86:rush86(h),savings151:save151(),difficulty:s.difficulty,reserve:[...h.reserve,...reserve],hero:copy(leader(0)),nextId:s.uid})
 }
 function book108(then){
  const panel=document.createElement('div')
@@ -3169,7 +3173,7 @@ function end68(){
  const h=s.hild68,m=chapters68[h.index],won=s.winner===0,next=chapters68[h.index+1]
  const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI'],alive=living(0).length,stat=(k,v)=>'<span>'+k+'<b>'+v+'</b></span>'
  showModal('result','<div class="parch117 end122 '+(won?'won122':'lost122')+'"><div class="head117"><img src="'+portraits108.Hild+'" alt=""><div><div class="eye117">La Septième Cloche · Chapitre '+roman[h.index]+' · '+m.name+'</div><h2>'+(won?h.total?'Victoire totale':'Victoire':'Défaite')+'</h2></div></div>'
-  +'<div class="stats122">'+stat('Tour',h.at86&&won?h.at86:s.turn)+(won&&ref86[h.index]!=null?stat('Référence',ref86[h.index]):'')+(won&&next&&ref86[h.index]!=null?stat('Prime',(rush86(h)?'+'+rush86(h)+' pièces':'aucune')):'')+stat(won?'Compagnie':'Survivants',alive)+'</div>'
+  +'<div class="stats122">'+stat('Tour',h.at86&&won?h.at86:s.turn)+(won&&ref86[h.index]!=null?stat('Référence',ref86[h.index]):'')+(won&&next&&ref86[h.index]!=null?stat('Prime',(rush86(h)?'+'+rush86(h)+' pièces':'aucune')):'')+(won&&next?stat('Or reporté',save151()+' pièces'):'')+stat(won?'Compagnie':'Survivants',alive)+'</div>'
   +(won?memorial87(h)+(next?'':news90(h.index)):'')
   +(won&&next?'':'<p>'+(won?conclusionPiquet(m):h.breach?'Les morts ont pris le réfectoire avant la fin de l’évacuation.':'Hild est tombée. Reprenez au départ de ce chapitre avec la compagnie d’origine.')+'</p>')
   +(won&&next?'<button class="go117" id="next68">Suivant ›<small>Chapitre '+roman[h.index+1]+' · '+next.name+'</small></button>':won?'<p class="meta117">Fin provisoire · À suivre au chapitre XI, La bouche de la mer.</p>':'')
@@ -6796,7 +6800,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.49</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.51</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 10 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>

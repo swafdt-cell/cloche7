@@ -10,7 +10,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.73</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.81</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -1520,7 +1520,32 @@ function cycleDialog40(){
  $('close40').onclick=()=>{closeModal();checkModal()}
 }
 const skirmisher=u=>u.role==='wolf'||u.role==='beast'&&origin53(u)===0||origin53(u)===0&&u.role==='spear'||ghost(u)||u.role==="bat"||!!perk(u,'skirmish')||(u.role==='bow'&&origin53(u)===1);
-const resistance=(u,type)=>RES[origin53(u)][u.role][Object.keys(DAMAGE).indexOf(type)]+(type==='pierce'?perk(u,'resPierce'):0)+(u.scale155&&type!=='magic'?15:0);
+const resist176=(u,type)=>RES[origin53(u)][u.role][Object.keys(DAMAGE).indexOf(type)]+(type==='pierce'?perk(u,'resPierce'):0)+(u.scale155&&type!=='magic'?15:0);
+// V1.76 · Éléments des attaques magiques et résistances élémentaires (feu, froid, sacré).
+const ELEMENT176={fire:'Feu',cold:'Froid',arcane:'Sacré'}
+const elements176=false // V1.80 : éléments en attente (décision de l’utilisateur du 20/12/2026)
+const shift176={0:{_:[-10,0,-10],mage:[-10,0,20]},1:{beast:[30,-20,0]},2:{mage:[0,0,30]},3:{cheap:[20,0,0],beast:[20,0,0],legend:[20,0,0]},5:{_:[50,-10,0],spear:[50,20,0]}}
+const undead176={guard:[-10,30,-30],spear:[-20,0,0],bow:[-10,30,-30],rider:[-20,30,-30],leader:[0,30,-30],bat:[-10,0,0],cheap:[-20,0,0],beast:[-20,0,0],legend:[-20,0,0]} // V1.79 : mêlée insensible au sacré
+function element176(w,u){
+ if(!elements176||w.type!=='magic')return w.type
+ if(/Lumière|Rayon|Étincelles|Éclat|Pollen|Rune solaire/.test(w.name))return 'arcane'
+ if(/givre|glac|gel/i.test(w.name))return 'cold'
+ if(/feu|Flamm|brûl|Étincelle|Lave|Foudre|Écu runique|Onde runique/i.test(w.name))return 'fire'
+ const f=u?origin53(u):-1
+ return f===5?'fire':f===4||f===1?'cold':'arcane'
+}
+const resistance=(u,type)=>{
+ if(!(type in ELEMENT176))return resist176(u,type)
+ const i=Object.keys(ELEMENT176).indexOf(type),f=origin53(u)
+ if(f===4&&undead176[u.role])return undead176[u.role][i]
+ const t=shift176[f]||{}
+ return resist176(u,'magic')+((t[u.role]||t._||[0,0,0])[i])
+}
+const kind176=(w,u)=>elements176&&w.type==='magic'?'Magique · '+ELEMENT176[element176(w,u)]:DAMAGE[w.type]
+function eff176(u,e,w){
+ const v=resistance(e,element176(w,u))
+ return v<=-20?' · <b class="good">Très efficace</b>':v>=30?' · <b class="bad">Peu efficace</b>':''
+}
 const modeName=m=>m==='melee'?'Mêlée':'Distance';
 const signed=n=>`${n>0?'+':''}${n}%`;
 const TERR={p:{name:'Plaine',fill:'#71895b',cost:1,def:0},f:{name:'Forêt',fill:'#496a4e',cost:2,def:25},m:{name:'Montagne',fill:'#81847b',cost:3,def:50},w:{name:'Rivière',fill:'#477f89',cost:3,def:0},v:{name:'Village',fill:'#829363',cost:1,def:25},c:{name:'Forteresse',fill:'#8b8b77',cost:1,def:50}};
@@ -3010,6 +3035,7 @@ function chief87(i){
 }
 function deploy68(cp){
  const i=cp.index,def=chapters68[i],h=leader(0)
+ mark174(cp)
  s.hild68={index:i,guides:i>=2,pot155:!!cp.pot155,history:copy(cp.history||[]),reserve:copy(cp.reserve),checkpoint:copy(cp),recalled:0}
  Object.assign(h,cp.hero||{},{id:h.id,q:h.q,r:h.r,first:'Hild',sex:0,baseTitle:'Souveraine',office53:'Hild',acted:false,walked:false,poison:false,slow:false})
  if(!cp.hero)h.maxMp=4
@@ -3017,7 +3043,7 @@ function deploy68(cp){
  if(i!==7){Object.assign(leader(1),{first:def.boss,office53:def.boss+' · '+profile67()[0]});chief87(i)}
  rename87(cp.reserve,3);rename87(s.hild68.reserve,3);rename87(living(0).filter(a=>a!==h),3)
  if(i)s.units=s.units.filter(a=>a.side!==0||a===h)
- s.gold=[[42,65,84,108,92,112,120,88,100,120,105][i]+(cp.bonus86||0)+(cp.savings151||0),Math.round([40,30,60,45,60,65,38,0,80,70,0][i]*({easy:.75,hard:1.25}[s.difficulty]||1))];if(cp.bonus86)log('Prime de rapidité du chapitre précédent : +'+cp.bonus86+' pièces.');if(cp.savings151)log('Or économisé au chapitre précédent : +'+cp.savings151+' pièces (90 % des économies, maximum '+maxCarry159+').');deploy69();twins98(true);if(i===7)company81();if(i===9)picket103setup()
+ s.gold=[[42,65,84,108,92,112,120,88,100,120,105][i]+(cp.bonus86||0)+(cp.savings151||0),Math.round([40,30,90,45,60,65,38,0,80,70,0][i]*({easy:.75,hard:1.25}[s.difficulty]||1))];if(cp.bonus86)log('Prime de rapidité du chapitre précédent : +'+cp.bonus86+' pièces.');if(cp.savings151)log('Or économisé au chapitre précédent : +'+cp.savings151+' pièces (90 % des économies, maximum '+maxCarry159+').');deploy69();twins98(true);if(i===7)company81();if(i===9)picket103setup()
  if(i===10)for(const [role,q,r] of [['guard',11,7],['spear',11,6],['bow',13,7],['guard',11,8],['bow',16,3],['spear',17,11]])s.units.push(makeUnit(1,role,q,r))
  if(i===1)s.hild68.pasture91=true
  if(i===2){
@@ -3308,10 +3334,27 @@ function saves112(back=menu68){
  }
  $('back112').onclick=()=>back()
 }
+// V1.74 · Points de départ des chapitres atteints, pour les rejouer.
+const key174='cloche_chapitres174'
+function read174(){try{return JSON.parse(localStorage.getItem(key174))||{}}catch{return {}}}
+function write174(list){try{localStorage.setItem(key174,JSON.stringify(list))}catch{}}
+function mark174(cp){
+ const list=read174()
+ for(const k of Object.keys(list))if(+k>cp.index)delete list[k]
+ list[cp.index]=JSON.parse(JSON.stringify(cp))
+ write174(list)
+}
+function chapters174(saved){
+ const list=read174()
+ if(saved?.hild68?.checkpoint&&!list[saved.hild68.index]){list[saved.hild68.index]=JSON.parse(JSON.stringify(saved.hild68.checkpoint));write174(list)}
+ const top=saved?saved.hild68.index:Math.max(-1,...Object.keys(list).map(Number))
+ return Object.keys(list).map(Number).filter(i=>i<=top).sort((a,b)=>a-b).map(i=>[i,list[i]])
+}
 function menu68(){
  const saved=readSlot('hild68'),i=saved?saved.hild68.index:0
  showModal('cloche117','<div class="cloche117"><div><img class="art117" src="'+art111[i]+'" alt=""><div class="eye117 gold117">La Septième Cloche · 11 chapitres</div><h1>Le jour où la montagne s’est tue</h1><p class="story117">'+chapters68[0].text+'</p></div>'
   +'<div class="parch117">'+(saved?'<button class="go117" id="resume68">▶ Continuer · Chapitre '+roman117[saved.hild68.index]+' · Tour '+saved.turn+'</button><div style="border-top:1px solid #a8824a88;margin:4px 0 8px"></div>':'')
+  +(()=>{const l=chapters174(saved);return l.length?'<div class="eye117">Rejouer un chapitre atteint</div><div class="chap174" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:0 0 8px">'+l.map(([i])=>'<button class="p117" style="display:inline-block;width:auto;min-width:2.6em;margin:0;padding:3px 9px" data-chap174="'+i+'" title="'+chapters68[i].name+'">'+roman117[i]+'</button>').join('')+'</div><div style="border-top:1px solid #a8824a88;margin:4px 0 8px"></div>':''})()
   +'<div class="eye117">Nouvelle campagne</div><div class="diff117">'+['easy','normal','hard'].map(k=>'<button class="p117" data-level117="'+k+'">'+levels117[k]+'</button>').join('')+'</div>'
   +'<select id="level68" hidden><option value="easy">Facile</option><option value="normal" selected>Normale</option><option value="hard">Difficile</option></select>'
   +'<button class="'+(saved?'p117':'go117')+'" id="new68">'+(saved?'Commencer · prologue puis chapitre I':'▶ Commencer · prologue puis chapitre I')+'</button>'
@@ -3320,6 +3363,12 @@ function menu68(){
  $('level68').onchange=()=>{for(const b of document.querySelectorAll('[data-level117]'))b.toggleAttribute('data-on117',b.dataset.level117===$('level68').value)};$('level68').onchange()
  for(const b of document.querySelectorAll('[data-level117]'))b.onclick=()=>{$('level68').value=b.dataset.level117;$('level68').onchange()}
  if(saved)$('resume68').onclick=()=>resumeGame462(saved)
+ for(const b of document.querySelectorAll('[data-chap174]'))b.onclick=()=>{
+  const i=+b.dataset.chap174,cp=read174()[i]
+  if(!cp)return
+  if(!confirm('Rejouer le chapitre '+roman117[i]+' · '+chapters68[i].name+' depuis son début ? Vous repartez avec la compagnie et l’or que vous aviez en y entrant. '+(saved?'La partie en cours (chapitre '+roman117[saved.hild68.index]+') sera remplacée et ':'')+'les chapitres suivants seront à refaire.'))return
+  closeModal();launch68(cp)
+ }
  $('back68').onclick=()=>home117()
  $('new68').onclick=()=>{if(saved&&!confirm('Remplacer la sauvegarde de La Septième Cloche ?'))return;const difficulty=$('level68').value;closeModal();book108(()=>launch68({index:0,reserve:[],difficulty}))}
 }
@@ -3474,7 +3523,7 @@ function sheet155(u){
  if(!eligible155(u))return ''
  const list=titles155(u)
  return '<button id="service160">États de service · '+(u.kills100||0)+' '+(u.kills100===1?'ennemi vaincu':'ennemis vaincus')+'</button>'+(list.length?'<label class="honor155">Titre <select id="title155" aria-label="Titre affiché"><option value="">Automatique · '+list.at(-1)+'</option>'+list.map(t=>'<option '+(u.title155===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')+
- (u.scale155?'<p><b>Écaille de Sareth</b> · +15 points de résistance physique, +40 contre le feu. Renvoie 3 dégâts par coup reçu en mêlée. Perdue à la mort.</p>':'')+
+ (u.scale155?'<p><b>Écaille de Sareth</b> · +15 points de résistance physique, +20 de protection. Renvoie 3 dégâts par coup reçu en mêlée. Perdue à la mort.</p>':'')+
  (chief66(u)&&s.hild68.pot155?'<p><b>Marmite des Veilleurs</b> · Hild et ses voisins alliés récupèrent 4 PV au début du tour. Seul le meilleur soin entre marmite et village s’applique, le soigneur s’y ajoute.</p>':'')
 }
 function reward155(h){
@@ -3490,7 +3539,7 @@ function reward155(h){
  const party=living(0).filter(u=>eligible155(u)&&!u.scale155)
  const name=scale?'L’Écaille de Sareth':'La Marmite des Veilleurs'
  const story=scale?'Hild ramasse une écaille parmi les pierres. La bataille est finie depuis une heure. Elle est encore brûlante.':'La cuisinière rattrape Hild sur le seuil. « Vous avez tenu les portes. À mon tour de veiller sur les vôtres. »'
- const effect=scale?'Résistance physique +15 points · Feu +40 points<br>Chaque coup reçu en mêlée renvoie 3 dégâts à l’adversaire.':'Au début de chaque tour, Hild et les alliés voisins récupèrent 4 PV. Le meilleur soin entre la marmite et le village s’applique, le soigneur s’y ajoute.'
+ const effect=scale?'Résistance physique +15 points · Protection +20<br>Chaque coup reçu en mêlée renvoie 3 dégâts à l’adversaire.':'Au début de chaque tour, Hild et les alliés voisins récupèrent 4 PV. Le meilleur soin entre la marmite et le village s’applique, le soigneur s’y ajoute.'
  const art=scale?'<path fill="#91361a" d="M32 3 Q46 10 54 24 Q54 45 32 61 Q10 45 10 24 Q18 10 32 3Z"/><path fill="#d96824" d="M32 5 31 54 14 25Z"/><path fill="none" d="M12 25 32 39 52 25 M20 15 32 24 44 15"/>':'<path fill="none" d="M22 18 Q15 12 23 5 M35 18 Q29 12 37 4 M46 18 Q40 13 47 9"/><path fill="#53321d" d="M9 25H55Q59 55 32 57Q5 55 9 25Z"/><path fill="#a45b25" d="M4 21H60V28H4Z"/><path d="M16 42Q30 54 47 42" fill="none"/>'
  showModal('reward155','<div class="gift155"><svg width="54" height="54" viewBox="0 0 64 64" stroke="#e6af54" stroke-width="2">'+art+'</svg><h2>'+name+'</h2><p><i>'+story+'</i></p><p>'+effect+'</p>'+
  (scale?'<b>Choisissez son porteur. Ce lien est définitif. Si le porteur tombe, la relique est perdue.</b><div class="people155">'+party.map(u=>'<button data-gift155="'+u.id+'">'+icon(u.role,0,u)+'<span>'+name155(u)+'<small>Niveau '+u.level+' · '+u.xp+' XP · '+u.maxHp+' PV max.</small></span></button>').join('')+'</div>':'')+
@@ -3548,6 +3597,7 @@ function sortie68(u){
  if(fort&&s.turn!==1&&!needs&&villages(u.side)>0)return null
  const moves=paths(u,u.mp,true,null,true)
  if(!fort){
+  if(enemies62(u.side).some(e=>distance(e.q,e.r,u.q,u.r)<=3))return null // V1.81 : au contact, l’IA décide
   const pos=home.filter(a=>moves[key(...a)]!=null).sort((a,b)=>moves[key(...a)]-moves[key(...b)])[0]
   return pos?{q:pos[0],r:pos[1],sortie:true}:null
  }
@@ -4814,16 +4864,15 @@ function damageInfo(u,e,w,q=e.q,r=e.r,aq=u.q,ar=u.r){let bonus=0,reason=[],flank
  if(f===4&&w.type==='magic'&&(e.poison||beside(u,q,r,a=>a.summoned))){bonus+=2;fx.push('Miasmes +2')}
  if(f===5&&!ranged&&!flies(u)&&marked21(e,u.side)){bonus+=3;fx.push('Piqué +3')}
  if(flank){let n=Math.round(w.power*.25);bonus+=n;reason.push('Tenaille +'+n)}
- if(origin53(u)===1&&w.mode==='melee'){bonus++;reason.push('Fureur orque +1')}if(origin53(u)<4&&origin53(e)<4&&u.role==='spear'&&e.role==='rider'&&w.type==='pierce'){let n=5+perk(u,'anti');bonus+=n;reason.push('Anti-cavalerie +'+n);}if(special(u,w)==='charge'&&['p','v'].includes(tile(q,r).kind)){let n=2+perk(u,'charge');bonus+=n;reason.push('Charge +'+n);}let command=aura(u,'command',aq,ar);if(orderBonus66(u,aq,ar)&&(w.power+bonus)*.1>command){bonus+=(w.power+bonus)*.1;reason.push('Meneur +10 %')}else if(command){bonus+=command;reason.push('Commandement +'+command);}let terrain=groundDefense(e,q,r),armor=e.armor+(origin53(e)===2&&living(e.side).some(a=>a.id!==e.id&&distance(q,r,a.q,a.r)===1)?8:0),ward=aura(e,'ward',q,r),prot=Math.min(75,terrain+armor+ward),breakAmount=(pack108(u,e,w)?10:0)+(w.i===1?perk(u,'break'):0)+(scout?15:0)+(w.name==='Chanteverre'?15:0),magicIgnore=w.type==='magic'?50+perk(u,'magicPierce'):0,effective=Math.max(0,prot-breakAmount);if(magicIgnore)effective=Math.floor(effective*(100-magicIgnore)/100);let res=resistance(e,w.type),light=lightBonus(u);
- if(e.scale155&&/feu\b|flamme|lave|ardent|brasier|braise|incend|brûlant|étincelle/i.test(w.name)){
-  res=resistance({...e,scale155:false},w.type)+40;fx.push('Écaille · résistance au feu +40')
- }else if(e.scale155&&w.type!=='magic')fx.push('Écaille · résistance physique +15')
+ if(origin53(u)===1&&w.mode==='melee'){bonus++;reason.push('Fureur orque +1')}if(origin53(u)<4&&origin53(e)<4&&u.role==='spear'&&e.role==='rider'&&w.type==='pierce'){let n=5+perk(u,'anti');bonus+=n;reason.push('Anti-cavalerie +'+n);}if(special(u,w)==='charge'&&['p','v'].includes(tile(q,r).kind)){let n=2+perk(u,'charge');bonus+=n;reason.push('Charge +'+n);}let command=aura(u,'command',aq,ar);if(orderBonus66(u,aq,ar)&&(w.power+bonus)*.1>command){bonus+=(w.power+bonus)*.1;reason.push('Meneur +10 %')}else if(command){bonus+=command;reason.push('Commandement +'+command);}let terrain=groundDefense(e,q,r),armor=e.armor+(e.scale155?20:0)+(origin53(e)===2&&living(e.side).some(a=>a.id!==e.id&&distance(q,r,a.q,a.r)===1)?8:0),ward=aura(e,'ward',q,r),prot=Math.min(75,terrain+armor+ward),breakAmount=(pack108(u,e,w)?10:0)+(w.i===1?perk(u,'break'):0)+(scout?15:0)+(w.name==='Chanteverre'?15:0),magicIgnore=w.type==='magic'?50+perk(u,'magicPierce'):0,effective=Math.max(0,prot-breakAmount);if(magicIgnore)effective=Math.floor(effective*(100-magicIgnore)/100);let res=resistance(e,element176(w,u)),light=lightBonus(u);
+ if(e.scale155&&w.type!=='magic')fx.push('Écaille · résistance physique +15')
+ if(e.scale155)fx.push('Écaille · protection +20')
  if(e.scale155&&w.mode==='melee')fx.push('Écaille · renvoi de 3 par coup')
  let hit=Math.max(1,Math.round((w.power+bonus)*(1+light/100)*(1-effective/100)*(1-res/100)));let count=Math.min(w.count,hit),lo=Math.floor(hit/count),rolls=Array.from({length:count},(_,i)=>lo+(i<hit%count?1:0));
  if(count>1&&lo>=2&&hit%count===0){rolls[0]++;rolls[1]--}
  let seed=Math.imul((u.id*131+e.id*17+s.turn*37+w.i*7)|0,2654435761)>>>0;
  for(let i=count-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let j=Math.floor(seed/4294967296*(i+1));[rolls[i],rolls[j]]=[rolls[j],rolls[i]]}
- return {hit,rolls,fx,flank,base:w.power,bonus,reason,terrain,armor,ward,prot,effective,breakAmount,magicIgnore,res,w,light,ground:TERR[tile(q,r).kind].name};}
+ return {hit,rolls,fx,flank,base:w.power,bonus,reason,terrain,armor,ward,prot,effective,breakAmount,magicIgnore,res,w,elem176:element176(w,u),light,ground:TERR[tile(q,r).kind].name};}
 function predict(u,e,w,q=u.q,r=u.r){
  const out=damageInfo(u,e,w,e.q,e.r,q,r),d=distance(q,r,e.q,e.r);
  const counters=weapons(e).filter(c=>c.mode===w.mode&&d<=c.range).map(c=>damageInfo(e,u,c,q,r));
@@ -4855,7 +4904,7 @@ function threat(e,u,q,r){let d=distance(e.q,e.r,q,r);return Math.max(0,...weapon
 function bestWeapon(u,e,q=u.q,r=u.r){return available(u,e,q,r).map(w=>({w,p:predict(u,e,w,q,r)})).sort((a,b)=>(b.p.hit+b.p.heal-b.p.enemyHeal-b.p.ret*.65+(b.p.status==='poison'&&!e.poison?5:b.p.status==='slow'&&!e.slow?2:0)+(b.p.afterB===0?23:0)-(b.p.afterA===0?39:0))-(a.p.hit+a.p.heal-a.p.enemyHeal-a.p.ret*.65+(a.p.status==='poison'&&!e.poison?5:a.p.status==='slow'&&!e.slow?2:0)+(a.p.afterB===0?23:0)-(a.p.afterA===0?39:0)))[0];}
 function capture(u,silent=false){const g97=s.gold[u.side];capture97(u,silent);if(u.side===1&&camps97()&&s.gold[1]!==g97){purse97()[camp97(u)]+=s.gold[1]-g97;sync97()}}
 function capture97(u,silent=false){let t=tile(u.q,u.r);if(t.kind==='v'&&(t.owner==null||hostile62(u.side,t.owner))){if(s.campaign&&u.side===0)s.campaign.witness24??=u.id;if(!silent&&seen27(u))audio25.cue('capture',.25/speed);t.owner=u.side;if(u.side===1&&camps97())t.camp97=camp97(u);if(siege66()&&s.turn===1&&!t.paid68){t.paid68=true;s.gold[u.side]+=3;log('Première récolte · +3 or.')}let bonus=perk(u,'plunder');if(bonus){s.gold[u.side]+=bonus;log(`${unitName(u)} : pillage +${bonus} or.`);}log(`${unitName(u)} capture un village (${u.side===0?'vous':name62(u.side)}).`);}}
-function move(u,q,r,silent=false,sortie=false){if(u.acted||u.walked||u.hp<=0)return false;let p=paths(u,u.mp,true,null,sortie),k=key(q,r);if(p[k]===undefined||sortie&&(!u.meneur66||!['c','v'].includes(tile(q,r).kind)))return false;const trajet=paths(u,u.mp,true,k,sortie);visualEvents.push({kind:"move",id:u.id,from:center(u.q,u.r),to:center(q,r),route:trajet});
+function move(u,q,r,silent=false,sortie=false){if(u.acted||u.walked||u.hp<=0)return false;let p=paths(u,u.mp,true,null,sortie),k=key(q,r);if(p[k]===undefined||sortie&&sortie!=='attack'&&(!u.meneur66||!['c','v'].includes(tile(q,r).kind)))return false;const trajet=paths(u,u.mp,true,k,sortie);visualEvents.push({kind:"move",id:u.id,from:center(u.q,u.r),to:center(q,r),route:trajet});
  const take=takes452(u,q,r)
  if(sortie&&u.meneur66)u.return69=s.return68=tile(q,r).kind==='v'?key(u.q,u.r):null
  u.q=q;u.r=r
@@ -5137,7 +5186,7 @@ function aiPlan(u,tactics=null){let hard=s.difficulty==='hard',easy=s.difficulty
  }
  const order=orders67(u,allies,enemies,villagesToTake,ownChief)
  if(order?.goals.length)villagesToTake=order.goals
- let goalField=routeField(u,villagesToTake),front=routeField(u,targets),healField=routeField(u,[...safeVillages,...allies.filter(a=>a.heal).flatMap(a=>neighbors(a.q,a.r).filter(([q,r])=>!at(q,r)||at(q,r)===u))]);let maps=riskMap(enemies,!easy),candidates=[old,...Object.keys(paths(u)).map(parse)],best=null;
+ let goalField=routeField(u,villagesToTake),front=routeField(u,targets),healField=routeField(u,[...safeVillages,...allies.filter(a=>a.heal).flatMap(a=>neighbors(a.q,a.r).filter(([q,r])=>!at(q,r)||at(q,r)===u))]);let maps=riskMap(enemies,!easy),candidates=[old,...Object.keys(u.meneur66?paths(u,u.mp,true,null,true):paths(u)).map(parse).filter(([q,r])=>!u.meneur66||tile(q,r).kind==='c'||distance(q,r,...home)<=3)],best=null;
  if(order?.reserve)candidates=candidates.filter(([q,r])=>distance(q,r,ownChief.q,ownChief.r)<=2||q===u.q&&r===u.r)
  const stance=easy?null:posture43(u,allies,enemies),oldSteps=healField[key(...old)];
  const protect=tactics?.urgent.size&&ownChief&&!isChief;
@@ -5209,6 +5258,7 @@ function aiPlan(u,tactics=null){let hard=s.difficulty==='hard',easy=s.difficulty
   if(healField[k]!=null)total-=Math.min(8,healingDist)*1.4
  }
 }
+if(isChief&&!dead){const out=distance(q,r,...home);if(e&&out>0&&out<=3&&danger<remaining*.5)total+=out*(injury>.45?1:3.4)+(t.kind!=='c'?14:0);if(!e&&injury>.3&&heal&&danger<remaining*.6)total+=14;if(u.meneur66&&t.kind!=='c'&&!(e&&danger<remaining*.5)&&!(injury>.3&&heal))total-=60} // V1.80 : sortie et repli du chef
 if(kill&&chief66(e)&&!dead)total+=2000;if(protect&&!dead){
  let near=distance(q,r,ownChief.q,ownChief.r),before=distance(...old,ownChief.q,ownChief.r);
  if(before<=5||tactics.danger)total+=(Math.min(5,before)-Math.min(5,near))*(tactics.danger?4:1.6);
@@ -5223,7 +5273,7 @@ if(kill&&chief66(e)&&!dead)total+=2000;if(protect&&!dead){
  total-=pressure*distance(q,r,chief.q,chief.r)*1.6
  if(e?.role==='leader')total+=pressure*13
  if(take)total-=pressure*4
- }}if(!best||total>best.score)best={q,r,attack:e,weaponIndex:w?.i??null,score:total,retreat:!e&&(injury>.6||u.poison)&&danger<remaining*.55&&(heal>0||healField[k]<oldSteps)};}}
+ }}if(!best||total>best.score)best={q,r,attack:e,weaponIndex:w?.i??null,score:total,sortie:u.meneur66&&tile(q,r).kind!=='c'?'attack':undefined,retreat:!e&&(injury>.6||u.poison)&&danger<remaining*.55&&(heal>0||healField[k]<oldSteps)};}}
  finally{[u.q,u.r]=old;}}
  return best;}
 function aiOrder(u){let finishing=enemies62(u.side).some(e=>available(u,e).some(w=>{let p=predict(u,e,w);return p.afterB===0&&p.afterA>0;}));return (origin53(u)===5&&flies(u)?10:0)+(chief66(u)?90:0)+(finishing?30:0)+(u.hp/u.maxHp<.4?13:0)+(['guard','spear'].includes(u.role)?8:0)+(perk(u,'ward')||perk(u,'command')?6:0)+u.maxMp*.3;}
@@ -5240,7 +5290,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms/speed));
 async function enemyTurn(resume=false){const prev=[scroller.scrollLeft,scroller.scrollTop];let token=++runId;enemy462=token;busy=true;selected=null;target=null;if(!resume){begin(1);scan27();save();}render();await interrupt63(token);if(token!==runId)return;await delay462(visualEnabled?540:70);if(token!==runId)return;
  while((s.side===1||s.sides98&&s.side>=1)&&s.winner===null){me98=s.side;let maxRecruit=s.difficulty==='easy'?(easy168()?2:1):s.difficulty==='hard'?3:2;let recruits=s.aiRecruits||0;
  while(token===runId&&s.winner===null){scan27();let units=perspective27(me98,()=>living(me98).filter(u=>!u.acted&&!u.walked&&active97(u)).sort((a,b)=>aiOrder(b)-aiOrder(a)));if(!units.length){if(next97())continue;break}let tactics=kitchen81()?null:perspective27(me98,()=>tactics19(units)),u=escort68()||tactics?.next||units[0];if(twin74()&&!s.sides98)recruitFort69(u);else if(chief66(u)){while(recruits<maxRecruit&&newRecruit27()){s.aiRecruits=++recruits;}}
- scan27();let plan=mainPlan62(u,tactics);if(plan){if(plan.q!==u.q||plan.r!==u.r)move(u,plan.q,plan.r,false,!!plan.sortie);if(plan.attack&&canAttack(u,plan.attack)){
+ scan27();let plan=mainPlan62(u,tactics);if(plan){if(plan.q!==u.q||plan.r!==u.r)move(u,plan.q,plan.r,false,plan.sortie||false);if(plan.attack&&canAttack(u,plan.attack)){
  if(tactics?.combo?.lead.a===u&&tactics.focus===plan.attack.id&&plan.q===tactics.combo.lead.q&&plan.r===tactics.combo.lead.r&&seen27(u)&&seen27(plan.attack))log('Assaut coordonné · '+unitName(u)+' ouvre la voie.');
  if(tactics?.urgent.has(plan.attack.id)&&!chief66(u))log('Défense du chef · '+unitName(u)+' intervient.');
  s.audible27=true;try{attack(u,plan.attack,plan.weaponIndex)}finally{delete s.audible27}}else if(plan.retreat)log(`${unitName(u)} se replie pour recevoir des soins.`);}u.walked=true;u.acted=true;u.mp=0;save();render();await delay462(visualEnabled?(plan?.attack?combatDelay18+400:430):100);await rise166(token);await interrupt63(token);}
@@ -6018,7 +6068,7 @@ function effects39(u,e,p){
 }
 function compact39(u){
  const status=[u.poison?'Poison −5 PV':'',u.slow?'Entrave −'+(u.slow===3?3:2):'',u.pack108?'Chasse en meute':'',drain39(u),skirmisher(u)?'Éclaireur':''].filter(Boolean);
- return (status.length?'<div class="gold small">'+status.join(' · ')+'</div>':'')+weapons(u).map(w=>'<div class="arm39"><b>'+w.name+'</b><strong>'+w.power+' dég.</strong><small>'+[w.count+' frappes',DAMAGE[w.type],'Portée '+w.range,label39(u,w)].filter(Boolean).join(' · ')+'</small></div>').join('')
+ return (status.length?'<div class="gold small">'+status.join(' · ')+'</div>':'')+weapons(u).map(w=>'<div class="arm39"><b>'+w.name+'</b><strong>'+w.power+' dég.</strong><small>'+[w.count+' frappes',kind176(w,u),'Portée '+w.range,label39(u,w)].filter(Boolean).join(' · ')+'</small></div>').join('')
 }
 // V1.62 · Consultation rapide depuis le plateau, sans modifier la sélection.
 function scroll161(u){
@@ -6035,7 +6085,7 @@ function scroll161(u){
   const effect=label39(u,w).replace('Initiative en défense','Initiative').replace('Tir antiaérien +3 (hors Spectres)','+3 en vol hors spectres')
   const reach=w.mode==='melee'?'Mêlée':'Distance'
   return '<div class="arm161"><div><b>'+text160(w.name)+'</b><strong>'+w.power+' dégâts</strong></div>'+
-   '<div><span>'+reach+' · '+DAMAGE[w.type]+'</span><span>'+w.count+' frappes</span></div>'+
+   '<div><span>'+reach+' · '+kind176(w,u)+'</span><span>'+w.count+' frappes</span></div>'+
    '<div><small>Portée '+(w.range>1?'1 à '+w.range:'1')+'</small>'+(effect?'<em>'+text160(effect)+'</em>':'')+'</div></div>'
  }).join('')
  showModal('unit161','<header class="head161"><button id="portrait161" aria-label="Ouvrir la fiche de '+text160(name)+'">'+icon(u.role,u.side,u)+'<span>Fiche ›</span></button>'+
@@ -6976,7 +7026,7 @@ function notify(msg){$('toast').textContent=msg;clearTimeout(toastTimer);toastTi
 function book33(){
  return '<details class="traitBook33"><summary>2 traits par recrue · Voir les effets</summary>Les deux traits sont tirés au recrutement selon les attaques du soldat. Ils restent acquis après chaque promotion et chaque rappel. Les chefs et les invocations en sont exclus.'+display33({traits33:Object.keys(talents33)})+'Les valeurs affichées avant recrutement sont les valeurs de base. Les pourcentages sont arrondis à l’entier le plus proche. Intelligent réduit aussi le seuil de soin au niveau maximal.</details>'
 }
-function unitArms(u){const [trait,hint]=traits21[origin53(u)];return `<div class="evoPassive"><b>${trait}</b><div>${hint}</div><b>${links44[origin53(u)][0]}</b><div>${links44[origin53(u)][1]}</div>${origin53(u)===4&&u.role==="mage"?"<div>Relève les ennemis vaincus dans un rayon de 2 cases sous forme de squelettes à mi-vie. Hors chefs et invocations.</div>":""}</div>${perkText(perks(u)).length?`<div class="evoPassive"><b>Spécialisation · ${unitName(u)}</b>${perkText(perks(u)).map(t=>`<div>${t}</div>`).join('')}</div>`:''}<div class="line"></div><h2>Attaques</h2><div class="small gold">${alignment(u)} · ${phase()} · ${signed(lightBonus(u))} dégâts</div>${skirmisher(u)?'<div class="small good">Éclaireur : ignore les zones de contrôle.</div>':''}${u.poison?'<div class="small bad">Empoisonné : −5 PV par tour jusqu’à guérison.</div>':''}${u.slow?'<div class="small bad">Entravé : −'+(u.slow===3?3:2)+' pas au prochain tour.</div>':''}${weapons(u).map(w=>`<div class="weaponline"><b>${w.name}</b><span>${w.count} frappes · ${w.power} dégâts · ${DAMAGE[w.type]} · ${modeName(w.mode)} (1${w.range>1?'–'+w.range:''})</span>${special(u,w)?`<span class="gold">${abilityDescription(u,w)}</span>`:''}</div>`).join('')}<h2 style="margin-top:9px">Résistances</h2><div class="resgrid">${Object.keys(DAMAGE).map(k=>{let v=resistance(u,k);return `<span>${DAMAGE[k]} <b class="${v>0?'good':v<0?'bad':''}">${signed(v)}</b></span>`}).join('')}</div><div class="small muted">+ : dégâts réduits · − : vulnérabilité</div>${origin53(u)>=4||origin53(u)===1&&u.role==='spear'?'':u.role==='spear'?'<div class="small gold" style="margin-top:5px">Anti-cavalerie : bonus de base +5, modifié par la spécialisation.</div>':u.role==='rider'?'<div class="small gold" style="margin-top:5px">Charge : bonus de base +2 en plaine ou village, modifié par la spécialisation.</div>':u.role==='mage'?'<div class="small gold" style="margin-top:5px">Magie : ignore 50% de la protection de base, davantage selon la spécialisation.</div>':''}`;}
+function unitArms(u){const [trait,hint]=traits21[origin53(u)];return `<div class="evoPassive"><b>${trait}</b><div>${hint}</div><b>${links44[origin53(u)][0]}</b><div>${links44[origin53(u)][1]}</div>${origin53(u)===4&&u.role==="mage"?"<div>Relève les ennemis vaincus dans un rayon de 2 cases sous forme de squelettes à mi-vie. Hors chefs et invocations.</div>":""}</div>${perkText(perks(u)).length?`<div class="evoPassive"><b>Spécialisation · ${unitName(u)}</b>${perkText(perks(u)).map(t=>`<div>${t}</div>`).join('')}</div>`:''}<div class="line"></div><h2>Attaques</h2><div class="small gold">${alignment(u)} · ${phase()} · ${signed(lightBonus(u))} dégâts</div>${skirmisher(u)?'<div class="small good">Éclaireur : ignore les zones de contrôle.</div>':''}${u.poison?'<div class="small bad">Empoisonné : −5 PV par tour jusqu’à guérison.</div>':''}${u.slow?'<div class="small bad">Entravé : −'+(u.slow===3?3:2)+' pas au prochain tour.</div>':''}${weapons(u).map(w=>`<div class="weaponline"><b>${w.name}</b><span>${w.count} frappes · ${w.power} dégâts · ${kind176(w,u)} · ${modeName(w.mode)} (1${w.range>1?'–'+w.range:''})</span>${special(u,w)?`<span class="gold">${abilityDescription(u,w)}</span>`:''}</div>`).join('')}<h2 style="margin-top:9px">Résistances</h2><div class="resgrid">${(elements176?[...Object.keys(DAMAGE).filter(k=>k!=='magic'),...Object.keys(ELEMENT176)]:Object.keys(DAMAGE)).map(k=>{let v=resistance(u,k);return `<span>${DAMAGE[k]||ELEMENT176[k]} <b class="${v>0?'good':v<0?'bad':''}">${signed(v)}</b></span>`}).join('')}</div><div class="small muted">+ : dégâts réduits · − : vulnérabilité</div>${origin53(u)>=4||origin53(u)===1&&u.role==='spear'?'':u.role==='spear'?'<div class="small gold" style="margin-top:5px">Anti-cavalerie : bonus de base +5, modifié par la spécialisation.</div>':u.role==='rider'?'<div class="small gold" style="margin-top:5px">Charge : bonus de base +2 en plaine ou village, modifié par la spécialisation.</div>':u.role==='mage'?'<div class="small gold" style="margin-top:5px">Magie : ignore 50% de la protection de base, davantage selon la spécialisation.</div>':''}`;}
 function terrainTable(u){return `<h2 style="margin-top:9px">Terrains · protection / coût</h2><div class="resgrid">${Object.entries(TERR).map(([k,v])=>`<span>${v.name} <b>${groundDefense(u,0,0,k)}% / ${costLabel45(u,0,0,k)}</b></span>`).join('')}</div>`;}
 function likeness(u,n,i,level){
  return icon(u.role,u.side,{role:u.role,side:u.side,sex:u.sex,level,branch:i,rankName:nodeName(u,n)})
@@ -6996,7 +7046,7 @@ function lineage(u){
 }
 function treeHTML(u){if(curve(u))return "";return `<h2 style="margin-top:12px">Bonus par évolution</h2><div class="evoTree">${treeFor(u).map((n,i)=>`<details ${i===0?'open':''}><summary>Niv. 2 · ${nodeName(u,n)}</summary><div class="small muted">${n.desc}</div><div class="small gold">${statsText(n)}</div>${perkText(n.perks).map(t=>`<div class="small gold">${t}</div>`).join('')}${n.next.map(m=>`<div class="evoLeaf"><b>Niv. 3 · ${nodeName(u,m)}</b><div class="small muted">${m.desc}</div><div class="small gold">${statsText(m)}</div>${perkText(m.perks).map(t=>`<div class="small gold">${t}</div>`).join('')}</div>`).join('')}</details>`).join('')}</div>`;}
 function codex(side=0,role='guard'){if(!TYPES[faction(side)][role])role='guard';let d=TYPES[faction(side)][role],u={side,role,sex:bookSex,perks:basePerks(faction(side),role),atk:d[3],armor:0,branch:null};showModal('codex',`<div class="eyebrow">Registre des armées</div><h2>Unités et évolutions</h2><div class="choices">${[0,1].map(i=>`<button data-army="${i}" class="${i===side?'active':''}">${FACTIONS[faction(i)].name}</button>`).join('')}</div><p class="small">${FACTIONS[faction(side)].desc}</p>${identity44(faction(side))}<button id="bookSex" ${(extra(role)&&role!=='wolf')||faction(side)>=4&&!(faction(side)===4&&role==='bow')?'style="display:none"':''} class="wide">Variante · ${bookSex?"Masculine":"Féminine"} ⇄</button><div class="codexroles">${[...rolesFor(side),'leader'].map(r=>`<button data-unit="${r}" class="${r===role?'active':''}">${icon(r,side,u)}<span>${TYPES[faction(side)][r][0]}</span></button>`).join('')}</div><div class="unithead"><div class="portrait">${icon(role,side,u)}</div><div><strong>${extra(role)||faction(side)>=4||bookSex?d[0]:variants[faction(side)][allRoles.indexOf(role)]}</strong><div class="small muted">${d[7]}</div><div class="small gold">${d[2]} PV · ${d[5]} pas · ${d[1]||'Chef'}${d[1]?' or':''}</div></div></div><h3>Mes découvertes</h3>${journal39(faction(side),role)}${unitArms(u)}${terrainTable(u)}<button id="codexClose" class="primary wide">Retour à la bataille</button>`);$('modal').querySelectorAll('[data-army]').forEach(b=>b.onclick=()=>codex(Number(b.dataset.army),role));$('modal').querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>codex(side,b.dataset.unit));$('bookSex').onclick=()=>{bookSex=1-bookSex;codex(side,role)};$('codexClose').onclick=()=>{closeModal();checkModal();};}
-function breakdown(x){return `<div class="calc"><span>Série de base</span><b>${x.w.count} coups · ${x.base}</b>${x.fx.map(f=>`<span>${f}</span><b class="gold">Synergie</b>`).join('')}${x.reason.map(r=>`<span>${r}</span><b class="good">Bonus</b>`).join('')}<span>Cycle : ${phase()}</span><b class="${x.light>0?'good':x.light<0?'bad':''}">${signed(x.light)}</b><span>Terrain : ${x.ground}</span><b>${x.terrain?'−'+x.terrain:'0'}%</b><span>Armure et formation</span><b>${x.armor?'−'+x.armor:'0'}%</b>${x.ward?`<span>Protection alliée</span><b>−${x.ward}%</b>`:''}${x.prot!==x.terrain+x.armor+x.ward?`<span>Plafond protection</span><b>${x.prot}%</b>`:''}${x.breakAmount?`<span>Perce-armure</span><b>${x.breakAmount} pts ignorés</b>`:''}${x.magicIgnore?`<span>Magie</span><b>${x.magicIgnore}% ignorés</b>`:''}<span>Protection effective</span><b>−${x.effective}%</b><span>Résistance ${DAMAGE[x.w.type].toLowerCase()}</span><b class="${x.res>0?'bad':x.res<0?'good':''}">${signed(x.res)}</b><span>Série après défense</span><b>${x.rolls.join(" + ")}</b><span class="total">Dégâts infligés</span><b class="total">${x.hit} PV</b></div>`;}
+function breakdown(x){return `<div class="calc"><span>Série de base</span><b>${x.w.count} coups · ${x.base}</b>${x.fx.map(f=>`<span>${f}</span><b class="gold">Synergie</b>`).join('')}${x.reason.map(r=>`<span>${r}</span><b class="good">Bonus</b>`).join('')}<span>Cycle : ${phase()}</span><b class="${x.light>0?'good':x.light<0?'bad':''}">${signed(x.light)}</b><span>Terrain : ${x.ground}</span><b>${x.terrain?'−'+x.terrain:'0'}%</b><span>Armure et formation</span><b>${x.armor?'−'+x.armor:'0'}%</b>${x.ward?`<span>Protection alliée</span><b>−${x.ward}%</b>`:''}${x.prot!==x.terrain+x.armor+x.ward?`<span>Plafond protection</span><b>${x.prot}%</b>`:''}${x.breakAmount?`<span>Perce-armure</span><b>${x.breakAmount} pts ignorés</b>`:''}${x.magicIgnore?`<span>Magie</span><b>${x.magicIgnore}% ignorés</b>`:''}<span>Protection effective</span><b>−${x.effective}%</b><span>Résistance ${(DAMAGE[x.elem176]||ELEMENT176[x.elem176]).toLowerCase()}</span><b class="${x.res>0?'bad':x.res<0?'good':''}">${signed(x.res)}</b><span>Série après défense</span><b>${x.rolls.join(" + ")}</b><span class="total">Dégâts infligés</span><b class="total">${x.hit} PV</b></div>`;}
 function preview16(u,e,pick){
  const backup=s,stash=visualEvents.splice(0);
  try{
@@ -7050,7 +7100,7 @@ function synergy21(u,e,p){
  if(p.hit&&p.afterB&&origin53(u)===5&&flies(u)&&!marked21(e,u.side))rows.push('Piqué · marquera la cible pour les alliés au sol');
  return rows.length?'<div class="combo21">'+rows.join('　•　')+'</div>':''
 }
-function duel451(u,e,pick=null){if(!canAttack(u,e)||u.side!==0||busy||s.side!==0)return;let opts=available(u,e);if(pick===null||!opts.some(w=>w.i===pick))pick=opts[0].i;let w=opts.find(w=>w.i===pick),p=predict(u,e,w);let nextHP=p.afterB,auto=p.ret&&nextHP&&e.level<cap(e)&&e.xp+p.xpB>=maxXp(e);if(auto){let v={...e,hp:nextHP},i=aiPromotion(v);nextHP=applyNode(v,options(v)[i],i).hp}showModal('attack',`<div class="eyebrow">${plan451?"Après déplacement":"Échange prévu"} · tour ${s.turn}</div><div class="duel"><div class="blue"><div class="portrait">${icon(u.role,u.side,u)}</div><b>${unitName(u)} · N${u.level}</b><div class="pair33">${names33(u)}</div>${badge40(u)}<div>${u.hp} → ${p.afterA} PV</div>${previewXP31(u,p.xpA)}</div><span>VS</span><div class="red"><div class="portrait">${icon(e.role,e.side,e)}</div><b>${unitName(e)} · N${e.level}</b><div class="pair33">${names33(e)}</div>${badge40(e)}<div>${e.hp} → ${nextHP} PV${auto?' (promotion)':''}</div>${previewXP31(e,p.xpB)}</div></div><div class="attackchoices">${weapons(u).map(a=>{let valid=opts.some(z=>z.i===a.i),v=valid?predict(u,e,a):null;return `<button data-weapon="${a.i}" class="${a.i===pick?'active':''}" ${valid?'':'disabled'}><b>${a.name} · ${a.count} coups${v?.out.flank?' · Tenaille +25%':''}</b><span class="small muted">${modeName(a.mode)} · ${DAMAGE[a.type]} · portée ${a.range}</span>${v?`<span class="outcome"><span class="good">−${v.hit+v.fire155[0]} ennemi</span><span class="${v.ret?'bad':'muted'}">${v.ret+v.fire155[1]?'−'+(v.ret+v.fire155[1])+' vous':'Sans riposte'}</span></span>${effects39(u,e,v)}`:'<span class="small">Hors de portée</span>'}</button>`}).join('')}</div>${synergy21(u,e,p)}<details><summary>Détail du calcul et ordre des frappes</summary><div class="series18"><small>Vous</small>${p.steps.map(t=>`<b class="${t.a?'red18':'blue18'}">${t.burn?'Écaille ':''}−${t.n}${t.h?' +'+t.h:''}${t.dead?' KO':''}</b>`).join('')}<small>Ennemi</small></div><div id="testFx"></div><button id="simulate" class="wide">Voir l’échange sans jouer</button><div class="small muted">${names33(u)} · Adversaire · ${names33(e)}</div><div class="combatdetail"><div><h3>Votre attaque · ${w.name}</h3>${p.hit?breakdown({...p.out,hit:p.hit}):`<div class="noCounter">Initiative adverse : aucun dégât infligé.</div>`}</div><div><h3>Riposte${p.ret?' · '+p.counter.w.name:''}</h3>${p.ret?breakdown({...p.counter,hit:p.ret}):`<div class="noCounter">${p.noCounter}</div>`}</div></div><div class="small muted">La riposte utilise la meilleure arme du même mode à portée. Avec l’initiative, le défenseur frappe en premier. Sinon, une cible éliminée ne riposte pas. L’ordre des frappes varie selon le duel et le tour. Aucun raté. Un K.-O. interrompt la série. Si la protection laisse moins de dégâts que de frappes, celles-ci sont regroupées. Prévision avant éventuelle promotion et récupération de PV.</div></details><div class="duelactions"><button id="cancelAttack">${plan451?"↶ Retour au départ":"Annuler"}</button><button id="confirmAttack" class="primary">Confirmer · ${w.name}</button></div>`);$('modal').querySelectorAll('[data-weapon]').forEach(b=>b.onclick=()=>openAttack(u,e,Number(b.dataset.weapon)));$('simulate').hidden=!visualEnabled||matchMedia('(prefers-reduced-motion: reduce)').matches;$('simulate').onclick=()=>{projected451(()=>preview16(u,e,pick));$('simulate').textContent='Revoir l’échange';$('testFx').scrollIntoView({block:'nearest'})};$('cancelAttack').onclick=()=>{closeModal();cancel451();};$('confirmAttack').onclick=()=>{closeModal();if(confirm451(u.id,e.id,pick)){target=null;save();render();let token=runId;if(visualEnabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&combatDelay18>0){busy=true;$('undo451').disabled=true;for(let id of ['newBtn','helpBtn','codexBtn','barracks','resultBtn','dangerBtn'])$(id).disabled=true;$('endBtn').disabled=true;$('nextBtn').disabled=true;wait(combatDelay18).then(()=>{if(token===runId){busy=false;$('resultBtn').disabled=false;$('dangerBtn').disabled=false;render();checkModal()}})}else checkModal();}};}
+function duel451(u,e,pick=null){if(!canAttack(u,e)||u.side!==0||busy||s.side!==0)return;let opts=available(u,e);if(pick===null||!opts.some(w=>w.i===pick))pick=opts[0].i;let w=opts.find(w=>w.i===pick),p=predict(u,e,w);let nextHP=p.afterB,auto=p.ret&&nextHP&&e.level<cap(e)&&e.xp+p.xpB>=maxXp(e);if(auto){let v={...e,hp:nextHP},i=aiPromotion(v);nextHP=applyNode(v,options(v)[i],i).hp}showModal('attack',`<div class="eyebrow">${plan451?"Après déplacement":"Échange prévu"} · tour ${s.turn}</div><div class="duel"><div class="blue"><div class="portrait">${icon(u.role,u.side,u)}</div><b>${unitName(u)} · N${u.level}</b><div class="pair33">${names33(u)}</div>${badge40(u)}<div>${u.hp} → ${p.afterA} PV</div>${previewXP31(u,p.xpA)}</div><span>VS</span><div class="red"><div class="portrait">${icon(e.role,e.side,e)}</div><b>${unitName(e)} · N${e.level}</b><div class="pair33">${names33(e)}</div>${badge40(e)}<div>${e.hp} → ${nextHP} PV${auto?' (promotion)':''}</div>${previewXP31(e,p.xpB)}</div></div><div class="attackchoices">${weapons(u).map(a=>{let valid=opts.some(z=>z.i===a.i),v=valid?predict(u,e,a):null;return `<button data-weapon="${a.i}" class="${a.i===pick?'active':''}" ${valid?'':'disabled'}><b>${a.name} · ${a.count} coups${v?.out.flank?' · Tenaille +25%':''}</b><span class="small muted">${modeName(a.mode)} · ${kind176(a,u)} · portée ${a.range}${eff176(u,e,a)}</span>${v?`<span class="outcome"><span class="good">−${v.hit+v.fire155[0]} ennemi</span><span class="${v.ret?'bad':'muted'}">${v.ret+v.fire155[1]?'−'+(v.ret+v.fire155[1])+' vous':'Sans riposte'}</span></span>${effects39(u,e,v)}`:'<span class="small">Hors de portée</span>'}</button>`}).join('')}</div>${synergy21(u,e,p)}<details><summary>Détail du calcul et ordre des frappes</summary><div class="series18"><small>Vous</small>${p.steps.map(t=>`<b class="${t.a?'red18':'blue18'}">${t.burn?'Écaille ':''}−${t.n}${t.h?' +'+t.h:''}${t.dead?' KO':''}</b>`).join('')}<small>Ennemi</small></div><div id="testFx"></div><button id="simulate" class="wide">Voir l’échange sans jouer</button><div class="small muted">${names33(u)} · Adversaire · ${names33(e)}</div><div class="combatdetail"><div><h3>Votre attaque · ${w.name}</h3>${p.hit?breakdown({...p.out,hit:p.hit}):`<div class="noCounter">Initiative adverse : aucun dégât infligé.</div>`}</div><div><h3>Riposte${p.ret?' · '+p.counter.w.name:''}</h3>${p.ret?breakdown({...p.counter,hit:p.ret}):`<div class="noCounter">${p.noCounter}</div>`}</div></div><div class="small muted">La riposte utilise la meilleure arme du même mode à portée. Avec l’initiative, le défenseur frappe en premier. Sinon, une cible éliminée ne riposte pas. L’ordre des frappes varie selon le duel et le tour. Aucun raté. Un K.-O. interrompt la série. Si la protection laisse moins de dégâts que de frappes, celles-ci sont regroupées. Prévision avant éventuelle promotion et récupération de PV.</div></details><div class="duelactions"><button id="cancelAttack">${plan451?"↶ Retour au départ":"Annuler"}</button><button id="confirmAttack" class="primary">Confirmer · ${w.name}</button></div>`);$('modal').querySelectorAll('[data-weapon]').forEach(b=>b.onclick=()=>openAttack(u,e,Number(b.dataset.weapon)));$('simulate').hidden=!visualEnabled||matchMedia('(prefers-reduced-motion: reduce)').matches;$('simulate').onclick=()=>{projected451(()=>preview16(u,e,pick));$('simulate').textContent='Revoir l’échange';$('testFx').scrollIntoView({block:'nearest'})};$('cancelAttack').onclick=()=>{closeModal();cancel451();};$('confirmAttack').onclick=()=>{closeModal();if(confirm451(u.id,e.id,pick)){target=null;save();render();let token=runId;if(visualEnabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&combatDelay18>0){busy=true;$('undo451').disabled=true;for(let id of ['newBtn','helpBtn','codexBtn','barracks','resultBtn','dangerBtn'])$(id).disabled=true;$('endBtn').disabled=true;$('nextBtn').disabled=true;wait(combatDelay18).then(()=>{if(token===runId){busy=false;$('resultBtn').disabled=false;$('dangerBtn').disabled=false;render();checkModal()}})}else checkModal();}};}
 const coin88="<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#d08a31\" stroke=\"#ffe0a2\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"7\" stroke=\"#814d21\" fill=\"#ffc554\"/><path d=\"M12 5L16 12L12 19L8 12Z\" fill=\"#ffefb6\"/></svg>"
 function gold88(){
  const box=$('gold88');if(!box||!s)return
@@ -7221,7 +7271,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.73</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.81</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 11 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -8590,6 +8640,7 @@ function order62(u,c,opportunity=false){
 // V1.63 · Chapitre III : chaque troupe qui voit Hild part l’intercepter.
 function pursue163(u){
  const h=leader(0)
+ if(Object.keys(paths(u)).some(k=>{const [q,r]=parse(k);return takes452(u,q,r)&&!at(q,r)}))return null // V1.80 : le village d’abord
  if(h&&seen27(h,1))return order62(u,{task:'intercept',goal:[h.q,h.r]})
 }
 // La patrouille reste sur la rive est. Deux unités proches peuvent couper la route du refuge.

@@ -1,4 +1,5 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.59</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>/* V1.61 · pas de zoom au double-toucher (iPhone) */:where(html,body,body *){touch-action:manipulation}</style><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.62</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -1230,6 +1231,71 @@ body #modal .people155 button{display:flex;align-items:center;text-align:left;ga
 .people155 svg,.people155 img{width:40px;height:40px;flex:none}
 .people155 small{display:block}
 body #modal .people155 button[aria-pressed=true]{outline:2px solid #77421d!important;background:#ddb86c!important}
+</style><style>
+body #overlay #modal #service160{display:block;color:#702615!important;font:bold 14px Georgia!important;border-block:1px solid #94602c77!important;background:none!important;box-shadow:none!important;text-shadow:none!important;padding:5px;margin:6px auto}
+body #overlay #modal .memory160 .leaf132{font:normal clamp(13px,1.8cqw,19px)/1.32 Georgia!important;color:#382012!important}
+body #overlay #modal .memory160 .leaf132:has(#names160){display:flex;flex-direction:column;overflow:hidden}
+body #overlay #modal .memory160 h2{margin:0!important;font:bold clamp(18px,2.9cqw,35px)/1.1 Georgia!important}
+body #overlay #modal .memory160 h3{margin:8px 0 3px;color:#742615;font:bold 1.15em Georgia}
+body #overlay #modal .memory160 p{margin:7px 0!important;font:inherit!important}
+.top160,.tabs160,.hero160,.tally160{display:flex;align-items:center;gap:8px}
+body #overlay #modal #back160{font:bold 32px/.85 Georgia!important;padding:2px 9px!important}
+.tabs160,.tally160{margin:8px 0;border-block:1px solid #8e542577;gap:0}
+body #overlay #modal .tabs160 button{flex:1;min-height:33px;padding:4px 2px;font:bold clamp(12px,1.65cqw,18px) Georgia!important}
+#names160{overflow:auto;position:relative;flex:1;min-height:0;touch-action:pan-y;scrollbar-width:thin}
+body #overlay #modal #names160 button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border-bottom:1px solid #80512444!important}
+body #overlay #modal #names160 small{display:block}
+.mini160,.portrait160{display:grid;place-items:center;flex:none;width:clamp(34px,5.6cqw,64px);font-size:24px;color:#875124}
+.portrait160{width:clamp(52px,8cqw,94px);background:#ae6f251a;border:3px double #95602e99;border-radius:48%}
+.mini160 svg,.portrait160 svg{width:100%;height:auto;filter:drop-shadow(0 1px 1px #35170855)}
+.hero160 em{color:#8e3017;font-weight:bold}
+.tally160>div{flex:1;text-align:center;padding:5px 0;font-size:.86em}
+.tally160 b{display:block;font:bold 1.6em Georgia;color:#772415}
+.tribute160{font-style:italic;padding:5px 8px;border-left:3px double #925725;color:#603717}
+.lap160{border-top:1px solid #97613370;padding:5px 0}
+</style><style>
+body #overlay #modal[data-page=goals63] header.head161{display:grid!important;grid-template-columns:58px minmax(0,1fr) 32px;align-items:center;text-align:left;gap:6px;padding:1px 0 6px!important;color:#41230f!important}
+body #overlay #modal[data-page=goals63] header.head161 h2{font:bold clamp(16px,4.7dvh,22px)/1.07 Georgia!important;margin:0 0 1px!important;overflow-wrap:anywhere}
+body #overlay #modal[data-page=goals63] .head161 button{background:none!important;color:#772011!important;padding:0!important;box-shadow:none!important;text-shadow:none!important;border:none!important;min-height:0}
+body #overlay #modal[data-page=goals63] #fold161{align-self:start;font:normal 30px/32px Georgia!important;width:32px;height:34px}
+body #overlay #modal[data-page=goals63] #portrait161{display:grid;place-items:center;gap:0;cursor:pointer}
+#portrait161 svg{width:53px;height:51px;filter:drop-shadow(0 1px 1px #43271b78)}
+body #overlay #modal #portrait161 span{font:bold italic 14px/16px Georgia!important;text-decoration:underline;text-underline-offset:2px;color:#712011!important}
+.rank161,.xp161{font:bold 14px/1.12 Georgia}
+.type161{font:italic 14px/1.1 Georgia;color:#713316;margin-bottom:2px}
+.meter161{background:#86502348;border-radius:4px;height:4px;margin-top:3px;overflow:hidden}
+.meter161 i{display:block;height:100%;background:#326452}
+body #overlay #modal[data-page=goals63] .unit161{font:14px/1.2 Georgia!important;color:#36200d!important;text-align:left;padding:5px 1px 12px}
+.sun161{text-align:center;padding:1px 0 6px}
+.sun161 b{font-size:15px;color:#672716}
+.sun161 div{margin-top:2px;font-style:italic}
+.caption161{font:bold 12px/1.3 Georgia;letter-spacing:.055em;text-align:center;text-transform:uppercase;color:#6b3921;border-block:1px solid #925c30a3;padding:3px 0}
+.arm161{padding:5px 1px}
+.arm161+.arm161{border-top:1px solid #a3693288}
+.arm161>div{display:flex;align-items:baseline;justify-content:space-between;gap:5px}
+.arm161>div:first-child{margin-bottom:2px;color:#732412;font-size:16px}
+.arm161 small{white-space:nowrap}.arm161>div>*:last-child{text-align:right}
+.arm161 strong{white-space:nowrap;font-size:15px}
+body #overlay #modal .arm161 :is(small,em){font:13px/1.2 Georgia;color:#563018}
+body #overlay #modal .arm161 em{font-weight:bold;font-style:italic;color:#28503b}
+@media(max-height:375px){
+ body #overlay #modal[data-page=goals63] header.head161{padding-bottom:3px!important}
+ .arm161{padding:3px 1px}.sun161{padding-bottom:3px}.caption161{padding:1px}
+ #portrait161 svg{height:44px}
+}
+@media(max-height:350px){
+ body #overlay #modal[data-page=goals63] header.head161{padding:0 0 2px!important}
+ body #overlay #modal[data-page=goals63] .unit161{padding:2px 0 5px;font-size:13px!important;line-height:1.04!important}
+ .caption161{display:none}
+ .sun161{padding:1px 0 3px;border-bottom:1px solid #925c30a3}
+ .sun161 b{font-size:14px}
+ .arm161{padding:3px 1px}
+ .arm161>div:first-child{margin-bottom:0;font-size:15px}
+ .arm161>div:first-child strong{font-size:14px}
+ .arm161>div:first-child strong:after{content:' de base';font-weight:normal;font-size:12px}
+ body #overlay #modal .arm161 :is(small,em){line-height:1.03}
+}
+
 </style></head><body><svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
 <symbol id="curl128" viewBox="0 0 60 60"><path fill="currentColor" d="M1 1H59L17 4Q5 5 5 17L1 59ZM12 12Q38 4 41 16C44 26 26 27 32 16C28 25 46 22 37 15Q30 9 12 12M12 12Q4 38 16 41C26 44 27 26 16 32C25 28 22 46 15 37Q9 30 12 12M14 14Q28 17 30 30Q17 28 14 14M34 34l5 2 2 5-5-2Z"/></symbol>
 <symbol id="bell128" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="24" cy="7" r="4"/><path d="M6 35Q12 30 12 22Q12 10 24 10T36 22Q36 30 42 35Q24 31 6 35ZM6 35Q24 42 42 35M20 39Q24 49 28 39M12 29Q24 26 36 29M17 25Q16 16 22 14"/></g></symbol>
@@ -2923,6 +2989,82 @@ function deploy68(cp){
  }
  log(def.text)
 }
+// V1.60 · Les états de service suivent l'unité, le mémorial suit la partie.
+function text160(v){
+ return String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+}
+function chapter160(i){return (roman117[i]||i+1)+' · '+text160(chapters68[i]?.name)}
+function record160(u,reserve=false){
+ const h=s.hild68
+ const chapters=(u.office53==='Hild'?h.index:u.service24||0)+(reserve?0:1)
+ const route=[...(u.journey160||[])]
+ if(!reserve&&route.at(-1)?.index!==h.index)route.push({index:h.index,rank:u.office53===u.first?unitName(u).replace(u.first+' · ',''):unitName(u),level:u.level,kills:u.kills100||0})
+ return {name:u.first||unitName(u),rank:u.office53===u.first?unitName(u).replace(u.first+' · ',''):unitName(u),role:u.role,side:0,origin53:origin53(u),sex:u.sex,level:u.level,branch:u.branch,rankName:u.rankName,guide69:!!u.guide69,guide:!!u.guide69,
+  chapters,route,kills:u.kills100||0,chiefs:[...u.chiefs100||[]],titles:titles155(u),title:title155(u),scale:u.scale155,blade:u.relic95==='chanteverre',reserve}
+}
+function loss160(u){
+ if(!eligible155(u)||chief66(u))return
+ const h=s.hild68
+ ;(h.lost160??=[]).push({...record160(u),id:u.id,turn:s.turn,index:h.index})
+}
+function fallen160(){
+ const h=s.hild68,all=[]
+ for(const [j,item] of [...h.history||[],h].entries()){
+  const index=item===h?h.index:chapters68.findIndex(a=>a.name===item.name)
+  const lost=item.lost160||[]
+  if(item===h){
+   for(const a of item.fallen87||[])if(!lost.some(b=>a.id===b.id))all.push({...a,index,legacy:true})
+  }else if(!item.lost160){
+   for(const name of item.fallen87||[])all.push({name,index:index<0?j:index,legacy:true})
+  }
+  all.push(...lost)
+ }
+ return all.reverse()
+}
+function memory160(back,focus=null){
+ const h=s.hild68
+ const dead=fallen160(),active=living(0).filter(eligible155)
+ const company=[...active.map(u=>record160(u)),...h.reserve.filter(eligible155).map(u=>record160(u,true))]
+ let mourn=!focus&&dead.length>0,spot=Math.max(0,active.indexOf(focus))
+ const image=a=>a.role&&!a.legacy?icon(a.role,0,a):'<span aria-hidden="true">✦</span>'
+ const tally=(a)=>'<div class="tally160">'+[[a.chapters,'Chapitres'],[a.kills,'Ennemis vaincus'],[a.chiefs.length,'Chefs vaincus']].map(([n,k])=>'<div><b>'+n+'</b>'+k+'</div>').join('')+'</div>'
+ const tag=a=>mourn?'Chapitre '+(roman117[a.index]||a.index+1)+(a.turn?' · Tour '+a.turn:''):a.reserve?'En réserve':'En campagne'
+ function select(i){
+  spot=i
+  const a=(mourn?dead:company)[i],right=$('right160')
+  $('names160').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)))
+  right.scrollTop=0
+  if(!a){right.innerHTML='<h2>Les pages restent vierges</h2><p>Aucun nom à inscrire pour le moment.</p>';return}
+  const head='<div class="hero160"><div class="portrait160">'+image(a)+'</div><div><div class="eye117">'+tag(a)+'</div><h2>'+text160(a.name)+'</h2>'+(a.title?'<em>✦ '+text160(a.title)+'</em>':'')+'<div>'+text160(a.rank)+(a.level?' · Niveau '+a.level:'')+'</div></div></div>'
+  if(a.legacy){right.innerHTML=head+'<p>En mémoire de '+text160(a.name)+'<br>'+chapter160(a.index)+'</p><p><i>Les archives de cette ancienne partie sont incomplètes.</i></p>'+(a.chapters?tally({...a,chiefs:a.chiefs||[]}):'');return}
+  const equipment=[a.scale?(mourn?'Écaille de Sareth · perdue':'Écaille de Sareth'):null,a.blade?(mourn?'Chanteverre · tombée au sol':'Chanteverre'):null].filter(Boolean)
+  const route=a.route.map((r,j)=>{
+   const previous=a.route[j-1]?.kills??(a.route.length===a.chapters?0:null)
+   const n=previous===null?null:r.kills-previous
+   return '<div class="lap160"><b>'+chapter160(r.index)+'</b><br><small>'+text160(r.rank)+' · Niv. '+r.level+(n===null?'':' · '+n+(n===1?' ennemi vaincu':' ennemis vaincus'))+'</small></div>'
+  }).reverse().join('')
+  right.innerHTML=head+tally(a)+(mourn?'<div class="tribute160">'+thought87({...a,name:text160(a.name),chiefs:a.chiefs.map(text160)})+'</div>':'')
+   +(a.chiefs.length?'<p><b>Chefs vaincus</b> · '+a.chiefs.map(text160).join(', ')+'</p>':'')
+   +(equipment.length?'<p>'+equipment.join('<br>')+'</p>':'')
+   +(a.titles.length?'<p><b>Distinctions</b> · '+a.titles.map(text160).join(' · ')+'</p>':'')
+   +'<h3>Parcours</h3>'+route+(a.route.length<a.chapters?'<p><i>Les chapitres antérieurs ne sont pas détaillés dans cette sauvegarde.</i></p>':'')
+ }
+ function list(){
+  const rows=mourn?dead:company
+  $('dead160').setAttribute('aria-pressed',String(mourn));$('live160').setAttribute('aria-pressed',String(!mourn))
+  $('names160').innerHTML=rows.map((a,i)=>'<button data-row160="'+i+'"><span class="mini160">'+image(a)+'</span><span><b>'+text160(a.name)+'</b><small>'+tag(a)+(a.level?' · Niv. '+a.level:'')+'</small></span></button>').join('')||'<p>La compagnie n’a encore perdu personne.</p>'
+  for(const b of $('names160').querySelectorAll('button'))b.onclick=()=>select(+b.dataset.row160)
+  select(spot)
+  const btn=$('names160').children[spot];$('names160').scrollTop=btn?btn.offsetTop:0
+ }
+ showModal('memory160','<div class="ledger132 memory160"><div><div class="leaf132"><div class="top160"><button id="back160" aria-label="Retour">‹</button><h2>Livre des anciens</h2></div><div class="tabs160"><button id="dead160">Mémorial · '+dead.length+'</button><button id="live160">Compagnie · '+company.length+'</button></div><div id="names160"></div></div></div><div><div class="leaf132" id="right160"></div></div></div>')
+ $('dead160').onclick=()=>{mourn=true;spot=0;list()}
+ $('live160').onclick=()=>{mourn=false;spot=0;list()}
+ $('back160').onclick=()=>{closeModal();back()}
+ list()
+}
+
+
 function remember87(u){
  const h=s.hild68
  if(!h||u.side!==0||u.summoned||chief66(u))return
@@ -3060,9 +3202,10 @@ function note157(){
  return '<p>Or reportable · <b>'+save151()+' pièces</b> (90 % des économies, maximum '+maxCarry159+' pièces hors prime). Les nouveaux revenus restent sur cette carte. Recrutements et rappels sont déduits des économies.</p>'
 }
 function next68(){
+ for(const u of living(0).filter(eligible155))u.journey160=record160(u).route
  const reserve=living(0).filter(a=>!chief66(a)&&!a.summoned).map(a=>({...a,service24:(a.service24||0)+1}))
  const h=s.hild68
- launch68({index:h.index+1,pot155:!!h.pot155,history:[...h.history||[],{name:chapters68[h.index].name,total:!!h.total,turn:s.turn,bonus86:rush86(h),fallen87:(h.fallen87||[]).map(a=>a.name)}],bonus86:rush86(h),savings151:save151(),difficulty:s.difficulty,reserve:[...h.reserve,...reserve],hero:copy(leader(0)),nextId:s.uid})
+ launch68({index:h.index+1,pot155:!!h.pot155,history:[...h.history||[],{name:chapters68[h.index].name,total:!!h.total,turn:s.turn,bonus86:rush86(h),fallen87:(h.fallen87||[]).map(a=>a.name),lost160:[...(h.lost160||[]),...(h.fallen87||[]).filter(a=>!h.lost160?.some(b=>b.id===a.id)).map(a=>({...a,index:h.index,legacy:true}))]}],bonus86:rush86(h),savings151:save151(),difficulty:s.difficulty,reserve:[...h.reserve,...reserve],hero:copy(leader(0)),nextId:s.uid})
 }
 function book108(then){
  const panel=document.createElement('div')
@@ -3145,7 +3288,7 @@ function pause117(){
  const w=where117(v),restart=v.hild68?.checkpoint
  showModal('pause117','<div class="parch117"><div class="head117">'+(w.face?'<img src="'+w.face+'" alt="">':'')+'<div><div class="eye117">'+w.eye+'</div><h2>'+w.title+'</h2><div class="meta117">Tour '+v.turn+' · '+(levels117[v.difficulty]||'Normale')+' · Partie sauvegardée</div></div></div>'
   +'<button class="go117" id="resume117">▶ Reprendre la bataille</button>'
-  +'<div class="grid117"><button class="p117" id="goals117">◎ Objectifs</button><button class="p117" id="rules117">Règles</button><button class="p117" id="codex117">Registre des unités</button><button class="p117" id="options117">♫ Son et options</button><button class="p117" id="saves117">⇅ Sauvegardes</button><button class="p117" id="log139">Journal de bataille</button><button class="p117" id="full139">'+(document.fullscreenElement?'Quitter le plein écran':'Plein écran')+'</button></div>'
+  +'<div class="grid117"><button class="p117" id="goals117">◎ Objectifs</button><button class="p117" id="rules117">Règles</button><button class="p117" id="codex117">Registre des unités</button><button class="p117" id="options117">♫ Son et options</button><button class="p117" id="saves117">⇅ Sauvegardes</button><button class="p117" id="log139">Journal de bataille</button>'+(v.hild68?'<button class="p117" id="mem160">Livre des anciens</button>':'')+'<button class="p117" id="full139">'+(document.fullscreenElement?'Quitter le plein écran':'Plein écran')+'</button></div>'
   +'<div class="foot117">'+(restart?'<button class="link117" id="restart117">Recommencer le chapitre</button>':'<span></span>')+'<button class="link117" id="home117">Quitter vers l’accueil</button></div></div>')
  try{if(!history.state?.pause117)history.pushState({pause117:true},'')}catch{}
  const go=f=>()=>{leave117();closeModal();f()}
@@ -3153,6 +3296,7 @@ function pause117(){
  $('goals117').onclick=go(()=>$('goals63').click())
  $('rules117').onclick=go(()=>$('helpBtn').click())
  $('codex117').onclick=go(()=>codex())
+ if($('mem160'))$('mem160').onclick=()=>memory160(pause117)
  $('log139').onclick=go(()=>journal139())
  $('full139').onclick=go(()=>{document.fullscreenElement?document.exitFullscreen():full17();checkModal()})
  $('options117').onclick=go(()=>document.querySelector('header [data-sound25]')?.click())
@@ -3277,7 +3421,7 @@ function name155(u){
 function sheet155(u){
  if(!eligible155(u))return ''
  const list=titles155(u)
- return (list.length?'<label class="honor155">Titre <select id="title155" aria-label="Titre affiché"><option value="">Automatique · '+list.at(-1)+'</option>'+list.map(t=>'<option '+(u.title155===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')+
+ return '<button id="service160">États de service · '+(u.kills100||0)+' '+(u.kills100===1?'ennemi vaincu':'ennemis vaincus')+'</button>'+(list.length?'<label class="honor155">Titre <select id="title155" aria-label="Titre affiché"><option value="">Automatique · '+list.at(-1)+'</option>'+list.map(t=>'<option '+(u.title155===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')+
  (u.scale155?'<p><b>Écaille de Sareth</b> · +15 points de résistance physique, +40 contre le feu. Renvoie 3 dégâts par coup reçu en mêlée. Perdue à la mort.</p>':'')+
  (chief66(u)&&s.hild68.pot155?'<p><b>Marmite des Veilleurs</b> · Hild et ses voisins alliés récupèrent 4 PV au début du tour. Seul le meilleur soin de proximité ou de village s’applique.</p>':'')
 }
@@ -3328,7 +3472,9 @@ function end68(){
   +(won&&next?'':'<p>'+(won?conclusionPiquet(m):h.breach?'Les morts ont pris le réfectoire avant la fin de l’évacuation.':'Hild est tombée. Reprenez au départ de ce chapitre avec la compagnie d’origine.')+'</p>')
   +(won&&next?'<button class="go117" id="next68">Suivant ›<small>Chapitre '+roman[h.index+1]+' · '+next.name+'</small></button>':won?'<p class="meta117">Fin provisoire · À suivre au chapitre XI, La bouche de la mer.</p>':'')
   +(won?'':'<button class="go117" id="retry68">Reprendre le chapitre</button>')
+  +'<button class="link117" id="memResult160">Livre des anciens</button>'
   +'<div class="foot122">'+(won?'<button class="link117" id="retry68">Rejouer ce chapitre</button>':'')+'<button class="link117" id="home68">Menu principal</button></div></div>')
+ $('memResult160').onclick=()=>memory160(end68)
  if($('next68'))$('next68').onclick=interlude111
  $('retry68').onclick=()=>launch68(h.checkpoint)
  $('home68').onclick=()=>home117()
@@ -4687,7 +4833,7 @@ function kill(u,byUnit){
   say63(u.first+' · '+c.name,c.reserve&&!c.blocked&&!c.supplied?'Mon cor… Il est brisé. La réserve n’entendra pas le signal.':'Reprenez la bannière. Je ne peux plus la porter.',u,'La bannière tombe')
  }
  if(seals()&&chief66(u)&&u.side===1&&seen27(u))say63(u.first,'Vous avez brisé ma garde… Cela ne fera pas remonter le fleuve.',u,'Le dernier ordre')
- death60(u,byUnit);mark100(u,byUnit);death155(u,byUnit);remember55(u);remember87(u);u.hp=0;drop38(u);drop95(u);if(origin53(u)===4&&!chief66(u)&&!u.summoned&&!s.revived[u.side]){s.revived[u.side]=true;s.returning[u.side]=u.id}if(raises(byUnit,u)){let v=makeUnit(byUnit.side,'guard',u.q,u.r,false);v.summoned=true;if(byUnit.fort69){v.fort69=byUnit.fort69;v.style69=byUnit.style69}v.hp=Math.ceil(v.maxHp/2);s.units.push(v);if(seals()&&seen27(byUnit))say63(byUnit.first,'Debout, toi qui viens de tomber. La Veille réclame encore un soldat.',byUnit,'La Veille');log('Un squelette se relève avec '+v.hp+' PV.')}s.pending=s.pending.filter(id=>id!==u.id);if(u.side===0)s.stats.lost++;else if(byUnit?.side===0)s.stats.kills++;log(`${unitName(u)} tombe au combat.`);if(seals()){
+ death60(u,byUnit);mark100(u,byUnit);loss160(u);death155(u,byUnit);remember55(u);remember87(u);u.hp=0;drop38(u);drop95(u);if(origin53(u)===4&&!chief66(u)&&!u.summoned&&!s.revived[u.side]){s.revived[u.side]=true;s.returning[u.side]=u.id}if(raises(byUnit,u)){let v=makeUnit(byUnit.side,'guard',u.q,u.r,false);v.summoned=true;if(byUnit.fort69){v.fort69=byUnit.fort69;v.style69=byUnit.style69}v.hp=Math.ceil(v.maxHp/2);s.units.push(v);if(seals()&&seen27(byUnit))say63(byUnit.first,'Debout, toi qui viens de tomber. La Veille réclame encore un soldat.',byUnit,'La Veille');log('Un squelette se relève avec '+v.hp+' PV.')}s.pending=s.pending.filter(id=>id!==u.id);if(u.side===0)s.stats.lost++;else if(byUnit?.side===0)s.stats.kills++;log(`${unitName(u)} tombe au combat.`);if(seals()){
  if(u.courier53&&s.campaign.index===0){s.winner=1;s.campaign.reason='Bastien est tombé avec les deux lettres.'}
  if(!seals().ready64&&u.id===seals().escort){seals().escort=null;seals().pins.W=[u.q,u.r];event53('Le témoin attend une nouvelle escorte.')}
  if(u.side>0&&chief66(u)){log('Chef vaincu. La mission continue.');return}
@@ -5803,10 +5949,40 @@ function compact39(u){
  const status=[u.poison?'Poison −5 PV':'',u.slow?'Entrave −'+(u.slow===3?3:2):'',u.pack108?'Chasse en meute':'',drain39(u),skirmisher(u)?'Éclaireur':''].filter(Boolean);
  return (status.length?'<div class="gold small">'+status.join(' · ')+'</div>':'')+weapons(u).map(w=>'<div class="arm39"><b>'+w.name+'</b><strong>'+w.power+' dég.</strong><small>'+[w.count+' frappes',DAMAGE[w.type],'Portée '+w.range,label39(u,w)].filter(Boolean).join(' · ')+'</small></div>').join('')
 }
+// V1.62 · Consultation rapide depuis le plateau, sans modifier la sélection.
+function scroll161(u){
+ if(!u||!s||busy||modalMode||!seen27(u))return
+ const limit=maxXp(u),xp=u.xp||0,light=lightBonus(u),a=alignment(u)
+ const rank=unitName({...u,office53:null}),name=u.first||rank
+ const sign=n=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' %'
+ const sun=cycle40[1][2],night=cycle40[4][2]
+ const hours=a==='Neutre'?'Neutre · mêmes dégâts à toute heure':a==='Diurne'?
+  'Diurne · '+sign(sun)+' le jour, '+sign(night)+' la nuit':
+  'Nocturne · '+sign(-night)+' la nuit, '+sign(-sun)+' le jour'
+ const marker=u.meneur66?'XP fixe':u.level>=cap(u)?'XP · soin intégral':'XP'
+ const rows=weapons(u).map(w=>{
+  const effect=label39(u,w).replace('Initiative en défense','Initiative').replace('Tir antiaérien +3 (hors Spectres)','+3 en vol hors spectres')
+  const reach=w.mode==='melee'?'Mêlée':'Distance'
+  return '<div class="arm161"><div><b>'+text160(w.name)+'</b><strong>'+w.power+' dégâts</strong></div>'+
+   '<div><span>'+reach+' · '+DAMAGE[w.type]+'</span><span>'+w.count+' frappes</span></div>'+
+   '<div><small>Portée '+(w.range>1?'1 à '+w.range:'1')+'</small>'+(effect?'<em>'+text160(effect)+'</em>':'')+'</div></div>'
+ }).join('')
+ showModal('unit161','<header class="head161"><button id="portrait161" aria-label="Ouvrir la fiche de '+text160(name)+'">'+icon(u.role,u.side,u)+'<span>Fiche ›</span></button>'+
+  '<div><h2>'+text160(name)+'</h2>'+(name!==rank?'<div class="type161">'+text160(rank)+'</div>':'')+'<div class="rank161">Niv. '+u.level+' · '+u.hp+'/'+u.maxHp+' PV</div>'+
+  '<div class="xp161">'+marker+' '+xp+' / '+limit+'</div><div class="meter161"><i style="width:'+Math.min(100,xp/limit*100)+'%"></i></div></div>'+
+  '<button id="fold161" aria-label="Enrouler le parchemin">×</button></header>'+
+  '<div class="roll129 unit161" tabindex="0" aria-label="Affinité et attaques"><div class="sun161"><b>'+phase()+' · '+(light?sign(light)+' de dégâts':'dégâts normaux')+'</b><div>'+hours+'</div></div>'+
+  '<div class="caption161">Attaques · valeurs de base</div>'+rows+'</div>')
+ $('portrait161').onclick=()=>{if(modalMode!=='unit161')return;closeModal();sheet39(u)}
+ $('fold161').onclick=closeRoll128
+ audio25.cue('paper128')
+}
+
 function sheet39(u){
  if(busy||modalMode)return;
  showModal('sheet39','<div class="sheet128"><div><button id="back39" aria-label="Retour au jeu" title="Retour au jeu"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 4L7 12L15 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="face139">'+icon(u.role,u.side,u)+'</div><div class="eyebrow">'+FACTIONS[origin53(u)].name+' · Niv. '+u.level+'</div><h2>'+(eligible155(u)?name155(u):unitName(u))+'</h2>'+sheet155(u)+'<p>'+(u.guide69?'Éclaireur des Veilleurs · Hachette et filet lesté':defType(u)[7])+'</p>'+office66(u)+display33(u)+unitArms(u)+'</div><div>'+terrainTable(u)+(u.side===0?'<h2>Mes évolutions découvertes</h2>'+journal39(origin53(u),u.guide69?"guide69":u.role):'')+'<button id="leave39" class="wide primary">Retour au plateau</button></div></div>');
  const top141=document.createElement('div');top141.className='top139';top141.append($('back39'));$('modal').prepend(top141)
+ if($('service160'))$('service160').onclick=()=>memory160(()=>sheet39(u),u)
  if($('title155'))$('title155').onchange=ev=>{u.title155=ev.target.value;save();render()}
  $('back39').onclick=$('leave39').onclick=()=>{closeModal();checkModal()}
 }
@@ -6862,7 +7038,7 @@ function open128(mode,html){
  const old=animate?[...prev.children].slice(0,2):null
  m.innerHTML=html
  const split=mode==='setup'||mode==='codex'
- const paper=!split&&!['home117','cloche117','pause117','sheet39','barracks','goals63','talk54','recall','attack'].includes(mode)&&!m.querySelector('.parch117')
+ const paper=!split&&!['home117','cloche117','pause117','sheet39','memory160','barracks','goals63','unit161','talk54','recall','attack'].includes(mode)&&!m.querySelector('.parch117')
  m.classList.toggle('paper132',paper)
  if(split){
   const pages=document.createElement('div')
@@ -6883,7 +7059,7 @@ function open128(mode,html){
   }
   pages.append(...columns);m.replaceChildren(pages)
  }
- if(!split&&!['home117','cloche117','pause117','sheet39','barracks'].includes(mode))return
+ if(!split&&!['home117','cloche117','pause117','sheet39','memory160','barracks'].includes(mode))return
  const book=m.firstElementChild
  if(mode==='pause117'){
  const head=book.querySelector('.head117'),go=$('resume117')
@@ -6939,7 +7115,7 @@ function open128(mode,html){
 function closeRoll128(){
  const m=$('modal')
  if(m.classList.contains('closing128'))return
- const end=()=>{if(modalMode==='goals63'&&m.classList.contains('closing128')){closeModal();$('goals63').focus({preventScroll:true})}}
+ const end=()=>{if(['goals63','unit161'].includes(modalMode)&&m.classList.contains('closing128')){closeModal();$('goals63').focus({preventScroll:true})}}
  m.classList.add('closing128')
  audio25.cue('paper128')
  setTimeout(end,matchMedia('(prefers-reduced-motion:reduce)').matches?0:410)
@@ -6961,13 +7137,13 @@ function alignNames128(){
 }
 
 
-function showModal(mode,html){if(mode==='result')audio25.cue(s.winner===0?'win':'loss');if(mode==='promotion')audio25.cue('rise');drop17();$('modal').dataset.page=mode;remount();modalMode=mode;$('modal').classList.remove('closing128');open128(mode,html);audio25.sync();$('overlay').hidden=false;$('modal').scrollTop=0;}
+function showModal(mode,html){if(mode==='result')audio25.cue(s.winner===0?'win':'loss');if(mode==='promotion')audio25.cue('rise');drop17();$('modal').dataset.page=mode==='unit161'?'goals63':mode;remount();modalMode=mode;$('modal').classList.remove('closing128');open128(mode,html);audio25.sync();$('overlay').hidden=false;$('modal').scrollTop=0;}
 function remount(){if($('roster129')?.firstElementChild)$('recruitCard').append($('roster129').firstElementChild);if($('popupArmy')&&$('popupArmy').contains($('recruitCard')))$('selection').after($('recruitCard'))}
 function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.59</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.62</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 10 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -7291,7 +7467,7 @@ function release17(e){
 scroller.onpointerup=scroller.onpointercancel=scroller.onlostpointercapture=release17;
  let hold126=null
  scroller.addEventListener('pointerdown',e=>{clearTimeout(hold126);if(e.button!==0||modalMode||busy||fingers.size!==1)return;const k=e.target.closest('[data-k]')?.dataset.k,o=k&&at(...parse(k));if(!o||!seen27(o))return
-  hold126=setTimeout(()=>{if(!gesture||gesture.moved||fingers.size!==1||modalMode||busy)return;gesture.moved=true;drop17();navigator.vibrate?.(15);sheet39(o)},550)})
+  hold126=setTimeout(()=>{if(!gesture||gesture.moved||fingers.size!==1||modalMode||busy)return;gesture.moved=true;drop17();navigator.vibrate?.(15);scroll161(o)},550)})
  scroller.addEventListener('pointermove',()=>{if(!gesture||gesture.moved||fingers.size!==1)clearTimeout(hold126)})
  for(const t of ['pointerup','pointercancel'])scroller.addEventListener(t,()=>clearTimeout(hold126));
 scroller.oncontextmenu=e=>e.preventDefault();
@@ -8150,8 +8326,8 @@ function objectives63(){
  $('modal').append(roll129)
  $('back63').onclick=closeRoll128;$('back63').hidden=true;audio25.cue('paper128')
 }
-$('goals63').onclick=()=>modalMode==='goals63'?closeRoll128():objectives63(); $('overlay').addEventListener('click',ev=>{if(modalMode==='goals63'&&ev.target===$('overlay'))closeRoll128()},true)
-document.addEventListener('keydown',e=>{if(modalMode==='goals63'&&e.key==='Escape')$('back63').click()})
+$('goals63').onclick=()=>{if(modalMode==='goals63')return closeRoll128();if(modalMode==='unit161')closeModal();objectives63()}; $('overlay').addEventListener('click',ev=>{if(['goals63','unit161'].includes(modalMode)&&ev.target===$('overlay'))closeRoll128()},true)
+document.addEventListener('keydown',e=>{if(['goals63','unit161'].includes(modalMode)&&e.key==='Escape')closeRoll128()})
 function counsel63(lines){
  const d=seals(),f=d.flags,i=s.campaign.index,who=cast54()
  const counsel=[

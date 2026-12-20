@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.52</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.55</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))
@@ -927,7 +927,7 @@ body #overlay #modal[data-page=goals63] #back63{background:transparent!important
 @media(orientation:landscape){
 body .app>.top,body .app>.footer{background:transparent!important;box-shadow:none!important;border:0!important}
 body .app>.footer{background:transparent!important}
-body .app.app>.top button,body .app.app>.footer button:not(#never128):not(#unused128),body .app.app>.footer #playing17,body .app.app>.footer #brief46{border:none!important;background:transparent!important;color:#ffefcb!important;box-shadow:none!important;font-family:Georgia!important;font-weight:bold;text-shadow:0 1px 3px black,0 1px 2px #140b00!important}
+body .app.app>.top button,body .app.app>.footer button:not(#brief46):not(#unused128),body .app.app>.footer #playing17,body .app.app>.footer #brief46{border:none!important;background:transparent!important;color:#ffefcb!important;box-shadow:none!important;font-family:Georgia!important;font-weight:bold;text-shadow:0 1px 3px black,0 1px 2px #140b00!important}
 body .app.app>.top button *,body .app.app>.footer button:not(#endBtn) *,body .app.app>.footer #playing17 *,body .app.app>.footer #brief46 span{color:#ffefcb!important;text-shadow:0 1px 3px black,0 1px 2px #140b00!important}
 body .app.app>.top button svg,body .app.app>.footer button:not(#endBtn) svg{filter:drop-shadow(0 1px 2px #120900)!important;color:#ffde92!important}
 body .app.app>.footer #endBtn:after{content:'✦';display:inline-grid;place-items:center;vertical-align:middle;border-radius:48%;margin-left:4px;width:28px;height:28px;color:#ffce85;background:radial-gradient(circle,#9c1b10 45%,#4e0901 53%,#bc3925 57%,#871309 66%,#550e06 70%);box-shadow:0 1px 3px #250600af}
@@ -1212,6 +1212,24 @@ body #overlay #modal .top139 #back39 svg{width:36px;height:36px}
  body .app>.top{padding-left:max(5px,env(safe-area-inset-left))!important;padding-right:max(5px,env(safe-area-inset-right))!important}
  body .app>.footer{padding-left:max(6px,env(safe-area-inset-left))!important;padding-right:max(6px,env(safe-area-inset-right))!important;padding-bottom:max(4px,env(safe-area-inset-bottom))!important}
 }
+</style><style>
+body .app.app>.footer #brief46:not([hidden]){
+ background:rgba(62,34,15,.74)!important;border-radius:10px;
+ box-shadow:0 0 5px 2px rgba(22,16,10,.22)!important
+}
+</style><style>
+body .app.app>.footer button#brief46:has(.title155){height:auto!important;max-height:none!important;align-self:flex-end;overflow:visible!important}
+body .app.app>.footer button#brief46 .title155{font:italic bold 12px/1.1 Georgia!important;color:#ffda87!important;white-space:nowrap}
+body #overlay #modal .honor155 #title155,body #overlay #modal #title155 option{max-width:100%;font:bold 14px Georgia!important;background:#f3dfb2!important;color:#542b15!important;border:1px solid #865324!important;text-shadow:none!important;padding:5px!important;border-radius:4px}
+body .app.app>.footer button#brief46:has(.title155) strong{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gift155{text-align:center;line-height:1.28}
+.gift155>svg{float:left;filter:drop-shadow(0 1px 2px #321b10)}
+.gift155 p{margin:8px 0}
+.people155{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(188px,100%),1fr));gap:5px;margin:10px 0}
+body #modal .people155 button{display:flex;align-items:center;text-align:left;gap:6px;min-height:44px}
+.people155 svg,.people155 img{width:40px;height:40px;flex:none}
+.people155 small{display:block}
+body #modal .people155 button[aria-pressed=true]{outline:2px solid #77421d!important;background:#ddb86c!important}
 </style></head><body><svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
 <symbol id="curl128" viewBox="0 0 60 60"><path fill="currentColor" d="M1 1H59L17 4Q5 5 5 17L1 59ZM12 12Q38 4 41 16C44 26 26 27 32 16C28 25 46 22 37 15Q30 9 12 12M12 12Q4 38 16 41C26 44 27 26 16 32C25 28 22 46 15 37Q9 30 12 12M14 14Q28 17 30 30Q17 28 14 14M34 34l5 2 2 5-5-2Z"/></symbol>
 <symbol id="bell128" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="24" cy="7" r="4"/><path d="M6 35Q12 30 12 22Q12 10 24 10T36 22Q36 30 42 35Q24 31 6 35ZM6 35Q24 42 42 35M20 39Q24 49 28 39M12 29Q24 26 36 29M17 25Q16 16 22 14"/></g></symbol>
@@ -1425,7 +1443,7 @@ function cycleDialog40(){
  $('close40').onclick=()=>{closeModal();checkModal()}
 }
 const skirmisher=u=>u.role==='wolf'||u.role==='beast'&&origin53(u)===0||origin53(u)===0&&u.role==='spear'||ghost(u)||u.role==="bat"||!!perk(u,'skirmish')||(u.role==='bow'&&origin53(u)===1);
-const resistance=(u,type)=>RES[origin53(u)][u.role][Object.keys(DAMAGE).indexOf(type)]+(type==='pierce'?perk(u,'resPierce'):0);
+const resistance=(u,type)=>RES[origin53(u)][u.role][Object.keys(DAMAGE).indexOf(type)]+(type==='pierce'?perk(u,'resPierce'):0)+(u.scale155&&type!=='magic'?15:0);
 const modeName=m=>m==='melee'?'Mêlée':'Distance';
 const signed=n=>`${n>0?'+':''}${n}%`;
 const TERR={p:{name:'Plaine',fill:'#71895b',cost:1,def:0},f:{name:'Forêt',fill:'#496a4e',cost:2,def:25},m:{name:'Montagne',fill:'#81847b',cost:3,def:50},w:{name:'Rivière',fill:'#477f89',cost:3,def:0},v:{name:'Village',fill:'#829363',cost:1,def:25},c:{name:'Forteresse',fill:'#8b8b77',cost:1,def:50}};
@@ -2876,7 +2894,7 @@ function chief87(i){
 }
 function deploy68(cp){
  const i=cp.index,def=chapters68[i],h=leader(0)
- s.hild68={index:i,guides:i>=2,history:copy(cp.history||[]),reserve:copy(cp.reserve),checkpoint:copy(cp),recalled:0}
+ s.hild68={index:i,guides:i>=2,pot155:!!cp.pot155,history:copy(cp.history||[]),reserve:copy(cp.reserve),checkpoint:copy(cp),recalled:0}
  Object.assign(h,cp.hero||{},{id:h.id,q:h.q,r:h.r,first:'Hild',sex:0,baseTitle:'Souveraine',office53:'Hild',acted:false,walked:false,poison:false,slow:false})
  if(!cp.hero)h.maxMp=4
  h.hp=h.maxHp;h.mp=h.maxMp
@@ -2921,7 +2939,7 @@ function memorial87(h){
   +(dead.length>3?'<p class="muted">Et aussi '+dead.slice(3).map(a=>a.name).join(', ')+'.</p>':'')+'</div>'
 }
 // Tours de référence par chapitre : I à VIII. Le chapitre VIII se tient six tours.
-const ref86=[28,30,14,20,14,22,18,null,20,24]
+const ref86=[28,30,24,30,24,32,28,null,30,34]
 // V1.00 · Paroles de bataille. Ouverture de chaque chapitre, derniers mots des chefs, réaction du chef qui reste.
 const lines100={
  open:[
@@ -3016,7 +3034,7 @@ function save151(){return Math.max(0,Math.floor((s.gold[0]||0)*.9))}
 function next68(){
  const reserve=living(0).filter(a=>!chief66(a)&&!a.summoned).map(a=>({...a,service24:(a.service24||0)+1}))
  const h=s.hild68
- launch68({index:h.index+1,history:[...h.history||[],{name:chapters68[h.index].name,total:!!h.total,turn:s.turn,bonus86:rush86(h),fallen87:(h.fallen87||[]).map(a=>a.name)}],bonus86:rush86(h),savings151:save151(),difficulty:s.difficulty,reserve:[...h.reserve,...reserve],hero:copy(leader(0)),nextId:s.uid})
+ launch68({index:h.index+1,pot155:!!h.pot155,history:[...h.history||[],{name:chapters68[h.index].name,total:!!h.total,turn:s.turn,bonus86:rush86(h),fallen87:(h.fallen87||[]).map(a=>a.name)}],bonus86:rush86(h),savings151:save151(),difficulty:s.difficulty,reserve:[...h.reserve,...reserve],hero:copy(leader(0)),nextId:s.uid})
 }
 function book108(then){
  const panel=document.createElement('div')
@@ -3169,11 +3187,115 @@ function conclusionPiquet(m){
  if(reste.length)return 'Un gréviste retire le brassard de Bertil et le noue à son poignet. « Le sel craquait sous nos lits. Orso a dit qu’on n’attendrait pas vos étais une seconde fois. On a vendu les rails et les plaques pour payer la traversée. Bertil a refusé de partir sans ceux du fond. On est restés avec lui. » Il désigne l’avenue. « Le soir, ceux qui restent montent au beffroi. »'
  return 'Sous la poignée du wagonnet, Hild trouve un billet plié en quatre. « Le sel craque sous les lits. Orso ne veut plus attendre vos étais. On a vendu les rails et les plaques pour payer la traversée. Nous, on reste au piquet jusqu’à ce que ceux du fond soient sortis. Si vous arrivez après nous, remontez l’avenue. Les familles se rassemblent au beffroi le soir. » En bas de la feuille, les noms de toute l’équipe.'
 }
+// V1.55 · Distinctions individuelles et récompenses cachées de la Septième Cloche.
+function eligible155(u){return !!s?.hild68&&u?.side===0&&!u.summoned}
+function titles155(u){
+ if(!eligible155(u))return []
+ const a=[],f=u.sex===0,add=(ok,m,w=m)=>{if(ok)a.push(f?w:m)}
+ const n=u.battles155??(u.office53==='Hild'?s.hild68.index:u.service24||0)
+ add(n>=5,'Le Vétéran','La Vétérane')
+ add(u.hurt155>=150,'Le Cuirassé','La Cuirassée')
+ add(u.kills100>=20,'Le Pourfendeur','La Pourfendeuse')
+ add(u.drakes155>=5,'Le Tueur de dragons','La Tueuse de dragons')
+ add(u.dead155>=15,'Le Fossoyeur','La Fossoyeuse')
+ add(u.survived155,'L’Increvable')
+ add(u.wall155,'Le Rempart')
+ add(u.blood155,'Le Sanglant','La Sanglante')
+ add((u.chiefs100||[]).length>=3,'Le Briseur de couronnes','La Briseuse de couronnes')
+ add(n>=15,'L’Ancien','L’Ancienne')
+ add(u.level>=4,'Le Légendaire','La Légendaire')
+ add(n>=26,'Le Premier des Veilleurs','La Première des Veilleurs')
+ return a
+}
+function title155(u){
+ const list=titles155(u)
+ return list.includes(u.title155)?u.title155:list.at(-1)||''
+}
+function turnStats155(u){
+ const key=s.hild68.index+'-'+s.turn
+ if(u.round155?.key!==key)u.round155={key,kills:0,foes:[]}
+ return u.round155
+}
+function damage155(u,n,enemy){
+ if(!eligible155(u))return
+ u.hurt155=(u.hurt155||0)+n
+ if(s.side!==0&&enemy){
+  const foes=turnStats155(u).foes
+  if(!foes.includes(enemy.id))foes.push(enemy.id)
+  if(foes.length>=4&&u.hp>n)u.wall155=true
+ }
+}
+function death155(u,k){
+ if(eligible155(k)&&u.side>0){
+  if(origin53(u)===5)k.drakes155=(k.drakes155||0)+1
+  if(origin53(u)===4)k.dead155=(k.dead155||0)+1
+  if(++turnStats155(k).kills>=3)k.blood155=true
+ }
+ if(u.scale155){
+  delete u.scale155
+  const msg=u.first+' tombe. L’Écaille de Sareth est perdue à jamais.'
+  log(msg);notify(msg)
+  s.hild68.lost155=msg
+ }
+}
+function supper155(u){
+ if(!eligible155(u)||!s.hild68.pot155)return 0
+ const h=leader(0)
+ return h&&distance(h.q,h.r,u.q,u.r)<=1?4:0
+}
+function name155(u){
+ return (u.office53||!u.first?'':u.first+' · ')+unitName(u)
+}
+function sheet155(u){
+ if(!eligible155(u))return ''
+ const list=titles155(u)
+ return (list.length?'<label class="honor155">Titre <select id="title155" aria-label="Titre affiché"><option value="">Automatique · '+list.at(-1)+'</option>'+list.map(t=>'<option '+(u.title155===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')+
+ (u.scale155?'<p><b>Écaille de Sareth</b> · +15 points de résistance physique, +40 contre le feu. Renvoie 3 dégâts par coup reçu en mêlée. Perdue à la mort.</p>':'')+
+ (chief66(u)&&s.hild68.pot155?'<p><b>Marmite des Veilleurs</b> · Hild et ses voisins alliés récupèrent 4 PV au début du tour. Seul le meilleur soin de proximité ou de village s’applique.</p>':'')
+}
+function reward155(h){
+ if(!h.scored155){
+  for(const u of living(0).filter(eligible155)){
+   u.battles155=(u.battles155??(u.office53==='Hild'?h.index:u.service24||0))+1
+   if(u.hp===1)u.survived155=true
+  }
+  h.scored155=true;save()
+ }
+ if(!h.total||h.reward155||![2,7].includes(h.index))return false
+ const scale=h.index===2
+ const party=living(0).filter(u=>eligible155(u)&&!u.scale155)
+ const name=scale?'L’Écaille de Sareth':'La Marmite des Veilleurs'
+ const story=scale?'Hild ramasse une écaille parmi les pierres. La bataille est finie depuis une heure. Elle est encore brûlante.':'La cuisinière rattrape Hild sur le seuil. « Vous avez tenu les portes. À mon tour de veiller sur les vôtres. »'
+ const effect=scale?'Résistance physique +15 points · Feu +40 points<br>Chaque coup reçu en mêlée renvoie 3 dégâts à l’adversaire.':'Au début de chaque tour, Hild et les alliés voisins récupèrent 4 PV. Le meilleur soin entre la marmite, le village et le soigneur s’applique.'
+ const art=scale?'<path fill="#91361a" d="M32 3 Q46 10 54 24 Q54 45 32 61 Q10 45 10 24 Q18 10 32 3Z"/><path fill="#d96824" d="M32 5 31 54 14 25Z"/><path fill="none" d="M12 25 32 39 52 25 M20 15 32 24 44 15"/>':'<path fill="none" d="M22 18 Q15 12 23 5 M35 18 Q29 12 37 4 M46 18 Q40 13 47 9"/><path fill="#53321d" d="M9 25H55Q59 55 32 57Q5 55 9 25Z"/><path fill="#a45b25" d="M4 21H60V28H4Z"/><path d="M16 42Q30 54 47 42" fill="none"/>'
+ showModal('reward155','<div class="gift155"><svg width="54" height="54" viewBox="0 0 64 64" stroke="#e6af54" stroke-width="2">'+art+'</svg><h2>'+name+'</h2><p><i>'+story+'</i></p><p>'+effect+'</p>'+
+ (scale?'<b>Choisissez son porteur. Ce lien est définitif. Si le porteur tombe, la relique est perdue.</b><div class="people155">'+party.map(u=>'<button data-gift155="'+u.id+'">'+icon(u.role,0,u)+'<span>'+name155(u)+'<small>Niveau '+u.level+' · '+u.xp+' XP · '+u.maxHp+' PV max.</small></span></button>').join('')+'</div>':'')+
+ '<button id="take155" class="wide primary" '+(scale?'disabled':'')+'>'+(scale?'Choisir un porteur':'Accepter la marmite')+'</button></div>')
+ let bearer=null
+ const take=$('take155')
+ for(const b of $('modal').querySelectorAll('[data-gift155]'))b.onclick=()=>{
+  bearer=party.find(u=>u.id===Number(b.dataset.gift155))
+  for(const el of b.parentNode.children)el.setAttribute('aria-pressed',String(el===b))
+  take.disabled=false;take.textContent='Confier l’écaille à '+bearer.first
+ }
+ take.onclick=()=>{
+  if(h.reward155||scale&&!bearer)return
+  if(scale)bearer.scale155=true
+  else h.pot155=true
+  h.reward155=scale?name+' · '+bearer.first:name
+  save();closeModal();end68()
+ }
+ return true
+}
+
+
 function end68(){
  const h=s.hild68,m=chapters68[h.index],won=s.winner===0,next=chapters68[h.index+1]
+ if(won&&reward155(h))return
  const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI'],alive=living(0).length,stat=(k,v)=>'<span>'+k+'<b>'+v+'</b></span>'
  showModal('result','<div class="parch117 end122 '+(won?'won122':'lost122')+'"><div class="head117"><img src="'+portraits108.Hild+'" alt=""><div><div class="eye117">La Septième Cloche · Chapitre '+roman[h.index]+' · '+m.name+'</div><h2>'+(won?h.total?'Victoire totale':'Victoire':'Défaite')+'</h2></div></div>'
   +'<div class="stats122">'+stat('Tour',h.at86&&won?h.at86:s.turn)+(won&&ref86[h.index]!=null?stat('Référence',ref86[h.index]):'')+(won&&next&&ref86[h.index]!=null?stat('Prime',(rush86(h)?'+'+rush86(h)+' pièces':'aucune')):'')+(won&&next?stat('Or reporté',save151()+' pièces'):'')+stat(won?'Compagnie':'Survivants',alive)+'</div>'
+  +(h.reward155?'<p>✦ '+h.reward155+'</p>':'')+(h.lost155?'<p>'+h.lost155+'</p>':'')
   +(won?memorial87(h)+(next?'':news90(h.index)):'')
   +(won&&next?'':'<p>'+(won?conclusionPiquet(m):h.breach?'Les morts ont pris le réfectoire avant la fin de l’évacuation.':'Hild est tombée. Reprenez au départ de ce chapitre avec la compagnie d’origine.')+'</p>')
   +(won&&next?'<button class="go117" id="next68">Suivant ›<small>Chapitre '+roman[h.index+1]+' · '+next.name+'</small></button>':won?'<p class="meta117">Fin provisoire · À suivre au chapitre XI, La bouche de la mer.</p>':'')
@@ -4448,7 +4570,12 @@ function damageInfo(u,e,w,q=e.q,r=e.r,aq=u.q,ar=u.r){let bonus=0,reason=[],flank
  if(f===4&&w.type==='magic'&&(e.poison||beside(u,q,r,a=>a.summoned))){bonus+=2;fx.push('Miasmes +2')}
  if(f===5&&!ranged&&!flies(u)&&marked21(e,u.side)){bonus+=3;fx.push('Piqué +3')}
  if(flank){let n=Math.round(w.power*.25);bonus+=n;reason.push('Tenaille +'+n)}
- if(origin53(u)===1&&w.mode==='melee'){bonus++;reason.push('Fureur orque +1')}if(origin53(u)<4&&origin53(e)<4&&u.role==='spear'&&e.role==='rider'&&w.type==='pierce'){let n=5+perk(u,'anti');bonus+=n;reason.push('Anti-cavalerie +'+n);}if(special(u,w)==='charge'&&['p','v'].includes(tile(q,r).kind)){let n=2+perk(u,'charge');bonus+=n;reason.push('Charge +'+n);}let command=aura(u,'command',aq,ar);if(orderBonus66(u,aq,ar)&&(w.power+bonus)*.1>command){bonus+=(w.power+bonus)*.1;reason.push('Meneur +10 %')}else if(command){bonus+=command;reason.push('Commandement +'+command);}let terrain=groundDefense(e,q,r),armor=e.armor+(origin53(e)===2&&living(e.side).some(a=>a.id!==e.id&&distance(q,r,a.q,a.r)===1)?8:0),ward=aura(e,'ward',q,r),prot=Math.min(75,terrain+armor+ward),breakAmount=(pack108(u,e,w)?10:0)+(w.i===1?perk(u,'break'):0)+(scout?15:0)+(w.name==='Chanteverre'?15:0),magicIgnore=w.type==='magic'?50+perk(u,'magicPierce'):0,effective=Math.max(0,prot-breakAmount);if(magicIgnore)effective=Math.floor(effective*(100-magicIgnore)/100);let res=resistance(e,w.type),light=lightBonus(u);let hit=Math.max(1,Math.round((w.power+bonus)*(1+light/100)*(1-effective/100)*(1-res/100)));let count=Math.min(w.count,hit),lo=Math.floor(hit/count),rolls=Array.from({length:count},(_,i)=>lo+(i<hit%count?1:0));
+ if(origin53(u)===1&&w.mode==='melee'){bonus++;reason.push('Fureur orque +1')}if(origin53(u)<4&&origin53(e)<4&&u.role==='spear'&&e.role==='rider'&&w.type==='pierce'){let n=5+perk(u,'anti');bonus+=n;reason.push('Anti-cavalerie +'+n);}if(special(u,w)==='charge'&&['p','v'].includes(tile(q,r).kind)){let n=2+perk(u,'charge');bonus+=n;reason.push('Charge +'+n);}let command=aura(u,'command',aq,ar);if(orderBonus66(u,aq,ar)&&(w.power+bonus)*.1>command){bonus+=(w.power+bonus)*.1;reason.push('Meneur +10 %')}else if(command){bonus+=command;reason.push('Commandement +'+command);}let terrain=groundDefense(e,q,r),armor=e.armor+(origin53(e)===2&&living(e.side).some(a=>a.id!==e.id&&distance(q,r,a.q,a.r)===1)?8:0),ward=aura(e,'ward',q,r),prot=Math.min(75,terrain+armor+ward),breakAmount=(pack108(u,e,w)?10:0)+(w.i===1?perk(u,'break'):0)+(scout?15:0)+(w.name==='Chanteverre'?15:0),magicIgnore=w.type==='magic'?50+perk(u,'magicPierce'):0,effective=Math.max(0,prot-breakAmount);if(magicIgnore)effective=Math.floor(effective*(100-magicIgnore)/100);let res=resistance(e,w.type),light=lightBonus(u);
+ if(e.scale155&&/feu\b|flamme|lave|ardent|brasier|braise|incend|brûlant|étincelle/i.test(w.name)){
+  res=resistance({...e,scale155:false},w.type)+40;fx.push('Écaille · résistance au feu +40')
+ }else if(e.scale155&&w.type!=='magic')fx.push('Écaille · résistance physique +15')
+ if(e.scale155&&w.mode==='melee')fx.push('Écaille · renvoi de 3 par coup')
+ let hit=Math.max(1,Math.round((w.power+bonus)*(1+light/100)*(1-effective/100)*(1-res/100)));let count=Math.min(w.count,hit),lo=Math.floor(hit/count),rolls=Array.from({length:count},(_,i)=>lo+(i<hit%count?1:0));
  if(count>1&&lo>=2&&hit%count===0){rolls[0]++;rolls[1]--}
  let seed=Math.imul((u.id*131+e.id*17+s.turn*37+w.i*7)|0,2654435761)>>>0;
  for(let i=count-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let j=Math.floor(seed/4294967296*(i+1));[rolls[i],rolls[j]]=[rolls[j],rolls[i]]}
@@ -4459,7 +4586,7 @@ function predict(u,e,w,q=u.q,r=u.r){
  function exchange(counter){
  const anchored=!!counter&&counter.w.mode==='melee'&&anchored21(e);
  if(anchored&&special(e,counter.w)!=='first')counter.fx.push('Ancrage · initiative');
- const first=!!counter&&(anchored||special(e,counter.w)==='first'),steps=[],hp=[u.hp,e.hp],total=[0,0],heals=[0,0],actors=[u,e],info=[out,counter];
+ const first=!!counter&&(anchored||special(e,counter.w)==='first'),steps=[],hp=[u.hp,e.hp],total=[0,0],heals=[0,0],actors=[u,e],info=[out,counter];const fire155=[0,0];
  for(let i=0;i<Math.max(out.rolls.length,counter?.rolls.length||0);i++){
  for(let a of first?[1,0]:[0,1]){
  const b=1-a,raw=info[a]?.rolls[i];if(!raw||!hp[a]||!hp[b])continue;
@@ -4467,11 +4594,15 @@ function predict(u,e,w,q=u.q,r=u.r){
  const v=actors[a],rate=origin53(v)===4?(v.role==='bow'?.4:v.role==='rider'?.25:0):0;
  const h=rate?Math.min(v.maxHp-hp[a],Math.floor((total[a]+n)*rate)-Math.floor(total[a]*rate)):recovery(v,hp[a],n,!hp[b]);
  total[a]+=n;hp[a]+=h;heals[a]+=h;steps.push({a,n,h,dead:!hp[b]})
+ if(actors[b].scale155&&info[a].w.mode==='melee'){
+  const burn=Math.min(3,hp[a]);hp[a]-=burn;fire155[b]+=burn
+  steps.push({a:b,n:burn,h:0,burn:true,dead:!hp[a]})
+ }
  }}
  const [hit,ret]=total;
- const xpA=u.meneur66?0:combatXP32(e,hp[0],hit,hp[1],false),xpB=e.meneur66?0:combatXP32(u,hp[1],ret,hp[0],true);
+ const xpA=u.meneur66?0:combatXP32(e,hp[0],hit+fire155[0],hp[1],false),xpB=e.meneur66?0:combatXP32(u,hp[1],ret+fire155[1],hp[0],true);
  const afterA=finalHP32(u,hp[0],xpA),afterB=finalHP32(e,hp[1],xpB);
- return {hit,ret,afterA,afterB,xpA,xpB,heal:heals[0],enemyHeal:heals[1],steps,out,counter,first,status:hit&&afterB?status108(u,e,w):null,counterStatus:ret&&afterA?status108(e,u,counter.w,q,r):null,noCounter:!counter?'Aucune attaque compatible':!ret?'Cible éliminée avant la riposte':''}
+ return {hit,ret,fire155,afterA,afterB,xpA,xpB,heal:heals[0],enemyHeal:heals[1],steps,out,counter,first,status:hit&&afterB?status108(u,e,w):null,counterStatus:ret&&afterA?status108(e,u,counter.w,q,r):null,noCounter:!counter?'Aucune attaque compatible':!ret?'Cible éliminée avant la riposte':''}
  }
  const score=p=>(!p.afterA?1000:0)+(p.afterB?500:0)+p.afterB-p.afterA;
  return counters.length?counters.map(exchange).sort((a,b)=>score(b)-score(a))[0]:exchange(null)
@@ -4528,7 +4659,7 @@ function kill(u,byUnit){
   say63(u.first+' · '+c.name,c.reserve&&!c.blocked&&!c.supplied?'Mon cor… Il est brisé. La réserve n’entendra pas le signal.':'Reprenez la bannière. Je ne peux plus la porter.',u,'La bannière tombe')
  }
  if(seals()&&chief66(u)&&u.side===1&&seen27(u))say63(u.first,'Vous avez brisé ma garde… Cela ne fera pas remonter le fleuve.',u,'Le dernier ordre')
- death60(u,byUnit);mark100(u,byUnit);remember55(u);remember87(u);u.hp=0;drop38(u);drop95(u);if(origin53(u)===4&&!chief66(u)&&!u.summoned&&!s.revived[u.side]){s.revived[u.side]=true;s.returning[u.side]=u.id}if(raises(byUnit,u)){let v=makeUnit(byUnit.side,'guard',u.q,u.r,false);v.summoned=true;if(byUnit.fort69){v.fort69=byUnit.fort69;v.style69=byUnit.style69}v.hp=Math.ceil(v.maxHp/2);s.units.push(v);if(seals()&&seen27(byUnit))say63(byUnit.first,'Debout, toi qui viens de tomber. La Veille réclame encore un soldat.',byUnit,'La Veille');log('Un squelette se relève avec '+v.hp+' PV.')}s.pending=s.pending.filter(id=>id!==u.id);if(u.side===0)s.stats.lost++;else if(byUnit?.side===0)s.stats.kills++;log(`${unitName(u)} tombe au combat.`);if(seals()){
+ death60(u,byUnit);mark100(u,byUnit);death155(u,byUnit);remember55(u);remember87(u);u.hp=0;drop38(u);drop95(u);if(origin53(u)===4&&!chief66(u)&&!u.summoned&&!s.revived[u.side]){s.revived[u.side]=true;s.returning[u.side]=u.id}if(raises(byUnit,u)){let v=makeUnit(byUnit.side,'guard',u.q,u.r,false);v.summoned=true;if(byUnit.fort69){v.fort69=byUnit.fort69;v.style69=byUnit.style69}v.hp=Math.ceil(v.maxHp/2);s.units.push(v);if(seals()&&seen27(byUnit))say63(byUnit.first,'Debout, toi qui viens de tomber. La Veille réclame encore un soldat.',byUnit,'La Veille');log('Un squelette se relève avec '+v.hp+' PV.')}s.pending=s.pending.filter(id=>id!==u.id);if(u.side===0)s.stats.lost++;else if(byUnit?.side===0)s.stats.kills++;log(`${unitName(u)} tombe au combat.`);if(seals()){
  if(u.courier53&&s.campaign.index===0){s.winner=1;s.campaign.reason='Bastien est tombé avec les deux lettres.'}
  if(!seals().ready64&&u.id===seals().escort){seals().escort=null;seals().pins.W=[u.q,u.r];event53('Le témoin attend une nouvelle escorte.')}
  if(u.side>0&&chief66(u)){log('Chef vaincu. La mission continue.');return}
@@ -4540,11 +4671,18 @@ function attack(u,e,index){if(!canAttack(u,e)||s.winner!==null)return false;let 
  (s.brand21??=[]).push(e.id);log('Piqué · '+unitName(e)+' est marqué.');
  }
  if(p.out.fx.length&&hit)log(p.out.fx.join(' · '));
- if(ret&&p.counter.fx.length)log('Riposte · '+p.counter.fx.join(' · '));
+ if(ret&&p.counter?.fx.length)log('Riposte · '+p.counter.fx.join(' · '));
  log(`${unitName(u)} (${w.name}${p.out.flank?' · tenaille':''}) à ${unitName(e)} : −${hit} PV${ret?' / riposte −'+ret:''}${p.first?' (initiative)':''}.`);let strike=(a,b,n,status,hp,last)=>{if(hp){a.hp+=hp;log(unitName(a)+(a.role==='spear'?' • Dévoration +':' • Vol de vie +')+hp+' PV');}
-visualEvents.push({kind:"strike",rank52:a.level,hp,status,source:origin53(a),form:a.role,moveName:(a===u?w:p.counter.w).name,blocked:(a===u?p.out:p.counter).effective>=30,rock:origin53(a)===1&&a.role==='bow'?4:a.role==='spear'&&[1,3].includes(origin53(a))?8:0,element:origin53(a)===5?({spear:'#58ddff',rider:'#8fdb32'}[a.role]||'#ff5a14'):origin53(a)===4?({bow:'#e43564',rider:'#40e2cc'}[a.role]||'#ae66ee'):(a===u?w:p.counter?.w)?.type==='magic'?['#88ed99','#b754ee','#ffbc28','#1ccdcc'][origin53(a)]:null,id:a.id,victim:b.id,response:a!==u,style:(a===u?w:p.counter?.w)?.type,from:center(a.q,a.r),to:center(b.q,b.r),n,magic:(a===u?w:p.counter?.w)?.type==='magic',ranged:(a===u?w:p.counter?.w)?.mode==='ranged',dead:b.hp<=n,guide69:b.guide69,role:b.role,hero60:b.hero60,side:b.side,level:b.level,branch:b.branch,sex:b.sex,rankName:b.rankName});b.hp-=n;if(b.hp<=0){kill(b,a);}else if(last){if(a.perks?.pack108&&a.side===s.side&&(a===u?w:p.counter.w).i===1)b.pack108={id:a.id,side:a.side};if(status==='slow'){
+visualEvents.push({kind:"strike",rank52:a.level,hp,status,source:origin53(a),form:a.role,moveName:(a===u?w:p.counter.w).name,blocked:(a===u?p.out:p.counter).effective>=30,rock:origin53(a)===1&&a.role==='bow'?4:a.role==='spear'&&[1,3].includes(origin53(a))?8:0,element:origin53(a)===5?({spear:'#58ddff',rider:'#8fdb32'}[a.role]||'#ff5a14'):origin53(a)===4?({bow:'#e43564',rider:'#40e2cc'}[a.role]||'#ae66ee'):(a===u?w:p.counter?.w)?.type==='magic'?['#88ed99','#b754ee','#ffbc28','#1ccdcc'][origin53(a)]:null,id:a.id,victim:b.id,response:a!==u,style:(a===u?w:p.counter?.w)?.type,from:center(a.q,a.r),to:center(b.q,b.r),n,magic:(a===u?w:p.counter?.w)?.type==='magic',ranged:(a===u?w:p.counter?.w)?.mode==='ranged',dead:b.hp<=n,guide69:b.guide69,role:b.role,hero60:b.hero60,side:b.side,level:b.level,branch:b.branch,sex:b.sex,rankName:b.rankName});damage155(b,n,a);b.hp-=n;if(b.hp<=0){kill(b,a);}else if(last){if(a.perks?.pack108&&a.side===s.side&&(a===u?w:p.counter.w).i===1)b.pack108={id:a.id,side:a.side};if(status==='slow'){
  b.slow=a.perks?.heavy108?3:b.slow||true;log(`${unitName(b)} est entravé.`);}if(status==='poison'&&!b.poison){b.poison=true;log(`${unitName(b)} est empoisonné.`);}}};for(let [i,t] of p.steps.entries()){
- let last=!p.steps.slice(i+1).some(x=>x.a===t.a);
+ if(t.burn){
+  const source=t.a?e:u,victim=t.a?u:e
+  victim.hp-=t.n;log('Écaille de Sareth · '+unitName(victim)+' perd '+t.n+' PV.')
+  visualEvents.push({kind:'heal',n:-t.n,to:center(victim.q,victim.r)})
+  if(victim.hp<=0){kill(victim,source);if(!leader(0))s.winner=1}
+  continue
+ }
+ let last=!p.steps.slice(i+1).some(x=>!x.burn&&x.a===t.a);
  strike(t.a?e:u,t.a?u:e,t.n,last?(t.a?p.counterStatus:p.status):null,t.h,last);
 }if(p.xpA)gain(u,p.xpA);if(p.xpB)gain(e,p.xpB);for(let id of [...s.pending]){let v=by(id);if(v&&v.side>0)promote(v,aiPromotion(v));}return true;}
 function recruitCells(side,l=leader(side)){if(!l||tile(l.q,l.r).kind!=='c')return [];let result=[],seen=new Set([key(l.q,l.r)]),queue=[[l.q,l.r]];while(queue.length){let [q,r]=queue.shift();for(let [a,b] of neighbors(q,r)){let k=key(a,b);if(seen.has(k)||tile(a,b).kind!=='c')continue;seen.add(k);queue.push([a,b]);if(!at(a,b))result.push([a,b]);}}return result;}
@@ -4554,7 +4692,7 @@ function recruit(side,role,q,r,commander=leader(side)){
  return ok
 }
 function hire130(side,role,q,r,commander){if(role==='guide69')return side===0&&addGuide69(q,r);if(s.hild68&&!pool90(side).includes(role))return false;if(!side&&seals()){if(!roster53().includes(role))return false;if(role==='azure')return pact53(q,r)}if(s.gold[side]<TYPES[faction(side)][role][1])return false;let cells=recruitCells(side,commander);if(!cells.length)return false;if(q===undefined){[q,r]=cells[0]}if(!cells.some(([a,b])=>a===q&&b===r))return false;s.gold[side]-=TYPES[faction(side)][role][1];const recruit33=recruitTraits33(makeUnit(side,role,q,r,false,true));s.units.push(recruit33);if(side===0){s.stats.recruited++;audio25.cue('recruit')}log(`${side===0?'Vous recrutez':'L’ennemi recrute'} : ${TYPES[faction(side)][role][0]} · ${names33(recruit33)}.`);return true;}
-function begin(side){delete s.trails108;for(const a of s.units){delete a.pack108;if(a.side===side)delete a.moved108}if(side===0)audio25.cue('turn');s.brand21=[];s.side=side;const revenue42=(side===1&&kitchen81())||lake95()&&!!s.hild68.secure&&!living(1).length||s.turn===1&&!s.campaign?0:income(side);s.gold[side]+=revenue42;if(side===1&&camps97())begin97(revenue42>0);returnSoldier(side);let credited=new Set();for(let u of living(side)){let prior=u.hp;u.mp=Math.max(1,u.maxMp-(u.slow?(u.slow===3?3:2):0));u.slow=false;u.acted=false;u.walked=false;let village=tile(u.q,u.r).kind==='v'&&tile(u.q,u.r).owner===side,heal=village?7:0,medic=null;for(let a of living(side)){if(a.id!==u.id&&a.heal&&distance(u.q,u.r,a.q,a.r)<=(perk(a,'healRadius')||1)&&a.heal>heal){medic=a;heal=a.heal}}if(medic&&(u.poison||prior<u.maxHp))credited.add(medic);if(u.poison){if(heal){u.poison=false;log(`${unitName(u)} est guéri du poison (sans soin ce tour).`);}else{u.hp=Math.max(1,u.hp-5);log(`${unitName(u)} subit le poison.`);}}else u.hp=Math.min(u.maxHp,u.hp+heal+perk(u,'regen')+(has33(u,'resilient')?2:0));if(u.hp!==prior)visualEvents.push({kind:'heal',n:u.hp-prior,to:center(u.q,u.r)})}
+function begin(side){delete s.trails108;for(const a of s.units){delete a.pack108;if(a.side===side)delete a.moved108}if(side===0)audio25.cue('turn');s.brand21=[];s.side=side;const revenue42=(side===1&&kitchen81())||lake95()&&!!s.hild68.secure&&!living(1).length||s.turn===1&&!s.campaign?0:income(side);s.gold[side]+=revenue42;if(side===1&&camps97())begin97(revenue42>0);returnSoldier(side);let credited=new Set();for(let u of living(side)){let prior=u.hp;u.mp=Math.max(1,u.maxMp-(u.slow?(u.slow===3?3:2):0));u.slow=false;u.acted=false;u.walked=false;let village=tile(u.q,u.r).kind==='v'&&tile(u.q,u.r).owner===side,heal=village?7:supper155(u),medic=null;for(let a of living(side)){if(a.id!==u.id&&a.heal&&distance(u.q,u.r,a.q,a.r)<=(perk(a,'healRadius')||1)&&a.heal>heal){medic=a;heal=a.heal}}if(medic&&(u.poison||prior<u.maxHp))credited.add(medic);if(u.poison){if(heal){u.poison=false;log(`${unitName(u)} est guéri du poison (sans soin ce tour).`);}else{u.hp=Math.max(1,u.hp-5);log(`${unitName(u)} subit le poison.`);}}else u.hp=Math.min(u.maxHp,u.hp+heal+perk(u,'regen')+(has33(u,'resilient')?2:0));if(u.hp!==prior)visualEvents.push({kind:'heal',n:u.hp-prior,to:center(u.q,u.r)})}
 for(let a of credited){gain(a,2);log(unitName(a)+' • soin utile +2 XP');if(side>0&&s.pending.includes(a.id))promote(a,aiPromotion(a))}
 log(`Tour ${s.turn} · ${phase()} · ${side===0?'À vous':name62(side)} (+${revenue42} or).`);}
 // V0.31: legal move envelopes, approximate next-turn exposure and contextual army planning.
@@ -5639,8 +5777,9 @@ function compact39(u){
 }
 function sheet39(u){
  if(busy||modalMode)return;
- showModal('sheet39','<div class="sheet128"><div><button id="back39" aria-label="Retour au jeu" title="Retour au jeu"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 4L7 12L15 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="face139">'+icon(u.role,u.side,u)+'</div><div class="eyebrow">'+FACTIONS[origin53(u)].name+' · Niv. '+u.level+'</div><h2>'+unitName(u)+'</h2><p>'+(u.guide69?'Éclaireur des Veilleurs · Hachette et filet lesté':defType(u)[7])+'</p>'+office66(u)+display33(u)+unitArms(u)+'</div><div>'+terrainTable(u)+(u.side===0?'<h2>Mes évolutions découvertes</h2>'+journal39(origin53(u),u.guide69?"guide69":u.role):'')+'<button id="leave39" class="wide primary">Retour au plateau</button></div></div>');
+ showModal('sheet39','<div class="sheet128"><div><button id="back39" aria-label="Retour au jeu" title="Retour au jeu"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 4L7 12L15 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="face139">'+icon(u.role,u.side,u)+'</div><div class="eyebrow">'+FACTIONS[origin53(u)].name+' · Niv. '+u.level+'</div><h2>'+(eligible155(u)?name155(u):unitName(u))+'</h2>'+sheet155(u)+'<p>'+(u.guide69?'Éclaireur des Veilleurs · Hachette et filet lesté':defType(u)[7])+'</p>'+office66(u)+display33(u)+unitArms(u)+'</div><div>'+terrainTable(u)+(u.side===0?'<h2>Mes évolutions découvertes</h2>'+journal39(origin53(u),u.guide69?"guide69":u.role):'')+'<button id="leave39" class="wide primary">Retour au plateau</button></div></div>');
  const top141=document.createElement('div');top141.className='top139';top141.append($('back39'));$('modal').prepend(top141)
+ if($('title155'))$('title155').onchange=ev=>{u.title155=ev.target.value;save();render()}
  $('back39').onclick=$('leave39').onclick=()=>{closeModal();checkModal()}
 }
 function finish39(u,i){
@@ -6629,7 +6768,7 @@ function synergy21(u,e,p){
  if(p.hit&&p.afterB&&origin53(u)===5&&flies(u)&&!marked21(e,u.side))rows.push('Piqué · marquera la cible pour les alliés au sol');
  return rows.length?'<div class="combo21">'+rows.join('　•　')+'</div>':''
 }
-function duel451(u,e,pick=null){if(!canAttack(u,e)||u.side!==0||busy||s.side!==0)return;let opts=available(u,e);if(pick===null||!opts.some(w=>w.i===pick))pick=opts[0].i;let w=opts.find(w=>w.i===pick),p=predict(u,e,w);let nextHP=p.afterB,auto=p.ret&&nextHP&&e.level<cap(e)&&e.xp+p.xpB>=maxXp(e);if(auto){let v={...e,hp:nextHP},i=aiPromotion(v);nextHP=applyNode(v,options(v)[i],i).hp}showModal('attack',`<div class="eyebrow">${plan451?"Après déplacement":"Échange prévu"} · tour ${s.turn}</div><div class="duel"><div class="blue"><div class="portrait">${icon(u.role,u.side,u)}</div><b>${unitName(u)} · N${u.level}</b><div class="pair33">${names33(u)}</div>${badge40(u)}<div>${u.hp} → ${p.afterA} PV</div>${previewXP31(u,p.xpA)}</div><span>VS</span><div class="red"><div class="portrait">${icon(e.role,e.side,e)}</div><b>${unitName(e)} · N${e.level}</b><div class="pair33">${names33(e)}</div>${badge40(e)}<div>${e.hp} → ${nextHP} PV${auto?' (promotion)':''}</div>${previewXP31(e,p.xpB)}</div></div><div class="attackchoices">${weapons(u).map(a=>{let valid=opts.some(z=>z.i===a.i),v=valid?predict(u,e,a):null;return `<button data-weapon="${a.i}" class="${a.i===pick?'active':''}" ${valid?'':'disabled'}><b>${a.name} · ${a.count} coups${v?.out.flank?' · Tenaille +25%':''}</b><span class="small muted">${modeName(a.mode)} · ${DAMAGE[a.type]} · portée ${a.range}</span>${v?`<span class="outcome"><span class="good">−${v.hit} ennemi</span><span class="${v.ret?'bad':'muted'}">${v.ret?'−'+v.ret+' vous':'Sans riposte'}</span></span>${effects39(u,e,v)}`:'<span class="small">Hors de portée</span>'}</button>`}).join('')}</div>${synergy21(u,e,p)}<details><summary>Détail du calcul et ordre des frappes</summary><div class="series18"><small>Vous</small>${p.steps.map(t=>`<b class="${t.a?'red18':'blue18'}">−${t.n}${t.h?' +'+t.h:''}${t.dead?' KO':''}</b>`).join('')}<small>Ennemi</small></div><div id="testFx"></div><button id="simulate" class="wide">Voir l’échange sans jouer</button><div class="small muted">${names33(u)} · Adversaire · ${names33(e)}</div><div class="combatdetail"><div><h3>Votre attaque · ${w.name}</h3>${p.hit?breakdown({...p.out,hit:p.hit}):`<div class="noCounter">Initiative adverse : aucun dégât infligé.</div>`}</div><div><h3>Riposte${p.ret?' · '+p.counter.w.name:''}</h3>${p.ret?breakdown({...p.counter,hit:p.ret}):`<div class="noCounter">${p.noCounter}</div>`}</div></div><div class="small muted">La riposte utilise la meilleure arme du même mode à portée. Avec l’initiative, le défenseur frappe en premier. Sinon, une cible éliminée ne riposte pas. L’ordre des frappes varie selon le duel et le tour. Aucun raté. Un K.-O. interrompt la série. Si la protection laisse moins de dégâts que de frappes, celles-ci sont regroupées. Prévision avant éventuelle promotion et récupération de PV.</div></details><div class="duelactions"><button id="cancelAttack">${plan451?"↶ Retour au départ":"Annuler"}</button><button id="confirmAttack" class="primary">Confirmer · ${w.name}</button></div>`);$('modal').querySelectorAll('[data-weapon]').forEach(b=>b.onclick=()=>openAttack(u,e,Number(b.dataset.weapon)));$('simulate').hidden=!visualEnabled||matchMedia('(prefers-reduced-motion: reduce)').matches;$('simulate').onclick=()=>{projected451(()=>preview16(u,e,pick));$('simulate').textContent='Revoir l’échange';$('testFx').scrollIntoView({block:'nearest'})};$('cancelAttack').onclick=()=>{closeModal();cancel451();};$('confirmAttack').onclick=()=>{closeModal();if(confirm451(u.id,e.id,pick)){target=null;save();render();let token=runId;if(visualEnabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&combatDelay18>0){busy=true;$('undo451').disabled=true;for(let id of ['newBtn','helpBtn','codexBtn','barracks','resultBtn','dangerBtn'])$(id).disabled=true;$('endBtn').disabled=true;$('nextBtn').disabled=true;wait(combatDelay18).then(()=>{if(token===runId){busy=false;$('resultBtn').disabled=false;$('dangerBtn').disabled=false;render();checkModal()}})}else checkModal();}};}
+function duel451(u,e,pick=null){if(!canAttack(u,e)||u.side!==0||busy||s.side!==0)return;let opts=available(u,e);if(pick===null||!opts.some(w=>w.i===pick))pick=opts[0].i;let w=opts.find(w=>w.i===pick),p=predict(u,e,w);let nextHP=p.afterB,auto=p.ret&&nextHP&&e.level<cap(e)&&e.xp+p.xpB>=maxXp(e);if(auto){let v={...e,hp:nextHP},i=aiPromotion(v);nextHP=applyNode(v,options(v)[i],i).hp}showModal('attack',`<div class="eyebrow">${plan451?"Après déplacement":"Échange prévu"} · tour ${s.turn}</div><div class="duel"><div class="blue"><div class="portrait">${icon(u.role,u.side,u)}</div><b>${unitName(u)} · N${u.level}</b><div class="pair33">${names33(u)}</div>${badge40(u)}<div>${u.hp} → ${p.afterA} PV</div>${previewXP31(u,p.xpA)}</div><span>VS</span><div class="red"><div class="portrait">${icon(e.role,e.side,e)}</div><b>${unitName(e)} · N${e.level}</b><div class="pair33">${names33(e)}</div>${badge40(e)}<div>${e.hp} → ${nextHP} PV${auto?' (promotion)':''}</div>${previewXP31(e,p.xpB)}</div></div><div class="attackchoices">${weapons(u).map(a=>{let valid=opts.some(z=>z.i===a.i),v=valid?predict(u,e,a):null;return `<button data-weapon="${a.i}" class="${a.i===pick?'active':''}" ${valid?'':'disabled'}><b>${a.name} · ${a.count} coups${v?.out.flank?' · Tenaille +25%':''}</b><span class="small muted">${modeName(a.mode)} · ${DAMAGE[a.type]} · portée ${a.range}</span>${v?`<span class="outcome"><span class="good">−${v.hit+v.fire155[0]} ennemi</span><span class="${v.ret?'bad':'muted'}">${v.ret+v.fire155[1]?'−'+(v.ret+v.fire155[1])+' vous':'Sans riposte'}</span></span>${effects39(u,e,v)}`:'<span class="small">Hors de portée</span>'}</button>`}).join('')}</div>${synergy21(u,e,p)}<details><summary>Détail du calcul et ordre des frappes</summary><div class="series18"><small>Vous</small>${p.steps.map(t=>`<b class="${t.a?'red18':'blue18'}">${t.burn?'Écaille ':''}−${t.n}${t.h?' +'+t.h:''}${t.dead?' KO':''}</b>`).join('')}<small>Ennemi</small></div><div id="testFx"></div><button id="simulate" class="wide">Voir l’échange sans jouer</button><div class="small muted">${names33(u)} · Adversaire · ${names33(e)}</div><div class="combatdetail"><div><h3>Votre attaque · ${w.name}</h3>${p.hit?breakdown({...p.out,hit:p.hit}):`<div class="noCounter">Initiative adverse : aucun dégât infligé.</div>`}</div><div><h3>Riposte${p.ret?' · '+p.counter.w.name:''}</h3>${p.ret?breakdown({...p.counter,hit:p.ret}):`<div class="noCounter">${p.noCounter}</div>`}</div></div><div class="small muted">La riposte utilise la meilleure arme du même mode à portée. Avec l’initiative, le défenseur frappe en premier. Sinon, une cible éliminée ne riposte pas. L’ordre des frappes varie selon le duel et le tour. Aucun raté. Un K.-O. interrompt la série. Si la protection laisse moins de dégâts que de frappes, celles-ci sont regroupées. Prévision avant éventuelle promotion et récupération de PV.</div></details><div class="duelactions"><button id="cancelAttack">${plan451?"↶ Retour au départ":"Annuler"}</button><button id="confirmAttack" class="primary">Confirmer · ${w.name}</button></div>`);$('modal').querySelectorAll('[data-weapon]').forEach(b=>b.onclick=()=>openAttack(u,e,Number(b.dataset.weapon)));$('simulate').hidden=!visualEnabled||matchMedia('(prefers-reduced-motion: reduce)').matches;$('simulate').onclick=()=>{projected451(()=>preview16(u,e,pick));$('simulate').textContent='Revoir l’échange';$('testFx').scrollIntoView({block:'nearest'})};$('cancelAttack').onclick=()=>{closeModal();cancel451();};$('confirmAttack').onclick=()=>{closeModal();if(confirm451(u.id,e.id,pick)){target=null;save();render();let token=runId;if(visualEnabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&combatDelay18>0){busy=true;$('undo451').disabled=true;for(let id of ['newBtn','helpBtn','codexBtn','barracks','resultBtn','dangerBtn'])$(id).disabled=true;$('endBtn').disabled=true;$('nextBtn').disabled=true;wait(combatDelay18).then(()=>{if(token===runId){busy=false;$('resultBtn').disabled=false;$('dangerBtn').disabled=false;render();checkModal()}})}else checkModal();}};}
 const coin88="<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#d08a31\" stroke=\"#ffe0a2\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"7\" stroke=\"#814d21\" fill=\"#ffc554\"/><path d=\"M12 5L16 12L12 19L8 12Z\" fill=\"#ffefb6\"/></svg>"
 function gold88(){
  const box=$('gold88');if(!box||!s)return
@@ -6800,7 +6939,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.52</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.55</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 10 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -7189,7 +7328,7 @@ function status46(u){
  }
  brief46.title='Centrer sur '+unitName(u)
  const line=u.side>1?relation62(u.side):plan451?(take?'Capture · fin des actions':zoc(u,plan451.q,plan451.r)?'Zone de contrôle · arrêt':plan451.cost+' PM · reste '+left+' PM'):u.hp+'/'+u.maxHp+' PV · '+(u.xp|0)+'/'+maxXp(u)+' XP'+(u.side?'':u.acted?' · Tour terminé':' · '+u.mp+' PM')
- brief46.innerHTML='<strong class="'+(u.side?'red':'blue')+'">'+unitName(u)+'</strong><span>'+line+'</span>'
+ brief46.innerHTML='<strong class="'+(u.side?'red':'blue')+'">'+(title155(u)||u.scale155?name155(u):unitName(u))+'</strong>'+(title155(u)?'<em class="title155">✦ '+title155(u)+' ✦</em>':'')+'<span>'+line+'</span>'
 }
 function seek46(u){
  if(!u)return
@@ -7957,7 +8096,7 @@ function objectives63(){
   if(s.hild68){
    const h=s.hild68,ch=chapters68[h.index]
    if(!crossing69()&&!kitchen81()&&!twin74()&&!picket103())need('Vaincre '+ch.boss,won||lake95()&&!!h.secure)
-   if(ref86[h.index]!=null&&chapters68[h.index+1])bonus('Prime de rapidité : finir avant le tour '+ref86[h.index]+' (3 pièces par tour d’avance, au plus 30)',(won||h.secure)&&rush86(h)>0,'+'+rush86(h))
+   if(ref86[h.index]!=null&&chapters68[h.index+1])bonus(h.index===2?'Prime de rapidité : cour sécurisée ou victoire au tour '+(ref86[2]-10)+' au plus tard pour 30 pièces. −3 par tour ensuite, aucune dès le tour '+ref86[2]:h.index>2?'Prime de rapidité : 30 pièces pour une victoire au tour '+(ref86[h.index]-10)+' au plus tard. −3 par tour ensuite, aucune dès le tour '+ref86[h.index]:'Prime de rapidité : finir avant le tour '+ref86[h.index]+' (3 pièces par tour d’avance, au plus 30)',(won||h.secure)&&rush86(h)>0,'+'+rush86(h))
    if(crossing69()){need(goal69(),h.secure||won);bonus('Vaincre toutes les unités ennemies',!living(1).length)}
    if(kitchen81()){need('Tenir le réfectoire : '+h.held+'/6 tours',won||h.secure);bonus('Vaincre toutes les unités ennemies',cleared81());if(!h.secure)risk('Laisser un mort atteindre le chaudron du réfectoire.')}
    if(twin74()||picket103())for(const name of picket103()?plan103.bosses:yard74()?['Keld','Morne']:['Aldren','Maëlys'])need('Vaincre '+name,!s.units.some(a=>a.hp>0&&a.side>0&&a.meneur66&&a.first===name))

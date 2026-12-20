@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>/* V1.61 · pas de zoom au double-toucher (iPhone) */:where(html,body,body *){touch-action:manipulation}</style><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.62</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+<style>/* V1.61 · pas de zoom au double-toucher (iPhone) */:where(html,body,body *){touch-action:manipulation}</style><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.68</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -2001,7 +2001,7 @@ function rail72(g,w,h){
   const [x,y]=center(q,r)
   g.beginPath();for(let i=0;i<6;i++)g.lineTo(x+33*Math.cos(i*Math.PI/3),y+33*Math.sin(i*Math.PI/3));g.closePath();g.fill()
  }
- for(const [i,road] of (kitchen81()||lake95()?[]:yard74()?lines74:gare90()?plan90.tracks:picket103()?plan103.tracks:tracks72).entries()){
+ for(const [i,road] of (mouth164()||kitchen81()||lake95()?[]:yard74()?lines74:gare90()?plan90.tracks:picket103()?plan103.tracks:tracks72).entries()){
   g.beginPath()
   road.forEach(p=>g.lineTo(...center(...p)))
   g.lineJoin='round'
@@ -2009,7 +2009,7 @@ function rail72(g,w,h){
    g.lineWidth=width;g.strokeStyle=col;g.setLineDash(dash);g.stroke()
   }
  }
- for(const p of (kitchen81()?lamps81:lake95()?plan95.lights:yard74()?lamps74:gare90()?plan90.lights:picket103()?plan103.lights:lights72)){
+ for(const p of (mouth164()?lamps164:kitchen81()?lamps81:lake95()?plan95.lights:yard74()?lamps74:gare90()?plan90.lights:picket103()?plan103.lights:lights72)){
   const [x,y]=center(...p),l=g.createRadialGradient(x,y,0,x,y,145)
   l.addColorStop(0,'#ffcb60c9');l.addColorStop(.42,'#ffa43860');l.addColorStop(1,'#ff902000')
   g.fillStyle=l;g.fillRect(x-145,y-145,290,290)
@@ -2240,6 +2240,17 @@ function hire82(role,q,r,level,commander,wave=false){
  h.hires82=count+1
  log((s.sides98?name62(me98):'L’ennemi')+' recrute '+unitName(u)+' · niv. '+level+' · '+price+' or.')
  return true
+}
+// V1.68 · Chapitre II en facile : deux recrues par tour au plus, une seule si c’est une recrue de niveau 2.
+function easy168(){return s.hild68?.index===1&&s.difficulty==='easy'}
+function quota168(){
+ const h=s.hild68
+ if(h.r168?.turn!==s.turn)h.r168={turn:s.turn,n:0,elite:false}
+ return h.r168
+}
+function count168(done,level){
+ if(done&&easy168()){const r=quota168();r.n++;if(level>=2)r.elite=true}
+ return done
 }
 function purchase82(plan,commander=leader(me98)){
  if(!plan)return false
@@ -2633,7 +2644,7 @@ function rock73(g,m){
  return strata73[m]=cv
 }
 function floor71(g,w,h,rand){
- const deep=lamps72()||yard74()||kitchen81()||gare90()||lake95()||picket103()
+ const deep=mouth164()||lamps72()||yard74()||kitchen81()||gare90()||lake95()||picket103()
  g.fillStyle=g.createPattern(rock73(g,1),'repeat');g.fillRect(0,0,w,h)
  const layer=document.createElement('canvas');layer.width=layer.height=460
  const brush=layer.getContext('2d')
@@ -2651,7 +2662,7 @@ function floor71(g,w,h,rand){
   g.drawImage(layer,Math.round(x-rx),Math.round(y-ry))
  }
  if(yard74()){for(const p of [[7,14,126,126],[22,6,155,100],[18,17,118,88]])patch(2,...p)}else if(deep&&!gare90())for(const p of [[11,7,160,105],[19,9,147,113],[23,14,140,220],[24,18,125,155],[9,23,165,129],[26,26,155,112],[31,19,130,165],[37,12,135,105]])patch(2,...p)
- const work=kitchen81()?[dining81.camp,dining81.hall,...dining81.homes]:yard74()?[...s.starts23,chapters68[6].tower,...chapters68[6].houses,[9,8],[19,11]]:gare90()?[...s.starts23,...chapters68[4].houses]:lake95()?[...s.starts23,...chapters68[8].houses]:picket103()?[...s.starts23,...plan103.houses]:deep?[...s.starts23,...chapters68[5].houses,[7,14],[19,7],[26,8]]:[...s.starts23,...chapters68[4].houses,[6,4],[14,12],[19,4],[7,9],[16,7]]
+ const work=mouth164()?[...s.starts23,...chapters68[10].houses,...lamps164]:kitchen81()?[dining81.camp,dining81.hall,...dining81.homes]:yard74()?[...s.starts23,chapters68[6].tower,...chapters68[6].houses,[9,8],[19,11]]:gare90()?[...s.starts23,...chapters68[4].houses]:lake95()?[...s.starts23,...chapters68[8].houses]:picket103()?[...s.starts23,...plan103.houses]:deep?[...s.starts23,...chapters68[5].houses,[7,14],[19,7],[26,8]]:[...s.starts23,...chapters68[4].houses,[6,4],[14,12],[19,4],[7,9],[16,7]]
  for(const [q,r] of work)patch(0,q,r,deep?117:145,deep?91:110)
  function glow(x,y,r,col){
   const grad=g.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,col);grad.addColorStop(1,col.slice(0,7)+'00')
@@ -2688,8 +2699,8 @@ function floor71(g,w,h,rand){
  }
 
  if(deep){
-  for(const road of (kitchen81()||lake95()?[]:yard74()?lines74:gare90()?plan90.tracks:picket103()?plan103.tracks:tracks72))for(let i=1;i<road.length;i++)ballast(...center(...road[i-1]),...center(...road[i]))
-  for(const l of (kitchen81()?lamps81:lake95()?plan95.lights:yard74()?lamps74:gare90()?plan90.lights:picket103()?plan103.lights:lights72))glow(...center(...l),112,'#ffb64752')
+  for(const road of (mouth164()||kitchen81()||lake95()?[]:yard74()?lines74:gare90()?plan90.tracks:picket103()?plan103.tracks:tracks72))for(let i=1;i<road.length;i++)ballast(...center(...road[i-1]),...center(...road[i]))
+  for(const l of (mouth164()?lamps164:kitchen81()?lamps81:lake95()?plan95.lights:yard74()?lamps74:gare90()?plan90.lights:picket103()?plan103.lights:lights72))glow(...center(...l),112,'#ffb64752')
   g.fillStyle='#26222c'
   const [right]=center(W-1,0),bottom=center(0,H-1)[1]
   g.fillRect(0,0,w,center(1,0)[1]);g.fillRect(0,bottom,w,h-bottom)
@@ -2712,8 +2723,8 @@ function floor71(g,w,h,rand){
  }
 }
 function baseMine81(k,q,r,x,y,a,n){
- const lamp=picket103()?plan103.lights.some(([x,y])=>q===x&&r===y):lake95()?plan95.lights.some(([x,y])=>q===x&&r===y):yard74()?lamps74.some(([x,y])=>q===x&&r===y):gare90()?plan90.lights.some(([x,y])=>q===x&&r===y):lamps72()?lights72.some(([x,y])=>q===x&&r===y):[4,12,20].includes(q)&&[3,8,13].includes(r)
- let id=k==='j'?[0,0,1,0,0,4,0,0,0,0,5][(q*3+r*5)%11]:k==='k'?3:a?-1:yard74()||gare90()||lake95()||picket103()?k==='y'?8:lamp?9:-1:lamps72()?lamp?9:['10,9','19,7','26,8','32,13','24,16'].includes(key(q,r))?8:['6,16','13,25','22,25','28,22'].includes(key(q,r))?10:-1:q===1&&r===8?11:lamp?9:[6,14,19].includes(q)&&[4,12].includes(r)?8:[7,16].includes(q)&&[7,9].includes(r)?10:-1
+ const lamp=mouth164()?lamps164.some(([x,y])=>q===x&&r===y):picket103()?plan103.lights.some(([x,y])=>q===x&&r===y):lake95()?plan95.lights.some(([x,y])=>q===x&&r===y):yard74()?lamps74.some(([x,y])=>q===x&&r===y):gare90()?plan90.lights.some(([x,y])=>q===x&&r===y):lamps72()?lights72.some(([x,y])=>q===x&&r===y):[4,12,20].includes(q)&&[3,8,13].includes(r)
+ let id=k==='j'?[0,0,1,0,0,4,0,0,0,0,5][(q*3+r*5)%11]:k==='k'?3:a?-1:yard74()||gare90()||lake95()||picket103()||mouth164()?k==='y'?8:lamp?9:-1:lamps72()?lamp?9:['10,9','19,7','26,8','32,13','24,16'].includes(key(q,r))?8:['6,16','13,25','22,25','28,22'].includes(key(q,r))?10:-1:q===1&&r===8?11:lamp?9:[6,14,19].includes(q)&&[4,12].includes(r)?8:[7,16].includes(q)&&[7,9].includes(r)?10:-1
  if(id<0)return ''
  const size=k==='y'?50:k==='j'?71:k==='k'||id===11?56:38
  return '<g pointer-events="none" transform="translate('+x+' '+(y-4)+')"><ellipse cy="12" rx="20" ry="9" fill="#180f1770"/><use href="#mine71_'+id+'" x="'+(-size/2)+'" y="'+(-size/2)+'" width="'+size+'" height="'+size+'"/></g>'
@@ -2747,7 +2758,32 @@ const plan94={"rows":["pppppppppppppwpppppppppppppp","pppppppppppppwpppppppppppp
 const bols94={now:{starts:[[2,13],[24,6]],houses:[[4,14],[6,12],[9,4],[16,3],[15,9],[11,16],[19,12],[21,8],[25,11],[19,17]],places:[[4,15,'hamlet','Hameau des chariots'],[6,12,'mill','Moulin du grenier'],[9,4,'farm','Pâturages'],[12,10,'bridge','Pont du sel'],[20,9,'mine','Rails démontés'],[24,5,'tower','Poste du col'],[17,2,'','Crête des bergers']]},old:{starts:[[2,13],[25,5]],houses:[[5,12],[4,6],[9,16],[11,4],[12,10],[16,14],[19,5],[21,12],[23,5],[25,15]],places:[[5,12,'mill','Moulin du grenier'],[8,11,'hamlet','Hameau des chariots'],[15,10,'bridge','Pont du sel'],[21,7,'mine','Rails démontés'],[25,4,'tower','Poste du col']]}}
 function bolsMap94(){return {rows:[...plan94.rows],starts:copy(chapters68[0].starts),variant:6805,beacons:[]}}
 function bolsCourt94(old){Object.assign(chapters68[0],copy(old?bols94.old:bols94.now))}
-function valley68(i){return i===9?picketMap103():i===7?map81():i===6?yardMap74():i===5?shafts72():i===4?hall71():i===1?pasture91():i===2?sunMap92():i===3?tollMap93():i===0?bolsMap94():i===8?lakeMap95():layout70(i)}
+// XI · Le beffroi et la porte marine
+const mouth164=()=>s?.hild68?.index===10
+const lamps164=[[5,6],[9,8],[13,6],[17,8],[19,5],[19,9]]
+chapters68.push({
+ name:'La bouche de la mer',w:24,h:15,starts:[[2,7],[20,7]],style:'cautious',boss:'Halvard',
+ houses:[[4,7],[6,3],[7,10],[11,4],[12,10],[16,3],[17,11],[18,7]],
+ places:[[2,6,'','Balcon du beffroi'],[6,3,'','Refuge'],[10,7,'','Grande avenue'],[12,10,'','Rue des cordiers'],[20,6,'','Porte marine']],
+ text:'Du balcon du beffroi, Hild aperçoit un trait de jour sous la porte marine. Dans la rue, le vent fait battre les volets des maisons vides. Un mort en uniforme de guet remet ses hommes en rang.',
+ advice:'Vainquez Halvard, le dernier chef des morts. Sa garde ne recevra aucun renfort. Les rues latérales permettent de contourner sa ligne. Hild doit survivre.',
+ ending:'Les familles du refuge tirent ensemble sur la corde du beffroi. Au-delà de la porte marine, une cloche répond. Puis cinq autres.<br><br>Dagna — Celle-là, c’est celle des cuisines. Elle a toujours son plat sur le bord.<br><br>Hild — Tu arrives à entendre ça d’ici ?<br><br>Dagna — C’est moi qui l’ai fait tomber.'
+})
+function mouthMap164(){
+ const m=chapters68[10],rows=Array.from({length:m.h},(_,r)=>Array.from({length:m.w},(_,q)=>{
+ if(!q||!r||r===14||q===23)return 'j'
+ if(q===22)return 'n'
+ if(m.starts.some(p=>distance(q,r,...p)<=1))return 'c'
+ if(m.houses.some(([x,y])=>q===x&&r===y))return 'v'
+ if(r<2+(q*7%3===0)||r>12-(q%4===0)||(q<4||q>18)&&Math.abs(r-7)>3)return 'j'
+ if([5,9].includes(r)&&[5,6,8,10,11,13,15,16,17].includes(q))return 'j'
+ if([8,14].includes(q)&&[3,4,10,11].includes(r))return 'k'
+ if([7,12,16].includes(q)&&[6,8].includes(r))return 'y'
+ return 'd'
+ }).join(''))
+ return {rows,starts:copy(m.starts),variant:6811,beacons:[]}
+}
+function valley68(i){return i===10?mouthMap164():i===9?picketMap103():i===7?map81():i===6?yardMap74():i===5?shafts72():i===4?hall71():i===1?pasture91():i===2?sunMap92():i===3?tollMap93():i===0?bolsMap94():i===8?lakeMap95():layout70(i)}
 function reliefB(g,scale=1){
 let seed=8874
 const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),j=n=>(rand()-.5)*2*n
@@ -2943,7 +2979,8 @@ const chiefs87=[
  {role:'spear',level:3,lieutenant:'rider',escort:'guard',second:['legend',4]},
  null,
  {role:'guard',level:3,lieutenant:'bow',escort:'spear'},
- {role:'guard',level:3,lieutenant:'mage',escort:'guard'}]
+ {role:'guard',level:3,lieutenant:'mage',escort:'guard'},
+ {role:'guard',level:3,lieutenant:'mage',escort:'spear'}]
 function chief87(i){
  const c=chiefs87[i],old=leader(1)
  if(!c||!old)return
@@ -2968,7 +3005,8 @@ function deploy68(cp){
  if(i!==7){Object.assign(leader(1),{first:def.boss,office53:def.boss+' · '+profile67()[0]});chief87(i)}
  rename87(cp.reserve,3);rename87(s.hild68.reserve,3);rename87(living(0).filter(a=>a!==h),3)
  if(i)s.units=s.units.filter(a=>a.side!==0||a===h)
- s.gold=[[42,65,84,108,92,112,120,88,100,120][i]+(cp.bonus86||0)+(cp.savings151||0),Math.round([40,30,60,45,60,65,38,0,80,70][i]*({easy:.75,hard:1.25}[s.difficulty]||1))];if(cp.bonus86)log('Prime de rapidité du chapitre précédent : +'+cp.bonus86+' pièces.');if(cp.savings151)log('Or économisé au chapitre précédent : +'+cp.savings151+' pièces (90 % des économies, maximum '+maxCarry159+').');deploy69();twins98(true);if(i===7)company81();if(i===9)picket103setup()
+ s.gold=[[42,65,84,108,92,112,120,88,100,120,105][i]+(cp.bonus86||0)+(cp.savings151||0),Math.round([40,30,60,45,60,65,38,0,80,70,0][i]*({easy:.75,hard:1.25}[s.difficulty]||1))];if(cp.bonus86)log('Prime de rapidité du chapitre précédent : +'+cp.bonus86+' pièces.');if(cp.savings151)log('Or économisé au chapitre précédent : +'+cp.savings151+' pièces (90 % des économies, maximum '+maxCarry159+').');deploy69();twins98(true);if(i===7)company81();if(i===9)picket103setup()
+ if(i===10)for(const [role,q,r] of [['guard',11,7],['spear',11,6],['bow',13,7],['guard',11,8],['bow',16,3],['spear',17,11]])s.units.push(makeUnit(1,role,q,r))
  if(i===1)s.hild68.pasture91=true
  if(i===2){
   s.hild68.sun92=true
@@ -3138,6 +3176,7 @@ function scene101(title,lines,dead){
  ;(s.hild68.queue??=[]).push({scene:{title,chapter:chapters68[s.hild68.index].name,turn:s.turn,lines:lines.map(([who,text])=>line63(who,text,speaker101(who,dead))),intervention:true},pos:0})
 }
 function open100(i){
+ if(i===10)return scene101('Le dernier guet',[['Hild','Je vois le jour. Dagna, fais descendre les familles.'],['Dagna','Elles sont déjà en haut, à la corde. Elles attendent ton signal.'],['Hild','Quand la porte sera ouverte. Pas avant.']])
  const o=lines100.open[i];if(!o||!s?.hild68)return
  scene101(o.title,o.lines)
 }
@@ -3192,7 +3231,7 @@ function pay157(side,cost){
  s.gold[side]-=cost
 }
 // V1.59 · Plafond sur les économies uniquement, avant ajout de la prime.
-const maxCarry159=150
+const maxCarry159=120 // V1.67 : 150 → 120
 function save151(){
  const gold=s.gold[0]||0
  const base=Math.max(0,Math.min(gold,s.hild68?.purse157??gold))
@@ -3226,7 +3265,8 @@ const art111=[
  "img/f94418f21601fc87.webp",
  "img/864938555d024d73.webp",
  "img/462f010fcbd105b7.webp",
- "img/b576a435e57e99f0.webp"
+ "img/b576a435e57e99f0.webp",
+ "img/462f010fcbd105b7.webp"
 ]
 function interlude111(){
  const h=s.hild68,m=chapters68[h.index],next=chapters68[h.index+1],roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI']
@@ -3258,7 +3298,7 @@ function saves112(back=menu68){
 }
 function menu68(){
  const saved=readSlot('hild68'),i=saved?saved.hild68.index:0
- showModal('cloche117','<div class="cloche117"><div><img class="art117" src="'+art111[i]+'" alt=""><div class="eye117 gold117">La Septième Cloche · 10 chapitres</div><h1>Le jour où la montagne s’est tue</h1><p class="story117">'+chapters68[0].text+'</p></div>'
+ showModal('cloche117','<div class="cloche117"><div><img class="art117" src="'+art111[i]+'" alt=""><div class="eye117 gold117">La Septième Cloche · 11 chapitres</div><h1>Le jour où la montagne s’est tue</h1><p class="story117">'+chapters68[0].text+'</p></div>'
   +'<div class="parch117">'+(saved?'<button class="go117" id="resume68">▶ Continuer · Chapitre '+roman117[saved.hild68.index]+' · Tour '+saved.turn+'</button><div style="border-top:1px solid #a8824a88;margin:4px 0 8px"></div>':'')
   +'<div class="eye117">Nouvelle campagne</div><div class="diff117">'+['easy','normal','hard'].map(k=>'<button class="p117" data-level117="'+k+'">'+levels117[k]+'</button>').join('')+'</div>'
   +'<select id="level68" hidden><option value="easy">Facile</option><option value="normal" selected>Normale</option><option value="hard">Difficile</option></select>'
@@ -3312,7 +3352,7 @@ function home117(){
  else if(cloche)card='<div class="eye117">Partie en cours</div><img class="art117" src="'+art111[cloche.hild68.index]+'" alt=""><h2>Chapitre '+roman117[cloche.hild68.index]+' · '+chapters68[cloche.hild68.index].name+'</h2><div class="meta117">La Septième Cloche · Tour '+cloche.turn+' · '+(levels117[cloche.difficulty]||'Normale')+'</div><button class="go117" id="continue117">▶ Continuer</button>'
  else card='<div class="eye117">Nouvelle partie</div><img class="art117" src="'+art111[0]+'" alt=""><h2>La Septième Cloche</h2><div class="meta117">Prologue illustré puis chapitre I · difficulté normale (autres choix dans La Septième Cloche)</div><button class="go117" id="continue117">▶ Commencer La Septième Cloche</button>'
  showModal('home117','<div class="home117"><div><div class="title117"><img src="'+portraits108.Hild+'" alt=""><div><div class="eye117 gold117">Chroniques · '+ver+'</div><h1>Les Terres<br>Fracturées</h1></div></div>'
-  +'<button class="row117" id="cloche117"><span>La Septième Cloche</span><small>Campagne · 10 chapitres ›</small></button>'
+  +'<button class="row117" id="cloche117"><span>La Septième Cloche</span><small>Campagne · 11 chapitres ›</small></button>'
   +'<button class="row117" id="skirmish117"><span>Escarmouche</span><small>Carte au choix ›</small></button>'
   +'<button class="row117" id="modes117"><span>Autres modes</span><small>Deux Sceaux, combats, évolutions ›</small></button>'
   +'<div class="tools117"><button id="sound117">♫ Son et options</button><button id="saves117">⇅ Sauvegardes</button><button id="install117">⤓ Installer le jeu</button></div></div>'
@@ -3423,7 +3463,7 @@ function sheet155(u){
  const list=titles155(u)
  return '<button id="service160">États de service · '+(u.kills100||0)+' '+(u.kills100===1?'ennemi vaincu':'ennemis vaincus')+'</button>'+(list.length?'<label class="honor155">Titre <select id="title155" aria-label="Titre affiché"><option value="">Automatique · '+list.at(-1)+'</option>'+list.map(t=>'<option '+(u.title155===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')+
  (u.scale155?'<p><b>Écaille de Sareth</b> · +15 points de résistance physique, +40 contre le feu. Renvoie 3 dégâts par coup reçu en mêlée. Perdue à la mort.</p>':'')+
- (chief66(u)&&s.hild68.pot155?'<p><b>Marmite des Veilleurs</b> · Hild et ses voisins alliés récupèrent 4 PV au début du tour. Seul le meilleur soin de proximité ou de village s’applique.</p>':'')
+ (chief66(u)&&s.hild68.pot155?'<p><b>Marmite des Veilleurs</b> · Hild et ses voisins alliés récupèrent 4 PV au début du tour. Seul le meilleur soin entre marmite et village s’applique, le soigneur s’y ajoute.</p>':'')
 }
 function reward155(h){
  if(!h.scored155){
@@ -3438,7 +3478,7 @@ function reward155(h){
  const party=living(0).filter(u=>eligible155(u)&&!u.scale155)
  const name=scale?'L’Écaille de Sareth':'La Marmite des Veilleurs'
  const story=scale?'Hild ramasse une écaille parmi les pierres. La bataille est finie depuis une heure. Elle est encore brûlante.':'La cuisinière rattrape Hild sur le seuil. « Vous avez tenu les portes. À mon tour de veiller sur les vôtres. »'
- const effect=scale?'Résistance physique +15 points · Feu +40 points<br>Chaque coup reçu en mêlée renvoie 3 dégâts à l’adversaire.':'Au début de chaque tour, Hild et les alliés voisins récupèrent 4 PV. Le meilleur soin entre la marmite, le village et le soigneur s’applique.'
+ const effect=scale?'Résistance physique +15 points · Feu +40 points<br>Chaque coup reçu en mêlée renvoie 3 dégâts à l’adversaire.':'Au début de chaque tour, Hild et les alliés voisins récupèrent 4 PV. Le meilleur soin entre la marmite et le village s’applique, le soigneur s’y ajoute.'
  const art=scale?'<path fill="#91361a" d="M32 3 Q46 10 54 24 Q54 45 32 61 Q10 45 10 24 Q18 10 32 3Z"/><path fill="#d96824" d="M32 5 31 54 14 25Z"/><path fill="none" d="M12 25 32 39 52 25 M20 15 32 24 44 15"/>':'<path fill="none" d="M22 18 Q15 12 23 5 M35 18 Q29 12 37 4 M46 18 Q40 13 47 9"/><path fill="#53321d" d="M9 25H55Q59 55 32 57Q5 55 9 25Z"/><path fill="#a45b25" d="M4 21H60V28H4Z"/><path d="M16 42Q30 54 47 42" fill="none"/>'
  showModal('reward155','<div class="gift155"><svg width="54" height="54" viewBox="0 0 64 64" stroke="#e6af54" stroke-width="2">'+art+'</svg><h2>'+name+'</h2><p><i>'+story+'</i></p><p>'+effect+'</p>'+
  (scale?'<b>Choisissez son porteur. Ce lien est définitif. Si le porteur tombe, la relique est perdue.</b><div class="people155">'+party.map(u=>'<button data-gift155="'+u.id+'">'+icon(u.role,0,u)+'<span>'+name155(u)+'<small>Niveau '+u.level+' · '+u.xp+' XP · '+u.maxHp+' PV max.</small></span></button>').join('')+'</div>':'')+
@@ -3470,7 +3510,7 @@ function end68(){
   +(h.reward155?'<p>✦ '+h.reward155+'</p>':'')+(h.lost155?'<p>'+h.lost155+'</p>':'')
   +(won?memorial87(h)+(next?'':news90(h.index)):'')
   +(won&&next?'':'<p>'+(won?conclusionPiquet(m):h.breach?'Les morts ont pris le réfectoire avant la fin de l’évacuation.':'Hild est tombée. Reprenez au départ de ce chapitre avec la compagnie d’origine.')+'</p>')
-  +(won&&next?'<button class="go117" id="next68">Suivant ›<small>Chapitre '+roman[h.index+1]+' · '+next.name+'</small></button>':won?'<p class="meta117">Fin provisoire · À suivre au chapitre XI, La bouche de la mer.</p>':'')
+  +(won&&next?'<button class="go117" id="next68">Suivant ›<small>Chapitre '+roman[h.index+1]+' · '+next.name+'</small></button>':won?'<p class="meta117">Fin de l’acte II · À suivre au chapitre XII, La cathédrale blanche.</p>':'')
   +(won?'':'<button class="go117" id="retry68">Reprendre le chapitre</button>')
   +'<button class="link117" id="memResult160">Livre des anciens</button>'
   +'<div class="foot122">'+(won?'<button class="link117" id="retry68">Rejouer ce chapitre</button>':'')+'<button class="link117" id="home68">Menu principal</button></div></div>')
@@ -4453,9 +4493,9 @@ function fogEvents27(){
 function plan27(u,tactics){
  return perspective27(u.side,()=>seals()?plan60(u,tactics):aiPlan(u,tactics))
 }
-function newRecruit27(){if(kitchen81())return false;if(seals()&&s.campaign.index>=4&&(living(me98).length>=(s.difficulty==="hard"?10:s.difficulty==="easy"?5:7)||!leader(me98)))return false;
+function newRecruit27(){if(kitchen81()||mouth164())return false;if(seals()&&s.campaign.index>=4&&(living(me98).length>=(s.difficulty==="hard"?10:s.difficulty==="easy"?5:7)||!leader(me98)))return false;
  if(!s.fog27)return aiRecruit();
- let plan=perspective27(me98,()=>aiRecruit(true));return purchase82(plan)
+ let plan=perspective27(me98,()=>aiRecruit(true));return count168(purchase82(plan),plan?.[3])
 }
 
 function takes452(u,q,r){
@@ -4866,7 +4906,7 @@ function recruit(side,role,q,r,commander=leader(side)){
  return ok
 }
 function hire130(side,role,q,r,commander){if(role==='guide69')return side===0&&addGuide69(q,r);if(s.hild68&&!pool90(side).includes(role))return false;if(!side&&seals()){if(!roster53().includes(role))return false;if(role==='azure')return pact53(q,r)}if(s.gold[side]<TYPES[faction(side)][role][1])return false;let cells=recruitCells(side,commander);if(!cells.length)return false;if(q===undefined){[q,r]=cells[0]}if(!cells.some(([a,b])=>a===q&&b===r))return false;pay157(side,TYPES[faction(side)][role][1]);const recruit33=recruitTraits33(makeUnit(side,role,q,r,false,true));s.units.push(recruit33);if(side===0){s.stats.recruited++;audio25.cue('recruit')}log(`${side===0?'Vous recrutez':'L’ennemi recrute'} : ${TYPES[faction(side)][role][0]} · ${names33(recruit33)}.`);return true;}
-function begin(side){delete s.trails108;for(const a of s.units){delete a.pack108;if(a.side===side)delete a.moved108}if(side===0)audio25.cue('turn');s.brand21=[];s.side=side;const revenue42=(side===1&&kitchen81())||lake95()&&!!s.hild68.secure&&!living(1).length||s.turn===1&&!s.campaign?0:income(side);s.gold[side]+=revenue42;if(side===1&&camps97())begin97(revenue42>0);returnSoldier(side);let credited=new Set();for(let u of living(side)){let prior=u.hp;u.mp=Math.max(1,u.maxMp-(u.slow?(u.slow===3?3:2):0));u.slow=false;u.acted=false;u.walked=false;let village=tile(u.q,u.r).kind==='v'&&tile(u.q,u.r).owner===side,heal=village?7:supper155(u),medic=null;for(let a of living(side)){if(a.id!==u.id&&a.heal&&distance(u.q,u.r,a.q,a.r)<=(perk(a,'healRadius')||1)&&a.heal>heal){medic=a;heal=a.heal}}if(medic&&(u.poison||prior<u.maxHp))credited.add(medic);if(u.poison){if(heal){u.poison=false;log(`${unitName(u)} est guéri du poison (sans soin ce tour).`);}else{u.hp=Math.max(1,u.hp-5);log(`${unitName(u)} subit le poison.`);}}else u.hp=Math.min(u.maxHp,u.hp+heal+perk(u,'regen')+(has33(u,'resilient')?2:0));if(u.hp!==prior)visualEvents.push({kind:'heal',n:u.hp-prior,to:center(u.q,u.r)})}
+function begin(side){delete s.trails108;for(const a of s.units){delete a.pack108;if(a.side===side)delete a.moved108}if(side===0)audio25.cue('turn');s.brand21=[];s.side=side;const revenue42=(side===1&&kitchen81())||lake95()&&!!s.hild68.secure&&!living(1).length||s.turn===1&&!s.campaign?0:income(side);s.gold[side]+=revenue42;if(side===1&&camps97())begin97(revenue42>0);returnSoldier(side);let credited=new Set();for(let u of living(side)){let prior=u.hp;u.mp=Math.max(1,u.maxMp-(u.slow?(u.slow===3?3:2):0));u.slow=false;u.acted=false;u.walked=false;let village=tile(u.q,u.r).kind==='v'&&tile(u.q,u.r).owner===side,heal=village?7:supper155(u),medic=null,care=0;for(let a of living(side)){if(a.id!==u.id&&a.heal&&distance(u.q,u.r,a.q,a.r)<=(perk(a,'healRadius')||1)&&a.heal>care){medic=a;care=a.heal}}heal+=care;if(medic&&(u.poison||prior<u.maxHp))credited.add(medic);if(u.poison){if(heal){u.poison=false;log(`${unitName(u)} est guéri du poison (sans soin ce tour).`);}else{u.hp=Math.max(1,u.hp-5);log(`${unitName(u)} subit le poison.`);}}else u.hp=Math.min(u.maxHp,u.hp+heal+perk(u,'regen')+(has33(u,'resilient')?2:0));if(u.hp!==prior)visualEvents.push({kind:'heal',n:u.hp-prior,to:center(u.q,u.r)})}
 for(let a of credited){gain(a,2);log(unitName(a)+' • soin utile +2 XP');if(side>0&&s.pending.includes(a.id))promote(a,aiPromotion(a))}
 log(`Tour ${s.turn} · ${phase()} · ${side===0?'À vous':name62(side)} (+${revenue42} or).`);}
 // V0.31: legal move envelopes, approximate next-turn exposure and contextual army planning.
@@ -5157,22 +5197,23 @@ if(kill&&chief66(e)&&!dead)total+=2000;if(protect&&!dead){
  finally{[u.q,u.r]=old;}}
  return best;}
 function aiOrder(u){let finishing=enemies62(u.side).some(e=>available(u,e).some(w=>{let p=predict(u,e,w);return p.afterB===0&&p.afterA>0;}));return (origin53(u)===5&&flies(u)?10:0)+(chief66(u)?90:0)+(finishing?30:0)+(u.hp/u.maxHp<.4?13:0)+(['guard','spear'].includes(u.role)?8:0)+(perk(u,'ward')||perk(u,'command')?6:0)+u.maxMp*.3;}
-function aiRecruit(dry=false,commander=leader(me98)){if(act64()&&(!leader(me98)||s.turn>12||seals().ready64))return false;if(s.difficulty==='easy'&&s.turn%2===0)return false;let ours=living(me98),enemies=enemies62(me98),count=(xs,r)=>xs.filter(u=>u.role===r).length;let open=Object.values(s.tiles).filter(t=>t.kind==='v'&&(t.owner==null||hostile62(me98,t.owner))).length;let armored=enemies.filter(u=>groundDefense(u,u.q,u.r)+u.armor>=35).length,wounded=ours.filter(u=>u.hp<u.maxHp-5||u.poison).length;let roles=pool90(me98).filter(r=>TYPES[faction(me98)][r][1]<=s.gold[me98]);let mounts=count(enemies.filter(a=>origin53(a)<4),'rider');let desired={legend:s.turn<8?1.9:0.6,cheap:open>=2?1.6:1,wolf:1,beast:2.4,bat:open>=3?1:0,guard:2,spear:1+mounts*1.3,bow:2+count(enemies,'guard')*.4,rider:open>=3?2:1,mage:1+armored*.35+wounded*.3};const mages42=enemies.filter(a=>weapons(a).some(w=>w.type==='magic')).length;
+function aiRecruit(dry=false,commander=leader(me98)){if(act64()&&(!leader(me98)||s.turn>12||seals().ready64))return false;if(s.difficulty==='easy'&&s.turn%2===0&&s.hild68?.index!==1)return false;let ours=living(me98),enemies=enemies62(me98),count=(xs,r)=>xs.filter(u=>u.role===r).length;let open=Object.values(s.tiles).filter(t=>t.kind==='v'&&(t.owner==null||hostile62(me98,t.owner))).length;let armored=enemies.filter(u=>groundDefense(u,u.q,u.r)+u.armor>=35).length,wounded=ours.filter(u=>u.hp<u.maxHp-5||u.poison).length;let roles=pool90(me98).filter(r=>TYPES[faction(me98)][r][1]<=s.gold[me98]);let mounts=count(enemies.filter(a=>origin53(a)<4),'rider');let desired={legend:s.turn<8?1.9:0.6,cheap:open>=2?1.6:1,wolf:1,beast:2.4,bat:open>=3?1:0,guard:2,spear:1+mounts*1.3,bow:2+count(enemies,'guard')*.4,rider:open>=3?2:1,mage:1+armored*.35+wounded*.3};const mages42=enemies.filter(a=>weapons(a).some(w=>w.type==='magic')).length;
 if(faction(me98)===4)Object.assign(desired,{bow:3,rider:mages42>=2?0.35:1.6,spear:1.5,mage:2.6,guard:mages42?2.6:2});
 if(enemies.filter(a=>flies(a)&&!ghost(a)).length>=2&&WEAPONS[faction(me98)].bow.some(w=>w[1]==='pierce'&&w[2]==='ranged'))desired.bow+=1;if(faction(me98)===1)Object.assign(desired,{spear:1.4,mage:1.6});let score=r=>s.difficulty==='easy'?-count(ours,r): (desired[r]-count(ours,r))*5+(r==='beast'&&ours.length>=3?5:0)+(r==='spear'&&faction(me98)===1?1:0)+(r==='mage'?armored*1.8+wounded*1.6:0)+(r==='spear'&&faction(me98)<4&&faction(me98)!==1?mounts*2.7:0)+(r==='rider'?Math.min(open,5)*1.4:0)+(r==='guard'&&count(ours,'guard')===0?5:0)-(TYPES[faction(me98)][r][1]-13)*.38;roles.sort((a,b)=>score(b)+pick67(b,ours)-score(a)-pick67(a,ours));if(!roles.length)return false;let cells=recruitCells(me98,commander);if(!cells.length)return false;let goals=Object.entries(s.tiles).filter(([k,t])=>t.kind==='v'&&(t.owner==null||hostile62(me98,t.owner))).map(([k])=>parse(k)),chief=commander&&foeChief98(commander);cells.sort((a,b)=>{let rank=([q,r])=>Math.min(...(goals.length?goals:[chief?[chief.q,chief.r]:(s.starts23||MAPS[s.map].starts)[0]]).map(g=>distance(q,r,...g)));return rank(a)-rank(b)});if(s.hild68){
- const [role,level]=order82(roles,commander)
+ let [role,level]=order82(roles,commander)
+ if(easy168()){const r=quota168();if(r.elite||r.n>=2)return false;if(r.n&&level>=2)level=1}
  const plan=[role,...cells[0],level]
- return dry?plan:purchase82(plan,commander)
+ return dry?plan:count168(purchase82(plan,commander),level)
 }
 return dry?[roles[0],...cells[0]]:recruit(1,roles[0],...cells[0]);}
 const wait=ms=>new Promise(r=>setTimeout(r,ms/speed));
 async function enemyTurn(resume=false){const prev=[scroller.scrollLeft,scroller.scrollTop];let token=++runId;enemy462=token;busy=true;selected=null;target=null;if(!resume){begin(1);scan27();save();}render();await interrupt63(token);if(token!==runId)return;await delay462(visualEnabled?540:70);if(token!==runId)return;
- while((s.side===1||s.sides98&&s.side>=1)&&s.winner===null){me98=s.side;let maxRecruit=s.difficulty==='easy'?1:s.difficulty==='hard'?3:2;let recruits=s.aiRecruits||0;
+ while((s.side===1||s.sides98&&s.side>=1)&&s.winner===null){me98=s.side;let maxRecruit=s.difficulty==='easy'?(easy168()?2:1):s.difficulty==='hard'?3:2;let recruits=s.aiRecruits||0;
  while(token===runId&&s.winner===null){scan27();let units=perspective27(me98,()=>living(me98).filter(u=>!u.acted&&!u.walked&&active97(u)).sort((a,b)=>aiOrder(b)-aiOrder(a)));if(!units.length){if(next97())continue;break}let tactics=kitchen81()?null:perspective27(me98,()=>tactics19(units)),u=escort68()||tactics?.next||units[0];if(twin74()&&!s.sides98)recruitFort69(u);else if(chief66(u)){while(recruits<maxRecruit&&newRecruit27()){s.aiRecruits=++recruits;}}
  scan27();let plan=mainPlan62(u,tactics);if(plan){if(plan.q!==u.q||plan.r!==u.r)move(u,plan.q,plan.r,false,!!plan.sortie);if(plan.attack&&canAttack(u,plan.attack)){
  if(tactics?.combo?.lead.a===u&&tactics.focus===plan.attack.id&&plan.q===tactics.combo.lead.q&&plan.r===tactics.combo.lead.r&&seen27(u)&&seen27(plan.attack))log('Assaut coordonné · '+unitName(u)+' ouvre la voie.');
  if(tactics?.urgent.has(plan.attack.id)&&!chief66(u))log('Défense du chef · '+unitName(u)+' intervient.');
- s.audible27=true;try{attack(u,plan.attack,plan.weaponIndex)}finally{delete s.audible27}}else if(plan.retreat)log(`${unitName(u)} se replie pour recevoir des soins.`);}u.walked=true;u.acted=true;u.mp=0;save();render();await delay462(visualEnabled?(plan?.attack?combatDelay18+400:430):100);await interrupt63(token);}
+ s.audible27=true;try{attack(u,plan.attack,plan.weaponIndex)}finally{delete s.audible27}}else if(plan.retreat)log(`${unitName(u)} se replie pour recevoir des soins.`);}u.walked=true;u.acted=true;u.mp=0;save();render();await delay462(visualEnabled?(plan?.attack?combatDelay18+400:430):100);await rise166(token);await interrupt63(token);}
  if(token!==runId)return;if(s.winner===null){if(twin74()&&!s.sides98){for(const boss of living(1).filter(chief66))recruitFort69(boss)}else while(recruits<maxRecruit&&newRecruit27()){s.aiRecruits=++recruits;}s.aiRecruits=0;}if(token!==runId)return;if(!await advance98(token))break}me98=1;if(token!==runId)return;if(s.winner===null&&s.fronts62)await extraTurns62(token);if(token!==runId)return;if(s.winner===null)finishRound();enemy462=0;skip462=false;busy=false;render();if(zoom)scroller.scrollTo(...prev);save();checkModal();}
 const visualEvents=[];let visualEnabled=!matchMedia('(prefers-reduced-motion: reduce)').matches;try{let v=localStorage.getItem('terres_fx');if(v!==null)visualEnabled=v==='1';}catch(e){}
 let combatDelay18=0;
@@ -5995,6 +6036,13 @@ function finish39(u,i){
  if(visualEnabled&&portrait&&!matchMedia('(prefers-reduced-motion: reduce)').matches)portrait.animate([{filter:'brightness(2) drop-shadow(0 0 7px #ffd55c)'},{filter:'brightness(1)'}],{duration:900});
  notify(unitName(u)+' · Niveau '+u.level);checkModal()
 }
+// V1.66 · Le tour ennemi attend que le joueur choisisse l’évolution d’une unité qui vient de gagner son niveau.
+async function rise166(token){
+ for(let u;token===runId&&s.winner===null&&(u=s.pending.map(by).find(v=>v&&v.side===0&&v.hp>0));){
+  if(modalMode!=='promotion')promotionDialog(u)
+  await new Promise(done=>{const wait=()=>token!==runId||!s.pending.includes(u.id)||modalMode!=='promotion'?done():setTimeout(wait,150);setTimeout(wait,150)})
+ }
+}
 function promotionDialog(u){
  const opts=options(u);
  if(opts.length===1){finish39(u,0);return}
@@ -6442,7 +6490,7 @@ function sceneryAtelier(t,q,r,x,y){
  if(cave45(s.map)&&(k==='m'||k==='g'))return '<g pointer-events="none" transform="translate('+x+' '+y+')">'+cavernArt45(k,n,a)+'</g>'
  const image=(id,w,dx,dy,h=w,opacity=1)=>'<use href="#land'+id+'" transform="translate('+dx+' '+dy+') scale('+(w/100)+' '+(h/100)+') translate(-50 -50)" width="100" height="100" opacity="'+opacity+'"/>'
  let o=''
- if((lamps72()||yard74()||kitchen81()||gare90()||picket103())&&k==="j"&&!neighbors(q,r).some(p=>tile(...p).kind!=="j"))return "";if(station71()&&(!'cv'.includes(k)))return mining71(k,q,r,x,y,a,n);if(s.hild68)o=relief70(k,q,r,n,seed,a)||(toll69()?citadel70(q,r,k,image,a):'')
+ if((lamps72()||yard74()||kitchen81()||gare90()||picket103()||mouth164())&&k==="j"&&!neighbors(q,r).some(p=>tile(...p).kind!=="j"))return "";if(station71()&&(!'cv'.includes(k)))return mining71(k,q,r,x,y,a,n);if(s.hild68)o=relief70(k,q,r,n,seed,a)||(toll69()?citadel70(q,r,k,image,a):'')
  if(o)return '<g transform="translate('+x+' '+y+')" pointer-events="none">'+o+'</g>'
  if(k==='p'&&(toll69()&&(inner93?inner93.has(q+','+r):q>=24&&q<=35&&r>=6&&r<=15)||s.hild68?.index===1&&fields91().some(p=>p[0]===q&&p[1]===r)))return ''
  const j='pfmwsl'.indexOf(k)
@@ -7143,9 +7191,9 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.62</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.68</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
- <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 10 chapitres</button><div id="modeInfo" class="campaignNote"></div>
+ <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 11 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
  <label>Votre peuple</label><div class="fac12" id="facChoices"></div>
  <p class="small" id="trait"></p><div id="banner44"></div>
@@ -7304,7 +7352,7 @@ $('codexBtn').onclick=()=>{if(!busy&&!modalMode)codex();};$('helpBtn').onclick=(
 <h3>Ordre de jeu et position</h3><p>Victoires du premier joueur sur la variante 1. Les deux tests intermédiaires changent chacun un seul paramètre de la V0.41.</p><div class="scroll42"><table><thead><tr><th>Test</th><th>18 × 12</th><th>24 × 16</th><th>Total</th></tr></thead><tbody><tr><th>V0.41</th><td>48/120</td><td>31/60</td><td>79/180</td></tr><tr><th>Revenu égal</th><td>40/120</td><td>26/60</td><td>66/180</td></tr><tr><th>Départs inversés</th><td>56/120</td><td>28/60</td><td>84/180</td></tr><tr><th>V0.42</th><td>53/120</td><td>31/60</td><td>84/180</td></tr></tbody></table></div>
 <p>Reporter le revenu initial du second camp au tour 2 fait passer les victoires du premier de 79 à 66. Intervertir les positions de départ en conservant les revenus d’origine donne 84 victoires au premier camp. Sur les Marches de Brume, le premier camp passe de 12 à 18 victoires sur 30 en changeant de côté. En revanche, sur les Îles de Sureau, il passe de 17 à 14. La position de départ a donc un effet variable selon la carte. Ces tests ne permettent pas d’attribuer tout l’écart à une cause unique.</p><div class="scroll42"><table><thead><tr><th>Carte</th><th>V0.41</th><th>Inversé</th><th>V0.42</th></tr></thead><tbody><tr><th>Les marches de Brume</th><td>12/30</td><td>18/30</td><td>14/30</td></tr><tr><th>Le col des Cendres</th><td>13/30</td><td>16/30</td><td>12/30</td></tr><tr><th>Les îles de Sureau</th><td>17/30</td><td>14/30</td><td>14/30</td></tr><tr><th>La citadelle de Fer</th><td>12/30</td><td>10/30</td><td>14/30</td></tr><tr><th>Les deux bastions</th><td>11/30</td><td>12/30</td><td>13/30</td></tr><tr><th>Le delta des Saules</th><td>14/30</td><td>14/30</td><td>17/30</td></tr></tbody></table></div><p>Sur les trois variantes V0.42, le premier camp gagne 157/360 parties sur petite carte et 91/180 sur carte moyenne.</p>
 <h3>Protocole</h3><p>Escarmouches normales, sans brouillard, victoire par élimination du chef. Six cartes, dont quatre petites et deux moyennes, trois variantes par carte. Les quinze paires jouent dans les deux sens. Chaque combinaison carte et variante utilise une graine. Les deux camps utilisent la même IA. Les résultats décrivent ces scénarios et ne prédisent pas les campagnes, les grandes cartes ou le jeu humain.</p>
-<p>Après les essais, les règles des Morts-vivants et des Humains ont évolué. Les 324 parties qui les concernent ont été rejouées. Les 216 autres, inchangées, ne comptent qu’une fois. Le CSV distingue le tournoi final des trois séries de contrôle et des essais remplacés. Les Morts-vivants ont remporté 50, puis 71, puis 82 parties sur 180 lors des trois étapes. La nouvelle version du simulateur reproduit les 180 résultats de référence.</p></section></details><details class="traitBook33"><summary>V0.42 · Tactiques de faction</summary><p>Contre les volants, hors Spectres, les tirs perforants gagnent +3 en puissance. Les Drakes peuvent engager les tireurs au contact ou ouvrir la voie avec leurs troupes au sol.</p><p>Le Pavois humain absorbe 1 point de puissance magique à distance au lieu de 2. Les gardes protègent toujours des tirs physiques et la formation conserve son bonus.</p><p>Les Nains traversent les forêts pour 1 pas. Avec un allié adjacent, ils ripostent en premier en mêlée dans les villages, les forteresses et les montagnes.</p><p>Le Cercle d’os des Squelettes réduit de 3 la puissance des sorts qui visent un allié adjacent. Plusieurs cercles ne se cumulent pas. Le Nécromancien soigne ses voisins de 5 PV au début du tour. Les ennemis vaincus à 2 cases ou moins de lui se relèvent en squelettes à mi-vie, hors chefs et invocations. Le premier soldat perdu revient à mi-vie dans le village allié libre le plus proche de sa chute ou, à défaut, au château.</p><p>En escarmouche, le premier revenu arrive au tour 2 pour les deux camps.</p></details><details class="traitBook33"><summary>V0.38 · Objectifs facultatifs ◆</summary>Dans les six chroniques, un losange indique une mission annexe. Touchez son titre pour retrouver sa position, son échéance et sa récompense. Le repère reste visible sous le brouillard sans dévoiler les occupants. Déplacez une unité sur le poste pour intervenir. En normal et difficile, les adversaires peuvent cibler le porteur ou les défenseurs du signal quand ils les voient. Les renforts reçoivent deux traits et peuvent être rappelés s’ils survivent. Terminer la bataille clôt les objectifs encore en cours. Leur échec ne provoque jamais la défaite.</details><details class="traitBook33"><summary>V0.37 · Les six chroniques</summary>Chaque peuple a sa propre sauvegarde. Les décisions des chapitres I et III changent la carte ou la mission à venir. Les relais étoilés doivent être tenus à la fin de deux tours ennemis consécutifs. Votre chef doit survivre. Éliminer le chef adverse donne toujours la victoire.</details><details class="traitBook33"><summary>V0.36 · Rejouer une carte</summary>En escarmouche, choisissez la même région, la même taille et le même numéro de tracé pour retrouver les mêmes villages, ponts et reliefs. Le bouton « Autre tracé » change le terrain avant de lancer la partie. Les couronnes repèrent les chefs et les points dorés les villages. Le terrain est symétrique par rotation de 180°. Les aptitudes de chaque peuple modifient ensuite les coûts de déplacement.</details><details class="traitBook33"><summary>V0.36 · Tactiques adverses</summary><p>En normal et difficile, les adversaires cherchent à enchaîner deux attaques et à mettre leurs vétérans à couvert. En difficile, ils comparent davantage de positions. Le brouillard limite leurs décisions aux informations connues.</p><p>Les Elfes préparent leurs tirs au contact d’un allié. Les Orques se regroupent autour des blessés. Les Humains couvrent les troupes fragiles. Les Nains tiennent les hauteurs à plusieurs. Les Morts-vivants préparent leurs sorts avec le poison et les invocations. Les Drakes marquent leurs cibles avant l’assaut au sol.</p></details>${book33()}${s.campaign?'<button id="journal24" class="wide primary">Carnet de route · Relire les dialogues</button>':''}<details style="margin:10px 0"><summary style="cursor:pointer;color:#f1ce89">V0.32 · Soin au niveau maximal et équilibrage</summary><p>Au niveau maximal, chaque jauge d’XP remplie restaure 100 % des PV. Aucun niveau supplémentaire. Les deux camps bénéficient de cette règle.</p><p>Le bonus de puissance lié au niveau plafonne à +3 au niveau 2 et +4 dès le niveau 3. Les améliorations d’attaque de chaque promotion restent acquises. Le duel indique l’XP gagnée selon la cible. Le rappel coûte ${recallGoldPerLevel79} or par niveau, quelle que soit l’unité. Le bonus de la sonneuse offre le premier rappel du chapitre II.</p><p>Changements au niveau 1 depuis la V0.30</p>${FACTIONS.map((f,i)=>`<h3>${f.name}</h3>`+tuning31.filter(row=>row[0]===i).map(([,r,...d])=>`<p style="margin:4px 0"><b>${TYPES[i][r][0]}</b> · ${d.map((x,j)=>x?(x>0?'+':'')+x+' '+['or','PV','attaque','pas'][j]:'').filter(Boolean).join(' · ')}</p>`).join('')).join('')}</details><p>${FACTIONS[faction(0)].desc}</p><p>${FACTIONS[faction(1)].desc}</p><p>La couronne indique le chef. Les chemins de terre sont décoratifs. Les remparts délimitent les cases de forteresse. Les ponts coûtent 1 pas, le littoral et les marais 2. Le registre indique les exceptions. Touchez ×1 pour accélérer ou FX pour couper les effets.</p><ul><li>Écartez deux doigts pour zoomer, rapprochez-les pour dézoomer. Glissez avec un doigt pour explorer. Touchez deux fois une case de château pour recruter. Une case libre de votre forteresse accueille la recrue. Vue entière affiche toute la carte. Suivante recentre la caméra sur une unité disponible.</li><li><b>Objectif :</b> en escarmouche, les deux camps peuvent vaincre le chef opposé. En Majorité, gardez plus de la moitié des villages. En Relais, gardez les deux villages étoilés. Le contrôle doit durer deux fins de tour consécutives, après la phase adverse. Si personne ne gagne avant la limite affichée, l’adversaire gagne. En campagne, suivez l’objectif affiché ; vaincre le chef ennemi permet aussi de gagner. Protégez le vôtre.</li><li><b>Campagne :</b> les soldats survivants rejoignent la réserve, les morts sont perdus après victoire. Le chef revient automatiquement. Rappelez les vétérans pour 80 % du prix de recrutement (arrondi au supérieur) plus 3 or par niveau après le premier. Ensuite, ils retrouvent leurs PV et conservent leurs promotions et XP. Les soldats non rappelés restent disponibles. La moitié de l’or restant (maximum 25) est reportée. En cas de défaite, vous pouvez recommencer depuis le début de la mission.</li><li><b>Déplacement :</b> sélectionnez une unité bleue, puis une case turquoise. Le trajet en pointillé est provisoire. Retouchez la case de départ pour quitter la sélection sans dépenser de PM. Touchez une cible rouge pour prévoir le duel depuis l’arrivée. « Retour au départ » annule le trajet. Pour avancer seul, touchez à nouveau la destination ou utilisez le bouton de validation.</li><li><b>Flèche ↶</b> Elle annule le trajet en cours ou la dernière action validée du tour, y compris un déplacement suivi d’une attaque en un seul ordre. Une promotion, une décision de campagne, la fin de bataille, le changement de tour ou le rechargement effacent ce retour.</li><li> Déplacez une unité en plusieurs étapes tant qu’il lui reste des points de mouvement (PM). Une attaque ou la capture d’un village termine ses actions pour ce tour. Entrer dans un village allié coûte seulement les PM du trajet. Entrer dans une case adjacente à un ennemi arrête le mouvement (sauf éclaireurs). Les chiffres indiquent le coût total, ! indique une zone de contrôle. Vous pouvez traverser vos alliés, sans finir sur eux.</li><li><b>Brouillard de guerre</b> — La vue couvre au moins 4 cases, ou autant que le déplacement maximal. Les éclaireurs voient à 7 cases minimum. La montagne ajoute une case. Les villages détenus révèlent leurs voisins. La zone sombre reste à explorer, le terrain grisé est mémorisé. Les forts de départ et les relais sont connus. Les menaces affichées sont celles des ennemis visibles. Ces règles valent aussi pour l’IA.</li><li><b>Tenaille</b> — Une case dorée +25 % permet de prendre un ennemi entre deux alliés. En mêlée, si un allié se trouve exactement derrière la cible, la puissance de base augmente de 25 % (arrondi) avant les défenses. Ce bonus vaut aussi en riposte et pour l’adversaire.</li><li><b>Combat :</b> touchez un ennemi en rouge, vérifiez les dégâts et confirmez dans le panneau. Choisissez l’arme : mêlée ou distance, puis comparez dégâts, terrain, résistances et riposte. Seule une arme du même mode à portée permet de riposter. Les frappes alternent jusqu’au dernier coup ou au K.-O. L’ordre des coups forts et faibles varie selon le duel et le tour. Le total prévu reste garanti si la série se termine. L’XP est attribuée une fois par échange.</li><li><b>Capacités :</b> bouclier et masse entravent (−2 déplacement au prochain tour), malédiction empoisonne (−5 PV par tour, minimum 1 ; village ou soigneur guérit sans restaurer de PV ce tour), la lance et la lame des Ombres ripostent en premier. Les chasseurs orques et les archers promus Éclaireurs ignorent les zones de contrôle.</li><li><b>Cycle :</b> Aube, matin, après-midi, crépuscule et deux tours de nuit. Touchez les astres pour voir les effets du cycle. Les diurnes gagnent 20 % de jour et perdent 20 % de nuit. Les nocturnes suivent le cycle inverse. Les neutres conservent leurs dégâts. L’alignement est propre à chaque famille et se conserve en évoluant. Le compteur d’XP devient blanc dès 85 % avant une évolution. En fin de parcours, il reste violet et annonce un soin intégral. À 85 %, il pulse dans les deux cas. Le bouton Menaces alterne portée directe, portée après déplacement au prochain tour (estimation à positions constantes), puis désactivation.</li><li><b>Économie :</b> en escarmouche, les deux camps perçoivent leur premier revenu au tour 2. Revenu de base 5 or, +3 par village, entretien de 1 or par unité au-delà de 4, hors soldats loyaux. Un village soigne de 7 PV au début du tour. En facile, vous commencez chaque mission avec 10 or de plus et l’ennemi ne recrute qu’une unité les tours impairs.</li><li><b>Recrutement :</b> votre chef doit être dans une forteresse avec une case libre. Les recrues agissent au prochain tour.</li><li><b>Terrain :</b> forêt et village réduisent les dégâts de 25 %, montagne et forteresse de 50 %. Les tireurs des quatre premiers peuples ont 45% en forêt (coût 1), cavaliers −15 points en forêt/montagne (coûts 3/4), trolls 60% en montagne (coût 2). Rivière et montagne ralentissent les unités. La magie ignore la moitié de la protection. Les Ombres, piquiers et mineurs gagnent +5 en mêlée contre les montures terrestres des quatre premiers peuples. La charge gagne +2 en plaine ou village. Chaque unité possède quatre résistances : positives = réduction, négatives = vulnérabilité.</li><li><b>Expérience :</b> Si les deux unités survivent, chaque unité ayant infligé des dégâts reçoit une fois le niveau adverse en XP, avec 1 XP supplémentaire pour l’attaquant. Une élimination le remplace par 8, 14, 20, 28 ou 36 XP selon le niveau de la cible (1 à 5). Une invocation vaut 4 XP. Soigner ou guérir au moins un allié rapporte 2 XP par tour au soigneur le plus efficace. Les villages ont priorité. <b>Au niveau maximal</b>, remplir à nouveau la jauge rend tous les PV sans changer de niveau. Le seuil reste celui de la dernière évolution de la voie choisie. Le soin intervient après le combat si l’unité survit, ou après un soin utile. Le surplus d’XP est conservé même si les PV sont déjà au maximum. Les seuils sont payés à chaque rang et le surplus est conservé. Les promotions sans alternative sont automatiques. Les capacités sont cumulées, sauf quand une capacité existante est renforcée ou remplacée. Les auras identiques ne se cumulent pas. Le registre Unités conserve les évolutions obtenues sur cet appareil. Pour les lignées à embranchements, la couleur de l’écusson distingue les deux voies.</li></ul><button class="primary wide" id="back">Reprendre</button>`);if($('journal24'))$('journal24').onclick=journal24;$('back').onclick=()=>{closeModal();checkModal();};};
+<p>Après les essais, les règles des Morts-vivants et des Humains ont évolué. Les 324 parties qui les concernent ont été rejouées. Les 216 autres, inchangées, ne comptent qu’une fois. Le CSV distingue le tournoi final des trois séries de contrôle et des essais remplacés. Les Morts-vivants ont remporté 50, puis 71, puis 82 parties sur 180 lors des trois étapes. La nouvelle version du simulateur reproduit les 180 résultats de référence.</p></section></details><details class="traitBook33"><summary>V0.42 · Tactiques de faction</summary><p>Contre les volants, hors Spectres, les tirs perforants gagnent +3 en puissance. Les Drakes peuvent engager les tireurs au contact ou ouvrir la voie avec leurs troupes au sol.</p><p>Le Pavois humain absorbe 1 point de puissance magique à distance au lieu de 2. Les gardes protègent toujours des tirs physiques et la formation conserve son bonus.</p><p>Les Nains traversent les forêts pour 1 pas. Avec un allié adjacent, ils ripostent en premier en mêlée dans les villages, les forteresses et les montagnes.</p><p>Le Cercle d’os des Squelettes réduit de 3 la puissance des sorts qui visent un allié adjacent. Plusieurs cercles ne se cumulent pas. Le Nécromancien soigne ses voisins de 5 PV au début du tour. Les ennemis vaincus à 2 cases ou moins de lui se relèvent en squelettes à mi-vie, hors chefs et invocations. Le premier soldat perdu revient à mi-vie dans le village allié libre le plus proche de sa chute ou, à défaut, au château.</p><p>En escarmouche, le premier revenu arrive au tour 2 pour les deux camps.</p></details><details class="traitBook33"><summary>V0.38 · Objectifs facultatifs ◆</summary>Dans les six chroniques, un losange indique une mission annexe. Touchez son titre pour retrouver sa position, son échéance et sa récompense. Le repère reste visible sous le brouillard sans dévoiler les occupants. Déplacez une unité sur le poste pour intervenir. En normal et difficile, les adversaires peuvent cibler le porteur ou les défenseurs du signal quand ils les voient. Les renforts reçoivent deux traits et peuvent être rappelés s’ils survivent. Terminer la bataille clôt les objectifs encore en cours. Leur échec ne provoque jamais la défaite.</details><details class="traitBook33"><summary>V0.37 · Les six chroniques</summary>Chaque peuple a sa propre sauvegarde. Les décisions des chapitres I et III changent la carte ou la mission à venir. Les relais étoilés doivent être tenus à la fin de deux tours ennemis consécutifs. Votre chef doit survivre. Éliminer le chef adverse donne toujours la victoire.</details><details class="traitBook33"><summary>V0.36 · Rejouer une carte</summary>En escarmouche, choisissez la même région, la même taille et le même numéro de tracé pour retrouver les mêmes villages, ponts et reliefs. Le bouton « Autre tracé » change le terrain avant de lancer la partie. Les couronnes repèrent les chefs et les points dorés les villages. Le terrain est symétrique par rotation de 180°. Les aptitudes de chaque peuple modifient ensuite les coûts de déplacement.</details><details class="traitBook33"><summary>V0.36 · Tactiques adverses</summary><p>En normal et difficile, les adversaires cherchent à enchaîner deux attaques et à mettre leurs vétérans à couvert. En difficile, ils comparent davantage de positions. Le brouillard limite leurs décisions aux informations connues.</p><p>Les Elfes préparent leurs tirs au contact d’un allié. Les Orques se regroupent autour des blessés. Les Humains couvrent les troupes fragiles. Les Nains tiennent les hauteurs à plusieurs. Les Morts-vivants préparent leurs sorts avec le poison et les invocations. Les Drakes marquent leurs cibles avant l’assaut au sol.</p></details>${book33()}${s.campaign?'<button id="journal24" class="wide primary">Carnet de route · Relire les dialogues</button>':''}<details style="margin:10px 0"><summary style="cursor:pointer;color:#f1ce89">V0.32 · Soin au niveau maximal et équilibrage</summary><p>Au niveau maximal, chaque jauge d’XP remplie restaure 100 % des PV. Aucun niveau supplémentaire. Les deux camps bénéficient de cette règle.</p><p>Le bonus de puissance lié au niveau plafonne à +3 au niveau 2 et +4 dès le niveau 3. Les améliorations d’attaque de chaque promotion restent acquises. Le duel indique l’XP gagnée selon la cible. Le rappel coûte ${recallGoldPerLevel79} or par niveau, quelle que soit l’unité. Le bonus de la sonneuse offre le premier rappel du chapitre II.</p><p>Changements au niveau 1 depuis la V0.30</p>${FACTIONS.map((f,i)=>`<h3>${f.name}</h3>`+tuning31.filter(row=>row[0]===i).map(([,r,...d])=>`<p style="margin:4px 0"><b>${TYPES[i][r][0]}</b> · ${d.map((x,j)=>x?(x>0?'+':'')+x+' '+['or','PV','attaque','pas'][j]:'').filter(Boolean).join(' · ')}</p>`).join('')).join('')}</details><p>${FACTIONS[faction(0)].desc}</p><p>${FACTIONS[faction(1)].desc}</p><p>La couronne indique le chef. Les chemins de terre sont décoratifs. Les remparts délimitent les cases de forteresse. Les ponts coûtent 1 pas, le littoral et les marais 2. Le registre indique les exceptions. Touchez ×1 pour accélérer ou FX pour couper les effets.</p><ul><li>Écartez deux doigts pour zoomer, rapprochez-les pour dézoomer. Glissez avec un doigt pour explorer. Touchez deux fois une case de château pour recruter. Une case libre de votre forteresse accueille la recrue. Vue entière affiche toute la carte. Suivante recentre la caméra sur une unité disponible.</li><li><b>Objectif :</b> en escarmouche, les deux camps peuvent vaincre le chef opposé. En Majorité, gardez plus de la moitié des villages. En Relais, gardez les deux villages étoilés. Le contrôle doit durer deux fins de tour consécutives, après la phase adverse. Si personne ne gagne avant la limite affichée, l’adversaire gagne. En campagne, suivez l’objectif affiché ; vaincre le chef ennemi permet aussi de gagner. Protégez le vôtre.</li><li><b>Campagne :</b> les soldats survivants rejoignent la réserve, les morts sont perdus après victoire. Le chef revient automatiquement. Rappelez les vétérans pour 80 % du prix de recrutement (arrondi au supérieur) plus 3 or par niveau après le premier. Ensuite, ils retrouvent leurs PV et conservent leurs promotions et XP. Les soldats non rappelés restent disponibles. La moitié de l’or restant (maximum 25) est reportée. En cas de défaite, vous pouvez recommencer depuis le début de la mission.</li><li><b>Déplacement :</b> sélectionnez une unité bleue, puis une case turquoise. Le trajet en pointillé est provisoire. Retouchez la case de départ pour quitter la sélection sans dépenser de PM. Touchez une cible rouge pour prévoir le duel depuis l’arrivée. « Retour au départ » annule le trajet. Pour avancer seul, touchez à nouveau la destination ou utilisez le bouton de validation.</li><li><b>Flèche ↶</b> Elle annule le trajet en cours ou la dernière action validée du tour, y compris un déplacement suivi d’une attaque en un seul ordre. Une promotion, une décision de campagne, la fin de bataille, le changement de tour ou le rechargement effacent ce retour.</li><li> Déplacez une unité en plusieurs étapes tant qu’il lui reste des points de mouvement (PM). Une attaque ou la capture d’un village termine ses actions pour ce tour. Entrer dans un village allié coûte seulement les PM du trajet. Entrer dans une case adjacente à un ennemi arrête le mouvement (sauf éclaireurs). Les chiffres indiquent le coût total, ! indique une zone de contrôle. Vous pouvez traverser vos alliés, sans finir sur eux.</li><li><b>Brouillard de guerre</b> — La vue couvre au moins 4 cases, ou autant que le déplacement maximal. Les éclaireurs voient à 7 cases minimum. La montagne ajoute une case. Les villages détenus révèlent leurs voisins. La zone sombre reste à explorer, le terrain grisé est mémorisé. Les forts de départ et les relais sont connus. Les menaces affichées sont celles des ennemis visibles. Ces règles valent aussi pour l’IA.</li><li><b>Tenaille</b> — Une case dorée +25 % permet de prendre un ennemi entre deux alliés. En mêlée, si un allié se trouve exactement derrière la cible, la puissance de base augmente de 25 % (arrondi) avant les défenses. Ce bonus vaut aussi en riposte et pour l’adversaire.</li><li><b>Combat :</b> touchez un ennemi en rouge, vérifiez les dégâts et confirmez dans le panneau. Choisissez l’arme : mêlée ou distance, puis comparez dégâts, terrain, résistances et riposte. Seule une arme du même mode à portée permet de riposter. Les frappes alternent jusqu’au dernier coup ou au K.-O. L’ordre des coups forts et faibles varie selon le duel et le tour. Le total prévu reste garanti si la série se termine. L’XP est attribuée une fois par échange.</li><li><b>Capacités :</b> bouclier et masse entravent (−2 déplacement au prochain tour), malédiction empoisonne (−5 PV par tour, minimum 1 ; village ou soigneur guérit sans restaurer de PV ce tour), la lance et la lame des Ombres ripostent en premier. Les chasseurs orques et les archers promus Éclaireurs ignorent les zones de contrôle.</li><li><b>Cycle :</b> Aube, matin, après-midi, crépuscule et deux tours de nuit. Touchez les astres pour voir les effets du cycle. Les diurnes gagnent 20 % de jour et perdent 20 % de nuit. Les nocturnes suivent le cycle inverse. Les neutres conservent leurs dégâts. L’alignement est propre à chaque famille et se conserve en évoluant. Le compteur d’XP devient blanc dès 85 % avant une évolution. En fin de parcours, il reste violet et annonce un soin intégral. À 85 %, il pulse dans les deux cas. Le bouton Menaces alterne portée directe, portée après déplacement au prochain tour (estimation à positions constantes), puis désactivation.</li><li><b>Économie :</b> en escarmouche, les deux camps perçoivent leur premier revenu au tour 2. Revenu de base 5 or, +3 par village, entretien de 1 or par unité au-delà de 4, hors soldats loyaux. Un village soigne de 7 PV au début du tour, et un soigneur voisin y ajoute son soin. En facile, vous commencez chaque mission avec 10 or de plus et l’ennemi ne recrute qu’une unité les tours impairs.</li><li><b>Recrutement :</b> votre chef doit être dans une forteresse avec une case libre. Les recrues agissent au prochain tour.</li><li><b>Terrain :</b> forêt et village réduisent les dégâts de 25 %, montagne et forteresse de 50 %. Les tireurs des quatre premiers peuples ont 45% en forêt (coût 1), cavaliers −15 points en forêt/montagne (coûts 3/4), trolls 60% en montagne (coût 2). Rivière et montagne ralentissent les unités. La magie ignore la moitié de la protection. Les Ombres, piquiers et mineurs gagnent +5 en mêlée contre les montures terrestres des quatre premiers peuples. La charge gagne +2 en plaine ou village. Chaque unité possède quatre résistances : positives = réduction, négatives = vulnérabilité.</li><li><b>Expérience :</b> Si les deux unités survivent, chaque unité ayant infligé des dégâts reçoit une fois le niveau adverse en XP, avec 1 XP supplémentaire pour l’attaquant. Une élimination le remplace par 8, 14, 20, 28 ou 36 XP selon le niveau de la cible (1 à 5). Une invocation vaut 4 XP. Soigner ou guérir au moins un allié rapporte 2 XP par tour au soigneur le plus efficace. Les villages ont priorité. <b>Au niveau maximal</b>, remplir à nouveau la jauge rend tous les PV sans changer de niveau. Le seuil reste celui de la dernière évolution de la voie choisie. Le soin intervient après le combat si l’unité survit, ou après un soin utile. Le surplus d’XP est conservé même si les PV sont déjà au maximum. Les seuils sont payés à chaque rang et le surplus est conservé. Les promotions sans alternative sont automatiques. Les capacités sont cumulées, sauf quand une capacité existante est renforcée ou remplacée. Les auras identiques ne se cumulent pas. Le registre Unités conserve les évolutions obtenues sur cet appareil. Pour les lignées à embranchements, la couleur de l’écusson distingue les deux voies.</li></ul><button class="primary wide" id="back">Reprendre</button>`);if($('journal24'))$('journal24').onclick=journal24;$('back').onclick=()=>{closeModal();checkModal();};};
 $('newBtn').onclick=()=>pause117();$('resultBtn').onclick=()=>checkModal();$('nextBtn').onclick=()=>{if(plan451){commit451();return}if($('attackBtn')){$('attackBtn').click();return;}let units=ready462(),i=units.findIndex(u=>u.id===selected);if(units.length){selected=units[(i+1)%units.length].id;target=null;render();focusUnit(by(selected));}else notify('Aucune action disponible.');};$('endBtn').onclick=()=>{if(fast462())return;if(!busy&&s.side===0&&s.winner===null&&!modalMode){if(plan451||performance.now()<protectEnd451)return;if(s.pending.length){checkModal();return;}end462();}};const scroller=$('boardscroll'),radar=$('radar');
 const top17=document.querySelector('.top'),side17=document.querySelector('.side'),foot17=document.querySelector('.footer');
 $('mascot17').src=pic(5,'leader',3);
@@ -8509,6 +8557,11 @@ function order62(u,c,opportunity=false){
  }
  return best
 }
+// V1.63 · Chapitre III : chaque troupe qui voit Hild part l’intercepter.
+function pursue163(u){
+ const h=leader(0)
+ if(h&&seen27(h,1))return order62(u,{task:'intercept',goal:[h.q,h.r]})
+}
 // La patrouille reste sur la rive est. Deux unités proches peuvent couper la route du refuge.
 function ridge156(u){
  const court=chapters68[2].court,h=leader(0)
@@ -8536,6 +8589,7 @@ function ridge156(u){
  return {q,r}
 }
 function mainPlan62(u,tactics){if(kitchen81())return assault81(u);if(s.hild68?.calm87&&!chief66(u)){if(s.turn<=s.hild68.calm87&&!enemies62(u.side).some(a=>distance(a.q,a.r,u.q,u.r)<=4))return {q:u.q,r:u.r};s.hild68.calm87=0}if(u.patrol72){const plan=patrol72(u);if(plan)return plan}if(crossing69()&&!leader(1))return regroup69(u);
+ if(crossing69()&&u.side===1&&!chief66(u)&&!u.meneur66){const plan=perspective27(1,()=>pursue163(u));if(plan)return plan}
  if(crossing69()&&s.hild68.watch156&&!s.hild68.secure&&u.side===1&&!chief66(u)){const plan=perspective27(1,()=>ridge156(u));if(plan)return plan}
  if(u.meneur66){const order=perspective27(u.side,()=>sortie68(u));if(order)return order}
  const base=plan27(u,tactics)
@@ -8567,6 +8621,7 @@ async function extraTurns62(token){
    exits62(c)
    save();render()
    await delay462(visualEnabled?(plan?.attack?combatDelay18+310:300):65)
+   await rise166(token)
    await interrupt63(token)
    if(token!==runId)return
   }

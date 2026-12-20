@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.51</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.52</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))
@@ -1197,8 +1197,8 @@ body #overlay #modal[data-page="sheet39"]>.top139 #back39,body #overlay #modal .
 body #overlay #modal .top139 #back39 svg,body #overlay #modal .top139 #back139 svg{color:#6e2a17}
 body #overlay #modal[data-page="goals63"] #back63{display:none!important}
 /* « Objectifs » reste touchable au-dessus du rouleau pour le refermer */
-body:has(#modal[data-page="goals63"]) .app>.top{z-index:30;position:relative}
-body:has(#modal[data-page="goals63"]) .app>.top>*:not(.actions),body:has(#modal[data-page="goals63"]) .app>.top .actions>*:not(#goals63){visibility:hidden}
+body:has(#overlay:not([hidden]) #modal[data-page="goals63"]) .app>.top{z-index:30;position:relative}
+body:has(#overlay:not([hidden]) #modal[data-page="goals63"]) .app>.top>*:not(.actions),body:has(#overlay:not([hidden]) #modal[data-page="goals63"]) .app>.top .actions>*:not(#goals63){visibility:hidden}
 </style><style>
 /* V1.47 · flèche de la fiche lisible */
 body #overlay #modal[data-page="sheet39"] .west128>.corner128.a128{display:none}
@@ -6800,7 +6800,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.51</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.52</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 10 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>

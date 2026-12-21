@@ -19,7 +19,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.82</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.90</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -1964,8 +1964,9 @@ function command69(u){
  if(u.meneur66)return u
  return living(1).find(a=>a.meneur66&&a.fort69[0]===u.fort69?.[0])||leader(1)
 }
+const levee189=()=>mouth164()&&(s.levee188||0)>=({easy:3,hard:7}[s.difficulty]||5) // V1.89 : réserve de Halvard au XI
 function recruitFort69(u){
- if(!u?.meneur66||u.hp<=0||tile(u.q,u.r).kind!=='c'||u.recruited69===s.turn)return false
+ if(!u?.meneur66||u.hp<=0||tile(u.q,u.r).kind!=='c'||u.recruited69===s.turn||levee189())return false
  const before=s.doctrine67
  try{
   s.doctrine67=u.style69
@@ -1974,6 +1975,7 @@ function recruitFort69(u){
   if(!purchase82(choice,u))return false
   const a=s.units.at(-1)
   a.style69=u.style69;a.fort69=u.fort69;u.recruited69=s.turn
+  if(mouth164())s.levee188=(s.levee188||0)+1
   return true
  }finally{s.doctrine67=before;if(camps97()){purse97()[camp97(u)]=s.gold[1];sync97()}}
 }
@@ -2806,16 +2808,37 @@ function bolsMap94(){return {rows:[...plan94.rows],starts:copy(chapters68[0].sta
 function bolsCourt94(old){Object.assign(chapters68[0],copy(old?bols94.old:bols94.now))}
 // XI · Le beffroi et la porte marine
 const mouth164=()=>s?.hild68?.index===10
-const lamps164=[[5,6],[9,8],[13,6],[17,8],[19,5],[19,9]]
+const lamps164=[[5,9],[9,9],[13,8],[17,10],[21,9],[25,9],[28,7],[28,11],[3,7],[14,3],[16,15]] // V1.83 : plan A
 chapters68.push({
- name:'La bouche de la mer',w:24,h:15,starts:[[2,7],[20,7]],style:'cautious',boss:'Halvard',
- houses:[[4,7],[6,3],[7,10],[11,4],[12,10],[16,3],[17,11],[18,7]],
- places:[[2,6,'','Balcon du beffroi'],[6,3,'','Refuge'],[10,7,'','Grande avenue'],[12,10,'','Rue des cordiers'],[20,6,'','Porte marine']],
+ name:'La bouche de la mer',w:32,h:18,starts:[[3,9],[27,9]],style:'cautious',boss:'Halvard',
+ houses:[[7,7],[12,11],[13,7],[17,11],[18,7],[23,11],[24,7],[8,4],[21,3],[9,14],[22,15],[15,15]],
+ places:[[3,7,'','Balcon du beffroi'],[8,4,'','Refuge'],[11,9,'','L’avenue'],[15,7,'','Place de la fontaine'],[14,3,'','Ruelle des pêcheurs'],[16,15,'','Quai bas'],[27,7,'','Porte marine']],
  text:'Du balcon du beffroi, Hild aperçoit un trait de jour sous la porte marine. Dans la rue, le vent fait battre les volets des maisons vides. Un mort en uniforme de guet remet ses hommes en rang.',
- advice:'Vainquez Halvard, le dernier chef des morts. Sa garde ne recevra aucun renfort. Les rues latérales permettent de contourner sa ligne. Hild doit survivre.',
+ advice:'Vainquez Halvard, le dernier chef des morts. Il fait lever de nouveaux morts à la porte marine. Les rues latérales permettent de contourner sa ligne. Hild doit survivre.',
  ending:'Les familles du refuge tirent ensemble sur la corde du beffroi. Au-delà de la porte marine, une cloche répond. Puis cinq autres.<br><br>Dagna — Celle-là, c’est celle des cuisines. Elle a toujours son plat sur le bord.<br><br>Hild — Tu arrives à entendre ça d’ici ?<br><br>Dagna — C’est moi qui l’ai fait tomber.'
 })
 function mouthMap164(){
+ // V1.83 · Plan A « L’avenue droite », même construction que la planche (7_Outils/onze107.js).
+ const m=chapters68[10],W=m.w,H=m.h,g=Array.from({length:H},()=>Array(W).fill('j'))
+ const dist=(q,r,a,b)=>{const z=r-(q-(q&1))/2,zz=b-(a-(a&1))/2;return (Math.abs(q-a)+Math.abs(z-zz)+Math.abs(q+z-a-zz))/2}
+ const near=(q,r)=>[[q,r-1],[q,r+1],[q-1,r-1+q%2],[q-1,r+q%2],[q+1,r-1+q%2],[q+1,r+q%2]].filter(([a,b])=>a>=0&&a<W&&b>=0&&b<H)
+ const set=(q,r,k)=>{if(q>0&&q<W-1&&r>0&&r<H-1)g[r][q]=k}
+ const box=(q1,q2,r1,r2)=>{for(let q=q1;q<=q2;q++)for(let r=r1;r<=r2;r++)set(q,r,'d')}
+ const room=(x,y,d)=>{for(let q=0;q<W;q++)for(let r=0;r<H;r++)if(dist(q,r,x,y)<=d)set(q,r,'d')}
+ const cube=(q,r)=>{const z=r-(q-(q&1))/2;return [q,z,-q-z]},back=([x,z])=>[x,z+(x-(x&1))/2]
+ const round=([x,y,z])=>{let a=Math.round(x),b=Math.round(y),c=Math.round(z);const dx=Math.abs(a-x),dy=Math.abs(b-y),dz=Math.abs(c-z);if(dx>dy&&dx>dz)a=-b-c;else if(dy>dz)b=-a-c;return [a,b]}
+ const lane=pts=>{for(let i=1;i<pts.length;i++){const A=cube(...pts[i-1]),B=cube(...pts[i]),n=dist(...pts[i-1],...pts[i]);for(let j=0;j<=n;j++){const t=n?j/n:0;set(...back(round(A.map((v,k)=>v+(B[k]-v)*t+1e-6*(k+1)))),'d')}}}
+ room(3,9,2);box(5,27,8,10);room(15,9,2);room(27,9,2)
+ lane([[5,7],[8,4],[14,3],[21,3],[25,7]]);lane([[5,11],[9,14],[16,15],[22,15],[25,11]])
+ box(10,11,4,7);box(19,20,4,7);box(10,11,11,14);box(19,20,11,14)
+ for(let pass=0;pass<2;pass++)for(let q=1;q<W-1;q++)for(let r=1;r<H-1;r++)
+  if(g[r][q]==='d'&&near(q,r).filter(([a,b])=>'dvcky'.includes(g[b][a])).length<1)g[r][q]='j'
+ for(const [q,r] of [[9,8],[9,10],[21,8],[21,10],[14,9],[16,9]])set(q,r,'k')
+ for(const [q,r] of m.houses)set(q,r,'v')
+ for(const [x,y] of m.starts)for(const [q,r] of [[x,y],...near(x,y)])set(q,r,'c')
+ return {rows:g.map(a=>a.join('')),starts:copy(m.starts),variant:6811,beacons:[]}
+}
+function mouthMapV164(){
  const m=chapters68[10],rows=Array.from({length:m.h},(_,r)=>Array.from({length:m.w},(_,q)=>{
  if(!q||!r||r===14||q===23)return 'j'
  if(q===22)return 'n'
@@ -3052,8 +3075,8 @@ function deploy68(cp){
  if(i!==7){Object.assign(leader(1),{first:def.boss,office53:def.boss+' · '+profile67()[0]});chief87(i)}
  rename87(cp.reserve,3);rename87(s.hild68.reserve,3);rename87(living(0).filter(a=>a!==h),3)
  if(i)s.units=s.units.filter(a=>a.side!==0||a===h)
- s.gold=[[42,65,84,108,92,112,120,88,100,120,105][i]+(cp.bonus86||0)+(cp.savings151||0),Math.round([40,30,90,45,60,65,38,0,80,70,0][i]*({easy:.75,hard:1.25}[s.difficulty]||1))];if(cp.bonus86)log('Prime de rapidité du chapitre précédent : +'+cp.bonus86+' pièces.');if(cp.savings151)log('Or économisé au chapitre précédent : +'+cp.savings151+' pièces (90 % des économies, maximum '+maxCarry159+').');deploy69();twins98(true);if(i===7)company81();if(i===9)picket103setup()
- if(i===10)for(const [role,q,r] of [['guard',11,7],['spear',11,6],['bow',13,7],['guard',11,8],['bow',16,3],['spear',17,11]])s.units.push(makeUnit(1,role,q,r))
+ s.gold=[[42,65,84,108,92,112,120,88,100,120,105][i]+(cp.bonus86||0)+(cp.savings151||0),Math.round([40,30,90,45,60,65,38,0,80,70,50][i]*({easy:.75,hard:1.25}[s.difficulty]||1))];if(cp.bonus86)log('Prime de rapidité du chapitre précédent : +'+cp.bonus86+' pièces.');if(cp.savings151)log('Or économisé au chapitre précédent : +'+cp.savings151+' pièces (90 % des économies, maximum '+maxCarry159+').');deploy69();twins98(true);if(i===7)company81();if(i===9)picket103setup()
+ if(i===10)for(const [role,q,r] of [['guard',17,8],['spear',17,9],['guard',17,10],['bow',18,9],['bow',20,5],['spear',20,12]])s.units.push(makeUnit(1,role,q,r))
  if(i===1)s.hild68.pasture91=true
  if(i===2){
   s.hild68.sun92=true
@@ -4582,9 +4605,13 @@ function fogEvents27(){
 function plan27(u,tactics){
  return perspective27(u.side,()=>seals()?plan60(u,tactics):aiPlan(u,tactics))
 }
-function newRecruit27(){if(kitchen81()||mouth164())return false;if(seals()&&s.campaign.index>=4&&(living(me98).length>=(s.difficulty==="hard"?10:s.difficulty==="easy"?5:7)||!leader(me98)))return false;
- if(!s.fog27)return aiRecruit();
- let plan=perspective27(me98,()=>aiRecruit(true));return count168(purchase82(plan),plan?.[3])
+function newRecruit27(){if(kitchen81())return false; // V1.84 : Halvard recrute au XI
+ if(mouth164()&&living(me98).length>=({easy:10,hard:14}[s.difficulty]||12))return false // V1.85 : plafond de la garde
+ if(levee189())return false // V1.88 : levée limitée
+ if(seals()&&s.campaign.index>=4&&(living(me98).length>=(s.difficulty==="hard"?10:s.difficulty==="easy"?5:7)||!leader(me98)))return false;
+ const done=!s.fog27?aiRecruit():(plan=>count168(purchase82(plan),plan?.[3]))(perspective27(me98,()=>aiRecruit(true)))
+ if(done&&mouth164())s.levee188=(s.levee188||0)+1
+ return done
 }
 
 function takes452(u,q,r){
@@ -6465,6 +6492,7 @@ function lodge75(q,r,occupied){
  const variant=([ [0,1,3,2,0,1], [1,0,3,1,2,3,2,0,1], [0,3,1,2,0,1,3,0,1,2,3] ][s.hild68.index-4]?.[i]??((q+r)%4))
  const [x,y]=[[22,46],[647,46],[22,649],[647,649]][variant]
  const size=occupied?39:60
+ if(sealed187(q,r))return shadow190+art190(1+((q*7+r*3)%5<2?1:0),occupied?-13:0,occupied?-10:-7,occupied?39:56) // V1.90
  return recess76(q,r,occupied)+'<ellipse cy="12" rx="23" ry="8" fill="#190f18" opacity=".48"/><svg class="lodge75" x="'+(occupied?-32:-30)+'" y="'+(occupied?-30:-37)+'" width="'+size+'" height="'+size+'" viewBox="'+x+' '+y+' 585 585" overflow="hidden"><use href="#homes75"/></svg>'+(occupied||i%3===2?"":icon76(3,i%2?20:-20,10,19))
 }
 function ledge105(q,r){
@@ -6512,7 +6540,28 @@ function bank105(w,h){
 }
 
 function cliff104(q,r){return s.hild68?.index===2&&s.hild68.sun92&&q>=21&&r<=9&&tile(q,r).kind==='x'}
+// V1.87 · Maisons de l’avenue condamnées. Le refuge (8,4) reste habité.
+const sealed187=(q,r)=>mouth164()&&!(q===8&&r===4)&&chapters68[10].houses.some(p=>p[0]===q&&p[1]===r)
+// V1.90 · seconde planche du XI (essai ChatGPT validé) : porte encastrée, mer vue par l’ouverture, trait de jour.
+const xi190={urls:["img/dc2782fccdd050d4.webp","img/1a8210ed62eae6ec.webp","img/22eccddb55e3f04d.webp","img/3b14f8a128238e4f.webp","img/df324d5188795a5c.webp","img/7ab952259e3416d9.webp","img/09dc6f0f7a973602.webp","img/b47ec476482d77ab.webp","img/b3e81e232fb44f8d.webp"],ratios:[0.9773,1,0.9886,0.8295,0.6648,1.0057,0.892,1,0.9545]}
+const art190=(i,x,y,w)=>'<image x="'+(x-w/2)+'" y="'+(y-w*xi190.ratios[i]/2)+'" width="'+w+'" height="'+w*xi190.ratios[i]+'" href="'+xi190.urls[i]+'"/>'
+const shadow190='<ellipse cy="15" rx="25" ry="9" fill="#190f18" opacity=".56"/>'
+function decor187(k,q,r,a){
+ const xy=q+','+r,wall=(x,y,n=70)=>'<use href="#mine71_0" x="'+(x-n/2)+'" y="'+(y-n/2)+'" width="'+n+'" height="'+n+'"/>'
+ if(q===31&&r>=8&&r<=10)return '<g/>'
+ if(xy==='30,9'){
+  const sea='<g transform="translate(48 28)"><clipPath id="inletXI"><path d="M-38 -99 Q-20 -73 41 -95 L46 76 Q-26 82 -34 26Z"/></clipPath><g clip-path="url(#inletXI)"><use href="#prop187_1" transform="translate(-66 -123) scale(1.32 2.17)"/><rect x="-45" y="-100" width="95" height="180" fill="#183653" opacity=".38"/></g>'+wall(-7,-100,62)+wall(-6,74,60)+'</g>'
+  return sea+shadow190+art190(0,0,-12,83)+'<defs><linearGradient id="lightXI"><stop stop-color="#ffeac1" stop-opacity="0"/><stop offset="1" stop-color="#fff5ce" stop-opacity=".58"/></linearGradient></defs><path d="M-10 14 L11 22 -70 60 -124 26Z" fill="url(#lightXI)"/>'
+ }
+ if(xy==='3,6')return shadow190+art190(5,0,-5,65)
+ if(xy==='14,2'||xy==='17,16')return shadow190+art190(7,0,-4,64)
+ if(xy==='16,16')return shadow190+art190(8,0,-3,66)
+ if(xy==='14,9'||xy==='16,9')return shadow190+art190(q===14?3:4,0,2,51)
+ if(xy==='21,8'||xy==='21,10')return shadow190+art190(6,0,-4,53)
+ return ''
+}
 function decor104(k,q,r,a){
+ if(mouth164()){const d=decor187(k,q,r,a);if(d)return d}
  const pic=(i,w,h,dy=0)=>'<use href="#prop104_'+i+'" transform="translate('+(-w/2)+' '+(dy-h/2)+') scale('+w/100+' '+h/100+')"/>'
  const shadow='<ellipse cy="12" rx="22" ry="9" fill="#140f1866"/>'
  if(cliff104(q,r))return '<g/>'
@@ -7280,7 +7329,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.82</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.90</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 11 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -8967,8 +9016,10 @@ function guide61(){
 const tiles611=["img/b7627859f5ef08cf.webp","img/8514cf24da757e36.webp","img/eec845439f36c1cf.webp","img/9213c7fef43d38ec.webp","img/4c15bfdc5473087b.webp","img/695f4e27729b6b8d.webp","img/f087749b727ce53c.webp","img/25b6b2fd5142014c.webp","img/a168a0922232876c.webp","img/fa7c2a70ebe71027.webp","img/f8c6d347d41a78be.webp","img/3507d18943d8e9e1.webp","img/83a2935dfaccd2b9.webp","img/669e444afa7eba2e.webp","img/909a8fda6e53a4ce.webp","img/199976d86e6a8131.webp"];
 const props104=["img/4f52712a0140412b.webp","img/d88619fe59d123f5.webp","img/3044e27b24edef24.webp","img/c3cc39dd519ad922.webp","img/086d28f2770ee8af.webp","img/95102bd828a4f701.webp","img/55742fcb45f42135.webp","img/9d058fc8e24b5e6a.webp","img/b99dc12881c2c317.webp"]
 const cliffs105=["img/aa2e49ddfe4969c9.webp","img/1c4d3ed053936317.webp","img/0d4336f1c8b6bcf8.webp","img/39540a389c14fd20.webp"]
+// V1.87 · décor du XI : porte marine, mer, quai, rayon de jour, fontaine, balcon, maison condamnée, barricade, cordages
+const props187=["img/98b5a2ac0ab00bfc.webp","img/411135b458f21892.webp","img/bd4c45fe5a0259fa.webp","img/851a59eee834b922.webp","img/0e693fb92cdbfc19.webp","img/3cad970f60c96e3b.webp","img/3dcfc8a3ad8f37d6.webp","img/69d49658129c813e.webp","img/52ce228b016f162e.webp"]
 function defs611(){
- return (s.hild68?.sun92?cliffs105.map((src,i)=>'<image id="ledge105_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([2,4,7,8].includes(s.hild68?.index)?props104.map((src,i)=>'<image id="prop104_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(station71()?housing75+defs77():"")+(s.hild68?.index===2?'<image id="lamp104" href="'+mines71[9]+'" width="36" height="36"/ >'.replace("/ >", "/>"):"")+(station71()?mines71.map((src,i)=>'<symbol id="mine71_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(""):"")+(s.hild68?reliefSet70.map((src,i)=>'<symbol id="ridge70_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(''):'')+'<radialGradient id="sun611"><stop stop-color="#ffe087" stop-opacity=".85"/><stop offset=".76" stop-color="#ffdc66" stop-opacity=".45"/><stop offset="1" stop-color="#ffdf73" stop-opacity="0"/></radialGradient>'+tiles611.map((img,id)=>'<image id="scene611_'+id+'" href="'+img+'" width="100" height="100"/>').join('')
+ return (s.hild68?.sun92?cliffs105.map((src,i)=>'<image id="ledge105_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.index===10?props187.map((src,i)=>'<image id="prop187_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([2,4,7,8].includes(s.hild68?.index)?props104.map((src,i)=>'<image id="prop104_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(station71()?housing75+defs77():"")+(s.hild68?.index===2?'<image id="lamp104" href="'+mines71[9]+'" width="36" height="36"/ >'.replace("/ >", "/>"):"")+(station71()?mines71.map((src,i)=>'<symbol id="mine71_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(""):"")+(s.hild68?reliefSet70.map((src,i)=>'<symbol id="ridge70_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(''):'')+'<radialGradient id="sun611"><stop stop-color="#ffe087" stop-opacity=".85"/><stop offset=".76" stop-color="#ffdc66" stop-opacity=".45"/><stop offset="1" stop-color="#ffdf73" stop-opacity="0"/></radialGradient>'+tiles611.map((img,id)=>'<image id="scene611_'+id+'" href="'+img+'" width="100" height="100"/>').join('')
 }
 function art61(a){
  if(a.type==='camp62')return campArt62(a.camp)

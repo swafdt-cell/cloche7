@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.98</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.01</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -88,7 +88,7 @@ select{background-color:#192e46}option{color:white;background:#192e46}.portrait{
 .zoom .boardfoot .actions{flex:1}
 }
 .board .tile .base{stroke:#263f2f;stroke-opacity:.23;stroke-width:.7}.board .tile:hover .base{stroke-opacity:.8;stroke:#fff4b1}
-.glint{animation:glow 2.8s ease-in-out infinite alternate}
+.glint{opacity:.5}.glint.live201{animation:glow 2.8s ease-in-out infinite alternate}
 @keyframes glow{from{transform:translateX(-4px);opacity:.15}to{transform:translateX(4px);opacity:.94}}
 .board.noFX .glint{animation:none}
 @media(prefers-reduced-motion:reduce){.glint{animation:none}}
@@ -356,9 +356,9 @@ body .app .footer .actions button{min-width:0;line-height:1.15}
 @keyframes stream22{0%{opacity:0;transform:translateX(-6px)}48%{opacity:.85}100%{opacity:0;transform:translateX(7px)}}
 .smoke22{opacity:0}
 @media(prefers-reduced-motion:no-preference){
-.board:not(.noFX) .flag22{transform-box:fill-box;transform-origin:left center;animation:pennant22 1.15s ease-in-out infinite alternate}
-.board:not(.noFX) .smoke22{animation:plume22 3s linear infinite}
-.board:not(.noFX) .ripple22{animation:stream22 3.6s ease infinite}}
+.board:not(.noFX) .flag22.live201{transform-box:fill-box;transform-origin:left center;animation:pennant22 1.15s ease-in-out infinite alternate}
+.board:not(.noFX) .smoke22.live201{animation:plume22 3s linear infinite}
+.board:not(.noFX) .ripple22.live201{animation:stream22 3.6s ease infinite}}
 #preview23{background:#10231f;border:1px solid #496052;border-radius:8px;font-size:12px;line-height:1.42;padding:7px;margin:6px 0;display:flow-root;color:#c5d6c9}
 #preview23 svg{float:left;width:26%;height:68px;margin-right:8px}#preview23 b{color:#f3cf92}
 #modal[data-page=setup] #mapChoice:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}
@@ -2052,7 +2052,7 @@ function rail72(g,w,h){
   const [x,y]=center(q,r)
   g.beginPath();for(let i=0;i<6;i++)g.lineTo(x+33*Math.cos(i*Math.PI/3),y+33*Math.sin(i*Math.PI/3));g.closePath();g.fill()
  }
- for(const [i,road] of (mouth164()||kitchen81()||lake95()?[]:yard74()?lines74:gare90()?plan90.tracks:picket103()?plan103.tracks:tracks72).entries()){
+ for(const [i,road] of (mouth164()||kitchen81()||lake95()||salt200()?[]:yard74()?lines74:gare90()?plan90.tracks:picket103()?plan103.tracks:tracks72).entries()){
   g.beginPath()
   road.forEach(p=>g.lineTo(...center(...p)))
   g.lineJoin='round'
@@ -2060,7 +2060,7 @@ function rail72(g,w,h){
    g.lineWidth=width;g.strokeStyle=col;g.setLineDash(dash);g.stroke()
   }
  }
- for(const p of (mouth164()?lamps164:kitchen81()?lamps81:lake95()?plan95.lights:yard74()?lamps74:gare90()?plan90.lights:picket103()?plan103.lights:lights72)){
+ for(const p of (salt200()?plan200.lights:mouth164()?lamps164:kitchen81()?lamps81:lake95()?plan95.lights:yard74()?lamps74:gare90()?plan90.lights:picket103()?plan103.lights:lights72)){
   const [x,y]=center(...p),l=g.createRadialGradient(x,y,0,x,y,145)
   l.addColorStop(0,'#ffcb60c9');l.addColorStop(.42,'#ffa43860');l.addColorStop(1,'#ff902000')
   g.fillStyle=l;g.fillRect(x-145,y-145,290,290)
@@ -2584,7 +2584,9 @@ const foes90=[
  ['guard','spear','cheap','bat','beast','rider','mage'],    // VII
  ['guard','spear','cheap','bat','beast','rider','mage'],    // VIII
  ['guard','spear','bow','cheap','mage'],                    // IX · ferrailleurs de Brann
- ['guard','spear','cheap','bat','beast','rider','mage']     // X · morts des deux puits
+ ['guard','spear','cheap','bat','beast','rider','mage'],    // X · morts des deux puits
+ null,                                                      // XI · sans liste
+ ['guard','spear','cheap','bat','beast','rider','mage']     // XII · garnison de Varn
 ]
 function pool90(side,index=s?.hild68?.index,ram=s?.hild68?.ram90){
  const all=rolesFor(side)
@@ -2696,7 +2698,7 @@ function rock73(g,m){
  return strata73[m]=cv
 }
 function floor71(g,w,h,rand){
- const deep=mouth164()||lamps72()||yard74()||kitchen81()||gare90()||lake95()||picket103()
+ const deep=salt200()||mouth164()||lamps72()||yard74()||kitchen81()||gare90()||lake95()||picket103()
  g.fillStyle=g.createPattern(rock73(g,1),'repeat');g.fillRect(0,0,w,h)
  const layer=document.createElement('canvas');layer.width=layer.height=460
  const brush=layer.getContext('2d')
@@ -2714,7 +2716,7 @@ function floor71(g,w,h,rand){
   g.drawImage(layer,Math.round(x-rx),Math.round(y-ry))
  }
  if(yard74()){for(const p of [[7,14,126,126],[22,6,155,100],[18,17,118,88]])patch(2,...p)}else if(deep&&!gare90())for(const p of [[11,7,160,105],[19,9,147,113],[23,14,140,220],[24,18,125,155],[9,23,165,129],[26,26,155,112],[31,19,130,165],[37,12,135,105]])patch(2,...p)
- const work=mouth164()?[...s.starts23,...chapters68[10].houses,...lamps164]:kitchen81()?[dining81.camp,dining81.hall,...dining81.homes]:yard74()?[...s.starts23,chapters68[6].tower,...chapters68[6].houses,[9,8],[19,11]]:gare90()?[...s.starts23,...chapters68[4].houses]:lake95()?[...s.starts23,...chapters68[8].houses]:picket103()?[...s.starts23,...plan103.houses]:deep?[...s.starts23,...chapters68[5].houses,[7,14],[19,7],[26,8]]:[...s.starts23,...chapters68[4].houses,[6,4],[14,12],[19,4],[7,9],[16,7]]
+ const work=salt200()?[...s.starts23,...plan200.houses]:mouth164()?[...s.starts23,...chapters68[10].houses,...lamps164]:kitchen81()?[dining81.camp,dining81.hall,...dining81.homes]:yard74()?[...s.starts23,chapters68[6].tower,...chapters68[6].houses,[9,8],[19,11]]:gare90()?[...s.starts23,...chapters68[4].houses]:lake95()?[...s.starts23,...chapters68[8].houses]:picket103()?[...s.starts23,...plan103.houses]:deep?[...s.starts23,...chapters68[5].houses,[7,14],[19,7],[26,8]]:[...s.starts23,...chapters68[4].houses,[6,4],[14,12],[19,4],[7,9],[16,7]]
  for(const [q,r] of work)patch(0,q,r,deep?117:145,deep?91:110)
  function glow(x,y,r,col){
   const grad=g.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,col);grad.addColorStop(1,col.slice(0,7)+'00')
@@ -2751,8 +2753,8 @@ function floor71(g,w,h,rand){
  }
 
  if(deep){
-  for(const road of (mouth164()||kitchen81()||lake95()?[]:yard74()?lines74:gare90()?plan90.tracks:picket103()?plan103.tracks:tracks72))for(let i=1;i<road.length;i++)ballast(...center(...road[i-1]),...center(...road[i]))
-  for(const l of (mouth164()?lamps164:kitchen81()?lamps81:lake95()?plan95.lights:yard74()?lamps74:gare90()?plan90.lights:picket103()?plan103.lights:lights72))glow(...center(...l),112,'#ffb64752')
+  for(const road of (mouth164()||kitchen81()||lake95()||salt200()?[]:yard74()?lines74:gare90()?plan90.tracks:picket103()?plan103.tracks:tracks72))for(let i=1;i<road.length;i++)ballast(...center(...road[i-1]),...center(...road[i]))
+  for(const l of (salt200()?plan200.lights:mouth164()?lamps164:kitchen81()?lamps81:lake95()?plan95.lights:yard74()?lamps74:gare90()?plan90.lights:picket103()?plan103.lights:lights72))glow(...center(...l),112,'#ffb64752')
   g.fillStyle='#26222c'
   const [right]=center(W-1,0),bottom=center(0,H-1)[1]
   g.fillRect(0,0,w,center(1,0)[1]);g.fillRect(0,bottom,w,h-bottom)
@@ -2819,7 +2821,7 @@ chapters68.push({
  places:[[5,7,'','Balcon du beffroi'],[8,4,'','Refuge'],[11,9,'','L’avenue'],[15,7,'','Place de la fontaine'],[14,3,'','Ruelle des pêcheurs'],[16,15,'','Quai bas'],[27,7,'','Porte marine']],
  text:'Du balcon du beffroi, Hild aperçoit un trait de jour sous la porte marine. Dans la rue, le vent fait battre les volets des maisons vides. Un mort en uniforme de guet remet ses hommes en rang.',
  advice:'Vainquez Halvard, le dernier chef des morts. Il fait lever de nouveaux morts à la porte marine. Les rues latérales permettent de contourner sa ligne. Hild doit survivre.',
- ending:'Les familles du refuge tirent ensemble sur la corde du beffroi. Au-delà de la porte marine, une cloche répond. Puis cinq autres.<br><br>Dagna — Celle-là, c’est la cloche des cuisines. Je la reconnaîtrais entre mille : elle sonne faux depuis que je l’ai fait tomber.<br><br>Hild — Les cuisines sont parties avec leur cloche ?<br><br>Dagna — Six quartiers sont partis avec la leur. Il ne reste que celle-ci.'
+ ending:'Les familles tirent sur la corde du beffroi. Au large, une cloche répond. Puis cinq autres.<br><br>Dagna — La première, c’est celle des cuisines. Elle sonne faux depuis que je l’ai fait tomber.<br><br>Hild — Six cloches. Six quartiers. Orso les a emmenés en mer.<br><br>Dagna — Et la septième est au-dessus de nos têtes, avec ceux qui n’ont pas pu partir.'
 })
 function mouthMap164(){
  // V1.83 · Plan A « L’avenue droite », même construction que la planche (7_Outils/onze107.js).
@@ -2856,7 +2858,100 @@ function mouthMapV164(){
  }).join(''))
  return {rows,starts:copy(m.starts),variant:6811,beacons:[]}
 }
-function valley68(i){return i===10?mouthMap164():i===9?picketMap103():i===7?map81():i===6?yardMap74():i===5?shafts72():i===4?hall71():i===1?pasture91():i===2?sunMap92():i===3?tollMap93():i===0?bolsMap94():i===8?lakeMap95():layout70(i)}
+// V2.00 · Chapitre XII, La cathédrale blanche.
+const salt200=()=>s?.hild68?.index===11
+const plan200={"rows":["jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjdddddddjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjvddjjjjjjjdddvjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjdddddjjjjjjjjjjddjjjjjjjddkjjjj","jjjjjjjjjjjdkdddddjjjjjjjjjjjdjjjjjjvddddjjj","jjjjjjjjjdvddddddvddjjjjjjjjjjddjjjddddddjjj","jjjjjjjjdddddjdkddddddjdjjjjjjjjddddddddkjjj","jjjjjjjddddjjjjjjjdddkdddkjddddddddddddjjjjj","jjjjjdjddddjjjjjjjjddddddddddddddddddjjjjjjj","jjjddcddddjjjjjjjjjddddddddddddkddddjjjjjjjj","jjjdcccddjjjnnnnjnjndndddndnjnjjdnvnnjjjjjjj","jjjdcccdjjjjjjjjnjndndddddndnjnnnjnjjjjjjjjj","jjndddddddjjjjjjjjjdddddddddjjjjjjjjjjjjjjjj","jjdndjddddjjjjjjjjdddkdddkdjjjjjjjjjjjjjjjjj","jjnnnjjddddjjdddjddddjdddjjjjjjjjjjjjjjjjjjj","jjnnnjjjdddddddddvdddjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjvkdddnnnddddjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjdddnnndddjjjjjjdjdjjjdddjjjjjjjjjj","jjjjjjjjjjjkddndnnjjjjjjdddddddcccdjjjjjjjjj","jjjjjjjjjjjjdddddjjjjjjjdddddddcccdjjjjjjjjj","jjjjjjjjjjjjjjvjjjjjjjjjjjdjddddcddjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjdjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj"],"camp":[5,12],"varn":[32,21],"post":[38,7],"nave":[23,12],"breach":[[24,17],[25,17],[24,18],[25,18],[26,17]],"ford":[[22,13],[23,12],[24,13]],"lights":[[7,12],[12,7],[16,5],[11,17],[16,18],[20,11],[26,11],[30,10],[36,8],[39,8]],"houses":[[10,7],[14,4],[17,7],[8,18],[14,22],[17,17],[27,4],[34,12],[36,6]],"troops":[["guard",14,7],["cheap",16,6],["bow",16,7],["guard",12,20],["cheap",12,18],["spear",17,18],["guard",29,10],["bat",30,9]]}
+chapters68.push({
+ name:'La cathédrale blanche',w:44,h:26,starts:[plan200.camp,plan200.varn],style:'brutal',boss:'Varn',
+ houses:plan200.houses.map(p=>[...p]),
+ places:[[7,14,'','Grève des naufragés'],[15,8,'','Rive des fours'],[14,16,'','Lac des aveugles'],[23,8,'','Grande nef'],[24,3,'','Boyau sec'],[33,8,'','Estuaire'],[38,7,'','Poste des sauniers'],[32,19,'','Péage de Varn']],
+ text:'La mer a jeté Hild au fond d’une grotte. Une corde de halage court encore le long de la rivière. Des sauniers sont passés par ici. Leur poste ne peut pas être loin.',
+ advice:'Mettez Hild à l’abri au poste des sauniers.',
+ ending:'La porte du poste cède au troisième coup d’épaule. À l’intérieur, des bols sur la table et un poêle froid. Par la meurtrière, Hild revoit le jour. En bas de la falaise, il y a un port, et des coques tirées au sec.'
+})
+function saltMap200(){return {rows:[...plan200.rows],starts:copy(chapters68[11].starts),variant:6812,beacons:[]}}
+// La tempête : trois survivants. Porteurs de relique d’abord, puis plus hauts niveaux, hasard à égalité.
+function storm200(h){
+ if(!h.storm200){
+  const all=[...h.reserve,...living(0).filter(a=>!chief66(a)&&!a.summoned)]
+  const rank=all.map(a=>({id:a.id,r:Number(!!(a.relic95||a.scale155)),l:a.level||1,x:Math.random()})).sort((a,b)=>b.r-a.r||b.l-a.l||a.x-b.x)
+  h.storm200=rank.slice(0,3).map(a=>a.id);save()
+ }
+ return h.storm200
+}
+// Les disparus de niveau 2 ou plus restent dans la partie : ils pourront revenir.
+function wreck200(cp,h){
+ const ids=storm200(h)
+ cp.crew200=cp.reserve.filter(a=>ids.includes(a.id));cp.sea200=cp.reserve.filter(a=>!ids.includes(a.id)&&(a.level||1)>1);cp.reserve=[]
+ return cp
+}
+function tale200(){
+ const h=s.hild68,ids=storm200(h),all=[...h.reserve,...living(0)],names=ids.map(id=>all.find(a=>a.id===id)?.first).filter(Boolean)
+ const list=names.length>1?names.slice(0,-1).join(', ')+' et '+names.at(-1):names[0]
+ return 'La troisième nuit, le vent tourne. Une barque se couche, puis les deux autres. '+(list?'Quand la mer recule, Hild est sur une grève noire, avec '+list+'.':'Quand la mer recule, Hild est seule sur une grève noire.')+(all.length-1>ids.length?'\n\nLes autres ne répondent pas. Hild refuse de graver leurs noms.':'')
+}
+function salt200setup(cp){
+ const h=s.hild68,spots=[[6,11],[6,14],[5,14]],crew=copy(cp.crew200||[])
+ h.sea200=copy(cp.sea200||[])
+ spots.forEach(([q,r],i)=>{
+  const a=crew[i]?Object.assign(crew[i],{side:0,q,r}):recruitTraits33(makeUnit(0,['guard','bow','spear'][i],q,r))
+  Object.assign(a,{hp:a.maxHp,mp:a.maxMp,acted:false,walked:false,poison:false,slow:false});s.units.push(a)
+ })
+ rename87(living(0).filter(a=>a!==leader(0)),3)
+ for(const u of living(1))u.garde200=true
+ for(const [role,q,r] of plan200.troops)s.units.push(makeUnit(1,role,q,r))
+ h.gold200=s.gold[1]
+}
+const inNave200=(q,r)=>distance(q,r,...plan200.nave)<=4
+// Après chaque déplacement : le premier Nain dans la nef fait craquer le sel ; premières rencontres avec la garnison.
+function visit200(u){
+ if(!salt200())return
+ const h=s.hild68
+ if(u.side===0&&!h.open200&&!h.crack200&&inNave200(u.q,u.r)){h.crack200=[u.q,u.r];log('Un long craquement court dans les colonnes de sel.');notify('Le sel craque.')}
+ if(!h.open200)return
+ const guard=!h.toll200&&living(1).find(a=>a.garde200&&!chief66(a)&&seen27(a))
+ if(guard){h.toll200=true;scene200('Le garde du péage',[line63('Un garde','Combien de barques ?',guard)])}
+ const king=leader(1)
+ if(king&&!h.king200&&seen27(king)){h.king200=true;scene200('Le roi derrière le sel',[line63('Varn','Mon sel. Ma rivière. Payez le passage, ou restez.',king),line63('Hild','Nos barques sont au fond, roi. Il ne reste rien à compter.',leader(0))])}
+}
+function scene200(title,lines){(s.hild68.queue??=[]).push({scene:{title,chapter:chapters68[11].name,turn:s.turn,lines,intervention:true},pos:0})}
+// À la fin de la phase du joueur, le mur tombe. La garnison agit dans le tour qui suit.
+function open200(){
+ const h=s?.hild68
+ if(!salt200()||h.open200||!h.crack200)return
+ h.open200=s.turn
+ for(const p of plan200.breach)tile(...p).kind='d'
+ s.gold[1]=h.gold200;groundCache=null;scan27()
+ if(plan200.breach.some(p=>known27(0,...p))){log('Un pan de sel s’effondre dans la grande nef.');scene200('Le mur de sel',[line63('Hild','Le sel a lâché. Et derrière… ces pierres sont taillées. Quelqu’un a muré cet endroit.',leader(0))])}
+ else log('Un grondement traverse la grotte.')
+}
+function sleep200(){if(salt200()&&!s.hild68.open200)for(const u of living(1))if(u.garde200){u.acted=true;u.walked=true;u.mp=0}}
+// Sans ennemi en vue, la garnison marche vers le bruit, puis se partage entre la sortie et la grève. Jamais vers une unité cachée.
+function hunt200(u){
+ const h=s.hild68
+ if(!h.open200||!h.crack200)return null
+ if(distance(u.q,u.r,...h.crack200)<=2)u.heard200=true
+ return u.heard200?(u.id%2?plan200.post:null):h.crack200
+}
+const home200=()=>{const h=leader(0);return !!h&&distance(h.q,h.r,...plan200.post)<=2}
+const safe200=()=>home200()&&!living(1).some(a=>distance(a.q,a.r,leader(0).q,leader(0).r)<=2)
+const goal200=()=>s.hild68.secure?'Poste atteint · Terminer via Objectifs':home200()?'Le poste est encore menacé':'Mettre Hild à l’abri au poste des sauniers'
+function finish200(){
+ if(!leader(0)||!s.hild68.secure)return
+ s.hild68.total=!living(1).length
+ s.winner=0;closeModal();save();render();checkModal()
+}
+function offer200(){
+ if(!salt200()||s.winner!==null||s.side!==0||s.hild68.secure||!safe200())return false
+ seal157(s.hild68);s.hild68.at86=s.turn
+ if(!living(1).length){finish200();return true}
+ save()
+ showModal('intro53','<div class="eyebrow">La cathédrale blanche</div><h2>Le poste des sauniers</h2><p>Hild a trouvé la porte. Vous pouvez entrer maintenant ou rester dans la grotte. Vous pourrez partir depuis Objectifs sans revenir ici. Hild doit survivre.</p>'+note157()+'<button id="leave200" class="wide primary">Entrer dans le poste</button><button id="stay200" class="wide">Rester dans la grotte</button>')
+ $('leave200').onclick=finish200
+ $('stay200').onclick=()=>{closeModal();render();save()}
+ return true
+}
+function valley68(i){return i===11?saltMap200():i===10?mouthMap164():i===9?picketMap103():i===7?map81():i===6?yardMap74():i===5?shafts72():i===4?hall71():i===1?pasture91():i===2?sunMap92():i===3?tollMap93():i===0?bolsMap94():i===8?lakeMap95():layout70(i)}
 function reliefB(g,scale=1){
 let seed=8874
 const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),j=n=>(rand()-.5)*2*n
@@ -3020,7 +3115,7 @@ g.restore()
 let ledge108
 function corniche108(){
  if(!s.hild68?.sun92||s.hild68.index!==2)return ''
- if(!ledge108){const cv=document.createElement('canvas');cv.width=1832;cv.height=1556;reliefB(cv.getContext('2d'),2);ledge108=cv.toDataURL()}
+ if(!ledge108){const cv=document.createElement('canvas');cv.width=1832;cv.height=1556;reliefB(cv.getContext('2d'),2);ledge108=cv.toDataURL();cv.width=cv.height=0}
  const [x,y]=center(21,0)
  return '<image id="corniches108" pointer-events="none" x="'+(x-210)+'" y="'+(y-50)+'" width="916" height="778" href="'+ledge108+'"/>'
 }
@@ -3053,7 +3148,8 @@ const chiefs87=[
  null,
  {role:'guard',level:3,lieutenant:'bow',escort:'spear'},
  {role:'guard',level:3,lieutenant:'mage',escort:'guard'},
- {role:'guard',level:3,lieutenant:'mage',escort:'spear'}]
+ {role:'guard',level:3,lieutenant:'mage',escort:'spear'},
+ {role:'guard',level:3,lieutenant:'guard',escort:'guard'}]
 function chief87(i){
  const c=chiefs87[i],old=leader(1)
  if(!c||!old)return
@@ -3079,8 +3175,9 @@ function deploy68(cp){
  if(i!==7){Object.assign(leader(1),{first:def.boss,office53:def.boss+' · '+profile67()[0]});chief87(i)}
  rename87(cp.reserve,3);rename87(s.hild68.reserve,3);rename87(living(0).filter(a=>a!==h),3)
  if(i)s.units=s.units.filter(a=>a.side!==0||a===h)
- s.gold=[[42,65,84,108,92,112,120,88,100,120,105][i]+(cp.bonus86||0)+(cp.savings151||0),Math.round([40,30,90,45,60,65,38,0,80,70,50][i]*({easy:.75,hard:1.25}[s.difficulty]||1))];if(cp.bonus86)log('Prime de rapidité du chapitre précédent : +'+cp.bonus86+' pièces.');if(cp.savings151)log('Or économisé au chapitre précédent : +'+cp.savings151+' pièces (90 % des économies, maximum '+maxCarry159+').');deploy69();twins98(true);if(i===7)company81();if(i===9)picket103setup()
+ s.gold=[[42,65,84,108,92,112,120,88,100,120,105,40][i]+(cp.bonus86||0)+(cp.savings151||0),Math.round([40,30,90,45,60,65,38,0,80,70,50,80][i]*({easy:.75,hard:1.25}[s.difficulty]||1))];if(cp.bonus86)log('Prime de rapidité du chapitre précédent : +'+cp.bonus86+' pièces.');if(cp.savings151)log('Or économisé au chapitre précédent : +'+cp.savings151+' pièces (90 % des économies, maximum '+maxCarry159+').');deploy69();twins98(true);if(i===7)company81();if(i===9)picket103setup()
  if(i===10)for(const [role,q,r] of [['guard',17,8],['spear',17,9],['guard',17,10],['bow',18,9],['bow',20,5],['spear',20,12]])s.units.push(makeUnit(1,role,q,r))
+ if(i===11)salt200setup(cp)
  if(i===1)s.hild68.pasture91=true
  if(i===2){
   s.hild68.sun92=true
@@ -3229,7 +3326,8 @@ const lines100={
   Morne:'Écoute les tuyaux, Naine. Quelqu’un frappe encore.',
   Brann:'On démonte ce qu’on nous laisse, Souveraine. Ce sont les vôtres qui sont partis les premiers.',
   Sigvald:'Le puits ouest est à vous… Fermez-le, avant que le sel ne cède encore.',
-  Ragna:'J’ai remonté la première benne de sel de Roncefer… et la dernière.'
+  Ragna:'J’ai remonté la première benne de sel de Roncefer… et la dernière.',
+  Varn:'Personne n’a payé… Comptez encore. Comptez les barques.'
  },
  react:{
   Aldren:['Maëlys','Aldren est tombé ? Alors je garderai la cage seule. Personne ne descendra.'],
@@ -3250,6 +3348,8 @@ function scene101(title,lines,dead){
  ;(s.hild68.queue??=[]).push({scene:{title,chapter:chapters68[s.hild68.index].name,turn:s.turn,lines:lines.map(([who,text])=>line63(who,text,speaker101(who,dead))),intervention:true},pos:0})
 }
 function open100(i){
+ if(i===11){const [a,b]=living(0).filter(u=>!chief66(u))
+  return scene200('La grève',[line63('Hild','Qui est là ? Répondez.',leader(0)),line63(a.first,'Moi. Et '+b.first+', plus loin. Les barques… je n’ai plus vu que l’eau.',a),line63('Hild','On cherchera les autres. D’abord, sortir d’ici. Suivez la rivière.',leader(0))])}
  if(i===10)return scene101('Le dernier guet',[['Hild','Je vois le jour. Dagna, fais descendre les familles.'],['Dagna','Elles sont déjà en haut, à la corde. Elles attendent ton signal.'],['Hild','Quand la porte sera ouverte. Pas avant.']])
  const o=lines100.open[i];if(!o||!s?.hild68)return
  scene101(o.title,o.lines)
@@ -3318,7 +3418,7 @@ function next68(){
  for(const u of living(0).filter(eligible155))u.journey160=record160(u).route
  const reserve=living(0).filter(a=>!chief66(a)&&!a.summoned).map(a=>({...a,service24:(a.service24||0)+1}))
  const h=s.hild68
- launch68({index:h.index+1,pot155:!!h.pot155,history:[...h.history||[],{name:chapters68[h.index].name,total:!!h.total,turn:s.turn,bonus86:rush86(h),fallen87:(h.fallen87||[]).map(a=>a.name),lost160:[...(h.lost160||[]),...(h.fallen87||[]).filter(a=>!h.lost160?.some(b=>b.id===a.id)).map(a=>({...a,index:h.index,legacy:true}))]}],bonus86:rush86(h),savings151:save151(),difficulty:s.difficulty,reserve:[...h.reserve,...reserve],hero:copy(leader(0)),nextId:s.uid})
+ launch68((h.index===10?cp=>wreck200(cp,h):cp=>({...cp,sea200:h.sea200}))({index:h.index+1,pot155:!!h.pot155,history:[...h.history||[],{name:chapters68[h.index].name,total:!!h.total,turn:s.turn,bonus86:rush86(h),fallen87:(h.fallen87||[]).map(a=>a.name),lost160:[...(h.lost160||[]),...(h.fallen87||[]).filter(a=>!h.lost160?.some(b=>b.id===a.id)).map(a=>({...a,index:h.index,legacy:true}))]}],bonus86:rush86(h),savings151:save151(),difficulty:s.difficulty,reserve:[...h.reserve,...reserve],hero:copy(leader(0)),nextId:s.uid}))
 }
 function book108(then){
  const panel=document.createElement('div')
@@ -3340,19 +3440,22 @@ const art111=[
  "img/864938555d024d73.webp",
  "img/462f010fcbd105b7.webp",
  "img/b576a435e57e99f0.webp",
- "img/b9fafe5ef43c991c.webp"
+ "img/b9fafe5ef43c991c.webp",
+ "img/fc98d394975131c3.webp" // XII : illustration provisoire
 ]
 const finale194=["img/b9fafe5ef43c991c.webp","img/fc98d394975131c3.webp"] // V1.94 : fin de la première partie
-const closing194="La septième cloche se tait la dernière. Au matin, les familles descendent vers les nefs de sel, et la compagnie les suit jusqu’à la porte marine. Derrière, la mer attend."
+const closing194="Au matin, les familles descendent jusqu’à la porte marine. Trois barques pour tout un quartier. Hild embarque avec la compagnie.\n\nHild — Gardez la cloche, et sonnez-la. Je reviens avec des navires." // V1.99
 function interlude111(){
- const h=s.hild68,m=chapters68[h.index],next=chapters68[h.index+1],roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI']
+ const h=s.hild68,m=chapters68[h.index],next=chapters68[h.index+1],roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII']
  const recruits=news90(h.index).replace(/<[^>]+>/g,'').trim()
  const pages=[{eye:'LA SEPTIÈME CLOCHE · FIN DU CHAPITRE '+roman[h.index],title:m.name,name:'Le récit',text:conclusionPiquet(m),art:art111[h.index]},
   next&&{eye:'LA SEPTIÈME CLOCHE · CHAPITRE '+roman[h.index+1],title:next.name,cue:recruits,name:'Votre mission',text:next.text,face:portraits108.Hild}].filter(Boolean)
- if(!next){const [story,...talk]=conclusionPiquet(m).split('<br><br>') // V1.94 : fin de la première partie
-  pages.splice(0,pages.length,{eye:'LA SEPTIÈME CLOCHE · FIN DU CHAPITRE '+roman[h.index],title:m.name,name:'Le récit',text:story,art:finale194[0]},
+ if(!next)Object.assign(pages[0],{text:pages[0].text+'\n\nÀ suivre : XIII · Le port sous la falaise.',pre:true,done:'Terminer'})
+ if(h.index===10){const [story,...talk]=conclusionPiquet(m).split('<br><br>') // V1.94 : fin de la première partie
+  const mission=pages[1];pages.splice(0,pages.length,{eye:'LA SEPTIÈME CLOCHE · FIN DU CHAPITRE '+roman[h.index],title:m.name,name:'Le récit',text:story,art:finale194[0]},
    {eye:'LA SEPTIÈME CLOCHE · FIN DU CHAPITRE '+roman[h.index],title:'Au-delà de la porte marine',name:'Dagna et Hild',text:talk.join('\n\n'),art:finale194[1],pre:true},
-   {eye:'LA SEPTIÈME CLOCHE · FIN DE L’ACTE II',title:'La septième cloche',name:'Fin de l’acte II',text:closing194+'\n\nÀ suivre : XII · La cathédrale blanche.',art:finale194[1],pre:true,done:'Terminer'})}
+   {eye:'LA SEPTIÈME CLOCHE · FIN DE L’ACTE II',title:'La septième cloche',name:'Fin de l’acte II',text:closing194,art:finale194[1],pre:true},
+   {eye:'LA SEPTIÈME CLOCHE · EN MER',title:'La tempête',name:'Le récit',text:tale200(),face:portraits108.Hild,pre:true},mission)}
  const panel=document.createElement('div')
  panel.style.cssText='position:fixed;inset:0;background:#101c24;z-index:2147483647;display:flex;flex-direction:column'
  panel.innerHTML='<iframe title="Intermède" style="flex:1;border:0;width:100%"></iframe><button id="close111">Passer l’intermède</button>'
@@ -3394,7 +3497,7 @@ function chapters174(saved){
 }
 function menu68(){
  const saved=readSlot('hild68'),i=saved?saved.hild68.index:0
- showModal('cloche117','<div class="cloche117"><div><img class="art117" src="'+art111[i]+'" alt=""><div class="eye117 gold117">La Septième Cloche · 11 chapitres</div><h1>Le jour où la montagne s’est tue</h1><p class="story117">'+chapters68[0].text+'</p></div>'
+ showModal('cloche117','<div class="cloche117"><div><img class="art117" src="'+art111[i]+'" alt=""><div class="eye117 gold117">La Septième Cloche · 12 chapitres</div><h1>Le jour où la montagne s’est tue</h1><p class="story117">'+chapters68[0].text+'</p></div>'
   +'<div class="parch117">'+(saved?'<button class="go117" id="resume68">▶ Continuer · Chapitre '+roman117[saved.hild68.index]+' · Tour '+saved.turn+'</button><div style="border-top:1px solid #a8824a88;margin:4px 0 8px"></div>':'')
   +(()=>{const l=chapters174(saved);return l.length?'<div class="eye117">Rejouer un chapitre atteint</div><div class="chap174" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:0 0 8px">'+l.map(([i])=>'<button class="p117" style="display:inline-block;width:auto;min-width:2.6em;margin:0;padding:3px 9px" data-chap174="'+i+'" title="'+chapters68[i].name+'">'+roman117[i]+'</button>').join('')+'</div><div style="border-top:1px solid #a8824a88;margin:4px 0 8px"></div>':''})()
   +'<div class="eye117">Nouvelle campagne</div><div class="diff117">'+['easy','normal','hard'].map(k=>'<button class="p117" data-level117="'+k+'">'+levels117[k]+'</button>').join('')+'</div>'
@@ -3455,7 +3558,7 @@ function home117(){
  else if(cloche)card='<div class="eye117">Partie en cours</div><img class="art117" src="'+art111[cloche.hild68.index]+'" alt=""><h2>Chapitre '+roman117[cloche.hild68.index]+' · '+chapters68[cloche.hild68.index].name+'</h2><div class="meta117">La Septième Cloche · Tour '+cloche.turn+' · '+(levels117[cloche.difficulty]||'Normale')+'</div><button class="go117" id="continue117">▶ Continuer</button>'
  else card='<div class="eye117">Nouvelle partie</div><img class="art117" src="'+art111[0]+'" alt=""><h2>La Septième Cloche</h2><div class="meta117">Prologue illustré puis chapitre I · difficulté normale (autres choix dans La Septième Cloche)</div><button class="go117" id="continue117">▶ Commencer La Septième Cloche</button>'
  showModal('home117','<div class="home117"><div><div class="title117"><img src="'+portraits108.Hild+'" alt=""><div><div class="eye117 gold117">Chroniques · '+ver+'</div><h1>Les Terres<br>Fracturées</h1></div></div>'
-  +'<button class="row117" id="cloche117"><span>La Septième Cloche</span><small>Campagne · 11 chapitres ›</small></button>'
+  +'<button class="row117" id="cloche117"><span>La Septième Cloche</span><small>Campagne · 12 chapitres ›</small></button>'
   +'<button class="row117" id="skirmish117"><span>Escarmouche</span><small>Carte au choix ›</small></button>'
   +'<button class="row117" id="modes117"><span>Autres modes</span><small>Deux Sceaux, combats, évolutions ›</small></button>'
   +'<div class="tools117"><button id="sound117">♫ Son et options</button><button id="saves117">⇅ Sauvegardes</button><button id="install117">⤓ Installer le jeu</button></div></div>'
@@ -3607,13 +3710,13 @@ function reward155(h){
 function end68(){
  const h=s.hild68,m=chapters68[h.index],won=s.winner===0,next=chapters68[h.index+1]
  if(won&&reward155(h))return
- const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI'],alive=living(0).length,stat=(k,v)=>'<span>'+k+'<b>'+v+'</b></span>'
+ const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'],alive=living(0).length,stat=(k,v)=>'<span>'+k+'<b>'+v+'</b></span>'
  showModal('result','<div class="parch117 end122 '+(won?'won122':'lost122')+'"><div class="head117"><img src="'+portraits108.Hild+'" alt=""><div><div class="eye117">La Septième Cloche · Chapitre '+roman[h.index]+' · '+m.name+'</div><h2>'+(won?h.total?'Victoire totale':'Victoire':'Défaite')+'</h2></div></div>'
   +'<div class="stats122">'+stat('Tour',h.at86&&won?h.at86:s.turn)+(won&&ref86[h.index]!=null?stat('Référence',ref86[h.index]):'')+(won&&next&&ref86[h.index]!=null?stat('Prime',(rush86(h)?'+'+rush86(h)+' pièces':'aucune')):'')+(won&&next?stat('Or reporté',save151()+' / '+maxCarry159+' pièces'):'')+stat(won?'Compagnie':'Survivants',alive)+'</div>'
   +(h.reward155?'<p>✦ '+h.reward155+'</p>':'')+(h.lost155?'<p>'+h.lost155+'</p>':'')
   +(won?memorial87(h)+(next?'':news90(h.index)):'')
   +(won?'':'<p>'+(h.breach?'Les morts ont pris le réfectoire avant la fin de l’évacuation.':'Hild est tombée. Reprenez au départ de ce chapitre avec la compagnie d’origine.')+'</p>')
-  +(won&&next?'<button class="go117" id="next68">Suivant ›<small>Chapitre '+roman[h.index+1]+' · '+next.name+'</small></button>':won?'<button class="go117" id="next68">Fin de l’acte II ›<small>Chapitre XI · '+m.name+'</small></button>':'')
+  +(won&&next&&h.index!==10?'<button class="go117" id="next68">Suivant ›<small>Chapitre '+roman[h.index+1]+' · '+next.name+'</small></button>':won?'<button class="go117" id="next68">'+(h.index===10?'Fin de l’acte II':'Fin provisoire')+' ›<small>Chapitre '+roman[h.index]+' · '+m.name+'</small></button>':'')
   +(won?'':'<button class="go117" id="retry68">Reprendre le chapitre</button>')
   +'<button class="link117" id="memResult160">Livre des anciens</button>'
   +'<div class="foot122">'+(won?'<button class="link117" id="retry68">Rejouer ce chapitre</button>':'')+'<button class="link117" id="home68">Menu principal</button></div></div>')
@@ -4008,7 +4111,7 @@ const mission=()=>{if(seals())return s.campaign.mission37;
  return {...m,limit:s.map===3?50:30}
 };
 const turnLimit=()=>mission()?.limit||[40,50,65][s.size23]||40;
-const objectiveText=()=>{if(kitchen81())return s.hild68.secure?"Évacuation réussie · Terminer via Objectifs":"Réfectoire · "+s.hild68.held+"/6 tours tenus";if(lake95())return s.hild68.secure?'Brann est vaincu · Terminer via Objectifs':'Vaincre Brann';if(crossing69()||twin74()||picket103())return goal69();if(s.hild68)return 'Vaincre '+chapters68[s.hild68.index].boss;if(seals())return progress53();let m=mission();if(!m){
+const objectiveText=()=>{if(salt200())return goal200();if(kitchen81())return s.hild68.secure?"Évacuation réussie · Terminer via Objectifs":"Réfectoire · "+s.hild68.held+"/6 tours tenus";if(lake95())return s.hild68.secure?'Brann est vaincu · Terminer via Objectifs':'Vaincre Brann';if(crossing69()||twin74()||picket103())return goal69();if(s.hild68)return 'Vaincre '+chapters68[s.hild68.index].boss;if(seals())return progress53();let m=mission();if(!m){
  if(s.rule23==='relay'||s.rule23==='majority'){
  let relay=s.rule23==='relay',n=relay?s.beacons23.filter(k=>s.tiles[k].owner===0).length:villages(0);
  return (relay?'Relais ★ ':'Majorité ')+n+'/'+(relay?2:goal23())+' · Maintien '+s.streak23[0]+'/2 · IA '+s.streak23[1]+'/2'
@@ -4590,7 +4693,8 @@ function penumbra80(){
   data[i+3]=255*(1-open*(.36+.64*lit))
  }
  g.putImageData(mask,0,0)
- return '<image href="'+a.toDataURL()+'" width="'+ww*2+'" height="'+hh*2+'" preserveAspectRatio="none"/>'
+ const url=a.toDataURL();a.width=a.height=b.width=b.height=0 // V2.01 : Safari ne libère pas seul ces images
+ return '<image href="'+url+'" width="'+ww*2+'" height="'+hh*2+'" preserveAspectRatio="none"/>'
 }
 
 function perspective27(side,fn){
@@ -4615,7 +4719,7 @@ function fogEvents27(){
 function plan27(u,tactics){
  return perspective27(u.side,()=>seals()?plan60(u,tactics):aiPlan(u,tactics))
 }
-function newRecruit27(){if(kitchen81())return false; // V1.84 : Halvard recrute au XI
+function newRecruit27(){if(kitchen81()||salt200()&&!s.hild68.open200)return false; // V1.84 : Halvard recrute au XI
  if(mouth164()&&living(me98).length>=Math.round(({easy:10,hard:14}[s.difficulty]||12)*(1+.5*force191())))return false // V1.85 : plafond de la garde
  if(levee189())return false // V1.88 : levée limitée
  if(seals()&&s.campaign.index>=4&&(living(me98).length>=(s.difficulty==="hard"?10:s.difficulty==="easy"?5:7)||!leader(me98)))return false;
@@ -4670,7 +4774,7 @@ function decode26(raw,mode){
  for(let q=0;q<w;q++)for(let r=0;r<h;r++)if(!TERR[v.tiles[key(q,r)]?.kind])return null;
  if(v.units.some(a=>!TYPES[v.factions[a.side]]?.[a.role]||!Number.isFinite(a.hp)||!v.tiles[key(a.q,a.r)]))return null;
  if(v.fog27&&(!v.starts23||!Array.isArray(v.memory27)||v.memory27.length!==v.factions.length))return null;
- if(v.winner===null&&!(v.campaign?.seals||[2,7].includes(v.hild68?.index)?[0]:[0,1]).every(side=>v.units.some(a=>a.side===side&&chief66(a)&&a.hp>0)))return null;
+ if(v.winner===null&&!(v.campaign?.seals||[2,7,11].includes(v.hild68?.index)?[0]:[0,1]).every(side=>v.units.some(a=>a.side===side&&chief66(a)&&a.hp>0)))return null;
  return retireService81(upgrade31(v))
  }catch{return null}
 }
@@ -4957,7 +5061,7 @@ function move(u,q,r,silent=false,sortie=false){if(u.acted||u.walked||u.hp<=0)ret
  u.mp=take||zoc(u,q,r)?0:u.mp-p[k]
  u.walked=u.mp===0
  if(take)u.acted=true
- if(kitchen81()&&u.side===1&&!s.hild68.secure&&q===6&&r===7){s.hild68.breach=true;s.winner=1}capture(u,silent);occupy62(u);path108(u,trajet);visit38(u);visit95(u,trajet);if(seals()){visit53(u);handoff60()}scan27()
+ if(kitchen81()&&u.side===1&&!s.hild68.secure&&q===6&&r===7){s.hild68.breach=true;s.winner=1}capture(u,silent);occupy62(u);path108(u,trajet);visit38(u);visit95(u,trajet);if(seals()){visit53(u);handoff60()}scan27();visit200(u)
  return true
 }
 function gain(u,n){
@@ -5002,7 +5106,7 @@ function kill(u,byUnit){
  if(u.courier53&&s.campaign.index===0){s.winner=1;s.campaign.reason='Bastien est tombé avec les deux lettres.'}
  if(!seals().ready64&&u.id===seals().escort){seals().escort=null;seals().pins.W=[u.q,u.r];event53('Le témoin attend une nouvelle escorte.')}
  if(u.side>0&&chief66(u)){log('Chef vaincu. La mission continue.');return}
-}if(u.side===1&&chief66(u)&&lake95()){seal157(s.hild68);s.hild68.at86??=s.turn;s.hild68.offer95=true;log(u.first+' tombe. Les ferrailleurs n’ont plus de chef.');return}if(u.side===1&&chief66(u)&&(crossing69()||twin74()&&leader(1))){log(u.first+' tombe. '+(yard74()?'Le second chef tient encore le triage.':toll69()?'La seconde tour tient encore.':'Les derniers Drakes se replient vers les nids.'));return}
+}if(u.side===1&&chief66(u)&&salt200()){log(u.first+' tombe. La garnison n’a plus de roi.');return}if(u.side===1&&chief66(u)&&lake95()){seal157(s.hild68);s.hild68.at86??=s.turn;s.hild68.offer95=true;log(u.first+' tombe. Les ferrailleurs n’ont plus de chef.');return}if(u.side===1&&chief66(u)&&(crossing69()||twin74()&&leader(1))){log(u.first+' tombe. '+(yard74()?'Le second chef tient encore le triage.':toll69()?'La seconde tour tient encore.':'Les derniers Drakes se replient vers les nids.'));return}
  if(s.sides98&&chief66(u)&&u.side>0){const left=s.units.filter(a=>a.hp>0&&chief66(a)&&hostile62(0,a.side));if(!hostile62(0,u.side)){log(u.first+' tombe. '+name62(u.side)+' n’a plus de chef.');return}if(left.length){log(u.first+' tombe. '+left.map(a=>a.first).join(' et ')+' tient encore.');return}s.winner=0;log('Victoire ! Tous les chefs ennemis sont vaincus.');return}
  if(chief66(u)){s.winner=1-u.side;log(s.winner===0?'Victoire ! Le chef ennemi est vaincu.':'Défaite. Votre chef est tombé.');}}
 function attack(u,e,index){if(!canAttack(u,e)||s.winner!==null)return false;let w=available(u,e).find(w=>w.i===index);if(!w)return false;let p=predict(u,e,w),{hit,ret}=p;if(hit&&pack108(u,e,w))delete e.pack108;u.acted=true;u.walked=true;u.mp=0;
@@ -5031,7 +5135,7 @@ function recruit(side,role,q,r,commander=leader(side)){
  return ok
 }
 function hire130(side,role,q,r,commander){if(role==='guide69')return side===0&&addGuide69(q,r);if(s.hild68&&!pool90(side).includes(role))return false;if(!side&&seals()){if(!roster53().includes(role))return false;if(role==='azure')return pact53(q,r)}if(s.gold[side]<TYPES[faction(side)][role][1])return false;let cells=recruitCells(side,commander);if(!cells.length)return false;if(q===undefined){[q,r]=cells[0]}if(!cells.some(([a,b])=>a===q&&b===r))return false;pay157(side,TYPES[faction(side)][role][1]);const recruit33=recruitTraits33(makeUnit(side,role,q,r,false,true));s.units.push(recruit33);if(side===0){s.stats.recruited++;audio25.cue('recruit')}log(`${side===0?'Vous recrutez':'L’ennemi recrute'} : ${TYPES[faction(side)][role][0]} · ${names33(recruit33)}.`);return true;}
-function begin(side){delete s.trails108;for(const a of s.units){delete a.pack108;if(a.side===side)delete a.moved108}if(side===0)audio25.cue('turn');s.brand21=[];s.side=side;const revenue42=(side===1&&kitchen81())||lake95()&&!!s.hild68.secure&&!living(1).length||s.turn===1&&!s.campaign?0:income(side);s.gold[side]+=revenue42;if(side===1&&camps97())begin97(revenue42>0);returnSoldier(side);let credited=new Set();for(let u of living(side)){let prior=u.hp;u.mp=Math.max(1,u.maxMp-(u.slow?(u.slow===3?3:2):0));u.slow=false;u.acted=false;u.walked=false;let village=tile(u.q,u.r).kind==='v'&&tile(u.q,u.r).owner===side,heal=village?7:supper155(u),medic=null,care=0;for(let a of living(side)){if(a.id!==u.id&&a.heal&&distance(u.q,u.r,a.q,a.r)<=(perk(a,'healRadius')||1)&&a.heal>care){medic=a;care=a.heal}}heal+=care;if(medic&&(u.poison||prior<u.maxHp))credited.add(medic);if(u.poison){if(heal){u.poison=false;log(`${unitName(u)} est guéri du poison (sans soin ce tour).`);}else{u.hp=Math.max(1,u.hp-5);log(`${unitName(u)} subit le poison.`);}}else u.hp=Math.min(u.maxHp,u.hp+heal+perk(u,'regen')+(has33(u,'resilient')?2:0));if(u.hp!==prior)visualEvents.push({kind:'heal',n:u.hp-prior,to:center(u.q,u.r)})}
+function begin(side){delete s.trails108;for(const a of s.units){delete a.pack108;if(a.side===side)delete a.moved108}if(side===0)audio25.cue('turn');s.brand21=[];s.side=side;const revenue42=(side===1&&kitchen81())||salt200()&&(side===1&&!s.hild68.open200||!!s.hild68.secure&&!living(1).length)||lake95()&&!!s.hild68.secure&&!living(1).length||s.turn===1&&!s.campaign?0:income(side);s.gold[side]+=revenue42;if(side===1&&camps97())begin97(revenue42>0);returnSoldier(side);let credited=new Set();for(let u of living(side)){let prior=u.hp;u.mp=Math.max(1,u.maxMp-(u.slow?(u.slow===3?3:2):0));u.slow=false;u.acted=false;u.walked=false;let village=tile(u.q,u.r).kind==='v'&&tile(u.q,u.r).owner===side,heal=village?7:supper155(u),medic=null,care=0;for(let a of living(side)){if(a.id!==u.id&&a.heal&&distance(u.q,u.r,a.q,a.r)<=(perk(a,'healRadius')||1)&&a.heal>care){medic=a;care=a.heal}}heal+=care;if(medic&&(u.poison||prior<u.maxHp))credited.add(medic);if(u.poison){if(heal){u.poison=false;log(`${unitName(u)} est guéri du poison (sans soin ce tour).`);}else{u.hp=Math.max(1,u.hp-5);log(`${unitName(u)} subit le poison.`);}}else u.hp=Math.min(u.maxHp,u.hp+heal+perk(u,'regen')+(has33(u,'resilient')?2:0));if(u.hp!==prior)visualEvents.push({kind:'heal',n:u.hp-prior,to:center(u.q,u.r)})}
 for(let a of credited){gain(a,2);log(unitName(a)+' • soin utile +2 XP');if(side>0&&s.pending.includes(a.id))promote(a,aiPromotion(a))}
 log(`Tour ${s.turn} · ${phase()} · ${side===0?'À vous':name62(side)} (+${revenue42} or).`);}
 // V0.31: legal move envelopes, approximate next-turn exposure and contextual army planning.
@@ -5228,7 +5332,7 @@ function aiPlan(u,tactics=null){let hard=s.difficulty==='hard',easy=s.difficulty
   // Sans contact, suivre les voies connues du scénario, jamais une cible cachée.
   const waypoints=lamps72()?(u.id%3===0?[[34,14],[30,22],[29,26],[24,26],[14,26],[9,26],[7,20]]:[[34,14],[27,8],[21,7],[11,9],[7,14]]):yard74()?[[8,7]]:[]
   const next=waypoints.find(([x,y])=>x<u.q-1&&!Object.hasOwn(s.memory27[u.side],key(x,y)))
-  targets=[next||s.starts23[0]]
+  targets=[next||salt200()&&u.side===1&&hunt200(u)||s.starts23[0]]
  }
  const order=orders67(u,allies,enemies,villagesToTake,ownChief)
  if(order?.goals.length)villagesToTake=order.goals
@@ -5333,13 +5437,24 @@ if(enemies.filter(a=>flies(a)&&!ghost(a)).length>=2&&WEAPONS[faction(me98)].bow.
 }
 return dry?[roles[0],...cells[0]]:recruit(1,roles[0],...cells[0]);}
 const wait=ms=>new Promise(r=>setTimeout(r,ms/speed));
-async function enemyTurn(resume=false){const prev=[scroller.scrollLeft,scroller.scrollTop];let token=++runId;enemy462=token;busy=true;selected=null;target=null;if(!resume){begin(1);scan27();save();}render();await interrupt63(token);if(token!==runId)return;await delay462(visualEnabled?540:70);if(token!==runId)return;
+// V2.01 · Journal des incidents, gardé sur l’appareil (dix derniers).
+function incident201(err){
+ try{
+  const list=JSON.parse(localStorage.getItem('terres_incidents201')||'[]')
+  list.push({page:document.title,date:new Date().toISOString(),chapitre:s?.hild68?.index,tour:s?.turn,camp:s?.side,texte:String(err?.stack||err).slice(0,600)})
+  localStorage.setItem('terres_incidents201',JSON.stringify(list.slice(-10)))
+ }catch{}
+ console.warn('Incident',err)
+}
+addEventListener('error',e=>{if(e.error)incident201(e.error)})
+addEventListener('unhandledrejection',e=>incident201(e.reason))
+async function enemyTurn(resume=false){const prev=[scroller.scrollLeft,scroller.scrollTop];let token=++runId;enemy462=token;busy=true;selected=null;target=null;if(!resume){open200();begin(1);sleep200();scan27();save();}render();await interrupt63(token);if(token!==runId)return;await delay462(visualEnabled?540:70);if(token!==runId)return;
  while((s.side===1||s.sides98&&s.side>=1)&&s.winner===null){me98=s.side;let maxRecruit=s.difficulty==='easy'?(easy168()?2:1):s.difficulty==='hard'?3:2;let recruits=s.aiRecruits||0;
  while(token===runId&&s.winner===null){scan27();let units=perspective27(me98,()=>living(me98).filter(u=>!u.acted&&!u.walked&&active97(u)).sort((a,b)=>aiOrder(b)-aiOrder(a)));if(!units.length){if(next97())continue;break}let tactics=kitchen81()?null:perspective27(me98,()=>tactics19(units)),u=escort68()||tactics?.next||units[0];if(twin74()&&!s.sides98)recruitFort69(u);else if(chief66(u)){while(recruits<maxRecruit&&newRecruit27()){s.aiRecruits=++recruits;}}
- scan27();let plan=mainPlan62(u,tactics);if(plan){if(plan.q!==u.q||plan.r!==u.r)move(u,plan.q,plan.r,false,plan.sortie||false);if(plan.attack&&canAttack(u,plan.attack)){
+ try{scan27();let plan=mainPlan62(u,tactics);if(plan){if(plan.q!==u.q||plan.r!==u.r)move(u,plan.q,plan.r,false,plan.sortie||false);if(plan.attack&&canAttack(u,plan.attack)){
  if(tactics?.combo?.lead.a===u&&tactics.focus===plan.attack.id&&plan.q===tactics.combo.lead.q&&plan.r===tactics.combo.lead.r&&seen27(u)&&seen27(plan.attack))log('Assaut coordonné · '+unitName(u)+' ouvre la voie.');
  if(tactics?.urgent.has(plan.attack.id)&&!chief66(u))log('Défense du chef · '+unitName(u)+' intervient.');
- s.audible27=true;try{attack(u,plan.attack,plan.weaponIndex)}finally{delete s.audible27}}else if(plan.retreat)log(`${unitName(u)} se replie pour recevoir des soins.`);}u.walked=true;u.acted=true;u.mp=0;save();render();await delay462(visualEnabled?(plan?.attack?combatDelay18+400:430):100);await rise166(token);await interrupt63(token);}
+ s.audible27=true;try{attack(u,plan.attack,plan.weaponIndex)}finally{delete s.audible27}}else if(plan.retreat)log(`${unitName(u)} se replie pour recevoir des soins.`);}u.walked=true;u.acted=true;u.mp=0;save();render();await delay462(visualEnabled?(plan?.attack?combatDelay18+400:430):100);}catch(err){incident201(err);u.walked=true;u.acted=true;u.mp=0;await delay462(100)}await rise166(token);await interrupt63(token);}
  if(token!==runId)return;if(s.winner===null){if(twin74()&&!s.sides98){for(const boss of living(1).filter(chief66))recruitFort69(boss)}else while(recruits<maxRecruit&&newRecruit27()){s.aiRecruits=++recruits;}s.aiRecruits=0;}if(token!==runId)return;if(!await advance98(token))break}me98=1;if(token!==runId)return;if(s.winner===null&&s.fronts62)await extraTurns62(token);if(token!==runId)return;if(s.winner===null)finishRound();enemy462=0;skip462=false;busy=false;render();if(zoom)scroller.scrollTo(...prev);save();checkModal();}
 const visualEvents=[];let visualEnabled=!matchMedia('(prefers-reduced-motion: reduce)').matches;try{let v=localStorage.getItem('terres_fx');if(v!==null)visualEnabled=v==='1';}catch(e){}
 let combatDelay18=0;
@@ -6619,6 +6734,125 @@ function water104(target,rand,w,h){
 }
 
 
+// V2.00 · Décor du XII, tuiles Salines de ChatGPT (validé le 21/12/2026).
+const names200=["01 - Pilier de sel","02 - Colonnes jumelles","03 - Pilier brisé","05 - Cristaux blancs","06 - Sel rose","07 - Veine de sel","08 - Chute souterraine","09 - Poste des sauniers","10 - Galerie de sel","11 - Treuil à saumure","12 - Wagonnet chargé","14 - Barque de charge","15 - Perche de sondage","16 - Bac à sel","18 - Éboulis","19 - Lanterne","13 - Ponton N","17 - Paroi 1","17 - Paroi 2","17 - Paroi 3","17 - Paroi 4","17 - Paroi 5","17 - Paroi 6","17 - Paroi 7","17 - Paroi 8","17 - Paroi 9"],urls200=["img/a9c43d17cdc769ba.webp","img/618ce35b99d95878.webp","img/2abd14de84999724.webp","img/e1c3fe526c77522b.webp","img/53de4850ac866f07.webp","img/af4d764fca8dd508.webp","img/d2aa559b197a236f.webp","img/90d3c45e687ff8b9.webp","img/92a8da11d9c90697.webp","img/c6c197fa3668aec1.webp","img/135af66eff5e2a99.webp","img/1bac8cf06d7bdfe1.webp","img/ddbf92a3a203a165.webp","img/e19f45802717e27e.webp","img/8ac68c0a04376ef2.webp","img/fd2f5472284bf450.webp","img/bdea176b0796a2c4.webp","img/8f61da44f45cc931.webp","img/24244b7b173e198b.webp","img/fcbf39b41339eab4.webp","img/28cc5e2f1e761373.webp","img/28c588a7b9ee3ab4.webp","img/f0fa800bdef1a778.webp","img/4300055e2916ccb5.webp","img/9cacc2ce0fd2a1f2.webp","img/0221cf2e8f93c2e0.webp"]
+const props200={"gear":[[12,6,"11 - Treuil à saumure"],[15,8,"16 - Bac à sel"],[9,18,"12 - Wagonnet chargé"],[11,20,"16 - Bac à sel"],[31,11,"12 - Wagonnet chargé"],[39,5,"16 - Bac à sel"],[40,8,"11 - Treuil à saumure"]],"boats":[[3,17],[14,19],[28,13],[36,12]],"poles":[[2,16],[20,13],[33,12],[15,18]],"docks":[[3,15],[14,18],[35,12]],"falls":[[17,11],[31,12],[36,11]],"crystals":[[20,8],[21,11],[26,14],[24,10],[22,16],[37,9],[19,3],[26,4]],"pink":[[13,16],[32,8],[8,14]],"rubble":[[27,14],[21,8],[25,21],[18,19]],"crust":[[22,10],[24,9],[21,13],[25,13],[23,14],[22,15],[24,15],[20,10],[26,11],[23,16],[19,9],[28,20],[27,21]]}
+{
+ const size={'01 - Pilier de sel':[176,210],'02 - Colonnes jumelles':[176,196],'03 - Pilier brisé':[176,124],'05 - Cristaux blancs':[176,132],'06 - Sel rose':[176,126],'07 - Veine de sel':[176,174],'08 - Chute souterraine':[176,173],'09 - Poste des sauniers':[176,174],'10 - Galerie de sel':[176,166],'11 - Treuil à saumure':[176,156],'12 - Wagonnet chargé':[176,158],'14 - Barque de charge':[176,119],'15 - Perche de sondage':[176,260],'16 - Bac à sel':[176,141],'18 - Éboulis':[176,91],'19 - Lanterne':[176,206]}
+ const raw=(n,x,y,w,h)=>'<use href="#salt200_'+names200.indexOf(n)+'" transform="translate('+x+' '+y+') scale('+w/100+' '+h/100+')"/>'
+ // pied posé à dy sous le centre de la case
+ const pic=(n,w,dy=20,dx=0,o='')=>{const h=w*size[n][1]/size[n][0];return raw(n,dx-w/2,dy-h,w,h,o)}
+ const shade=(rx=22,cy=14,op=.45)=>'<ellipse cy="'+cy+'" rx="'+rx+'" ry="'+rx*.36+'" fill="#170f1a" opacity="'+op+'"/>'
+ const has=(l,q,r)=>l.some(p=>p[0]===q&&p[1]===r)
+ const kind=(q,r)=>tile(q,r)?.kind
+ const edge=(q,r)=>kind(q,r)==='j'&&neighbors(q,r).some(p=>kind(...p)!=='j')
+ const zone=(q,r)=>distance(q,r,...plan200.nave)
+ const shape=(q,r)=>{
+  const ns=neighbors(q,r).filter(p=>edge(...p)).map(p=>center(...p)),[x,y]=center(q,r)
+  if(!ns.length)return 3
+  if(ns.length===1)return ns[0][0]===x?9:ns[0][0]<x?1:2
+  if(ns.length>2)return 6
+  const [a,b]=ns
+  if(Math.hypot(a[0]+b[0]-2*x,a[1]+b[1]-2*y)<1)return a[0]===b[0]?9:7
+  return a[1]+b[1]<2*y?4:5
+ }
+ const wall=(q,r)=>{
+  const n=(q*7+r*13)%10,d=zone(q,r)
+  if(has(props200.falls,q,r))return pic('08 - Chute souterraine',62,27)
+  if(d<=6){
+   // colonnes serrées : une liaison comble l’intervalle avec chaque paroi voisine
+   const [x,y]=center(q,r);let o=''
+   for(const p of neighbors(q,r)){
+    if(!edge(...p))continue
+    const [a,b]=center(...p),X=(a-x)/2,Y=(b-y)/2;if(zone(...p)<=6&&(b<y||b===y&&a<x))continue
+    o+='<g transform="translate('+X+' '+Y+')">'+shade(20,15,.5)+pic((a+b)%3<1?'02 - Colonnes jumelles':'01 - Pilier de sel',a===x?40:44,22)+'</g>'
+   }
+   const up=o,self=shade(27,16,.6)+(n<5?pic('02 - Colonnes jumelles',56+n,25):pic('01 - Pilier de sel',50+n%4,26))+(n%3?'':pic('05 - Cristaux blancs',18,28,-17))
+   return self+up
+  }
+  let o='<ellipse cy="14" rx="28" ry="13" fill="#1f1928" opacity=".5"/>'
+  // liaison vers les voisines du dessous et de droite, puis la paroi elle-même
+  const [x,y]=center(q,r)
+  for(const p of neighbors(q,r)){
+   if(!edge(...p)||zone(...p)<=6)continue
+   const [a,b]=center(...p);if(b<y||b===y&&a<x)continue
+   o+=raw('17 - Paroi '+(a===x?9:7),(a-x)/2-27,(b-y)/2-31,54,51)
+  }
+  if(d===7||n===0)return o+pic('07 - Veine de sel',62,26)
+  return o+raw('17 - Paroi '+shape(q,r),-37,-38,74,68)
+ }
+ const anchors=[[163,177,441,396],[253,153,253,437],[349,177,71,396],[366,337,96,63],[255,335,255,62],[146,337,416,63]]
+ const dock=(q,r)=>{ // toujours vers la rive du nord
+  const [ax,ay,bx,by]=anchors[4],w=.164,dy=-R*SQ*.83
+  return raw('13 - Ponton N',-ax*w,-ay*w-3+(dy-(by-ay)*w)*.68,512*w,512*w)
+ }
+ const before=decor104
+ decor104=function(k,q,r,a){
+  if(!salt200())return before(k,q,r,a)
+  if(k==='j')return edge(q,r)?wall(q,r):'<g/>'
+  if(k==='n'){
+   if(has(props200.boats,q,r))return pic('14 - Barque de charge',46,15)
+   if(has(props200.poles,q,r))return pic('15 - Perche de sondage',19,16)
+   if(has(props200.docks,q,r))return dock(q,r)
+   return '<g/>'
+  }
+  if(k==='k'){
+   const g=props200.gear.find(p=>p[0]===q&&p[1]===r)
+   return g?shade()+pic(g[2],g[2].startsWith('16')?47:42,19):shade(27,17,.6)+pic('02 - Colonnes jumelles',60,25)
+  }
+  if(k==='v')return '' // lodge75 dessine l’abri et son drapeau
+  if(k!=='d')return ''
+  if(has(plan200.lights,q,r))return shade(12,15)+pic('19 - Lanterne',a?17:22,a?8:18,a?-21:0)
+  if(a)return '<g/>'
+  const side=(q+r)%2?11:-11
+  if(has(plan200.breach,q,r))return pic('18 - Éboulis',42,19,side/2)+((q+r)%2?pic('03 - Pilier brisé',24,6,-side):pic('05 - Cristaux blancs',18,4,-side))
+  if(has(props200.crystals,q,r))return pic('05 - Cristaux blancs',25,17,side)
+  if(has(props200.pink,q,r))return pic('06 - Sel rose',29,17,side)
+  if(has(props200.rubble,q,r))return pic('18 - Éboulis',34,17,side)
+  return '<g/>'
+ }
+ const lodge=lodge75
+ lodge75=function(q,r,a){
+  if(!salt200())return lodge(q,r,a)
+  return shade(25,17,.5)+pic('09 - Poste des sauniers',a?39:59,a?7:23,a?-13:0)
+ }
+ const floor=floor71
+ floor71=function(g,w,h,rand){
+  const out=floor(g,w,h,rand)
+  if(!salt200())return out
+  const glow=(g,x,y,r,c,a)=>{const l=g.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,c+a);l.addColorStop(1,c+'00');g.fillStyle=l;g.fillRect(x-r,y-r,2*r,2*r)}
+  const fleck=(g,x,y,a,b,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()}
+  // eau bleue des Salines, limitée au masque de la rivière
+  const {cv}=bank105(w,h),layer=document.createElement('canvas');layer.width=Math.ceil(w);layer.height=Math.ceil(h)
+  const l=layer.getContext('2d');l.fillStyle='#0f4a69';l.fillRect(0,0,w,h)
+  for(let q=0;q<W;q++)for(let r=0;r<H;r++)if(kind(q,r)==='n'){
+   const [x,y]=center(q,r),deep=neighbors(q,r).filter(p=>kind(...p)==='n').length
+   glow(l,x,y,50,deep>4?'#04223f':'#2f8f9d',deep>4?'cc':'77')
+   for(let i=0;i<13;i++){l.globalAlpha=.35+rand()*.45;fleck(l,x+rand()*54-27,y+rand()*50-25,1+rand()*4,.55,'#a9e4ec')}
+   l.globalAlpha=1
+  }
+  l.globalCompositeOperation='destination-in';l.drawImage(cv,0,0,cv.width*2,cv.height*2)
+  g.drawImage(layer,0,0)
+  // croûte de sel dans la nef, liseré blanc au bord de l’eau, gué
+  for(let q=0;q<W;q++)for(let r=0;r<H;r++){
+   if(kind(q,r)!=='d')continue
+   const [x,y]=center(q,r),d=zone(q,r)
+   if(d<=5)glow(g,x,y,58,'#dcd8ea',d<=4?'5c':'30')
+   if(has(plan200.ford,q,r)){
+    g.save();g.beginPath();for(let i=0;i<6;i++)g.lineTo(x+35*Math.cos(i*Math.PI/3),y+33*Math.sin(i*Math.PI/3));g.clip();g.fillStyle='#2f8f9d59';g.fillRect(x-36,y-36,72,72);g.restore();glow(g,x,y,46,'#3fa6ae','d0')
+    for(let i=0;i<16;i++)fleck(g,x+rand()*46-23,y+rand()*42-21,1+rand()*3.5,.6,'#e0ffff99')
+    for(let i=0;i<9;i++)fleck(g,x+rand()*44-22,y+rand()*40-20,1.5+rand()*3,1+rand()*1.6,'#cfc8c0cc')
+    continue
+   }
+   for(const p of neighbors(q,r))if(kind(...p)==='n'){
+    const [a,b]=center(...p)
+    for(let i=0;i<15;i++){const t=.3+rand()*.16,s=rand()*.6-.3,X=x+(a-x)*t+(b-y)*s,Y=y+(b-y)*t-(a-x)*s,z=.6+rand()*1.9;fleck(g,X,Y+.6,z,z*.6,'#3b3546aa');fleck(g,X,Y,z*.85,z*.5,'#ddd6ccd0')}
+   }
+   if(has(props200.crust,q,r))for(let j=0;j<9;j++){const X=x+rand()*40-20,Y=y+rand()*36-18;for(let i=0;i<9;i++){const z=.6+rand()*2.2,a=X+rand()*11-5,b=Y+rand()*7-3;fleck(g,a,b+.6,z,z*.6,'#3b354688');fleck(g,a,b,z*.85,z*.5,'#ddd6e2cc')}}
+  }
+  return out
+ }
+}
 function terrainArt(t,q,r,x,y){
  const base=sceneryAtelier(t,q,r,x,y)
  if(!s.hild68||relicAt95(q,r)?.id!=='chanteverre')return base
@@ -6699,7 +6933,7 @@ function landscape(w,h){
  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  const cv=document.createElement('canvas');cv.width=Math.ceil(w*density);cv.height=Math.ceil(h*density);
  const g=cv.getContext('2d');g.scale(density,density);
- if(station71()){floor71(g,w,h,rand);groundCache={map:s.map,url:cv.toDataURL('image/webp',.94)};return groundCache.url}
+ if(station71()){floor71(g,w,h,rand);groundCache={map:s.map,url:cv.toDataURL('image/webp',.94)};cv.width=cv.height=0;return groundCache.url}
  function spot(x,y,a,b,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()}
  function wash(x,y,a,c){let grad=g.createRadialGradient(x,y,0,x,y,a);grad.addColorStop(0,c);grad.addColorStop(1,c.slice(0,7)+'00');spot(x,y,a,a,grad)}
  g.fillStyle='#96a956';g.fillRect(0,0,w,h);
@@ -6868,7 +7102,7 @@ function landscape(w,h){
  if(v>101&&v<108)noise+=36;
  for(let j=0;j<3;j++)p[i-3+j]=c[j]+noise;
  }
- g.putImageData(im,0,0);
+ g.putImageData(im,0,0);mask.width=mask.height=soft.width=soft.height=0;
  for(let [x,y,q,r] of water){
  let k=tile(q,r).kind;if(k==='s'){wash(x,y,38,'#78932add');for(let i=0;i<14;i++){let a=x+rand()*36-18,b=y+rand()*25-12;spot(a,b,2.4,1.3,'#314e31');spot(a,b-.7,2.4,1.2,'#95ad46')}}
  if(k==='l')for(let j=-2;j<=2;j++)wash(x+j*6,y+Math.sin(j)*7,18,'#e1e4a95c')
@@ -6912,7 +7146,7 @@ function landscape(w,h){
   g.restore()
   for(const edge of edges){line(edge,4,sky?'#664931':'#544471');line(edge,1.4,sky?'#ffdc96':'#76bace')}
  }
- if(toll69())battlements70(g,line);groundCache={map:s.map,url:cv.toDataURL('image/webp',.94)};return groundCache.url;
+ if(toll69())battlements70(g,line);groundCache={map:s.map,url:cv.toDataURL('image/webp',.94)};cv.width=cv.height=0;return groundCache.url;
 }
 
 // Le trajet est une intention d'interface. Seule une validation modifie la partie.
@@ -7339,9 +7573,9 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.98</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.01</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
- <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 11 chapitres</button><div id="modeInfo" class="campaignNote"></div>
+ <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 12 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
  <label>Votre peuple</label><div class="fac12" id="facChoices"></div>
  <p class="small" id="trait"></p><div id="banner44"></div>
@@ -7408,7 +7642,7 @@ function setup(initial=false){if(!initial)remember26();
  if($('cancel'))$('cancel').onclick=()=>{closeModal();checkModal()}
  update()
 }
-function checkModal(){if(busy||modalMode||!s)return;if(check24())return;let u=s.pending.map(by).find(v=>v&&v.side===0);if(u&&s.winner!==1){promotionDialog(u);return;}if(talk100()||offer81()||offer69()||offer90()||offer95())return;if(s.winner===null)return;if(s.hild68)return end68();if(seals())return result53();let c=s.campaign,win=s.winner===0,final=!!c&&c.index===MISSIONS.length-1,cp=win&&c?nextCheckpoint():null;let reason=c?.reason||s.reason23||(win?'Le commandant ennemi est tombé.':!leader(0)?'Votre commandant est tombé.':'Le temps imparti est écoulé.');showModal('result',`<div class="eyebrow">${c?title37()+' · '+mission().name:'Fin de bataille'}</div><h2>${win?(final?'Campagne remportée !':'Victoire !'):'Votre armée a été vaincue'}</h2><p>${reason}</p>${quest38()?`<div class="campaignNote"><b>◆ ${info38().title} · ${state38(quest38())}</b><div>${quest38().status==='open'?'La mission principale est terminée.':quest38().report}</div></div>`:''}<div class="choices"><div class="card"><span class="small muted">Tours</span><div class="resultnum">${s.turn}</div></div><div class="card"><span class="small muted">Ennemis vaincus</span><div class="resultnum">${s.stats.kills}</div></div><div class="card"><span class="small muted">Soldats perdus</span><div class="resultnum">${s.stats.lost}</div></div><div class="card"><span class="small muted">Promotions</span><div class="resultnum">${s.stats.promoted}</div></div></div>${c&&win?`<div class="campaignNote"><b>${cp.reserve.length} soldats conservés</b><div>${cp.reserve.filter(u=>u.level>1).length} soldats promus · chef conservé</div><div>Les morts ne rejoignent pas la réserve. Les survivants retrouvent tous leurs PV au rappel.</div>${!final?`<div>Report d’or : +${cp.carry} pour la prochaine mission.</div>`:`<div class="line"></div><b>Bilan de campagne</b>${quest38()?`<div>Objectifs facultatifs réussis · ${cp.history.filter(h=>h.optional38).length} / ${cp.history.filter(h=>h.offered38).length}</div>`:''}<div>${cp.history.reduce((n,h)=>n+h.lost,0)} pertes · ${cp.history.reduce((n,h)=>n+h.kills,0)} ennemis vaincus · ${cp.history.reduce((n,h)=>n+h.turns,0)} tours</div>`}</div>`:''}${c&&!win?'<p class="small muted">Recommencer restaure l’armée et l’or du début de cette mission. Les pertes des missions déjà remportées restent définitives.</p>':''}${c&&win&&!final?'<button class="primary wide" id="advance">Mission suivante</button>':c&&!win?'<button class="primary wide" id="retry">Recommencer la mission</button>':''}<button class="${c&&!final?'':'primary '}wide" id="replay">Menu principal</button><button class="wide" id="review">Revoir le champ de bataille</button>${c?'<button class="wide" id="read24">Carnet de route</button>':''}`);if($('read24'))$('read24').onclick=journal24;if($('advance'))$('advance').onclick=nextMission;if($('retry'))$('retry').onclick=()=>startCampaign(copy(c.checkpoint));$('replay').onclick=()=>setup(false);$('review').onclick=closeModal;}
+function checkModal(){if(busy||modalMode||!s)return;if(check24())return;let u=s.pending.map(by).find(v=>v&&v.side===0);if(u&&s.winner!==1){promotionDialog(u);return;}if(talk100()||offer81()||offer69()||offer90()||offer95()||offer200())return;if(s.winner===null)return;if(s.hild68)return end68();if(seals())return result53();let c=s.campaign,win=s.winner===0,final=!!c&&c.index===MISSIONS.length-1,cp=win&&c?nextCheckpoint():null;let reason=c?.reason||s.reason23||(win?'Le commandant ennemi est tombé.':!leader(0)?'Votre commandant est tombé.':'Le temps imparti est écoulé.');showModal('result',`<div class="eyebrow">${c?title37()+' · '+mission().name:'Fin de bataille'}</div><h2>${win?(final?'Campagne remportée !':'Victoire !'):'Votre armée a été vaincue'}</h2><p>${reason}</p>${quest38()?`<div class="campaignNote"><b>◆ ${info38().title} · ${state38(quest38())}</b><div>${quest38().status==='open'?'La mission principale est terminée.':quest38().report}</div></div>`:''}<div class="choices"><div class="card"><span class="small muted">Tours</span><div class="resultnum">${s.turn}</div></div><div class="card"><span class="small muted">Ennemis vaincus</span><div class="resultnum">${s.stats.kills}</div></div><div class="card"><span class="small muted">Soldats perdus</span><div class="resultnum">${s.stats.lost}</div></div><div class="card"><span class="small muted">Promotions</span><div class="resultnum">${s.stats.promoted}</div></div></div>${c&&win?`<div class="campaignNote"><b>${cp.reserve.length} soldats conservés</b><div>${cp.reserve.filter(u=>u.level>1).length} soldats promus · chef conservé</div><div>Les morts ne rejoignent pas la réserve. Les survivants retrouvent tous leurs PV au rappel.</div>${!final?`<div>Report d’or : +${cp.carry} pour la prochaine mission.</div>`:`<div class="line"></div><b>Bilan de campagne</b>${quest38()?`<div>Objectifs facultatifs réussis · ${cp.history.filter(h=>h.optional38).length} / ${cp.history.filter(h=>h.offered38).length}</div>`:''}<div>${cp.history.reduce((n,h)=>n+h.lost,0)} pertes · ${cp.history.reduce((n,h)=>n+h.kills,0)} ennemis vaincus · ${cp.history.reduce((n,h)=>n+h.turns,0)} tours</div>`}</div>`:''}${c&&!win?'<p class="small muted">Recommencer restaure l’armée et l’or du début de cette mission. Les pertes des missions déjà remportées restent définitives.</p>':''}${c&&win&&!final?'<button class="primary wide" id="advance">Mission suivante</button>':c&&!win?'<button class="primary wide" id="retry">Recommencer la mission</button>':''}<button class="${c&&!final?'':'primary '}wide" id="replay">Menu principal</button><button class="wide" id="review">Revoir le champ de bataille</button>${c?'<button class="wide" id="read24">Carnet de route</button>':''}`);if($('read24'))$('read24').onclick=journal24;if($('advance'))$('advance').onclick=nextMission;if($('retry'))$('retry').onclick=()=>startCampaign(copy(c.checkpoint));$('replay').onclick=()=>setup(false);$('review').onclick=closeModal;}
 $('barracks').onclick=()=>{recruitSpot=null;openRecruit17()};function veterans130(){
  const campaign=s.hild68||s.campaign,card=$('recruitCard')
  card.querySelector('.vets130')?.remove()
@@ -7522,7 +7756,21 @@ $('zoomBtn').after(Object.assign(document.createElement('button'),{id:'plus17',t
 document.querySelector('.boardhead').prepend(radar);
 const dock17=document.createElement('section');dock17.id='dock17';foot17.prepend(dock17);dock17.append($('minus17'),$('zoomBtn'),$('plus17'));
 $('selection').addEventListener('click',ev=>{if(ev.target.closest('#deselect39')&&!busy){selected=null;target=null;render()}});
+// V2.01 · Seul le décor proche du centre de l’écran s’anime : chaque animation occupe un calque graphique du téléphone.
+let timer201=0
+function lively201(){
+ timer201=0
+ const box=scroller.getBoundingClientRect(),X=box.left+box.width/2,Y=box.top+box.height/2,near=[]
+ if(visualEnabled&&box.width)for(const n of $('board').querySelectorAll('.flag22,.smoke22,.ripple22,.glint')){
+  const r=n.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2
+  if(x>box.left&&x<box.right&&y>box.top&&y<box.bottom)near.push([n,(x-X)**2+(y-Y)**2])
+ }
+ const keep=new Set(near.sort((a,b)=>a[1]-b[1]).slice(0,24).map(a=>a[0]))
+ for(const n of $('board').querySelectorAll('.live201'))if(!keep.has(n))n.classList.remove('live201')
+ for(const n of keep)n.classList.add('live201')
+}
 function cameraBox(){
+ if(!timer201)timer201=setTimeout(lively201,350)
  const frame=$('frame');if(!frame)return;frame.style.display=zoom?'':'none';if(!zoom)return;
  const b=$('board'),scale=b.viewBox.baseVal.width/b.clientWidth;
  for(let [key,n] of Object.entries({x:scroller.scrollLeft,y:scroller.scrollTop,width:Math.min(b.clientWidth,scroller.clientWidth),height:Math.min(b.clientHeight,scroller.clientHeight)}))frame.setAttribute(key,n*scale);
@@ -8502,7 +8750,7 @@ function objectives63(){
  }else{
   if(s.hild68){
    const h=s.hild68,ch=chapters68[h.index]
-   if(!crossing69()&&!kitchen81()&&!twin74()&&!picket103())need('Vaincre '+ch.boss,won||lake95()&&!!h.secure)
+   if(salt200()){need('Mettre Hild à l’abri au poste des sauniers',won||!!h.secure);bonus('Vaincre toutes les unités ennemies',!living(1).length)}else if(!crossing69()&&!kitchen81()&&!twin74()&&!picket103())need('Vaincre '+ch.boss,won||lake95()&&!!h.secure)
    if(ref86[h.index]!=null&&chapters68[h.index+1])bonus(h.index===2?'Prime de rapidité : cour sécurisée ou victoire au tour '+(ref86[2]-10)+' au plus tard pour 30 pièces. −3 par tour ensuite, aucune dès le tour '+ref86[2]:h.index>2?'Prime de rapidité : 30 pièces pour une victoire au tour '+(ref86[h.index]-10)+' au plus tard. −3 par tour ensuite, aucune dès le tour '+ref86[h.index]:'Prime de rapidité : finir avant le tour '+ref86[h.index]+' (3 pièces par tour d’avance, au plus 30)',(won||h.secure)&&rush86(h)>0,'+'+rush86(h))
    if(h.secure)bonus('Or reportable · 90 % des économies, maximum '+maxCarry159+' pièces hors prime',true,save151()+' pièces')
    if(crossing69()){need(goal69(),h.secure||won);bonus('Vaincre toutes les unités ennemies',!living(1).length)}
@@ -8518,6 +8766,7 @@ function objectives63(){
  if(s.hild68?.history?.length)$('modal').insertAdjacentHTML('beforeend',block('extra63','Journal de Hild',s.hild68.history.map((a,i)=>item(chapters68[i].name+(i===2?' · Tour des Veilleurs':'')+' · '+a.turn+' tours'+(a.total?' · Victoire totale':'')+(a.bonus86?' · prime +'+a.bonus86:'')+(a.fallen87?.length?' · tombés : '+a.fallen87.join(', '):''),true))))
  if(kitchen81()&&s.hild68.secure&&s.winner===null){$('back63').insertAdjacentHTML('beforebegin','<button class="primary" id="leave81">Terminer le chapitre</button>');$('leave81').onclick=complete81}
  if(lake95()&&s.hild68.secure&&s.winner===null){$('back63').insertAdjacentHTML('beforebegin','<button class="primary" id="leave95b">Quitter le lac</button>');$('leave95b').onclick=finish95}
+ if(salt200()&&s.hild68.secure&&s.winner===null){$('back63').insertAdjacentHTML('beforebegin','<button class="primary" id="leave200">Terminer le chapitre</button>');$('leave200').onclick=finish200}
  if(crossing69()&&s.hild68.secure&&s.winner===null){$('back63').insertAdjacentHTML('beforebegin','<button class="primary" id="leave69">Terminer le chapitre</button>');$('leave69').onclick=finish69}
  if(d?.ready64&&s.winner===null){$('back63').insertAdjacentHTML('beforebegin','<button class="primary" id="leave64">Terminer le chapitre</button>');$('leave64').onclick=leave64}
  const roll129=document.createElement('div')
@@ -8744,11 +8993,58 @@ function ridge156(u){
  const [q,r]=[[u.q,u.r],...Object.keys(paths(u)).map(parse)].sort((a,b)=>distance(...a,...goal)-distance(...b,...goal))[0]
  return {q,r}
 }
+// V2.01 · Chaque village proche est confié à une seule unité, la plus rapide à l’atteindre (trois tours au plus).
+let errands201=null
+function sendOut201(side){
+ const foes=enemies62(side),home=home98(side),rival=s.sides98?.find((c,i)=>i&&i!==side&&allied62(i,side)&&living(i).length)?.home
+ const goals=Object.keys(s.tiles).filter(k=>s.tiles[k].kind==='v').map(parse).filter(([q,r])=>{
+  const t=tile(q,r);return (t.owner==null||hostile62(side,t.owner))&&!at(q,r)
+ })
+ const crew=living(side).filter(u=>!chief66(u)&&!u.acted&&!u.walked&&u.hp>=u.maxHp*.4&&!(u.lieutenant66&&(u.style69||s.doctrine67)==='strategist'&&!s.committed67))
+ const pairs=[]
+ for(const u of crew){
+  const now=paths(u),field=routeField(u,[[u.q,u.r]]),busy=foes.some(e=>distance(u.q,u.r,e.q,e.r)<=u.maxMp+1)
+  for(const p of goals){
+   const k=key(...p),turns=now[k]!==undefined?1:Math.max(2,Math.ceil((field[k]??Infinity)/Math.max(1,u.maxMp)))
+   if(turns>3||turns>1&&(busy||distance(...p,...home)>12||rival&&distance(...p,...rival)<distance(...p,...home)))continue
+   pairs.push({id:u.id,k,turns,cost:now[k]??field[k]})
+  }
+ }
+ pairs.sort((a,b)=>a.turns-b.turns||a.cost-b.cost)
+ const jobs=new Map(),taken=new Set();let far=0
+ for(const p of pairs){
+  if(jobs.has(p.id)||taken.has(p.k)||p.turns>1&&far>=Math.ceil(crew.length/2))continue
+  jobs.set(p.id,p.k);taken.add(p.k);if(p.turns>1)far++
+ }
+ return jobs
+}
+function harvest201(u,base){
+ if(!s.hild68||u.side<1||chief66(u)||u.garde200&&!s.hild68.open200)return base
+ const land=s.tiles,home=home98(u.side)
+ return perspective27(u.side,()=>{
+  // Un chef connaît le terrain autour de son camp, même sous le brouillard (jamais les troupes adverses).
+  if(s.tiles!==land)for(const k in land)if(!Object.hasOwn(s.memory27[u.side],k)&&distance(...parse(k),...home)<=8)s.tiles[k]={...land[k],owner:null}
+  if(errands201?.run!==runId||errands201.turn!==s.turn||errands201.side!==u.side)errands201={run:runId,turn:s.turn,side:u.side,jobs:sendOut201(u.side)}
+  const k=errands201.jobs.get(u.id);if(!k)return base
+  const [q,r]=parse(k),boss=leader(u.side)
+  if(!takes452(u,q,r)||at(q,r))return base
+  if(boss&&enemies62(u.side).some(e=>distance(e.q,e.r,boss.q,boss.r)<=3))return base
+  const foe=base?.attack
+  if(foe){const w=weapons(u).find(w=>w.i===base.weaponIndex),p=w&&predict(u,foe,w,base.q,base.r);if(chief66(foe)||p&&!p.afterB&&p.afterA)return base}
+  const steps=paths(u)
+  if(steps[k]!==undefined)return {q,r}
+  if(foe)return base
+  const field=routeField(u,[[q,r]]),here=field[key(u.q,u.r)]??Infinity
+  const best=Object.keys(steps).filter(x=>field[x]<here&&!takes452(u,...parse(x))).sort((a,b)=>field[a]-field[b]||steps[a]-steps[b])[0]
+  if(!best)return base
+  const [x,y]=parse(best);return {q:x,r:y}
+ })
+}
 function mainPlan62(u,tactics){if(kitchen81())return assault81(u);if(s.hild68?.calm87&&!chief66(u)){if(s.turn<=s.hild68.calm87&&!enemies62(u.side).some(a=>distance(a.q,a.r,u.q,u.r)<=4))return {q:u.q,r:u.r};s.hild68.calm87=0}if(u.patrol72){const plan=patrol72(u);if(plan)return plan}if(crossing69()&&!leader(1))return regroup69(u);
  if(crossing69()&&u.side===1&&!chief66(u)&&!u.meneur66){const plan=perspective27(1,()=>pursue163(u));if(plan)return plan}
  if(crossing69()&&s.hild68.watch156&&!s.hild68.secure&&u.side===1&&!chief66(u)){const plan=perspective27(1,()=>ridge156(u));if(plan)return plan}
  if(u.meneur66){const order=perspective27(u.side,()=>sortie68(u));if(order)return order}
- const base=plan27(u,tactics)
+ const base=harvest201(u,plan27(u,tactics))
  if(!s.fronts62||base?.attack||chief66(u)||!enemies62(1).some(e=>e.side>1&&seen27(e,1)&&distance(u.q,u.r,e.q,e.r)<=u.mp+3))return base
  return perspective27(1,()=>order62(u,{task:'contact',goal:[u.q,u.r]},true))||base
 }
@@ -9036,7 +9332,7 @@ const cliffs105=["img/aa2e49ddfe4969c9.webp","img/1c4d3ed053936317.webp","img/0d
 // V1.87 · décor du XI : porte marine, mer, quai, rayon de jour, fontaine, balcon, maison condamnée, barricade, cordages
 const props187=["img/98b5a2ac0ab00bfc.webp","img/411135b458f21892.webp","img/bd4c45fe5a0259fa.webp","img/851a59eee834b922.webp","img/0e693fb92cdbfc19.webp","img/3cad970f60c96e3b.webp","img/3dcfc8a3ad8f37d6.webp","img/69d49658129c813e.webp","img/52ce228b016f162e.webp"]
 function defs611(){
- return (s.hild68?.sun92?cliffs105.map((src,i)=>'<image id="ledge105_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.index===10?props187.map((src,i)=>'<image id="prop187_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([2,4,7,8].includes(s.hild68?.index)?props104.map((src,i)=>'<image id="prop104_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(station71()?housing75+defs77():"")+(s.hild68?.index===2?'<image id="lamp104" href="'+mines71[9]+'" width="36" height="36"/ >'.replace("/ >", "/>"):"")+(station71()?mines71.map((src,i)=>'<symbol id="mine71_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(""):"")+(s.hild68?reliefSet70.map((src,i)=>'<symbol id="ridge70_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(''):'')+'<radialGradient id="sun611"><stop stop-color="#ffe087" stop-opacity=".85"/><stop offset=".76" stop-color="#ffdc66" stop-opacity=".45"/><stop offset="1" stop-color="#ffdf73" stop-opacity="0"/></radialGradient>'+tiles611.map((img,id)=>'<image id="scene611_'+id+'" href="'+img+'" width="100" height="100"/>').join('')
+ return (s.hild68?.sun92?cliffs105.map((src,i)=>'<image id="ledge105_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.index===11?urls200.map((src,i)=>'<image id="salt200_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.index===10?props187.map((src,i)=>'<image id="prop187_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([2,4,7,8].includes(s.hild68?.index)?props104.map((src,i)=>'<image id="prop104_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(station71()?housing75+defs77():"")+(s.hild68?.index===2?'<image id="lamp104" href="'+mines71[9]+'" width="36" height="36"/ >'.replace("/ >", "/>"):"")+(station71()?mines71.map((src,i)=>'<symbol id="mine71_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(""):"")+(s.hild68?reliefSet70.map((src,i)=>'<symbol id="ridge70_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(''):'')+'<radialGradient id="sun611"><stop stop-color="#ffe087" stop-opacity=".85"/><stop offset=".76" stop-color="#ffdc66" stop-opacity=".45"/><stop offset="1" stop-color="#ffdf73" stop-opacity="0"/></radialGradient>'+tiles611.map((img,id)=>'<image id="scene611_'+id+'" href="'+img+'" width="100" height="100"/>').join('')
 }
 function art61(a){
  if(a.type==='camp62')return campArt62(a.camp)

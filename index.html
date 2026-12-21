@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.96</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.98</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -3612,8 +3612,8 @@ function end68(){
   +'<div class="stats122">'+stat('Tour',h.at86&&won?h.at86:s.turn)+(won&&ref86[h.index]!=null?stat('Référence',ref86[h.index]):'')+(won&&next&&ref86[h.index]!=null?stat('Prime',(rush86(h)?'+'+rush86(h)+' pièces':'aucune')):'')+(won&&next?stat('Or reporté',save151()+' / '+maxCarry159+' pièces'):'')+stat(won?'Compagnie':'Survivants',alive)+'</div>'
   +(h.reward155?'<p>✦ '+h.reward155+'</p>':'')+(h.lost155?'<p>'+h.lost155+'</p>':'')
   +(won?memorial87(h)+(next?'':news90(h.index)):'')
-  +(won&&next?'':'<p>'+(won?conclusionPiquet(m):h.breach?'Les morts ont pris le réfectoire avant la fin de l’évacuation.':'Hild est tombée. Reprenez au départ de ce chapitre avec la compagnie d’origine.')+'</p>')
-  +(won&&next?'<button class="go117" id="next68">Suivant ›<small>Chapitre '+roman[h.index+1]+' · '+next.name+'</small></button>':won?'<button class="go117" id="next68">Fin de l’acte II ›<small>Chapitre XI · '+m.name+'</small></button><p class="meta117">À suivre au chapitre XII, La cathédrale blanche.</p>':'')
+  +(won?'':'<p>'+(h.breach?'Les morts ont pris le réfectoire avant la fin de l’évacuation.':'Hild est tombée. Reprenez au départ de ce chapitre avec la compagnie d’origine.')+'</p>')
+  +(won&&next?'<button class="go117" id="next68">Suivant ›<small>Chapitre '+roman[h.index+1]+' · '+next.name+'</small></button>':won?'<button class="go117" id="next68">Fin de l’acte II ›<small>Chapitre XI · '+m.name+'</small></button>':'')
   +(won?'':'<button class="go117" id="retry68">Reprendre le chapitre</button>')
   +'<button class="link117" id="memResult160">Livre des anciens</button>'
   +'<div class="foot122">'+(won?'<button class="link117" id="retry68">Rejouer ce chapitre</button>':'')+'<button class="link117" id="home68">Menu principal</button></div></div>')
@@ -7339,7 +7339,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.96</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.98</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 11 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -7621,7 +7621,7 @@ function tap17(k){
  if(plan451||selected!=null&&at(...parse(k))?.id===selected){drop17();pickTile17(k);return}
  let [q,r]=parse(k);
  if(pendingCastle&&pendingCastle.k===k){
- drop17();if(tile(q,r).owner!==0){pickTile17(k);return}recruitSpot=recruitCells(0).some(([a,b])=>q===a&&r===b)?[q,r]:null;
+ drop17();const spot=recruitCells(0).some(([a,b])=>q===a&&r===b);if(tile(q,r).owner!==0&&!spot){pickTile17(k);return}recruitSpot=spot?[q,r]:null; // V1.98 : camp conquis
  openRecruit17();return
  }
  if(pendingCastle){let f=pendingCastle.commit;drop17();f();if(modalMode)return}
@@ -8397,6 +8397,13 @@ function interrupt63(token){
  return new Promise(resolve=>{
   resume63=resolve
   read54()
+  const watch=()=>{ // V1.97 : bulle remplacée par la pause ou une autre fenêtre
+   if(resume63!==resolve)return
+   if(token!==runId||!modalMode&&!talks101()?.queue?.length){resume63=null;resolve();return}
+   if(!modalMode)read54()
+   setTimeout(watch,400)
+  }
+  setTimeout(watch,400)
  })
 }
 function continue63(){

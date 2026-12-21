@@ -19,7 +19,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.90</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V1.92</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -1964,7 +1964,9 @@ function command69(u){
  if(u.meneur66)return u
  return living(1).find(a=>a.meneur66&&a.fort69[0]===u.fort69?.[0])||leader(1)
 }
-const levee189=()=>mouth164()&&(s.levee188||0)>=({easy:3,hard:7}[s.difficulty]||5) // V1.89 : réserve de Halvard au XI
+const force191=()=>Math.min(1,Math.max(0,living(0).filter(u=>u!==leader(0)).reduce((a,u)=>a+(u.level||1),0)-10)/20) // V1.91 : force de la compagnie
+const veteran191=a=>{if(mouth164()&&force191()>.5&&a?.side===me98&&(a.level||1)===1&&options(a).length)Object.assign(a,applyNode(a,options(a)[0],0))}
+const levee189=()=>mouth164()&&(s.levee188||0)>=Math.round(({easy:3,hard:7}[s.difficulty]||5)*(1+2*force191())) // V1.89 : réserve de Halvard au XI
 function recruitFort69(u){
  if(!u?.meneur66||u.hp<=0||tile(u.q,u.r).kind!=='c'||u.recruited69===s.turn||levee189())return false
  const before=s.doctrine67
@@ -1975,7 +1977,7 @@ function recruitFort69(u){
   if(!purchase82(choice,u))return false
   const a=s.units.at(-1)
   a.style69=u.style69;a.fort69=u.fort69;u.recruited69=s.turn
-  if(mouth164())s.levee188=(s.levee188||0)+1
+  if(mouth164()){s.levee188=(s.levee188||0)+1;veteran191(a)}
   return true
  }finally{s.doctrine67=before;if(camps97()){purse97()[camp97(u)]=s.gold[1];sync97()}}
 }
@@ -2812,7 +2814,7 @@ const lamps164=[[5,9],[9,9],[13,8],[17,10],[21,9],[25,9],[28,7],[28,11],[3,7],[1
 chapters68.push({
  name:'La bouche de la mer',w:32,h:18,starts:[[3,9],[27,9]],style:'cautious',boss:'Halvard',
  houses:[[7,7],[12,11],[13,7],[17,11],[18,7],[23,11],[24,7],[8,4],[21,3],[9,14],[22,15],[15,15]],
- places:[[3,7,'','Balcon du beffroi'],[8,4,'','Refuge'],[11,9,'','L’avenue'],[15,7,'','Place de la fontaine'],[14,3,'','Ruelle des pêcheurs'],[16,15,'','Quai bas'],[27,7,'','Porte marine']],
+ places:[[5,7,'','Balcon du beffroi'],[8,4,'','Refuge'],[11,9,'','L’avenue'],[15,7,'','Place de la fontaine'],[14,3,'','Ruelle des pêcheurs'],[16,15,'','Quai bas'],[27,7,'','Porte marine']],
  text:'Du balcon du beffroi, Hild aperçoit un trait de jour sous la porte marine. Dans la rue, le vent fait battre les volets des maisons vides. Un mort en uniforme de guet remet ses hommes en rang.',
  advice:'Vainquez Halvard, le dernier chef des morts. Il fait lever de nouveaux morts à la porte marine. Les rues latérales permettent de contourner sa ligne. Hild doit survivre.',
  ending:'Les familles du refuge tirent ensemble sur la corde du beffroi. Au-delà de la porte marine, une cloche répond. Puis cinq autres.<br><br>Dagna — Celle-là, c’est celle des cuisines. Elle a toujours son plat sur le bord.<br><br>Hild — Tu arrives à entendre ça d’ici ?<br><br>Dagna — C’est moi qui l’ai fait tomber.'
@@ -4606,11 +4608,11 @@ function plan27(u,tactics){
  return perspective27(u.side,()=>seals()?plan60(u,tactics):aiPlan(u,tactics))
 }
 function newRecruit27(){if(kitchen81())return false; // V1.84 : Halvard recrute au XI
- if(mouth164()&&living(me98).length>=({easy:10,hard:14}[s.difficulty]||12))return false // V1.85 : plafond de la garde
+ if(mouth164()&&living(me98).length>=Math.round(({easy:10,hard:14}[s.difficulty]||12)*(1+.5*force191())))return false // V1.85 : plafond de la garde
  if(levee189())return false // V1.88 : levée limitée
  if(seals()&&s.campaign.index>=4&&(living(me98).length>=(s.difficulty==="hard"?10:s.difficulty==="easy"?5:7)||!leader(me98)))return false;
  const done=!s.fog27?aiRecruit():(plan=>count168(purchase82(plan),plan?.[3]))(perspective27(me98,()=>aiRecruit(true)))
- if(done&&mouth164())s.levee188=(s.levee188||0)+1
+ if(done&&mouth164()){s.levee188=(s.levee188||0)+1;veteran191(s.units.at(-1))}
  return done
 }
 
@@ -7329,7 +7331,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.90</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V1.92</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 11 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>

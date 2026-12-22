@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.01</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.06</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -603,7 +603,7 @@ body #modal input{accent-color:#89b3ed}
  body .app .side #rail17 button{min-height:30px}
  body .app .side:has(.unithead) #selection{display:block}
  body .app .side:has(.unithead){display:flex;flex-direction:column}
- body .app .side:has(.unithead)>*{flex:none}
+ body .app .side.unit202>*{flex:none}
  body .app .side:has(.unithead) #selection{order:-1}
  body .app .top{padding-inline:5px}
  body .app .footer{padding:4px 6px;gap:6px}
@@ -1156,7 +1156,7 @@ body #overlay #modal .ledger132 .codexroles button{display:flex;flex-direction:c
 body #overlay #modal .ledger132 .codexroles svg{width:45px;height:45px}
 body #overlay #modal .ledger132 #codexClose{position:sticky;bottom:0;background:#edd09a!important;border-block:3px double #905230!important}
 body #overlay #modal .ledger132 .leaf132:has(.codexroles){display:flex;flex-direction:column}
-body #overlay #modal .ledger132 .leaf132:has(.codexroles)>*{flex:none}
+body #overlay #modal .ledger132 .leaf132.roles202>*{flex:none}
 body #overlay #modal .ledger132 .leaf132:has(.codexroles)>:is(p,details){order:2}
 body #overlay #modal .ledger132 .leaf132:has(.codexroles) #bookSex{order:1}
 body #overlay #modal .ledger132 .leaf132:has(.codexroles) .choices{margin:2px 0}
@@ -1221,7 +1221,7 @@ body #overlay #modal .top139 #back39 svg,body #overlay #modal .top139 #back139 s
 body #overlay #modal[data-page="goals63"] #back63{display:none!important}
 /* « Objectifs » reste touchable au-dessus du rouleau pour le refermer */
 body:has(#overlay:not([hidden]) #modal[data-page="goals63"]) .app>.top{z-index:30;position:relative}
-body:has(#overlay:not([hidden]) #modal[data-page="goals63"]) .app>.top>*:not(.actions),body:has(#overlay:not([hidden]) #modal[data-page="goals63"]) .app>.top .actions>*:not(#goals63){visibility:hidden}
+body.goals202.goals202:not(#overlay#modal) .app>.top>*:not(.actions),body.goals202.goals202:not(#overlay#modal) .app>.top .actions>*:not(#goals63){visibility:hidden}
 </style><style>
 /* V1.47 · flèche de la fiche lisible */
 body #overlay #modal[data-page="sheet39"] .west128>.corner128.a128{display:none}
@@ -2569,6 +2569,15 @@ const station71=()=>s?.hild68?.index>=4
 TERR.j={name:'Paroi de schiste',cost:Infinity,def:0}
 TERR.k={name:'Pilier de soutènement',cost:Infinity,def:0}
 TERR.d={name:'Quai',cost:1,def:0}
+// V2.03 : nom d’une case tel que le joueur le voit. Au XII, le même terrain sert au sel, aux engins et au sol de la grotte.
+function ground203(q,r,kind){
+ if(salt200()){
+  if(kind==='k'){const g=props200.gear.find(p=>p[0]===q&&p[1]===r)?.[2]||'';return g.startsWith('11')?'Treuil à saumure':g.startsWith('12')?'Wagonnet chargé':g.startsWith('16')?'Bac à sel':'Colonnes de sel'}
+  const own={j:'Paroi de sel',d:'Sol de la grotte',n:'Eau profonde'}[kind]
+  if(own)return own
+ }
+ return TERR[kind].name
+}
 // V0.90 : plan A validé le 18/12/2026 (7_Outils/gare89.js). Trois quais séparés par deux dépôts percés de portes.
 const gare90=()=>s?.hild68?.index===4
 const plan90={"rows":["jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjddddddddddvdddddddddddddjj","jjjjdddddddddddyydddddddddddjj","jjjjdvddddddddddddddddddddddjj","jjjjddkdjjjjddjjjjdjjjjkddddjj","jjjjddddjjjjddjjjjdjjjjdydddjj","jjjdddddjjjjddjjjjdjjjjdddddjj","jcccddddddkdddddkdddddvddcccjj","jcccddddddddddddddddyddddcccjj","jdcdddddddkdddddkdddddddddcdjj","jjddddddjjjddjjjjddjjjjdddddjj","jjjjddddjjjvdjjjjddjjjjdddddjj","jjjjddkdjjjddjjjjddjjjjkddddjj","jjjjdvddddddddddddddddddddddjj","jjjjdddddyydddddddddddddddddjj","jjjjddddddddddddddddvdddddddjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj"],"tracks":[[[4,3],[27,3]],[[3,9],[25,9]],[[4,15],[27,15]],[[24,3],[24,15]]],"lights":[[5,7],[5,11],[11,3],[18,3],[11,9],[18,9],[11,15],[18,15],[24,4],[24,14],[26,9]]}
@@ -2860,7 +2869,7 @@ function mouthMapV164(){
 }
 // V2.00 · Chapitre XII, La cathédrale blanche.
 const salt200=()=>s?.hild68?.index===11
-const plan200={"rows":["jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjdddddddjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjvddjjjjjjjdddvjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjdddddjjjjjjjjjjddjjjjjjjddkjjjj","jjjjjjjjjjjdkdddddjjjjjjjjjjjdjjjjjjvddddjjj","jjjjjjjjjdvddddddvddjjjjjjjjjjddjjjddddddjjj","jjjjjjjjdddddjdkddddddjdjjjjjjjjddddddddkjjj","jjjjjjjddddjjjjjjjdddkdddkjddddddddddddjjjjj","jjjjjdjddddjjjjjjjjddddddddddddddddddjjjjjjj","jjjddcddddjjjjjjjjjddddddddddddkddddjjjjjjjj","jjjdcccddjjjnnnnjnjndndddndnjnjjdnvnnjjjjjjj","jjjdcccdjjjjjjjjnjndndddddndnjnnnjnjjjjjjjjj","jjndddddddjjjjjjjjjdddddddddjjjjjjjjjjjjjjjj","jjdndjddddjjjjjjjjdddkdddkdjjjjjjjjjjjjjjjjj","jjnnnjjddddjjdddjddddjdddjjjjjjjjjjjjjjjjjjj","jjnnnjjjdddddddddvdddjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjvkdddnnnddddjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjdddnnndddjjjjjjdjdjjjdddjjjjjjjjjj","jjjjjjjjjjjkddndnnjjjjjjdddddddcccdjjjjjjjjj","jjjjjjjjjjjjdddddjjjjjjjdddddddcccdjjjjjjjjj","jjjjjjjjjjjjjjvjjjjjjjjjjjdjddddcddjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjdjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj"],"camp":[5,12],"varn":[32,21],"post":[38,7],"nave":[23,12],"breach":[[24,17],[25,17],[24,18],[25,18],[26,17]],"ford":[[22,13],[23,12],[24,13]],"lights":[[7,12],[12,7],[16,5],[11,17],[16,18],[20,11],[26,11],[30,10],[36,8],[39,8]],"houses":[[10,7],[14,4],[17,7],[8,18],[14,22],[17,17],[27,4],[34,12],[36,6]],"troops":[["guard",14,7],["cheap",16,6],["bow",16,7],["guard",12,20],["cheap",12,18],["spear",17,18],["guard",29,10],["bat",30,9]]}
+const plan200={"rows":["jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjdddddddjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjvddjjjjjjjdddvjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjdddddjjjjjjjjjjddjjjjjjjddkjjjj","jjjjjjjjjjjdkdddddjjjjjjjjjjjdjjjjjjvddddjjj","jjjjjjjjjdvddddddvddjjjjjjjjjjddjjjddddddjjj","jjjjjjjjdddddjdkddddddjdjjjjjjjjddddddddkjjj","jjjjjjjddddjjjjjjjdddkdddkjddddddddddddjjjjj","jjjjjdjddddjjjjjjjjddddddddddddddddddjjjjjjj","jjjddcddddjjjjjjjjjddddddddddddkddddjjjjjjjj","jjjdcccddjjjnnnnjnjndndddndnjnjjdnvnnjjjjjjj","jjjdcccdjjjjjjjjnjndndddddndnjnnnjnjjjjjjjjj","jjndddddddjjjjjjjjjdddddddddjjjjjjjjjjjjjjjj","jjdndjddddjjjjjjjjdddkdddkdjjjjjjjjjjjjjjjjj","jjnnnjjddddjjdddjddddjdddjjjjjjjjjjjjjjjjjjj","jjnnnjjjdddddddddvdddjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjvkdddnnnddddjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjdddnnndddjjjjjjdjdjjjdddjjjjjjjjjj","jjjjjjjjjjjkddndnnjjjjjjdddddddcccdjjjjjjjjj","jjjjjjjjjjjjdddddjjjjjjjdddddddcccdjjjjjjjjj","jjjjjjjjjjjjjjvjjjjjjjjjjjdjddddcddjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjdjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj"],"camp":[5,12],"varn":[32,21],"post":[38,7],"nave":[23,12],"breach":[[24,17],[25,17],[24,18],[25,18],[26,17]],"ford":[[22,13],[23,12],[24,13]],"lights":[[7,12],[12,7],[16,5],[11,17],[16,18],[20,11],[26,11],[30,10],[36,8],[39,8]],"houses":[[10,7],[14,4],[17,7],[8,18],[14,22],[17,17],[27,4],[34,12],[36,6]],"troops":[["guard",14,7],["cheap",16,6],["bow",16,7],["cheap",12,18],["spear",17,18],["guard",29,10],["bat",30,9]]}
 chapters68.push({
  name:'La cathédrale blanche',w:44,h:26,starts:[plan200.camp,plan200.varn],style:'brutal',boss:'Varn',
  houses:plan200.houses.map(p=>[...p]),
@@ -2882,7 +2891,7 @@ function storm200(h){
 // Les disparus de niveau 2 ou plus restent dans la partie : ils pourront revenir.
 function wreck200(cp,h){
  const ids=storm200(h)
- cp.crew200=cp.reserve.filter(a=>ids.includes(a.id));cp.sea200=cp.reserve.filter(a=>!ids.includes(a.id)&&(a.level||1)>1);cp.reserve=[]
+ cp.crew200=cp.reserve.filter(a=>ids.includes(a.id));cp.sea200=cp.reserve.filter(a=>!ids.includes(a.id)&&(a.level||1)>1);cp.sea203=cp.reserve.filter(a=>!ids.includes(a.id)&&(a.level||1)<2);cp.reserve=[]
  return cp
 }
 function tale200(){
@@ -2892,7 +2901,7 @@ function tale200(){
 }
 function salt200setup(cp){
  const h=s.hild68,spots=[[6,11],[6,14],[5,14]],crew=copy(cp.crew200||[])
- h.sea200=copy(cp.sea200||[])
+ h.sea200=copy(cp.sea200||[]);h.sea203=copy(cp.sea203||[]) // V2.03 : les recrues de niveau 1 ne reviennent pas, mais le Livre les garde
  spots.forEach(([q,r],i)=>{
   const a=crew[i]?Object.assign(crew[i],{side:0,q,r}):recruitTraits33(makeUnit(0,['guard','bow','spear'][i],q,r))
   Object.assign(a,{hp:a.maxHp,mp:a.maxMp,acted:false,walked:false,poison:false,slow:false});s.units.push(a)
@@ -2915,15 +2924,28 @@ function visit200(u){
  if(king&&!h.king200&&seen27(king)){h.king200=true;scene200('Le roi derrière le sel',[line63('Varn','Mon sel. Ma rivière. Payez le passage, ou restez.',king),line63('Hild','Nos barques sont au fond, roi. Il ne reste rien à compter.',leader(0))])}
 }
 function scene200(title,lines){(s.hild68.queue??=[]).push({scene:{title,chapter:chapters68[11].name,turn:s.turn,lines,intervention:true},pos:0})}
+// V2.04 : le boyau porte le bruit. Traverser prend au moins cinq tours : la garnison se réveille toujours, mais loin derrière une troupe rapide.
+const echo204={max:4}
+const inPipe204=(q,r)=>q>=17&&q<=30&&r<=(q<24?4:7)
+function noise204(h){
+ if(h.open200||h.crack200)return
+ const crew=living(0).filter(u=>inPipe204(u.q,u.r))
+ if(!crew.length)return
+ h.noise204=(h.noise204||0)+1
+ if(h.noise204>=echo204.max){const u=crew.sort((a,b)=>b.q-a.q)[0];h.crack200=[u.q,u.r];h.pipe204=true}
+ else if(h.noise204===echo204.max-2)scene200('Le boyau',[line63('Hild','Doucement. Ici, le moindre pas s’entend à l’autre bout.',leader(0))])
+ else if(h.noise204===echo204.max-1)scene200('Le boyau',[line63('Hild','Vous entendez ? Quelqu’un frappe, derrière le sel.',leader(0))])
+}
 // À la fin de la phase du joueur, le mur tombe. La garnison agit dans le tour qui suit.
 function open200(){
  const h=s?.hild68
+ if(salt200())noise204(h)
  if(!salt200()||h.open200||!h.crack200)return
  h.open200=s.turn
  for(const p of plan200.breach)tile(...p).kind='d'
  s.gold[1]=h.gold200;groundCache=null;scan27()
  if(plan200.breach.some(p=>known27(0,...p))){log('Un pan de sel s’effondre dans la grande nef.');scene200('Le mur de sel',[line63('Hild','Le sel a lâché. Et derrière… ces pierres sont taillées. Quelqu’un a muré cet endroit.',leader(0))])}
- else log('Un grondement traverse la grotte.')
+ else{log('Un grondement traverse la grotte.');if(h.pipe204)scene200('Le boyau',[line63('Hild','Un mur vient de tomber. On nous a entendus. Courez !',leader(0))])}
 }
 function sleep200(){if(salt200()&&!s.hild68.open200)for(const u of living(1))if(u.garde200){u.acted=true;u.walked=true;u.mp=0}}
 // Sans ennemi en vue, la garnison marche vers le bruit, puis se partage entre la sortie et la grève. Jamais vers une unité cachée.
@@ -3115,7 +3137,7 @@ g.restore()
 let ledge108
 function corniche108(){
  if(!s.hild68?.sun92||s.hild68.index!==2)return ''
- if(!ledge108){const cv=document.createElement('canvas');cv.width=1832;cv.height=1556;reliefB(cv.getContext('2d'),2);ledge108=cv.toDataURL();cv.width=cv.height=0}
+ ledge108='img/7c2c57ebd75407e3.webp'
  const [x,y]=center(21,0)
  return '<image id="corniches108" pointer-events="none" x="'+(x-210)+'" y="'+(y-50)+'" width="916" height="778" href="'+ledge108+'"/>'
 }
@@ -3234,13 +3256,15 @@ function memory160(back,focus=null){
  const h=s.hild68
  const dead=fallen160(),active=living(0).filter(eligible155)
  const company=[...active.map(u=>record160(u)),...h.reserve.filter(eligible155).map(u=>record160(u,true))]
- let mourn=!focus&&dead.length>0,spot=Math.max(0,active.indexOf(focus))
+ const gone=[...h.sea200||[],...h.sea203||[]].map(u=>record160(u,true)).sort((a,b)=>(b.level||1)-(a.level||1)) // V2.03 : disparus de la tempête
+ let adrift=false,mourn=!focus&&dead.length>0,spot=Math.max(0,active.indexOf(focus))
  const image=a=>a.role&&!a.legacy?icon(a.role,0,a):'<span aria-hidden="true">✦</span>'
  const tally=(a)=>'<div class="tally160">'+[[a.chapters,'Chapitres'],[a.kills,'Ennemis vaincus'],[a.chiefs.length,'Chefs vaincus']].map(([n,k])=>'<div><b>'+n+'</b>'+k+'</div>').join('')+'</div>'
- const tag=a=>mourn?'Chapitre '+(roman117[a.index]||a.index+1)+(a.turn?' · Tour '+a.turn:''):a.reserve?'En réserve':'En campagne'
+ const rows203=()=>adrift?gone:mourn?dead:company
+ const tag=a=>adrift?'Depuis la tempête':mourn?'Chapitre '+(roman117[a.index]||a.index+1)+(a.turn?' · Tour '+a.turn:''):a.reserve?'En réserve':'En campagne'
  function select(i){
   spot=i
-  const a=(mourn?dead:company)[i],right=$('right160')
+  const a=rows203()[i],right=$('right160')
   $('names160').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)))
   right.scrollTop=0
   if(!a){right.innerHTML='<h2>Les pages restent vierges</h2><p>Aucun nom à inscrire pour le moment.</p>';return}
@@ -3252,23 +3276,24 @@ function memory160(back,focus=null){
    const n=previous===null?null:r.kills-previous
    return '<div class="lap160"><b>'+chapter160(r.index)+'</b><br><small>'+text160(r.rank)+' · Niv. '+r.level+(n===null?'':' · '+n+(n===1?' ennemi vaincu':' ennemis vaincus'))+'</small></div>'
   }).reverse().join('')
-  right.innerHTML=head+tally(a)+(mourn?'<div class="tribute160">'+thought87({...a,name:text160(a.name),chiefs:a.chiefs.map(text160)})+'</div>':'')
+  right.innerHTML=head+tally(a)+(adrift?'<div class="tribute160">La mer n’a pas rendu son corps. Hild refuse de graver son nom.</div>':'')+(mourn?'<div class="tribute160">'+thought87({...a,name:text160(a.name),chiefs:a.chiefs.map(text160)})+'</div>':'')
    +(a.chiefs.length?'<p><b>Chefs vaincus</b> · '+a.chiefs.map(text160).join(', ')+'</p>':'')
    +(equipment.length?'<p>'+equipment.join('<br>')+'</p>':'')
    +(a.titles.length?'<p><b>Distinctions</b> · '+a.titles.map(text160).join(' · ')+'</p>':'')
    +'<h3>Parcours</h3>'+route+(a.route.length<a.chapters?'<p><i>Les chapitres antérieurs ne sont pas détaillés dans cette sauvegarde.</i></p>':'')
  }
  function list(){
-  const rows=mourn?dead:company
-  $('dead160').setAttribute('aria-pressed',String(mourn));$('live160').setAttribute('aria-pressed',String(!mourn))
+  const rows=rows203()
+  $('dead160').setAttribute('aria-pressed',String(mourn));$('live160').setAttribute('aria-pressed',String(!mourn&&!adrift));$('sea203')?.setAttribute('aria-pressed',String(adrift))
   $('names160').innerHTML=rows.map((a,i)=>'<button data-row160="'+i+'"><span class="mini160">'+image(a)+'</span><span><b>'+text160(a.name)+'</b><small>'+tag(a)+(a.level?' · Niv. '+a.level:'')+'</small></span></button>').join('')||'<p>La compagnie n’a encore perdu personne.</p>'
   for(const b of $('names160').querySelectorAll('button'))b.onclick=()=>select(+b.dataset.row160)
   select(spot)
   const btn=$('names160').children[spot];$('names160').scrollTop=btn?btn.offsetTop:0
  }
- showModal('memory160','<div class="ledger132 memory160"><div><div class="leaf132"><div class="top160"><button id="back160" aria-label="Retour">‹</button><h2>Livre des anciens</h2></div><div class="tabs160"><button id="dead160">Mémorial · '+dead.length+'</button><button id="live160">Compagnie · '+company.length+'</button></div><div id="names160"></div></div></div><div><div class="leaf132" id="right160"></div></div></div>')
- $('dead160').onclick=()=>{mourn=true;spot=0;list()}
- $('live160').onclick=()=>{mourn=false;spot=0;list()}
+ showModal('memory160','<div class="ledger132 memory160"><div><div class="leaf132"><div class="top160"><button id="back160" aria-label="Retour">‹</button><h2>Livre des anciens</h2></div><div class="tabs160"><button id="dead160">Mémorial · '+dead.length+'</button><button id="live160">Compagnie · '+company.length+'</button>'+(gone.length?'<button id="sea203" aria-label="Disparus en mer">En mer · '+gone.length+'</button>':'')+'</div><div id="names160"></div></div></div><div><div class="leaf132" id="right160"></div></div></div>')
+ $('dead160').onclick=()=>{adrift=false;mourn=true;spot=0;list()}
+ $('live160').onclick=()=>{adrift=mourn=false;spot=0;list()}
+ if(gone.length)$('sea203').onclick=()=>{adrift=true;mourn=false;spot=0;list()}
  $('back160').onclick=()=>{closeModal();back()}
  list()
 }
@@ -3418,7 +3443,7 @@ function next68(){
  for(const u of living(0).filter(eligible155))u.journey160=record160(u).route
  const reserve=living(0).filter(a=>!chief66(a)&&!a.summoned).map(a=>({...a,service24:(a.service24||0)+1}))
  const h=s.hild68
- launch68((h.index===10?cp=>wreck200(cp,h):cp=>({...cp,sea200:h.sea200}))({index:h.index+1,pot155:!!h.pot155,history:[...h.history||[],{name:chapters68[h.index].name,total:!!h.total,turn:s.turn,bonus86:rush86(h),fallen87:(h.fallen87||[]).map(a=>a.name),lost160:[...(h.lost160||[]),...(h.fallen87||[]).filter(a=>!h.lost160?.some(b=>b.id===a.id)).map(a=>({...a,index:h.index,legacy:true}))]}],bonus86:rush86(h),savings151:save151(),difficulty:s.difficulty,reserve:[...h.reserve,...reserve],hero:copy(leader(0)),nextId:s.uid}))
+ launch68((h.index===10?cp=>wreck200(cp,h):cp=>({...cp,sea200:h.sea200,sea203:h.sea203}))({index:h.index+1,pot155:!!h.pot155,history:[...h.history||[],{name:chapters68[h.index].name,total:!!h.total,turn:s.turn,bonus86:rush86(h),fallen87:(h.fallen87||[]).map(a=>a.name),lost160:[...(h.lost160||[]),...(h.fallen87||[]).filter(a=>!h.lost160?.some(b=>b.id===a.id)).map(a=>({...a,index:h.index,legacy:true}))]}],bonus86:rush86(h),savings151:save151(),difficulty:s.difficulty,reserve:[...h.reserve,...reserve],hero:copy(leader(0)),nextId:s.uid}))
 }
 function book108(then){
  const panel=document.createElement('div')
@@ -3441,7 +3466,7 @@ const art111=[
  "img/462f010fcbd105b7.webp",
  "img/b576a435e57e99f0.webp",
  "img/b9fafe5ef43c991c.webp",
- "img/fc98d394975131c3.webp" // XII : illustration provisoire
+ "img/d0e5ae49a4da5336.webp" // XII : La cathédrale blanche
 ]
 const finale194=["img/b9fafe5ef43c991c.webp","img/fc98d394975131c3.webp"] // V1.94 : fin de la première partie
 const closing194="Au matin, les familles descendent jusqu’à la porte marine. Trois barques pour tout un quartier. Hild embarque avec la compagnie.\n\nHild — Gardez la cloche, et sonnez-la. Je reviens avec des navires." // V1.99
@@ -3455,7 +3480,7 @@ function interlude111(){
   const mission=pages[1];pages.splice(0,pages.length,{eye:'LA SEPTIÈME CLOCHE · FIN DU CHAPITRE '+roman[h.index],title:m.name,name:'Le récit',text:story,art:finale194[0]},
    {eye:'LA SEPTIÈME CLOCHE · FIN DU CHAPITRE '+roman[h.index],title:'Au-delà de la porte marine',name:'Dagna et Hild',text:talk.join('\n\n'),art:finale194[1],pre:true},
    {eye:'LA SEPTIÈME CLOCHE · FIN DE L’ACTE II',title:'La septième cloche',name:'Fin de l’acte II',text:closing194,art:finale194[1],pre:true},
-   {eye:'LA SEPTIÈME CLOCHE · EN MER',title:'La tempête',name:'Le récit',text:tale200(),face:portraits108.Hild,pre:true},mission)}
+   {eye:'LA SEPTIÈME CLOCHE · EN MER',title:'La tempête',name:'Le récit',text:tale200(),art:'img/9a4f02635265f47e.webp',pre:true},mission)}
  const panel=document.createElement('div')
  panel.style.cssText='position:fixed;inset:0;background:#101c24;z-index:2147483647;display:flex;flex-direction:column'
  panel.innerHTML='<iframe title="Intermède" style="flex:1;border:0;width:100%"></iframe><button id="close111">Passer l’intermède</button>'
@@ -4661,7 +4686,7 @@ function blur171(ctx,src,radius){
 function penumbra80(){
  const [x,y]=center(W-1,H-1),w=x+R+4,h=y+R*SQ/2+4
  const a=document.createElement('canvas'),b=document.createElement('canvas')
- const scale=.5,ww=a.width=b.width=Math.ceil(w*scale),hh=a.height=b.height=Math.ceil(h*scale)
+ const scale=.25,step=.5/scale,ww=a.width=b.width=Math.ceil(w*scale),hh=a.height=b.height=Math.ceil(h*scale)
  const g=a.getContext('2d',{willReadFrequently:true}),f=b.getContext('2d',{willReadFrequently:true})
  g.scale(scale,scale)
  function paint(keys,rad){
@@ -4681,12 +4706,12 @@ function penumbra80(){
   f.clearRect(0,0,ww,hh)
   return blur171(f,a,radius)
  }
- const edge=soften(8)
+ const edge=soften(4)
  paint(sight27[0],33)
- const light=soften(8)
+ const light=soften(4)
  const data=mask.data,fade=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
  for(let j=0,i=0;j<hh;j++)for(let k=0;k<ww;k++,i+=4){
-  const n=Math.sin(.14*k+.071*j)+Math.sin(.19*j-.05*k)+.52*Math.cos(.32*k+.28*j)+.35*Math.sin(.53*j-.42*k)
+  const u=k*step,v=j*step,n=Math.sin(.14*u+.071*v)+Math.sin(.19*v-.05*u)+.52*Math.cos(.32*u+.28*v)+.35*Math.sin(.53*v-.42*u)
   const open=fade((edge[i+3]-137+n*6)/116)*data[i+3]/255
   const lit=fade((light[i+3]-75+n*3)/167)
   data[i]=6+open*10;data[i+1]=7+open*13;data[i+2]=13+open*21
@@ -4694,7 +4719,7 @@ function penumbra80(){
  }
  g.putImageData(mask,0,0)
  const url=a.toDataURL();a.width=a.height=b.width=b.height=0 // V2.01 : Safari ne libère pas seul ces images
- return '<image href="'+url+'" width="'+ww*2+'" height="'+hh*2+'" preserveAspectRatio="none"/>'
+ return '<image href="'+url+'" width="'+ww/scale+'" height="'+hh/scale+'" preserveAspectRatio="none"/>'
 }
 
 function perspective27(side,fn){
@@ -5022,7 +5047,7 @@ function damageInfo(u,e,w,q=e.q,r=e.r,aq=u.q,ar=u.r){let bonus=0,reason=[],flank
  if(count>1&&lo>=2&&hit%count===0){rolls[0]++;rolls[1]--}
  let seed=Math.imul((u.id*131+e.id*17+s.turn*37+w.i*7)|0,2654435761)>>>0;
  for(let i=count-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let j=Math.floor(seed/4294967296*(i+1));[rolls[i],rolls[j]]=[rolls[j],rolls[i]]}
- return {hit,rolls,fx,flank,base:w.power,bonus,reason,terrain,armor,ward,prot,effective,breakAmount,magicIgnore,res,w,elem176:element176(w,u),light,ground:TERR[tile(q,r).kind].name};}
+ return {hit,rolls,fx,flank,base:w.power,bonus,reason,terrain,armor,ward,prot,effective,breakAmount,magicIgnore,res,w,elem176:element176(w,u),light,ground:ground203(q,r,tile(q,r).kind)};}
 function predict(u,e,w,q=u.q,r=u.r){
  const out=damageInfo(u,e,w,e.q,e.r,q,r),d=distance(q,r,e.q,e.r);
  const counters=weapons(e).filter(c=>c.mode===w.mode&&d<=c.range).map(c=>damageInfo(e,u,c,q,r));
@@ -5265,8 +5290,67 @@ function formation35(u,q,r,nearby,t,dist,enemies){
  return score
 }
 
+// V2.05 · Assauts : le combat étant prévisible, l’IA compare ce qu’elle prend à ce qu’elle perd.
+const prudent205=new Set()
+function worth205(u){return u.summoned?4:defType(u)[1]*(1+.75*(u.level-1))+6*Math.min(1,u.xp/Math.max(1,maxXp(u)))}
+// Une unité presque morte vaut moins : c’est elle qu’on accepte de perdre. Une recrue neuve garde son prix.
+const stake205=u=>worth205(u)*(.35+.65*u.hp/u.maxHp)
+const rises205=(u,xp)=>xp>0&&u.level<cap(u)&&u.xp+xp>=maxXp(u)
+function assault205(shots,urgent,danger){
+ const saved=s,foes=enemies62(me98),held=new Map(),wide=6
+ let maps=null,best=null
+ const free=(u,e)=>{
+  if(chief66(u))return false
+  if(!held.has(u)){const o=orders67(u,living(me98).filter(a=>a!==u),foes,[],command69(u));held.set(u,!!(o?.hold||o?.reserve))}
+  const c=held.get(u)&&command69(u);return !c||distance(e.q,e.r,c.q,c.r)<=3
+ }
+ for(const [id,list] of shots){
+  const e=foes.find(a=>a.id===id);if(!e||danger&&!urgent.has(id))continue
+  const by=new Map();for(const x of list)if(free(x.a,e))by.set(x.a,[...(by.get(x.a)||[]),x])
+  const crew=[...by].map(([a,l])=>{
+   const cells=new Set(),top=l.sort((x,y)=>y.rank-x.rank).filter(x=>!cells.has(key(x.q,x.r))&&cells.add(key(x.q,x.r))).slice(0,3)
+   return {a,top,hit:Math.max(...top.map(x=>x.p.hit))}
+  }).sort((x,y)=>y.hit-x.hit).slice(0,6)
+  if(crew.slice(0,4).reduce((n,c)=>n+c.hit,0)<e.hp*.85)continue
+  const prize=chief66(e)?400:worth205(e)+(urgent.has(id)?12:0)
+  let beam=[{v:e,units:saved.units,steps:[],loss:0,score:0}]
+  try{for(let depth=0;depth<4&&beam.length;depth++){
+   const next=[]
+   for(const st of beam)for(const c of crew){
+    if(st.steps.some(x=>x.a===c.a))continue
+    for(const x of c.top){
+     const other=st.units.find(u=>u.q===x.q&&u.r===x.r&&u.hp>0);if(other&&other!==c.a)continue
+     const me={...c.a,q:x.q,r:x.r}
+     s={...saved,units:st.units.map(u=>u===c.a?me:u)}
+     const p=predict(me,st.v,x.w,x.q,x.r);if(!p.hit)continue
+     const val=worth205(c.a),lost=p.afterA?Math.max(0,c.a.hp-p.afterA)/c.a.maxHp*val*.5:stake205(c.a)
+     const rise=p.afterA?(rises205(c.a,p.xpA)?defType(c.a)[1]*.75+4:3*p.xpA/Math.max(1,maxXp(c.a))):0
+     const after={...me,hp:p.afterA,acted:true},v={...st.v,hp:p.afterB,poison:st.v.poison||p.status==='poison'}
+     const step={...x,p,after},steps=[...st.steps,step],loss=st.loss+lost-rise
+     if(!p.afterB){
+      s=saved;maps??=riskMap(foes,true)
+      let risk=0
+      for(const z of steps)if(z.after.hp>0){
+       const hits=projectedRisk(z.after,z.q,z.r,maps.filter(m=>m.e!==e)).map(h=>h.hit).sort((a,b)=>b-a),harm=(hits[0]||0)+(hits[1]||0)*.7+(hits[2]||0)*.4
+       risk+=stake205(z.after)*(harm>=z.after.hp?.5:.15*harm/z.after.hp)
+      }
+      const net=prize-loss-risk
+      if(!best||net>best.net)best={...steps[0],e,net,steps,lost:steps.filter(z=>!z.after.hp).length,rise:rises205(c.a,p.xpA)}
+     }else next.push({v,units:s.units.map(u=>u===me?after:u===st.v?v:u).filter(u=>u.hp>0),steps,loss,score:(1-p.afterB/e.hp)*prize-loss})
+    }
+   }
+   s=saved;beam=next.sort((a,b)=>b.score-a.score).slice(0,wide)
+  }}finally{s=saved}
+ }
+ return best&&best.net>2?best:null
+}
+// Rapport de force autour d’une unité : au-dessus de 1, son camp domine.
+function edge205(u,allies,enemies){
+ const sum=l=>l.filter(a=>distance(a.q,a.r,u.q,u.r)<=5).reduce((n,a)=>n+worth205(a)*a.hp/a.maxHp,0),foe=sum(enemies)
+ return foe?sum([u,...allies])/foe:1
+}
 function tactics19(units){
- if(s.difficulty==='easy')return null;
+ if(s.difficulty==='easy')return null;const shots205=new Map(),bold205=!prudent205.has(me98);
  const enemies=enemies62(me98),chief=leader(me98),plans=new Map(),urgent=new Set();let exposure=0;
  if(chief)for(const e of enemies){
   if(distance(e.q,e.r,chief.q,chief.r)>e.maxMp+Math.max(...weapons(e).map(w=>w.range)))continue;
@@ -5284,7 +5368,7 @@ function tactics19(units){
     let d=distance(q,r,e.q,e.r);
     for(const w of arms){
      if(!d||d>w.range)continue;
-     let p=predict(a,e,w,q,r);if(!p.afterA||!p.hit)continue;
+     let p=predict(a,e,w,q,r);if(bold205&&p.hit){if(!shots205.has(e.id))shots205.set(e.id,[]);shots205.get(e.id).push({a,q,r,w,p,rank:p.hit*1.3-Math.max(0,a.hp-p.afterA)*.5+groundDefense(a,q,r)*.05})}if(!p.afterA||!p.hit)continue;
      let value=e.hp-p.afterB+(p.afterA-a.hp)*.52+(!p.afterB?60:0)+(p.status==='slow'?2:0)+groundDefense(a,q,r)*.065;
      if(p.status==='poison'&&!e.poison)value+=3;
      const entry={a,q,r,w,p,value,net:e.hp-p.afterB,lethal:!p.afterB};
@@ -5321,10 +5405,10 @@ function tactics19(units){
  }
  const danger=!!chief&&exposure>=chief.hp;
  const intercept=starter&&starter!==chief&&urgent.has(focus)&&plans.get(focus).some(v=>v.a===starter&&v.lethal);
- return {focus,urgent,danger,combo,next:win||(danger&&!intercept&&units.includes(chief)?chief:starter)}
+ return {focus,urgent,danger,combo,assault:bold205&&!win&&shots205.size?assault205(shots205,urgent,danger):null,next:win||(danger&&!intercept&&units.includes(chief)?chief:starter)}
 }
-function aiPlan(u,tactics=null){let hard=s.difficulty==='hard',easy=s.difficulty==='easy',enemies=enemies62(u.side),allies=living(u.side).filter(a=>a.id!==u.id),home=u.fort69||home98(u.side),chief=foeChief98(u),ownChief=command69(u),injury=1-u.hp/u.maxHp,veteran=u.level-1+u.xp/Math.max(1,maxXp(u))*.4,old=[u.q,u.r],isChief=chief66(u),riskWeight=easy?.22:hard?.67:.46;
- let villagesToTake=Object.entries(s.tiles).filter(([k,t])=>t.kind==='v'&&(t.owner==null||hostile62(u.side,t.owner))&&!hostile62(u.side,at(...parse(k))?.side)).map(([k])=>parse(k));let safeVillages=Object.entries(s.tiles).filter(([k,t])=>t.kind==='v'&&t.owner===1&&(!at(...parse(k))||at(...parse(k))===u)).map(([k])=>parse(k));let targets=enemies.flatMap(e=>neighbors(e.q,e.r).filter(([q,r])=>!at(q,r)||at(q,r)===u));if(s.rule23==='relay'&&!isChief){
+function aiPlan(u,tactics=null){let hard=s.difficulty==='hard',easy=s.difficulty==='easy',enemies=enemies62(u.side),allies=living(u.side).filter(a=>a.id!==u.id),home=u.fort69||home98(u.side),chief=foeChief98(u),ownChief=command69(u),injury=1-u.hp/u.maxHp,veteran=u.level-1+u.xp/Math.max(1,maxXp(u))*.4,old=[u.q,u.r],isChief=chief66(u),edge=easy||isChief||prudent205.has(u.side)?0:edge205(u,allies,enemies),calm=edge>1.7?.45:edge>1.15?.7:1,riskWeight=(easy?.22:hard?.67:.46)*calm;
+ let villagesToTake=Object.entries(s.tiles).filter(([k,t])=>t.kind==='v'&&(t.owner==null||hostile62(u.side,t.owner))&&!hostile62(u.side,at(...parse(k))?.side)).map(([k])=>parse(k));let safeVillages=Object.entries(s.tiles).filter(([k,t])=>t.kind==='v'&&t.owner===u.side&&(!at(...parse(k))||at(...parse(k))===u)).map(([k])=>parse(k));let targets=enemies.flatMap(e=>neighbors(e.q,e.r).filter(([q,r])=>!at(q,r)||at(q,r)===u));if(s.rule23==='relay'&&!isChief){
  let goals=s.beacons23.filter(k=>s.tiles[k].owner!==1).map(parse);
  if(goals.length&&u.id%3!==0)villagesToTake=goals
  }
@@ -5396,8 +5480,8 @@ function aiPlan(u,tactics=null){let hard=s.difficulty==='hard',easy=s.difficulty
  if(order.style==='strategist'&&s.committed67&&tactics?.focus===e.id)val+=9
  if(order.style==='cautious'&&distance(e.q,e.r,ownChief.q,ownChief.r)<=3)val+=10
  }
- if(dead)val-=isChief?1100:45+veteran*16;actions.push({e,w,p,val});}
- for(let {e,w,p,val} of actions){let kill=e&&p.afterB===0,dead=p.afterA===0,remaining=p.afterA??u.hp;let hits=risks.filter(a=>!(kill&&a.id===e.id)).map(a=>a.hit).sort((a,b)=>b-a);let danger=hits.slice(0,hard?3:2).reduce((n,h,i)=>n+h*(i===0?1:i===1?.7:.4),0);let risk=dead?0:danger*riskWeight*(1+injury*.9+veteran*.20)+(danger>=remaining&&!easy?(isChief?75:17+veteran*8):0);if(isChief&&!dead)risk+=danger*.8;let total=score+val-risk+(q===old[0]&&r===old[1]?.12:0);if(stance&&!dead&&!tactics?.danger)total+=decision43(u,stance,remaining,danger,heal,healField[k],oldSteps,e,kill);
+ if(!easy&&!dead&&!isChief&&!prudent205.has(u.side)&&rises205(u,p.xpA))val+=12;if(dead)val-=isChief?1100:45+veteran*16;actions.push({e,w,p,val});}
+ for(let {e,w,p,val} of actions){let kill=e&&p.afterB===0,dead=p.afterA===0,remaining=p.afterA??u.hp;let hits=risks.filter(a=>!(kill&&a.id===e.id)).map(a=>a.hit).sort((a,b)=>b-a);let danger=hits.slice(0,hard?3:2).reduce((n,h,i)=>n+h*(i===0?1:i===1?.7:.4),0);let risk=dead?0:danger*riskWeight*(1+injury*.9+veteran*.20)+(danger>=remaining&&!easy?(isChief?75:(17+veteran*8)*(e?calm:1)):0);if(isChief&&!dead)risk+=danger*.8;let total=score+val-risk+(q===old[0]&&r===old[1]?.12:0);if(stance&&!dead&&!tactics?.danger)total+=decision43(u,stance,remaining,danger,heal,healField[k],oldSteps,e,kill);
  if(!easy&&u.level>=2&&!dead){
  const retreat=remaining<u.maxHp*.45||u.poison;
  const safe=danger<remaining*.6;
@@ -5450,7 +5534,7 @@ addEventListener('error',e=>{if(e.error)incident201(e.error)})
 addEventListener('unhandledrejection',e=>incident201(e.reason))
 async function enemyTurn(resume=false){const prev=[scroller.scrollLeft,scroller.scrollTop];let token=++runId;enemy462=token;busy=true;selected=null;target=null;if(!resume){open200();begin(1);sleep200();scan27();save();}render();await interrupt63(token);if(token!==runId)return;await delay462(visualEnabled?540:70);if(token!==runId)return;
  while((s.side===1||s.sides98&&s.side>=1)&&s.winner===null){me98=s.side;let maxRecruit=s.difficulty==='easy'?(easy168()?2:1):s.difficulty==='hard'?3:2;let recruits=s.aiRecruits||0;
- while(token===runId&&s.winner===null){scan27();let units=perspective27(me98,()=>living(me98).filter(u=>!u.acted&&!u.walked&&active97(u)).sort((a,b)=>aiOrder(b)-aiOrder(a)));if(!units.length){if(next97())continue;break}let tactics=kitchen81()?null:perspective27(me98,()=>tactics19(units)),u=escort68()||tactics?.next||units[0];if(twin74()&&!s.sides98)recruitFort69(u);else if(chief66(u)){while(recruits<maxRecruit&&newRecruit27()){s.aiRecruits=++recruits;}}
+ while(token===runId&&s.winner===null){scan27();let units=perspective27(me98,()=>living(me98).filter(u=>!u.acted&&!u.walked&&active97(u)).sort((a,b)=>aiOrder(b)-aiOrder(a)));if(!units.length){if(next97())continue;break}let tactics=kitchen81()?null:perspective27(me98,()=>tactics19(units)),u=escort68()||tactics?.assault?.a||tactics?.next||units[0];if(twin74()&&!s.sides98)recruitFort69(u);else if(chief66(u)){while(recruits<maxRecruit&&newRecruit27()){s.aiRecruits=++recruits;}}
  try{scan27();let plan=mainPlan62(u,tactics);if(plan){if(plan.q!==u.q||plan.r!==u.r)move(u,plan.q,plan.r,false,plan.sortie||false);if(plan.attack&&canAttack(u,plan.attack)){
  if(tactics?.combo?.lead.a===u&&tactics.focus===plan.attack.id&&plan.q===tactics.combo.lead.q&&plan.r===tactics.combo.lead.r&&seen27(u)&&seen27(plan.attack))log('Assaut coordonné · '+unitName(u)+' ouvre la voie.');
  if(tactics?.urgent.has(plan.attack.id)&&!chief66(u))log('Défense du chef · '+unitName(u)+' intervient.');
@@ -6443,7 +6527,7 @@ function cavernArt45(k,n,occupied){
   '<path d="M-21 1L-17 -12L-13 -8M-10 -8L-3 -25L2 -18M9 -6L13 -15L17 -9" fill="none" stroke="#d4bec0" stroke-width="1.5"/></g>'
 }
 // Variantes stables par coordonnée, sans toucher aux tirages de la partie.
-const reliefSet70=["img/1407fc3286f64c0a.webp","img/c8489823d87f305c.webp","img/3cd3fd5fa3cb249d.webp","img/308fc03bdbb67d84.webp","img/67c54195d402ff08.webp","img/4cab47b1f5737229.webp"]
+const reliefSet70=["img/1407fc3286f64c0a.webp","img/c8489823d87f305c.webp","img/3cd3fd5fa3cb249d.webp","img/308fc03bdbb67d84.webp","img/67c54195d402ff08.webp","img/4cab47b1f5737229.webp","img/eec704836fa92b36.webp","img/992c97d1c309fa51.webp"]
 function relief70(k,q,r,n,seed,a){
  const i=s.hild68.index
  const cap=i===0||i===2&&r<7
@@ -6452,8 +6536,9 @@ function relief70(k,q,r,n,seed,a){
  const pass=i===2&&r===5&&[12,23].includes(q)
  let id=k==='f'?4+n%2:pass?3:cap?(density>3?1+n%2:n===1?1:0):0
  const width=(k==='f'?50:Math.min(73,45+density*3)+(seed%11)-4)*(a?.68:1)
- const hue=i===2&&r>8?'sepia(.53) saturate(1.55)':i===1?'sepia(.25)':'none'
- return '<g transform="translate('+(a?-11:seed%7-3)+' '+(a?-13:12-width*.28)+') scale('+(seed%3===0?-1:1)+' 1)" style="filter:'+hue+'"><use href="#ridge70_'+id+'" x="'+(-width/2)+'" y="'+(-width/2)+'" width="'+width+'" height="'+width+'"/></g>'
+ if(id===0)id=i===2&&r>8?7:i===1?6:0 // V2.02 : teintes préparées en image
+ const hue=id<6&&(i===2&&r>8?'sepia(.53) saturate(1.55)':i===1?'sepia(.25)':'')
+ return '<g transform="translate('+(a?-11:seed%7-3)+' '+(a?-13:12-width*.28)+') scale('+(seed%3===0?-1:1)+' 1)"'+(hue?' style="filter:'+hue+'"':'')+'><use href="#ridge70_'+id+'" x="'+(-width/2)+'" y="'+(-width/2)+'" width="'+width+'" height="'+width+'"/></g>'
 }
 function backdrop70(g,w,h,rand,line,spot,wash){
  const i=s.hild68.index
@@ -7239,7 +7324,7 @@ function controls451(u,canPlay){
  const left=take||zoc(u,q,r)?0:u.mp-cost
  const hint=take?'Capture · fin des actions de cette unité.':((zoc(u,q,r)?'Zone de contrôle · arrêt.':left+' PM après le trajet.')+(count?' Touchez une cible pour attaquer.':''))
  next.textContent=take?'Capturer le village':'Valider le déplacement'
- $('selection').insertAdjacentHTML('afterbegin',`<div id="plan451" role="status">Trajet · ${cost} PM · ${relicText95(q,r,u)||place61(q,r)||TERR[tile(q,r).kind].name}<small>${hint} Destination pour valider, départ pour quitter.</small></div>`)
+ $('selection').insertAdjacentHTML('afterbegin',`<div id="plan451" role="status">Trajet · ${cost} PM · ${relicText95(q,r,u)||place61(q,r)||ground203(q,r,tile(q,r).kind)}<small>${hint} Destination pour valider, départ pour quitter.</small></div>`)
 }
 // La copie applique aussi capture, quête et vision pour calculer le duel à l'arrivée.
 function projected451(fn){
@@ -7300,7 +7385,7 @@ function renderBoard(){scan27();fogEvents27();$('dangerBtn').setAttribute('aria-
  const site61=!lit?'':t.ruin612?place61(q,r):sites61.filter(a=>a.q===q&&a.r===r).map(a=>a.name+' · '+a.tip).join(' / ');const state=[site61,linked,lit,s.hild68&&relicAt95(q,r)?.id,t.kind,t.owner,occ?.id,occ?.level,isSel,isTarget,can,walk,reach[k],foe126[k],threatened,pin,walk&&zoc(u,q,r)].join(':');
  const old=b.tiles23.get(k);
  if(!fresh&&old?.state===state)continue;
- let markup=`<g class="tile" data-k="${k}" aria-label="${site61||(lit||Object.hasOwn(s.memory27[0],k)?TERR[t.kind].name:'Inexploré')}${occ?', '+unitName(occ):''}"><polygon class="base" points="${poly(x,y,R)}" fill="transparent" stroke="${station71()?"#392d29":"#588055"}" stroke-width="1.3"/>${terrainArt(t,q,r,x,y)}${threatened?`<polygon points="${poly(x,y,R-3)}" fill="#df8555" fill-opacity=".25" stroke="#e9a277" stroke-dasharray="3 4"/>`: ''}${foe126[k]!==undefined&&!occ?`<polygon points="${poly(x,y,R-3)}" fill="#e0453a" fill-opacity=".24" stroke="#ff9a8a" stroke-width="1.3" stroke-dasharray="5 3"/>`:''}${walk?`<polygon points="${poly(x,y,R-3)}" fill="${pin?'#e4ad34':'#25beee'}" fill-opacity=".19" stroke="${pin?'#ffc86e':'#bcf2fa'}" stroke-width="1.15"/><text x="${x}" y="${y+19}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" stroke="#1b2b39" stroke-width="2.7" paint-order="stroke">${reach[k]}${zoc(u,q,r)?'!':''}</text>${pin?`<text class="pin19" x="${x}" y="${y-3}" text-anchor="middle" fill="#ffe38b" font-size="13" font-weight="900" stroke="#382706" stroke-width="3" paint-order="stroke">+25%</text>`:''}`:''}${can?`<polygon points="${poly(x,y,R-2)}" fill="#ff9b80" fill-opacity=".19" class="enemyTarget462" stroke="${linked?'#d3bbff':'#ffb39c'}" stroke-width="${linked?3.5:2.5}"/>`:''}${isSel||isTarget?`<polygon points="${poly(x,y,R-2)}" fill="none" stroke="${isSel?'#ffffff':'#ff967e'}" stroke-width="3"/>`:''}</g>`;
+ let markup=`<g class="tile" data-k="${k}" aria-label="${site61||(lit||Object.hasOwn(s.memory27[0],k)?ground203(q,r,t.kind):'Inexploré')}${occ?', '+unitName(occ):''}"><polygon class="base" points="${poly(x,y,R)}" fill="transparent" stroke="${station71()?"#392d29":"#588055"}" stroke-width="1.3"/>${terrainArt(t,q,r,x,y)}${threatened?`<polygon points="${poly(x,y,R-3)}" fill="#df8555" fill-opacity=".25" stroke="#e9a277" stroke-dasharray="3 4"/>`: ''}${foe126[k]!==undefined&&!occ?`<polygon points="${poly(x,y,R-3)}" fill="#e0453a" fill-opacity=".24" stroke="#ff9a8a" stroke-width="1.3" stroke-dasharray="5 3"/>`:''}${walk?`<polygon points="${poly(x,y,R-3)}" fill="${pin?'#e4ad34':'#25beee'}" fill-opacity=".19" stroke="${pin?'#ffc86e':'#bcf2fa'}" stroke-width="1.15"/><text x="${x}" y="${y+19}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" stroke="#1b2b39" stroke-width="2.7" paint-order="stroke">${reach[k]}${zoc(u,q,r)?'!':''}</text>${pin?`<text class="pin19" x="${x}" y="${y-3}" text-anchor="middle" fill="#ffe38b" font-size="13" font-weight="900" stroke="#382706" stroke-width="3" paint-order="stroke">+25%</text>`:''}`:''}${can?`<polygon points="${poly(x,y,R-2)}" fill="#ff9b80" fill-opacity=".19" class="enemyTarget462" stroke="${linked?'#d3bbff':'#ffb39c'}" stroke-width="${linked?3.5:2.5}"/>`:''}${isSel||isTarget?`<polygon points="${poly(x,y,R-2)}" fill="none" stroke="${isSel?'#ffffff':'#ff967e'}" stroke-width="3"/>`:''}</g>`;
  if(fresh){html+=markup;stamps.push([k,state])}
  else{let node=old.node;node.insertAdjacentHTML('beforebegin',markup);b.tiles23.set(k,{state,node:node.previousElementSibling});node.remove()}
  }
@@ -7419,7 +7504,7 @@ $('cycle40').onclick=cycleDialog40;gold88();
 $('playing17').textContent=busy?(s.sides98&&s.side>0?'Tour · '+name62(s.side):s.fronts62&&(s.side<2||knownCamp64(s.fronts62[s.side]))?name62(s.side):'Tour adverse'):s.winner!==null?'Bataille terminée':ready462().length+' sur '+living(0).length+' disponibles  ·  '+enemies62().filter(a=>seen27(a)).length+(s.fog27?' ennemis visibles':' ennemis');
 if(lastUnit!==selected){document.querySelector('.side').scrollTop=0;lastUnit=selected}
 $('mapName').textContent=s.hild68?chapters68[s.hild68.index].name:mission()?mission().name+' · '+(seals()?act60(s.campaign.index):MAPS[s.map].name):MAPS[s.map].name+(s.variant36?' · n° '+s.variant36:'');$('objective').textContent=objectiveText()+' · '+({easy:'facile',normal:'normale',hard:'difficile'}[s.difficulty]);$('turnLabel').textContent=s.winner!==null?(s.winner===0?'Victoire !':'Défaite'):(busy?name62(s.side)+' joue…':`${FACTIONS[faction(0)].name} · À vous de jouer`);$('footerHint').textContent=busy?relation62(s.side)+' · '+name62(s.side):s.winner!==null?'Consultez le bilan de bataille.':`${living(0).filter(v=>!v.acted).length} unité(s) peuvent encore attaquer.`;$('endBtn').disabled=!canPlay;let confirm=canPlay&&u&&u.side===0&&e&&canAttack(u,e);$('nextBtn').disabled=!canPlay;$('nextBtn').textContent=confirm?'Attaquer':'Suivante';$('nextBtn').classList.toggle('attackQuick',!!confirm);$('newBtn').disabled=busy;$('resultBtn').hidden=s.winner===null;$('goals63').disabled=busy;$('helpBtn').disabled=busy;$('codexBtn').disabled=busy;$('barracks').disabled=busy||!canPlay;
-if(u){let d=defType(u),t=tile(u.q,u.r),own=u.side===0;let info=`<div class="unithead"><button id="portrait39" aria-label="Fiche complète" class="portrait">${icon(u.role,u.side,u)}</button><div><div class="small ${own?'blue':'red'}">${own?'Votre armée':relation62(u.side)+' · '+name62(u.side)} · Niv. ${u.level}</div><strong>${unitName(u)}</strong><a class="small gold" href="#" id="info39">Fiche ›</a></div><button id="deselect39" aria-label="Désélectionner">×</button></div><div class="bars"><div class="spread small"><span>Vie</span><b>${u.hp} / ${u.maxHp}</b></div><div class="bar"><i style="width:${100*u.hp/u.maxHp}%"></i></div><div class="spread small">${xp40(u)}${badge40(u)}</div></div><div class="chips">${s.fog27?`<span class="chip">${scout27(u)?'Éclaireur · ':''}Vue ${range27(u)}</span>`:''}<span class="chip">PM ${u.mp}/${u.maxMp}</span><span class="chip">Protection ${Math.min(75,groundDefense(u,u.q,u.r)+u.armor+(origin53(u)===2&&living(u.side).some(a=>distance(u.q,u.r,a.q,a.r)===1)?8:0)+aura(u,'ward'))}%</span></div><div class="small muted">${TERR[t.kind].name} · ${own?(u.acted?'Tour terminé':u.walked?'Attaque encore possible':'Prêt à agir') :relation62(u.side)}</div>${compact39(u)}`;if(e&&canAttack(u,e)&&own&&canPlay){info+=`<div class="attackbox"><div class="spread"><b>${unitName(e)}</b><span class="small">${e.hp} PV</span></div><button id="attackBtn" class="primary">Choisir une attaque</button></div>`;
+if(u){let d=defType(u),t=tile(u.q,u.r),own=u.side===0;let info=`<div class="unithead"><button id="portrait39" aria-label="Fiche complète" class="portrait">${icon(u.role,u.side,u)}</button><div><div class="small ${own?'blue':'red'}">${own?'Votre armée':relation62(u.side)+' · '+name62(u.side)} · Niv. ${u.level}</div><strong>${unitName(u)}</strong><a class="small gold" href="#" id="info39">Fiche ›</a></div><button id="deselect39" aria-label="Désélectionner">×</button></div><div class="bars"><div class="spread small"><span>Vie</span><b>${u.hp} / ${u.maxHp}</b></div><div class="bar"><i style="width:${100*u.hp/u.maxHp}%"></i></div><div class="spread small">${xp40(u)}${badge40(u)}</div></div><div class="chips">${s.fog27?`<span class="chip">${scout27(u)?'Éclaireur · ':''}Vue ${range27(u)}</span>`:''}<span class="chip">PM ${u.mp}/${u.maxMp}</span><span class="chip">Protection ${Math.min(75,groundDefense(u,u.q,u.r)+u.armor+(origin53(u)===2&&living(u.side).some(a=>distance(u.q,u.r,a.q,a.r)===1)?8:0)+aura(u,'ward'))}%</span></div><div class="small muted">${ground203(u.q,u.r,t.kind)} · ${own?(u.acted?'Tour terminé':u.walked?'Attaque encore possible':'Prêt à agir') :relation62(u.side)}</div>${compact39(u)}`;if(e&&canAttack(u,e)&&own&&canPlay){info+=`<div class="attackbox"><div class="spread"><b>${unitName(e)}</b><span class="small">${e.hp} PV</span></div><button id="attackBtn" class="primary">Choisir une attaque</button></div>`;
 }$('selection').innerHTML=info;$('info39').onclick=$('portrait39').onclick=ev=>{ev.preventDefault();sheet39(u)};let ab=$('attackBtn');if(ab)ab.onclick=()=>{if(canPlay)openAttack(by(selected),by(target));};
 }else{$('selection').innerHTML=`<h2>Ordres</h2><div class="hint">${s.hild68?chapters68[s.hild68.index].text:mission()?mission().story:s.rule23==='relay'?'Gardez les deux villages étoilés pendant deux fins de tour ou battez le chef adverse.':s.rule23==='majority'?'Gardez au moins '+goal23()+' villages pendant deux fins de tour ou battez le chef adverse.':'Sélectionnez une unité bleue. Touchez une case turquoise pour prévoir le trajet. Touchez-la à nouveau pour avancer, ou touchez une cible pour voir le duel. ↶ annule le trajet ou la dernière action du tour. Éliminez le chef adverse.'}</div><div class="line"></div><div class="small muted">${s.fog27?'Noir · terrain inconnu. Pénombre · dernier état observé. Seules vos unités révèlent les ennemis.<br>':''}Double toucher sur le château pour recruter. Pincez pour zoomer.</div>`;}
 let cells=recruitCells(0);$('recruitCard').innerHTML=`<h2>Recrutement <span class="muted" style="float:right">${cells.length} place(s)</span></h2>${book33()}<div class="recruit">${(guides69()?['guide69',...pool90(0)]:seals()?roster53():pool90(0)).map(role=>{if(role==='guide69')return guideCard69(cells,canPlay);if(role==='azure'){let d=TYPES[5].spear;return '<button data-role="azure" '+(!canPlay||!cells.length||s.gold[0]<d[1]?'disabled':'')+'>'+icon('spear',0,{origin53:5,role:'spear',side:0,level:1,sex:0})+'<span>Lancier d’azur<br><span class="gold">'+d[5]+' pas</span><br><small>Pacte de Syr · '+d[2]+' PV</small></span>'+price132(d[1])+'</button>'}let d=TYPES[faction(0)][role];return `<button data-role="${role}" ${!canPlay||!cells.length||s.gold[0]<d[1]?'disabled':''}>${icon(role,0,newPerson(0,role,s.uid,true))}<span><span title="${affinity44(faction(0),role)}">${icons44[affinity44(faction(0),role)]}</span> ${newPerson(0,role,s.uid,true).baseTitle}<br><span class="gold">${d[5]} pas</span><br><small>${s.fog27&&scout27({role,side:0,perks:{}})?'Éclaireur · ':''}${d[2]} PV · ${weapons({role,side:0,atk:d[3]}).map(w=>w.count+" coups · "+w.power).join('/')} dég.</small></span>${price132(d[1])}</button>`;}).join('')}</div><div class="small muted" style="margin-top:5px">${!l?'Chef perdu.':tile(l.q,l.r).kind!=='c'?'Ramenez votre chef dans une forteresse.':!cells.length?'Libérez une case de forteresse.':'Les recrues agissent au tour suivant.'}</div>`;$('recruitCard').querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{if(s.side===0&&!busy&&s.winner===null&&order451(()=>recruit(0,b.dataset.role,...(modalMode==='barracks'&&recruitSpot?recruitSpot:[])),"Recrutement")){recruitSpot=null;if(modalMode==='barracks')closeModal();const soldier=s.units.at(-1);selected=soldier.id;target=null;notify(unitName(soldier)+' · '+names33(soldier));save();render();focusUnit(soldier);}});
@@ -7441,7 +7526,7 @@ function pickTile17(k){
   return
  }
  if(!known27(0,q,r)&&quest38()?.status==='open'&&key(...position38(quest38()))===k){details38();return}
- if(!known27(0,q,r)){notify(Object.hasOwn(s.memory27[0],k)?TERR[recalled80(k).kind].name+' · Hors de vue':'Zone inexplorée · Rapprochez une unité');return}
+ if(!known27(0,q,r)){notify(Object.hasOwn(s.memory27[0],k)?ground203(q,r,recalled80(k).kind)+' · Hors de vue':'Zone inexplorée · Rapprochez une unité');return}
  if(plan451){
   if(q===plan451.q&&r===plan451.r)return commit451()
 
@@ -7573,7 +7658,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.01</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.06</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 12 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -7804,7 +7889,7 @@ function mini(){
  map+=`<circle data-team="${a.side}" cx="${x}" cy="${y}" r="${chief66(a)?26:19}" fill="${a.side>1?shade62(a.side):second97(a)?'#f681b1':a.side?'#ff533d':'#258aff'}" stroke="${a===u?'#ffdf56':'#101b33'}" stroke-width="${a===u?11:6}"/>`;
  }
  $('dots26').innerHTML=map+marker38(true)+marks53(true);
- $('scout').innerHTML=busy?'Manœuvres adverses':u?icon(u.role,u.side,u)+`<div><b style="color:${tint97(u)}">${unitName(u)}</b> · ${u.hp}/${u.maxHp} PV<small>${place61(u.q,u.r,true)||TERR[tile(u.q,u.r).kind].name} · ${u.mp} pas · Déf. ${Math.min(75,groundDefense(u,u.q,u.r)+u.armor+(origin53(u)===2&&living(u.side).some(a=>distance(u.q,u.r,a.q,a.r)===1)?8:0)+aura(u,'ward'))}%</small></div>`:'<div><b>Explorer le champ de bataille</b><small>Glisse la carte ou touche la mini-carte.</small></div>';
+ $('scout').innerHTML=busy?'Manœuvres adverses':u?icon(u.role,u.side,u)+`<div><b style="color:${tint97(u)}">${unitName(u)}</b> · ${u.hp}/${u.maxHp} PV<small>${place61(u.q,u.r,true)||ground203(u.q,u.r,tile(u.q,u.r).kind)} · ${u.mp} pas · Déf. ${Math.min(75,groundDefense(u,u.q,u.r)+u.armor+(origin53(u)===2&&living(u.side).some(a=>distance(u.q,u.r,a.q,a.r)===1)?8:0)+aura(u,'ward'))}%</small></div>`:'<div><b>Explorer le champ de bataille</b><small>Glisse la carte ou touche la mini-carte.</small></div>';
  cameraBox();
 }
 function pointCamera(x,y){
@@ -9041,6 +9126,7 @@ function harvest201(u,base){
  })
 }
 function mainPlan62(u,tactics){if(kitchen81())return assault81(u);if(s.hild68?.calm87&&!chief66(u)){if(s.turn<=s.hild68.calm87&&!enemies62(u.side).some(a=>distance(a.q,a.r,u.q,u.r)<=4))return {q:u.q,r:u.r};s.hild68.calm87=0}if(u.patrol72){const plan=patrol72(u);if(plan)return plan}if(crossing69()&&!leader(1))return regroup69(u);
+ if(tactics?.assault?.a===u){const x=tactics.assault;return {q:x.q,r:x.r,attack:x.e,weaponIndex:x.w.i,assault:true}}
  if(crossing69()&&u.side===1&&!chief66(u)&&!u.meneur66){const plan=perspective27(1,()=>pursue163(u));if(plan)return plan}
  if(crossing69()&&s.hild68.watch156&&!s.hild68.secure&&u.side===1&&!chief66(u)){const plan=perspective27(1,()=>ridge156(u));if(plan)return plan}
  if(u.meneur66){const order=perspective27(u.side,()=>sortie68(u));if(order)return order}
@@ -9934,6 +10020,17 @@ addEventListener('pointerdown',landscape123,{once:true,capture:true})
 {const gear=document.querySelector('header [data-sound25]');if(gear)gear.before($('goals63'))}
 
 alignNames128()
+
+// V2.02 · Classes qui remplacent les règles :has() les plus coûteuses.
+{const side=document.querySelector('.app .side'),modal=$('modal'),veil=$('overlay')
+ const mark202=()=>{
+  side.classList.toggle('unit202',!!side.querySelector('.unithead'))
+  for(const n of modal.querySelectorAll('.leaf132'))n.classList.toggle('roles202',!!n.querySelector('.codexroles'))
+  document.body.classList.toggle('goals202',!veil.hidden&&modal.dataset.page==='goals63')
+ }
+ const eye=new MutationObserver(mark202)
+ eye.observe(side,{childList:true,subtree:true});eye.observe(modal,{childList:true,subtree:true,attributes:true,attributeFilter:['data-page']});eye.observe(veil,{attributes:true,attributeFilter:['hidden']})
+ mark202()}
 
 // V1.48 · remise en place de l'affichage au retour dans l'appli.
 {let wait148=0

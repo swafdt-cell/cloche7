@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.19</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.20</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -2915,7 +2915,7 @@ function wreck200(cp,h){
 function tale200(){
  const h=s.hild68,ids=storm200(h),all=[...h.reserve,...living(0)],names=ids.map(id=>all.find(a=>a.id===id)?.first).filter(Boolean)
  const list=names.length>1?names.slice(0,-1).join(', ')+' et '+names.at(-1):names[0]
- return 'La troisième nuit, le vent tourne. Une barque se couche, puis les deux autres. '+(list?'Quand la mer recule, Hild est sur une grève noire, avec '+list+'.':'Quand la mer recule, Hild est seule sur une grève noire.')+(all.length-1>ids.length?'\n\nLes autres ne répondent pas. Hild refuse de graver leurs noms.':'')
+ return 'La troisième nuit, le vent tourne. Une barque se couche, puis les deux autres. '+(list?'Quand la mer recule, Hild est sur une grève noire, avec '+list+'.':'Quand la mer recule, Hild est seule sur une grève noire.')+(save151()>=30?' Le coffre s’est ouvert sur les rochers. Il reste une poignée de pièces.':'')+(all.length-1>ids.length?'\n\nLes autres ne répondent pas. Hild refuse de graver leurs noms.':'')
 }
 function salt200setup(cp){
  const h=s.hild68,spots=[[6,11],[6,14],[5,14]],crew=copy(cp.crew200||[])
@@ -3357,7 +3357,8 @@ function deploy68(cp){
  if(i!==7){Object.assign(leader(1),{first:def.boss,office53:def.boss+' · '+profile67()[0]});chief87(i)}
  rename87(cp.reserve,3);rename87(s.hild68.reserve,3);rename87(living(0).filter(a=>a!==h),3)
  if(i)s.units=s.units.filter(a=>a.side!==0||a===h)
- s.gold=[[42,65,84,108,92,112,120,88,100,120,105,40,60][i]+(cp.bonus86||0)+(cp.savings151||0),Math.round([40,30,90,45,60,65,38,0,80,70,50,80,60][i]*({easy:.75,hard:1.25}[s.difficulty]||1))];if(cp.bonus86)log('Prime de rapidité du chapitre précédent : +'+cp.bonus86+' pièces.');if(cp.savings151)log('Or économisé au chapitre précédent : +'+cp.savings151+' pièces (90 % des économies, maximum '+maxCarry159+').');deploy69();twins98(true);if(i===7)company81();if(i===9)picket103setup()
+ const carried=Math.min(cp.savings151||0,carry220(i))
+ s.gold=[[42,65,84,108,92,112,120,88,100,120,105,40,60][i]+(cp.bonus86||0)+carried,Math.round([40,30,90,45,60,65,38,0,80,70,50,80,60][i]*({easy:.75,hard:1.25}[s.difficulty]||1))];if(cp.bonus86)log('Prime de rapidité du chapitre précédent : +'+cp.bonus86+' pièces.');if(carried)log('Or économisé au chapitre précédent : +'+carried+' pièces (90 % des économies, maximum '+carry220(i)+').');deploy69();twins98(true);if(i===7)company81();if(i===9)picket103setup()
  if(i===10)for(const [role,q,r] of [['guard',17,8],['spear',17,9],['guard',17,10],['bow',18,9],['bow',20,5],['spear',20,12]])s.units.push(makeUnit(1,role,q,r))
  if(i===11)salt200setup(cp)
  if(i===12)port212setup(cp)
@@ -3598,13 +3599,15 @@ function pay157(side,cost){
 }
 // V1.59 · Plafond sur les économies uniquement, avant ajout de la prime.
 const maxCarry159=120 // V1.67 : 150 → 120
+// Au XII, trois rescapés sont offerts : le report y est limité à 30 pièces.
+const carry220=to=>to===11?30:maxCarry159
 function save151(){
  const gold=s.gold[0]||0
  const base=Math.max(0,Math.min(gold,s.hild68?.purse157??gold))
- return Math.min(maxCarry159,Math.floor(base*.9))
+ return Math.min(carry220(s.hild68.index+1),Math.floor(base*.9))
 }
 function note157(){
- return '<p>Or reportable · <b>'+save151()+' pièces</b> (90 % des économies, maximum '+maxCarry159+' pièces hors prime). Les nouveaux revenus restent sur cette carte. Recrutements et rappels sont déduits des économies.</p>'
+ return '<p>Or reportable · <b>'+save151()+' pièces</b> (90 % des économies, maximum '+carry220(s.hild68.index+1)+' pièces hors prime). Les nouveaux revenus restent sur cette carte. Recrutements et rappels sont déduits des économies.</p>'
 }
 function next68(){
  for(const u of living(0).filter(eligible155))u.journey160=record160(u).route
@@ -3906,7 +3909,7 @@ function end68(){
  if(won&&reward155(h))return
  const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII'],alive=living(0).length,stat=(k,v)=>'<span>'+k+'<b>'+v+'</b></span>'
  showModal('result','<div class="parch117 end122 '+(won?'won122':'lost122')+'"><div class="head117"><img src="'+portraits108.Hild+'" alt=""><div><div class="eye117">La Septième Cloche · Chapitre '+roman[h.index]+' · '+m.name+'</div><h2>'+(won?h.total?'Victoire totale':'Victoire':'Défaite')+'</h2></div></div>'
-  +'<div class="stats122">'+stat('Tour',h.at86&&won?h.at86:s.turn)+(won&&ref86[h.index]!=null?stat('Référence',ref86[h.index]):'')+(won&&next&&ref86[h.index]!=null?stat('Prime',(rush86(h)?'+'+rush86(h)+' pièces':'aucune')):'')+(won&&next?stat('Or reporté',save151()+' / '+maxCarry159+' pièces'):'')+stat(won?'Compagnie':'Survivants',alive)+'</div>'
+  +'<div class="stats122">'+stat('Tour',h.at86&&won?h.at86:s.turn)+(won&&ref86[h.index]!=null?stat('Référence',ref86[h.index]):'')+(won&&next&&ref86[h.index]!=null?stat('Prime',(rush86(h)?'+'+rush86(h)+' pièces':'aucune')):'')+(won&&next?stat('Or reporté',save151()+' / '+carry220(h.index+1)+' pièces'):'')+stat(won?'Compagnie':'Survivants',alive)+'</div>'
   +(h.reward155?'<p>✦ '+h.reward155+'</p>':'')+(h.lost155?'<p>'+h.lost155+'</p>':'')
   +(won?memorial87(h)+(next?'':news90(h.index)):'')
   +(won?'':'<p>'+(h.breach?'Les morts ont pris le réfectoire avant la fin de l’évacuation.':'Hild est tombée. Reprenez au départ de ce chapitre avec la compagnie d’origine.')+'</p>')
@@ -7961,7 +7964,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.19</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.20</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 13 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>

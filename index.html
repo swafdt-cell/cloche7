@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.42</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.45</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -1222,7 +1222,7 @@ body #overlay #modal .top139 #back39 svg,body #overlay #modal .top139 #back139 s
 body #overlay #modal[data-page="goals63"] #back63{display:none!important}
 /* « Objectifs » reste touchable au-dessus du rouleau pour le refermer */
 body:has(#overlay:not([hidden]) #modal[data-page="goals63"]) .app>.top{z-index:30;position:relative}
-body.goals202.goals202:not(#overlay#modal) .app>.top>*:not(.actions),body.goals202.goals202:not(#overlay#modal) .app>.top .actions>*:not(#goals63){visibility:hidden}
+body .app>.top.goals202:not(#overlay#modal)>*:not(.actions),body .app>.top.goals202:not(#overlay#modal) .actions>*:not(#goals63){visibility:hidden}
 </style><style>
 /* V1.47 · flèche de la fiche lisible */
 body #overlay #modal[data-page="sheet39"] .west128>.corner128.a128{display:none}
@@ -1319,7 +1319,61 @@ body #overlay #modal .arm161 em{font-weight:bold;font-style:italic;color:#28503b
  body #overlay #modal .arm161 :is(small,em){line-height:1.03}
 }
 
-html{-webkit-tap-highlight-color:transparent}body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}input,textarea{user-select:text;-webkit-user-select:text}</style></head><body><svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+html{-webkit-tap-highlight-color:transparent}body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}input,textarea{user-select:text;-webkit-user-select:text}</style><style>
+/* V2.43 · le rouleau s'arrête à la fin du texte, et défile seulement s'il dépasse l'écran */
+body{--rod243:39px}
+body #overlay:has([data-page=goals63]):before,body #overlay:has([data-page=goals63]):after{top:calc(var(--rod243) + env(safe-area-inset-top))}
+body #overlay #modal[data-page=goals63]{top:calc(var(--rod243) + 8px + env(safe-area-inset-top))!important;bottom:auto!important;max-height:calc(100% - 20px - var(--rod243) - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;box-sizing:border-box}
+body #overlay #modal[data-page=goals63] .roll129{flex:0 1 auto}
+@keyframes roll128{from{top:calc(var(--rod243) + env(safe-area-inset-top))}to{top:var(--foot243,calc(100% - 21px - env(safe-area-inset-bottom)))}}
+@keyframes up128{from{top:var(--foot243,calc(100% - 21px - env(safe-area-inset-bottom)))}to{top:calc(var(--rod243) + env(safe-area-inset-top))}}
+/* V2.43 · texte agrandi quand l'écran est haut (tablette, ordinateur) */
+@media(pointer:coarse) and (min-height:500px) and (min-width:900px) and (orientation:landscape){
+ body{--rod243:48px}
+ body .app.app>.top button,body .app.app>.top .actions button,body .app.app>.footer button:not(#brief46){min-height:44px!important;font-size:15px!important}
+ body .app.app>.top .actions button{min-width:44px}
+ body .app.app>.footer #dock17{grid-template-columns:44px 44px 112px 44px}
+ body .app.app>.footer #dock17 :is(#minus17,#plus17){width:44px;font-size:23px!important}
+ body .app.app>.footer .actions{grid-template-columns:44px 104px 172px}
+ body .app.app>.footer .actions.planning451{grid-template-columns:44px 1fr;width:332px}
+ body .app.app>.footer #undo451:not(#brief46){font-size:26px!important}
+ body .app.app>.footer #endBtn:not(#brief46){font-size:18px!important;white-space:nowrap}
+ body .app.app>.footer :is(#playing17,#brief46){font-size:14px!important}
+ body .app.app>.top #strip17>div,body .app.app>.top #strip17 strong{font-size:16px}
+ body #overlay #modal[data-page=goals63]{padding-inline:20px!important}
+ body #overlay #modal[data-page=goals63] :is(section,li,ul){font-size:17px;line-height:1.3}
+ body #overlay #modal[data-page=goals63] h3{font-size:18px}
+ body #overlay #modal[data-page=goals63] header small{font-size:14px}
+ body #overlay #modal[data-page=goals63] .unit161{font-size:16px!important;line-height:1.3!important}
+ body #overlay #modal[data-page=goals63] .unit161 :is(.sun161 b,.arm161>div:first-child,.arm161 strong){font-size:17px}
+ body #overlay #modal .arm161 :is(small,em){font-size:15px}
+ .rank161,.xp161,.type161{font-size:16px}
+ .caption161{font-size:13px}
+ body.large462 #overlay #modal[data-page=goals63] li{font-size:19px!important}
+ body.large462 #overlay #modal[data-page=goals63] .unit161{font-size:18px!important}
+ body.large462 #overlay #modal[data-page=goals63] .unit161 :is(.arm161 small,.arm161 em){font-size:16px!important}
+ body.large462 .app.app>.footer :is(#playing17,#brief46),body.large462 .app.app>.footer .actions button:not(#brief46):not(#endBtn):not(#undo451){font-size:16px!important}
+}
+</style><style>
+/* V2.44 · tablette : même fond que l'unité sous chaque groupe des barres */
+@media(pointer:coarse) and (min-height:500px) and (min-width:900px) and (orientation:landscape){
+ body{--rod243:58px}
+ body .app.app>.top #newBtn:not(#brief46),body .app.app>.top>#strip17,body .app.app>.top>#bar88,body .app.app>.top>.actions,
+ body .app.app>.footer>#dock17,body .app.app>.footer>#playing17,body .app.app>.footer>.actions{
+  background:rgba(62,34,15,.74)!important;border-radius:10px!important;box-shadow:0 0 5px 2px rgba(22,16,10,.22)!important}
+ body .app.app>.top>#strip17{flex:0 1 auto;padding:0 10px;margin-left:auto}
+ body .app.app>.top>#bar88{height:44px;padding:0 12px;margin:0 auto 0 0;box-sizing:border-box}
+ body .app.app>.footer>#playing17{padding:12px 16px!important}
+ body .app.app>.footer>#brief46{min-height:44px!important}
+ #float139{top:calc(env(safe-area-inset-top,0px) + 68px)}
+ body .app.app>.top.goals202.goals202>.actions{background:none!important;box-shadow:none!important}
+ body .app.app>.top.goals202.goals202>.actions #goals63:not(#brief46){background:rgba(62,34,15,.74)!important;border-radius:10px!important}
+}
+</style><style>
+/* V2.45 · le plateau glisse en un seul bloc */
+body .app #boardscroll{overflow:auto;scrollbar-width:none}
+#boardscroll::-webkit-scrollbar{display:none}
+</style></head><body><svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
 <symbol id="curl128" viewBox="0 0 60 60"><path fill="currentColor" d="M1 1H59L17 4Q5 5 5 17L1 59ZM12 12Q38 4 41 16C44 26 26 27 32 16C28 25 46 22 37 15Q30 9 12 12M12 12Q4 38 16 41C26 44 27 26 16 32C25 28 22 46 15 37Q9 30 12 12M14 14Q28 17 30 30Q17 28 14 14M34 34l5 2 2 5-5-2Z"/></symbol>
 <symbol id="bell128" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="24" cy="7" r="4"/><path d="M6 35Q12 30 12 22Q12 10 24 10T36 22Q36 30 42 35Q24 31 6 35ZM6 35Q24 42 42 35M20 39Q24 49 28 39M12 29Q24 26 36 29M17 25Q16 16 22 14"/></g></symbol>
 <symbol id="sword128" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="2" fill="none"><path id="blade128" d="M5 5L14 8 35 33 32 36 8 14ZM26 40L40 26M34 34L43 43M31 38L39 45M38 31L45 39"/><use href="#blade128" transform="translate(48) scale(-1 1)"/></g></symbol>
@@ -1346,7 +1400,7 @@ html{-webkit-tap-highlight-color:transparent}body{user-select:none;-webkit-user-
 <label>Mode daltonien<input id="contrast462" type="checkbox"></label>
 <p>Cercle bleu pour les alliés, losange orange pour les ennemis. Symboles distincts sur la mini-carte.</p>
 </section>
-<section id="slots462" aria-labelledby="rubric131" hidden></section><section id="audio462" aria-labelledby="rubric131" hidden><label for="music25">Musique<input type="range" min="0" max="100" step="1" id="music25"><output id="musicOut25"></output></label><label for="air25">Ambiance<input type="range" min="0" max="100" step="1" id="air25"><output id="airOut25"></output></label><label for="fx25">Bruitages<input type="range" min="0" max="100" step="1" id="fx25"><output id="fxOut25"></output></label><p id="state25"></p><div><button id="mute25">Couper le son</button></div></section><p role="status" id="message462"></p></div></div></dialog><div id="stage24" hidden role="dialog" aria-modal="true" aria-live="polite" aria-label="Dialogue de campagne"></div><div id="rotate17"><img alt="" id="mascot17"><h2>Tourne ton téléphone</h2><p id="rotateHint">Le jeu se joue en paysage. Tourne ton écran ou essaie le plein écran.</p><button id="wide17" class="primary">Passer en plein écran</button></div><div class="app"><header class="top"><div class="brand"><div class="crest">⚑</div><div><div class="eyebrow">Les marches de Brume · V0.38</div><h1>Les Terres Fracturées</h1></div></div><div class="actions"><button id="barracks">Renforts</button><button id="codexBtn">Unités</button><button data-sound25>♫ Son</button><button id="goals63">Objectifs</button><button id="helpBtn">Règles</button><button id="resultBtn" hidden>Bilan</button><button id="newBtn">Menu</button></div></header><div class="hud" id="hud"></div><main class="main"><section class="boardwrap" id="boardwrap"><div class="boardhead"><strong id="mapName"></strong><span class="small muted" id="objective">Éliminez le chef adverse</span></div><div class="boardscroll" id="boardscroll"><svg class="board" id="board" role="img" aria-label="Plateau de stratégie hexagonal"></svg></div><div class="toast" id="toast" aria-live="polite"></div><div class="boardfoot"><svg id="radar" aria-label="Mini-carte interactive, toucher pour déplacer la vue"></svg><div id="scout"></div><div class="legend"><span><i class="dot" style="background:#43d4ff"></i>Déplacement</span><span><i class="dot" style="background:#e89b79"></i>Attaque</span><span><i class="dot" style="background:#d4b77a"></i>Village</span></div><div class="actions"><button id="dangerBtn" aria-pressed="false">Menaces</button><button id="zoomBtn">Zoom +</button></div></div></section><aside class="side"><section class="card" id="selection"></section><section class="card" id="recruitCard"></section><section class="card"><h2>Journal de bataille</h2><div class="log" id="log"></div></section></aside></main><footer class="footer"><div><div id="turnLabel" class="gold" style="font-weight:700"></div><div class="small muted" id="footerHint"></div></div><div class="actions"><button id="undo451" aria-label="Annuler la dernière action" title="Annuler la dernière action" disabled>↶</button><button id="nextBtn" title="Unité suivante">Suivante</button><button class="primary" id="endBtn">Terminer le tour</button></div></footer></div><div class="overlay" id="overlay" hidden><div class="modal" id="modal"></div></div>
+<section id="slots462" aria-labelledby="rubric131" hidden></section><section id="audio462" aria-labelledby="rubric131" hidden><label for="music25">Musique<input type="range" min="0" max="100" step="1" id="music25"><output id="musicOut25"></output></label><label for="air25">Ambiance<input type="range" min="0" max="100" step="1" id="air25"><output id="airOut25"></output></label><label for="fx25">Bruitages<input type="range" min="0" max="100" step="1" id="fx25"><output id="fxOut25"></output></label><p id="state25"></p><div><button id="mute25">Couper le son</button></div></section><p role="status" id="message462"></p></div></div></dialog><div id="stage24" hidden role="dialog" aria-modal="true" aria-live="polite" aria-label="Dialogue de campagne"></div><div id="rotate17"><img alt="" id="mascot17"><h2>Tourne ton écran</h2><p id="rotateHint">Le jeu se joue en paysage. Tourne ton écran ou essaie le plein écran.</p><button id="wide17" class="primary">Passer en plein écran</button></div><div class="app"><header class="top"><div class="brand"><div class="crest">⚑</div><div><div class="eyebrow">Les marches de Brume · V0.38</div><h1>Les Terres Fracturées</h1></div></div><div class="actions"><button id="barracks">Renforts</button><button id="codexBtn">Unités</button><button data-sound25>♫ Son</button><button id="goals63">Objectifs</button><button id="helpBtn">Règles</button><button id="resultBtn" hidden>Bilan</button><button id="newBtn">Menu</button></div></header><div class="hud" id="hud"></div><main class="main"><section class="boardwrap" id="boardwrap"><div class="boardhead"><strong id="mapName"></strong><span class="small muted" id="objective">Éliminez le chef adverse</span></div><div class="boardscroll" id="boardscroll"><svg class="board" id="board" role="img" aria-label="Plateau de stratégie hexagonal"></svg></div><div class="toast" id="toast" aria-live="polite"></div><div class="boardfoot"><svg id="radar" aria-label="Mini-carte interactive, toucher pour déplacer la vue"></svg><div id="scout"></div><div class="legend"><span><i class="dot" style="background:#43d4ff"></i>Déplacement</span><span><i class="dot" style="background:#e89b79"></i>Attaque</span><span><i class="dot" style="background:#d4b77a"></i>Village</span></div><div class="actions"><button id="dangerBtn" aria-pressed="false">Menaces</button><button id="zoomBtn">Zoom +</button></div></div></section><aside class="side"><section class="card" id="selection"></section><section class="card" id="recruitCard"></section><section class="card"><h2>Journal de bataille</h2><div class="log" id="log"></div></section></aside></main><footer class="footer"><div><div id="turnLabel" class="gold" style="font-weight:700"></div><div class="small muted" id="footerHint"></div></div><div class="actions"><button id="undo451" aria-label="Annuler la dernière action" title="Annuler la dernière action" disabled>↶</button><button id="nextBtn" title="Unité suivante">Suivante</button><button class="primary" id="endBtn">Terminer le tour</button></div></footer></div><div class="overlay" id="overlay" hidden><div class="modal" id="modal"></div></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);let W=12,H=10;const R=32,SQ=Math.sqrt(3),SAVE='terres_fracturees_v049';
@@ -8371,7 +8425,7 @@ function renderBoard(){scan27();fogEvents27();$('dangerBtn').setAttribute('aria-
  let html='';let stamps=[];
  const sites61=places61();for(let r=0;r<H;r++)for(let q=0;q<W;q++){let t=tile(q,r),[x,y]=center(q,r),k=key(q,r),lit=known27(0,q,r),occ=lit?at(q,r):null,isSel=u&&u.q===q&&u.r===r,isTarget=e&&e.q===q&&e.r===r,can=occ&&canAttack(u,occ,plan451?.q,plan451?.r)&&u.side===0&&!busy,walk=!plan451&&reach[k]!==undefined,threatened=threatCells.has(k),pin=walk&&!takes452(u,q,r)&&weapons(u).some(w=>w.mode==='melee')&&neighbors(q,r).some(([a,b])=>hostile62(0,at(a,b)?.side)&&pincer19(u,a,b,q,r));if(!lit)t=recalled80(k);
  const linked=can&&link46(u,occ)
- const site61=!lit?'':t.ruin612?place61(q,r):sites61.filter(a=>a.q===q&&a.r===r).map(a=>a.name+' · '+a.tip).join(' / ');const state=[site61,linked,lit,bowl234(q,r)?.on,s.hild68&&relicAt95(q,r)?.id,t.kind,t.owner,occ?.id,occ?.level,isSel,isTarget,can,walk,reach[k],foe126[k],threatened,pin,walk&&zoc(u,q,r)].join(':');
+ const site61=!lit?'':t.ruin612?place61(q,r):sites61.filter(a=>a.q===q&&a.r===r).map(a=>a.name+' · '+a.tip).join(' / ');const state=[site61,!!linked,lit,bowl234(q,r)?.on,s.hild68&&relicAt95(q,r)?.id,t.kind,t.owner,occ?.id,occ?.level,!!isSel,!!isTarget,!!can,walk,reach[k],foe126[k],threatened,pin,walk&&zoc(u,q,r)].join(':');
  const old=b.tiles23.get(k);
  if(!fresh&&old?.state===state)continue;
  let markup=`<g class="tile" data-k="${k}" aria-label="${site61||(lit||Object.hasOwn(s.memory27[0],k)?ground203(q,r,t.kind):'Inexploré')}${occ?', '+unitName(occ):''}"><polygon class="base" points="${poly(x,y,R)}" fill="transparent" stroke="${station71()?"#392d29":"#588055"}" stroke-width="1.3"/>${terrainArt(t,q,r,x,y)}${threatened?`<polygon points="${poly(x,y,R-3)}" fill="#df8555" fill-opacity=".25" stroke="#e9a277" stroke-dasharray="3 4"/>`: ''}${foe126[k]!==undefined&&!occ?`<polygon points="${poly(x,y,R-3)}" fill="#e0453a" fill-opacity=".24" stroke="#ff9a8a" stroke-width="1.3" stroke-dasharray="5 3"/>`:''}${walk?`<polygon points="${poly(x,y,R-3)}" fill="${pin?'#e4ad34':'#25beee'}" fill-opacity=".19" stroke="${pin?'#ffc86e':'#bcf2fa'}" stroke-width="1.15"/><text x="${x}" y="${y+19}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" stroke="#1b2b39" stroke-width="2.7" paint-order="stroke">${reach[k]}${zoc(u,q,r)?'!':''}</text>${pin?`<text class="pin19" x="${x}" y="${y-3}" text-anchor="middle" fill="#ffe38b" font-size="13" font-weight="900" stroke="#382706" stroke-width="3" paint-order="stroke">+25%</text>`:''}`:''}${can?`<polygon points="${poly(x,y,R-2)}" fill="#ff9b80" fill-opacity=".19" class="enemyTarget462" stroke="${linked?'#d3bbff':'#ffb39c'}" stroke-width="${linked?3.5:2.5}"/>`:''}${isSel||isTarget?`<polygon points="${poly(x,y,R-2)}" fill="none" stroke="${isSel?'#ffffff':'#ff967e'}" stroke-width="3"/>`:''}</g>`;
@@ -8647,7 +8701,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.42</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.45</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 17 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -8834,6 +8888,7 @@ $('selection').addEventListener('click',ev=>{if(ev.target.closest('#deselect39')
 let timer201=0
 function lively201(){
  timer201=0
+ if(gesture?.moved){timer201=setTimeout(lively201,350);return}
  const box=scroller.getBoundingClientRect(),X=box.left+box.width/2,Y=box.top+box.height/2,near=[]
  if(visualEnabled&&box.width)for(const n of $('board').querySelectorAll('.flag22,.smoke22,.ripple22,.glint')){
   const r=n.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2
@@ -8843,8 +8898,14 @@ function lively201(){
  for(const n of $('board').querySelectorAll('.live201'))if(!keep.has(n))n.classList.remove('live201')
  for(const n of keep)n.classList.add('live201')
 }
+let frame245=0
+function still245(){for(const n of $('board').querySelectorAll('.live201'))n.classList.remove('live201')}
 function cameraBox(){
  if(!timer201)timer201=setTimeout(lively201,350)
+ if(gesture?.moved){frame245||=setTimeout(()=>{frame245=0;cameraFrame245()},120);return}
+ cameraFrame245()
+}
+function cameraFrame245(){
  const frame=$('frame');if(!frame)return;frame.style.display=zoom?'':'none';if(!zoom)return;
  const b=$('board'),scale=b.viewBox.baseVal.width/b.clientWidth;
  for(let [key,n] of Object.entries({x:scroller.scrollLeft,y:scroller.scrollTop,width:Math.min(b.clientWidth,scroller.clientWidth),height:Math.min(b.clientHeight,scroller.clientHeight)}))frame.setAttribute(key,n*scale);
@@ -8960,7 +9021,7 @@ scroller.onpointerdown=e=>{
  if(pendingCastle&&pendingCastle.k===k){clearTimeout(pendingCastle.timer);pendingCastle.timer=setTimeout(drop17,500)}
  gesture={...pos,k,sx:scroller.scrollLeft,sy:scroller.scrollTop,moved:false}
  }else{
- drop17();let [x,y,d]=pair17(),b=field.getBoundingClientRect();
+ drop17();still245();let [x,y,d]=pair17(),b=field.getBoundingClientRect();
  gesture={moved:true,f:factor,d,origin:[(x-b.left)/b.width,(y-b.top)/b.height]}
  }
 };
@@ -8969,7 +9030,7 @@ scroller.onpointermove=e=>{
  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(fingers.size>=2){let [x,y,d]=pair17(),was=zoom;scaleAt(gesture.f*d/gesture.d,x,y,gesture.origin);if(!was&&zoom)mini();return}
  let dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
- if(Math.hypot(dx,dy)>7){gesture.moved=true;drop17()}
+ if(Math.hypot(dx,dy)>7){if(!gesture.moved)still245();gesture.moved=true;drop17()}
  if(gesture.moved){scroller.scrollLeft=gesture.sx-dx;scroller.scrollTop=gesture.sy-dy}
 };
 function release17(e){
@@ -8997,7 +9058,7 @@ function applyZoom(){if(!ready17){adapt17();return}
 }
 async function full17(){
  try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();if(screen.orientation?.lock)await screen.orientation.lock('landscape')}catch{}
- if(innerHeight>innerWidth)$('rotateHint').textContent='Active la rotation automatique du téléphone puis tourne-le sur le côté.'
+ if(innerHeight>innerWidth)$('rotateHint').textContent='Active la rotation automatique de l’appareil puis tourne-le sur le côté.'
 }
 $('wide17').onclick=full17;
 $('expand17').onclick=()=>document.fullscreenElement?document.exitFullscreen():full17();
@@ -11040,12 +11101,19 @@ addEventListener('pointerdown',landscape123,{once:true,capture:true})
 
 alignNames128()
 
+// V2.43 · la tringle basse du rouleau suit la hauteur réelle du texte.
+{const sheet=$('modal'),veil=$('overlay')
+ const foot243=()=>{if(!veil.hidden&&sheet.dataset.page==='goals63')veil.style.setProperty('--foot243',sheet.offsetTop+sheet.offsetHeight-9+'px')}
+ new ResizeObserver(foot243).observe(sheet)
+ new MutationObserver(foot243).observe(sheet,{childList:true,subtree:true})
+ addEventListener('resize',foot243)}
+
 // V2.02 · Classes qui remplacent les règles :has() les plus coûteuses.
 {const side=document.querySelector('.app .side'),modal=$('modal'),veil=$('overlay')
  const mark202=()=>{
   side.classList.toggle('unit202',!!side.querySelector('.unithead'))
   for(const n of modal.querySelectorAll('.leaf132'))n.classList.toggle('roles202',!!n.querySelector('.codexroles'))
-  document.body.classList.toggle('goals202',!veil.hidden&&modal.dataset.page==='goals63')
+  document.querySelector('.app>.top').classList.toggle('goals202',!veil.hidden&&modal.dataset.page==='goals63')
  }
  const eye=new MutationObserver(mark202)
  eye.observe(side,{childList:true,subtree:true});eye.observe(modal,{childList:true,subtree:true,attributes:true,attributeFilter:['data-page']});eye.observe(veil,{attributes:true,attributeFilter:['hidden']})

@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.45</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.47</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -1373,6 +1373,7 @@ body #overlay #modal[data-page=goals63] .roll129{flex:0 1 auto}
 /* V2.45 · le plateau glisse en un seul bloc */
 body .app #boardscroll{overflow:auto;scrollbar-width:none}
 #boardscroll::-webkit-scrollbar{display:none}
+#map246{display:flow-root;width:max-content;transform-origin:0 0}
 </style></head><body><svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
 <symbol id="curl128" viewBox="0 0 60 60"><path fill="currentColor" d="M1 1H59L17 4Q5 5 5 17L1 59ZM12 12Q38 4 41 16C44 26 26 27 32 16C28 25 46 22 37 15Q30 9 12 12M12 12Q4 38 16 41C26 44 27 26 16 32C25 28 22 46 15 37Q9 30 12 12M14 14Q28 17 30 30Q17 28 14 14M34 34l5 2 2 5-5-2Z"/></symbol>
 <symbol id="bell128" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="24" cy="7" r="4"/><path d="M6 35Q12 30 12 22Q12 10 24 10T36 22Q36 30 42 35Q24 31 6 35ZM6 35Q24 42 42 35M20 39Q24 49 28 39M12 29Q24 26 36 29M17 25Q16 16 22 14"/></g></symbol>
@@ -1400,7 +1401,7 @@ body .app #boardscroll{overflow:auto;scrollbar-width:none}
 <label>Mode daltonien<input id="contrast462" type="checkbox"></label>
 <p>Cercle bleu pour les alliés, losange orange pour les ennemis. Symboles distincts sur la mini-carte.</p>
 </section>
-<section id="slots462" aria-labelledby="rubric131" hidden></section><section id="audio462" aria-labelledby="rubric131" hidden><label for="music25">Musique<input type="range" min="0" max="100" step="1" id="music25"><output id="musicOut25"></output></label><label for="air25">Ambiance<input type="range" min="0" max="100" step="1" id="air25"><output id="airOut25"></output></label><label for="fx25">Bruitages<input type="range" min="0" max="100" step="1" id="fx25"><output id="fxOut25"></output></label><p id="state25"></p><div><button id="mute25">Couper le son</button></div></section><p role="status" id="message462"></p></div></div></dialog><div id="stage24" hidden role="dialog" aria-modal="true" aria-live="polite" aria-label="Dialogue de campagne"></div><div id="rotate17"><img alt="" id="mascot17"><h2>Tourne ton écran</h2><p id="rotateHint">Le jeu se joue en paysage. Tourne ton écran ou essaie le plein écran.</p><button id="wide17" class="primary">Passer en plein écran</button></div><div class="app"><header class="top"><div class="brand"><div class="crest">⚑</div><div><div class="eyebrow">Les marches de Brume · V0.38</div><h1>Les Terres Fracturées</h1></div></div><div class="actions"><button id="barracks">Renforts</button><button id="codexBtn">Unités</button><button data-sound25>♫ Son</button><button id="goals63">Objectifs</button><button id="helpBtn">Règles</button><button id="resultBtn" hidden>Bilan</button><button id="newBtn">Menu</button></div></header><div class="hud" id="hud"></div><main class="main"><section class="boardwrap" id="boardwrap"><div class="boardhead"><strong id="mapName"></strong><span class="small muted" id="objective">Éliminez le chef adverse</span></div><div class="boardscroll" id="boardscroll"><svg class="board" id="board" role="img" aria-label="Plateau de stratégie hexagonal"></svg></div><div class="toast" id="toast" aria-live="polite"></div><div class="boardfoot"><svg id="radar" aria-label="Mini-carte interactive, toucher pour déplacer la vue"></svg><div id="scout"></div><div class="legend"><span><i class="dot" style="background:#43d4ff"></i>Déplacement</span><span><i class="dot" style="background:#e89b79"></i>Attaque</span><span><i class="dot" style="background:#d4b77a"></i>Village</span></div><div class="actions"><button id="dangerBtn" aria-pressed="false">Menaces</button><button id="zoomBtn">Zoom +</button></div></div></section><aside class="side"><section class="card" id="selection"></section><section class="card" id="recruitCard"></section><section class="card"><h2>Journal de bataille</h2><div class="log" id="log"></div></section></aside></main><footer class="footer"><div><div id="turnLabel" class="gold" style="font-weight:700"></div><div class="small muted" id="footerHint"></div></div><div class="actions"><button id="undo451" aria-label="Annuler la dernière action" title="Annuler la dernière action" disabled>↶</button><button id="nextBtn" title="Unité suivante">Suivante</button><button class="primary" id="endBtn">Terminer le tour</button></div></footer></div><div class="overlay" id="overlay" hidden><div class="modal" id="modal"></div></div>
+<section id="slots462" aria-labelledby="rubric131" hidden></section><section id="audio462" aria-labelledby="rubric131" hidden><label for="music25">Musique<input type="range" min="0" max="100" step="1" id="music25"><output id="musicOut25"></output></label><label for="air25">Ambiance<input type="range" min="0" max="100" step="1" id="air25"><output id="airOut25"></output></label><label for="fx25">Bruitages<input type="range" min="0" max="100" step="1" id="fx25"><output id="fxOut25"></output></label><p id="state25"></p><div><button id="mute25">Couper le son</button></div></section><p role="status" id="message462"></p></div></div></dialog><div id="stage24" hidden role="dialog" aria-modal="true" aria-live="polite" aria-label="Dialogue de campagne"></div><div id="rotate17"><img alt="" id="mascot17"><h2>Tourne ton écran</h2><p id="rotateHint">Le jeu se joue en paysage. Tourne ton écran ou essaie le plein écran.</p><button id="wide17" class="primary">Passer en plein écran</button></div><div class="app"><header class="top"><div class="brand"><div class="crest">⚑</div><div><div class="eyebrow">Les marches de Brume · V0.38</div><h1>Les Terres Fracturées</h1></div></div><div class="actions"><button id="barracks">Renforts</button><button id="codexBtn">Unités</button><button data-sound25>♫ Son</button><button id="goals63">Objectifs</button><button id="helpBtn">Règles</button><button id="resultBtn" hidden>Bilan</button><button id="newBtn">Menu</button></div></header><div class="hud" id="hud"></div><main class="main"><section class="boardwrap" id="boardwrap"><div class="boardhead"><strong id="mapName"></strong><span class="small muted" id="objective">Éliminez le chef adverse</span></div><div class="boardscroll" id="boardscroll"><div id="map246"><svg class="board" id="board" role="img" aria-label="Plateau de stratégie hexagonal"></svg></div></div><div class="toast" id="toast" aria-live="polite"></div><div class="boardfoot"><svg id="radar" aria-label="Mini-carte interactive, toucher pour déplacer la vue"></svg><div id="scout"></div><div class="legend"><span><i class="dot" style="background:#43d4ff"></i>Déplacement</span><span><i class="dot" style="background:#e89b79"></i>Attaque</span><span><i class="dot" style="background:#d4b77a"></i>Village</span></div><div class="actions"><button id="dangerBtn" aria-pressed="false">Menaces</button><button id="zoomBtn">Zoom +</button></div></div></section><aside class="side"><section class="card" id="selection"></section><section class="card" id="recruitCard"></section><section class="card"><h2>Journal de bataille</h2><div class="log" id="log"></div></section></aside></main><footer class="footer"><div><div id="turnLabel" class="gold" style="font-weight:700"></div><div class="small muted" id="footerHint"></div></div><div class="actions"><button id="undo451" aria-label="Annuler la dernière action" title="Annuler la dernière action" disabled>↶</button><button id="nextBtn" title="Unité suivante">Suivante</button><button class="primary" id="endBtn">Terminer le tour</button></div></footer></div><div class="overlay" id="overlay" hidden><div class="modal" id="modal"></div></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);let W=12,H=10;const R=32,SQ=Math.sqrt(3),SAVE='terres_fracturees_v049';
@@ -5619,6 +5620,7 @@ function restore(){
  }catch{}return false
 }
 function remember26(){
+ if(document.hidden)cancelGesture246()
  if(preview26||!s||busy||s.side!==0||modalMode==='story24'||!ready17||innerHeight>innerWidth)return;
  const [x,y]=viewport17();if(!Number.isFinite(x+y))return;
  s.view26={x,y,scale:zoom?factor:0,unit:by(selected)?.id||null};save(true)
@@ -8679,6 +8681,7 @@ function closeRoll128(){
  setTimeout(end,matchMedia('(prefers-reduced-motion:reduce)').matches?0:410)
 }
 
+let refreshNames246
 function alignNames128(){
  let frame=0
  const schedule=()=>{if(frame)return;frame=requestAnimationFrame(()=>{
@@ -8689,6 +8692,7 @@ function alignNames128(){
  const hide=names.map(n=>{const r=n.getBoundingClientRect();return r.top<top||r.bottom>foot})
  names.forEach((n,i)=>n.style.visibility=hide[i]?'hidden':'visible')
  })}
+ refreshNames246=schedule
  new MutationObserver(schedule).observe($('board'),{childList:true,attributes:true,attributeFilter:['viewBox','width','height']})
  $('boardscroll').addEventListener('scroll',schedule,{passive:true})
  window.addEventListener('resize',schedule);schedule()
@@ -8701,7 +8705,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.45</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.47</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 17 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -8888,7 +8892,7 @@ $('selection').addEventListener('click',ev=>{if(ev.target.closest('#deselect39')
 let timer201=0
 function lively201(){
  timer201=0
- if(gesture?.moved){timer201=setTimeout(lively201,350);return}
+ if(preview246||gesture?.moved){timer201=setTimeout(lively201,350);return}
  const box=scroller.getBoundingClientRect(),X=box.left+box.width/2,Y=box.top+box.height/2,near=[]
  if(visualEnabled&&box.width)for(const n of $('board').querySelectorAll('.flag22,.smoke22,.ripple22,.glint')){
   const r=n.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2
@@ -8902,11 +8906,20 @@ let frame245=0
 function still245(){for(const n of $('board').querySelectorAll('.live201'))n.classList.remove('live201')}
 function cameraBox(){
  if(!timer201)timer201=setTimeout(lively201,350)
- if(gesture?.moved){frame245||=setTimeout(()=>{frame245=0;cameraFrame245()},120);return}
+ if(preview246||gesture?.moved){frame245||=setTimeout(()=>{frame245=0;cameraFrame245()},120);return}
  cameraFrame245()
 }
 function cameraFrame245(){
- const frame=$('frame');if(!frame)return;frame.style.display=zoom?'':'none';if(!zoom)return;
+ const frame=$('frame');if(!frame)return;
+ const p=preview246
+ if(p){
+  frame.style.display=p.f>p.fit+.005?'':'none'
+  const scale=p.vw/p.bw
+  frame.setAttribute('x',p.sx*scale);frame.setAttribute('y',p.sy*scale)
+  frame.setAttribute('width',Math.min(p.bw,p.w)*scale);frame.setAttribute('height',Math.min(p.bh,p.h)*scale)
+  return
+ }
+ frame.style.display=zoom?'':'none';if(!zoom)return;
  const b=$('board'),scale=b.viewBox.baseVal.width/b.clientWidth;
  for(let [key,n] of Object.entries({x:scroller.scrollLeft,y:scroller.scrollTop,width:Math.min(b.clientWidth,scroller.clientWidth),height:Math.min(b.clientHeight,scroller.clientHeight)}))frame.setAttribute(key,n*scale);
 }
@@ -8959,26 +8972,91 @@ scroller.addEventListener('scroll',cameraBox,{passive:true});
 
 const field=$('board'),fingers=new Map();
 let factor=1,fit=1,ready17=false,gesture=null,pendingCastle=null,recruitSpot=null,lastUnit=null;
+// V2.46 · Mesurer une fois au départ, garder le SVG et son défilement fixes.
+// sx et sy représentent la position future de la vue, en pixels CSS.
+const map246=$('map246')
+let preview246=null,raf246=0,wheel246=0
+function begin246(){
+ if(preview246)return preview246
+ const box=scroller.getBoundingClientRect(),b=field.getBoundingClientRect(),v=field.viewBox.baseVal
+ const w=scroller.clientWidth,h=scroller.clientHeight
+ if(!w||!h||!b.width||!b.height)return null
+ const min=Math.min(w/v.width,h/v.height)
+ preview246={w,h,left:box.left,top:box.top,vw:v.width,vh:v.height,fit:min,max:Math.max(min*3,2.1,zoom23()*1.25),
+  baseX:b.left-box.left,baseY:b.top-box.top,baseW:b.width,baseH:b.height,
+  f:factor,bw:b.width,bh:b.height,sx:scroller.scrollLeft,sy:scroller.scrollTop}
+ still245()
+ map246.style.willChange='transform'
+ return preview246
+}
+function offset246(view,size,scroll){return Math.max(0,(view-size)/2)-scroll}
+function anchor246(p,x,y){
+ return [(x-p.left-offset246(p.w,p.bw,p.sx))/p.bw,(y-p.top-offset246(p.h,p.bh,p.sy))/p.bh]
+}
+function pinch246(){
+ const p=begin246()
+ if(!p)return
+ const [x,y,d]=pair17()
+ gesture={moved:true,f:p.f,d,origin:anchor246(p,x,y)}
+}
+function move246(p,f,x,y,origin){
+ p.f=Math.max(p.fit,Math.min(f,p.max))
+ p.bw=Math.round(p.vw*p.f);p.bh=Math.round(p.vh*p.f)
+ p.sx=Math.max(0,Math.min(p.bw-p.w,origin[0]*p.bw-x+p.left))
+ p.sy=Math.max(0,Math.min(p.bh-p.h,origin[1]*p.bh-y+p.top))
+ if(!raf246)raf246=requestAnimationFrame(draw246)
+}
+function draw246(){
+ raf246=0
+ const p=preview246
+ if(!p)return
+ const dx=offset246(p.w,p.bw,p.sx)-p.baseX,dy=offset246(p.h,p.bh,p.sy)-p.baseY
+ map246.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+p.bw/p.baseW+','+p.bh/p.baseH+')'
+ cameraBox()
+}
+function clear246(){
+ cancelAnimationFrame(raf246);raf246=0
+ clearTimeout(wheel246);wheel246=0
+ preview246=null
+ map246.style.transform='';map246.style.willChange=''
+}
+function finish246(){
+ const p=preview246
+ if(!p)return
+ clear246()
+ // Même si le dernier mouvement précède l'image suivante, appliquer sa position.
+ setView(p.f,0,0,-Math.round(p.sx),-Math.round(p.sy))
+}
+function cancelGesture246(){
+ if(!gesture&&!preview246)return
+ fingers.clear();gesture=null;drop17();clearTimeout(hold126)
+ finish246();cameraBox()
+}
+window.addEventListener('blur',cancelGesture246)
 function viewport17(){
  let b=field.getBoundingClientRect(),r=scroller.getBoundingClientRect();
  return [(r.left+r.width/2-b.left)/(b.width||1),(r.top+r.height/2-b.top)/(b.height||1)]
 }
 function setView(f,x=.5,y=.5,cx=scroller.clientWidth/2,cy=scroller.clientHeight/2){
+ if(preview246){clear246();fingers.clear();gesture=null}
  let v=field.viewBox.baseVal,w=scroller.clientWidth,h=scroller.clientHeight;
  if(!w||!h||!v.width)return;
  fit=Math.min(w/v.width,h/v.height);
- factor=Math.max(fit,Math.min(f,Math.max(fit*3,2.1,zoom23()*1.25)));
+ const max=Math.max(fit*3,2.1,zoom23()*1.25)
+ factor=Math.max(fit,Math.min(f,max));
  let bw=Math.round(v.width*factor),bh=Math.round(v.height*factor);
  field.style.width=bw+'px';field.style.height=bh+'px';
- field.style.marginLeft=Math.max(0,(w-bw)/2)+'px';field.style.marginTop=Math.max(0,(h-bh)/2)+'px';
+ map246.style.marginLeft=Math.max(0,(w-bw)/2)+'px';map246.style.marginTop=Math.max(0,(h-bh)/2)+'px';
  scroller.scrollLeft=x*bw-cx;scroller.scrollTop=y*bh-cy;
  zoom=factor>fit+.005;
- $('boardwrap').classList.toggle('zoom',zoom);
+ // V2.47 · Conserver les styles du plateau en passant en vue entière.
  $('zoomBtn').textContent=zoom?'Vue entière':'Gros plan';
- $('plus17').disabled=factor>=Math.max(fit*3,2.1,zoom23()*1.25)-.005;$('minus17').disabled=!zoom;
+ refreshNames246?.()
+ $('plus17').disabled=factor>=max-.005;$('minus17').disabled=!zoom;
  cameraBox()
 }
 function adapt17(){
+ cancelGesture246()
  let v=field.viewBox.baseVal,w=scroller.clientWidth,h=scroller.clientHeight;
  if(!w||!h||!v.width)return;
  if(innerHeight>innerWidth){ready17=false;return}
@@ -8987,14 +9065,17 @@ function adapt17(){
  mini();focusUnit(by(selected)||leader(0))
  }else{let [x,y]=viewport17();setView(zoom?Math.max(factor,Math.min(zoom23(),w/v.width*1.1)):0,x,y);mini()}
 }
-function scaleAt(f,cx,cy,origin){
- let r=scroller.getBoundingClientRect(),b=field.getBoundingClientRect();
- let [x,y]=origin||[(cx-b.left)/b.width,(cy-b.top)/b.height];
- setView(f,x,y,cx-r.left,cy-r.top)
-}
-function changeZoom(k){setView(factor*k,...viewport17());mini()}
+function changeZoom(k){setView(factor*k,...viewport17())}
 $('minus17').onclick=()=>changeZoom(.77);$('plus17').onclick=()=>changeZoom(1.3);
-scroller.addEventListener('wheel',e=>{e.preventDefault();scaleAt(factor*Math.exp(-Math.sign(e.deltaY)*.18),e.clientX,e.clientY);mini()},{passive:false});
+scroller.addEventListener('wheel',e=>{
+ e.preventDefault()
+ if(fingers.size||!e.deltaY)return
+ const p=begin246()
+ if(!p)return
+ move246(p,p.f*Math.exp(-Math.sign(e.deltaY)*.18),e.clientX,e.clientY,anchor246(p,e.clientX,e.clientY))
+ clearTimeout(wheel246);wheel246=setTimeout(finish246,140)
+},{passive:false});
+document.addEventListener('pointerdown',()=>{if(wheel246)finish246()},true)
 function pair17(){
  let [p,q]=[...fingers.values()];return [(p.x+q.x)/2,(p.y+q.y)/2,Math.max(1,Math.hypot(p.x-q.x,p.y-q.y))]
 }
@@ -9021,14 +9102,17 @@ scroller.onpointerdown=e=>{
  if(pendingCastle&&pendingCastle.k===k){clearTimeout(pendingCastle.timer);pendingCastle.timer=setTimeout(drop17,500)}
  gesture={...pos,k,sx:scroller.scrollLeft,sy:scroller.scrollTop,moved:false}
  }else{
- drop17();still245();let [x,y,d]=pair17(),b=field.getBoundingClientRect();
- gesture={moved:true,f:factor,d,origin:[(x-b.left)/b.width,(y-b.top)/b.height]}
+ drop17();pinch246()
  }
 };
 scroller.onpointermove=e=>{
  if(!fingers.has(e.pointerId)||!gesture)return;
  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(fingers.size>=2){let [x,y,d]=pair17(),was=zoom;scaleAt(gesture.f*d/gesture.d,x,y,gesture.origin);if(!was&&zoom)mini();return}
+ if(fingers.size>=2){
+  if(preview246){const [x,y,d]=pair17();move246(preview246,gesture.f*d/gesture.d,x,y,gesture.origin)}
+  return
+ }
+ if(preview246){move246(preview246,preview246.f,e.clientX,e.clientY,gesture.origin);return}
  let dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
  if(Math.hypot(dx,dy)>7){if(!gesture.moved)still245();gesture.moved=true;drop17()}
  if(gesture.moved){scroller.scrollLeft=gesture.sx-dx;scroller.scrollTop=gesture.sy-dy}
@@ -9037,11 +9121,15 @@ function release17(e){
  if(!fingers.has(e.pointerId))return;
  let g=gesture;fingers.delete(e.pointerId);
  if(e.type!=='pointerup'){drop17();g.moved=true}
- if(fingers.size>=2){let [x,y,d]=pair17(),b=field.getBoundingClientRect();gesture={moved:true,f:factor,d,origin:[(x-b.left)/b.width,(y-b.top)/b.height]};return}
- if(fingers.size){gesture={...[...fingers.values()][0],moved:true,sx:scroller.scrollLeft,sy:scroller.scrollTop};return}
- gesture=null;
+ if(fingers.size>=2){pinch246();return}
+ if(fingers.size){
+  const pos=fingers.values().next().value
+  gesture={...pos,moved:true,origin:preview246&&anchor246(preview246,pos.x,pos.y)}
+  return
+ }
+ gesture=null;finish246();
  if(g&&!g.moved&&Math.hypot(g.x-e.clientX,g.y-e.clientY)<=7)tap17(g.k);
- else{drop17();mini()}
+ else{drop17();cameraBox()}
 }
 scroller.onpointerup=scroller.onpointercancel=scroller.onlostpointercapture=release17;
  let hold126=null

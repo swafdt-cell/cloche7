@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.47</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.48</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -1374,6 +1374,11 @@ body #overlay #modal[data-page=goals63] .roll129{flex:0 1 auto}
 body .app #boardscroll{overflow:auto;scrollbar-width:none}
 #boardscroll::-webkit-scrollbar{display:none}
 #map246{display:flow-root;width:max-content;transform-origin:0 0}
+</style><style>
+/* Écran tactile : fond des fenêtres assombri sans flou, trop coûteux pour une petite puce graphique */
+@media(pointer:coarse){html body #overlay.overlay#overlay,html body #modal#modal[data-page]{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+.mesure248{width:100%;border-collapse:collapse;font-size:14px}
+.mesure248 td{padding:3px 6px;border-bottom:1px solid #94572655;text-align:left}
 </style></head><body><svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
 <symbol id="curl128" viewBox="0 0 60 60"><path fill="currentColor" d="M1 1H59L17 4Q5 5 5 17L1 59ZM12 12Q38 4 41 16C44 26 26 27 32 16C28 25 46 22 37 15Q30 9 12 12M12 12Q4 38 16 41C26 44 27 26 16 32C25 28 22 46 15 37Q9 30 12 12M14 14Q28 17 30 30Q17 28 14 14M34 34l5 2 2 5-5-2Z"/></symbol>
 <symbol id="bell128" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="24" cy="7" r="4"/><path d="M6 35Q12 30 12 22Q12 10 24 10T36 22Q36 30 42 35Q24 31 6 35ZM6 35Q24 42 42 35M20 39Q24 49 28 39M12 29Q24 26 36 29M17 25Q16 16 22 14"/></g></symbol>
@@ -1395,11 +1400,13 @@ body .app #boardscroll{overflow:auto;scrollbar-width:none}
  <section id="play462" aria-labelledby="rubric131">
 <label>Confirmer la fin du tour si une unité peut encore agir<input id="ask462" type="checkbox"></label>
 <label>Animations des batailles<input id="fx462" type="checkbox"></label>
+<label>Décor animé (eau, fumée, drapeaux)<input id="decor248" type="checkbox"></label>
 <label>Dialogues sur parchemin<input id="paper55" type="checkbox"></label><label>Effets de combat allégés<input id="light52" type="checkbox"></label>
 <label>Vitesse des animations<select id="pace462"><option value="1">×1</option><option value="2">×2</option><option value="4">×4</option></select></label>
 <label>Taille du panneau et du texte<select id="size462"><option value="normal">Normale</option><option value="large">Grande</option></select></label>
 <label>Mode daltonien<input id="contrast462" type="checkbox"></label>
 <p>Cercle bleu pour les alliés, losange orange pour les ennemis. Symboles distincts sur la mini-carte.</p>
+<div><button id="mesure248" type="button">Mesurer la fluidité</button></div>
 </section>
 <section id="slots462" aria-labelledby="rubric131" hidden></section><section id="audio462" aria-labelledby="rubric131" hidden><label for="music25">Musique<input type="range" min="0" max="100" step="1" id="music25"><output id="musicOut25"></output></label><label for="air25">Ambiance<input type="range" min="0" max="100" step="1" id="air25"><output id="airOut25"></output></label><label for="fx25">Bruitages<input type="range" min="0" max="100" step="1" id="fx25"><output id="fxOut25"></output></label><p id="state25"></p><div><button id="mute25">Couper le son</button></div></section><p role="status" id="message462"></p></div></div></dialog><div id="stage24" hidden role="dialog" aria-modal="true" aria-live="polite" aria-label="Dialogue de campagne"></div><div id="rotate17"><img alt="" id="mascot17"><h2>Tourne ton écran</h2><p id="rotateHint">Le jeu se joue en paysage. Tourne ton écran ou essaie le plein écran.</p><button id="wide17" class="primary">Passer en plein écran</button></div><div class="app"><header class="top"><div class="brand"><div class="crest">⚑</div><div><div class="eyebrow">Les marches de Brume · V0.38</div><h1>Les Terres Fracturées</h1></div></div><div class="actions"><button id="barracks">Renforts</button><button id="codexBtn">Unités</button><button data-sound25>♫ Son</button><button id="goals63">Objectifs</button><button id="helpBtn">Règles</button><button id="resultBtn" hidden>Bilan</button><button id="newBtn">Menu</button></div></header><div class="hud" id="hud"></div><main class="main"><section class="boardwrap" id="boardwrap"><div class="boardhead"><strong id="mapName"></strong><span class="small muted" id="objective">Éliminez le chef adverse</span></div><div class="boardscroll" id="boardscroll"><div id="map246"><svg class="board" id="board" role="img" aria-label="Plateau de stratégie hexagonal"></svg></div></div><div class="toast" id="toast" aria-live="polite"></div><div class="boardfoot"><svg id="radar" aria-label="Mini-carte interactive, toucher pour déplacer la vue"></svg><div id="scout"></div><div class="legend"><span><i class="dot" style="background:#43d4ff"></i>Déplacement</span><span><i class="dot" style="background:#e89b79"></i>Attaque</span><span><i class="dot" style="background:#d4b77a"></i>Village</span></div><div class="actions"><button id="dangerBtn" aria-pressed="false">Menaces</button><button id="zoomBtn">Zoom +</button></div></div></section><aside class="side"><section class="card" id="selection"></section><section class="card" id="recruitCard"></section><section class="card"><h2>Journal de bataille</h2><div class="log" id="log"></div></section></aside></main><footer class="footer"><div><div id="turnLabel" class="gold" style="font-weight:700"></div><div class="small muted" id="footerHint"></div></div><div class="actions"><button id="undo451" aria-label="Annuler la dernière action" title="Annuler la dernière action" disabled>↶</button><button id="nextBtn" title="Unité suivante">Suivante</button><button class="primary" id="endBtn">Terminer le tour</button></div></footer></div><div class="overlay" id="overlay" hidden><div class="modal" id="modal"></div></div>
 <script>
@@ -8705,7 +8712,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.47</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.48</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 17 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -8893,6 +8900,7 @@ let timer201=0
 function lively201(){
  timer201=0
  if(preview246||gesture?.moved){timer201=setTimeout(lively201,350);return}
+ if(!prefs462.decor){still245();return}
  const box=scroller.getBoundingClientRect(),X=box.left+box.width/2,Y=box.top+box.height/2,near=[]
  if(visualEnabled&&box.width)for(const n of $('board').querySelectorAll('.flag22,.smoke22,.ripple22,.glint')){
   const r=n.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2
@@ -9393,7 +9401,7 @@ const audio25=(()=>{
 })();
 
 // Préférences locales, indépendantes de la partie et de ses sauvegardes.
-const prefs462={ask:true,large:false,contrast:false}
+const prefs462={ask:true,large:false,contrast:false,decor:!matchMedia('(pointer:coarse)').matches}
 try{
  const saved=JSON.parse(localStorage.getItem('terres_confort462'))
  for(const k of Object.keys(prefs462))if(typeof saved?.[k]==='boolean')prefs462[k]=saved[k]
@@ -9468,6 +9476,7 @@ for(const b of dialog462.querySelectorAll('[data-tab462]'))b.onclick=()=>tab462(
 function open462(){$('paper55').checked=paper55;
  $('ask462').checked=prefs462.ask
  $('contrast462').checked=prefs462.contrast
+ $('decor248').checked=prefs462.decor
  $('size462').value=prefs462.large?'large':'normal'
  $('light52').checked=light52; $('fx462').checked=visualEnabled
  $('pace462').value=speed
@@ -9478,6 +9487,7 @@ $('play462').onchange=()=>{paper55=$('paper55').checked;try{localStorage.setItem
  prefs462.ask=$('ask462').checked
  prefs462.large=$('size462').value==='large'
  prefs462.contrast=$('contrast462').checked
+ prefs462.decor=$('decor248').checked
  light52=$('light52').checked;try{localStorage.setItem('terres_light52',light52?'1':'0')}catch{}
  if(visualEnabled!==$('fx462').checked)fxBtn.click()
  speed=Number($('pace462').value)
@@ -9492,6 +9502,46 @@ $('play462').onchange=()=>{paper55=$('paper55').checked;try{localStorage.setItem
   if(pos){setView(zoom?factor:0,...pos);mini()}
  }
 }
+// V2.48 · Test de fluidité : mesures locales, affichées seulement, rien n'est envoyé ni enregistré.
+async function mesure248(){
+ if(!canStore462()){message462('À lancer depuis la bataille, pendant votre tour, sans déplacement en attente.');return}
+ dialog462.close()
+ const token=runId,frame=()=>new Promise(requestAnimationFrame),pause=ms=>new Promise(r=>setTimeout(r,ms)),keep=selected,decor=prefs462.decor,view=viewport17(),size=zoom?factor:0
+ const mid=a=>a.sort((x,y)=>x-y)[a.length>>1]
+ const flow=async step=>{const t0=performance.now(),d=[];let last=t0,i=0;while(performance.now()-t0<1800){step?.(i++);await frame();const n=performance.now();d.push(n-last);last=n}return Math.round(1000*d.length/(last-t0))+' images/s, pire '+Math.round(Math.max(...d))+' ms'}
+ const once=async f=>{const a=[];for(let i=0;i<5;i++){await pause(250);const t=performance.now();f(i);const js=performance.now()-t;await frame();await pause(0);a.push([performance.now()-t,js])}return Math.round(mid(a.map(x=>x[0])))+' ms (calcul '+Math.round(mid(a.map(x=>x[1])))+')'}
+ const rows=[],row=(a,b)=>rows.push([a,b]),alive=()=>token===runId&&!busy&&!modalMode
+ notify('Mesure en cours, ne touchez pas l’écran.')
+ try{
+  setView(zoom23());focusUnit(leader(0));await pause(700)
+  for(const on of [true,false]){
+   prefs462.decor=on;lively201();await pause(600);if(!alive())return
+   row('Repos, décor '+(on?'animé':'fixe'),await flow())
+   const x=scroller.scrollLeft,y=scroller.scrollTop
+   row('Glisser, décor '+(on?'animé':'fixe'),await flow(i=>{const k=Math.sin(i/9);scroller.scrollLeft=x+k*160;scroller.scrollTop=y+k*90}))
+   scroller.scrollLeft=x;scroller.scrollTop=y;if(!alive())return
+  }
+  const u=living(0).find(a=>!a.acted)||leader(0)
+  row('Toucher une unité',await once(i=>{selected=i%2?null:u.id;render()}))
+  if(!alive())return
+  row('Changer de zoom',await once(i=>setView(zoom23()*(i%2?1:.8))))
+  row('Ouvrir une fenêtre',await once(i=>{if(i%2)closeModal();else objectives63()}))
+  if(modalMode==='goals63')closeModal()
+ }finally{
+  prefs462.decor=decor;cameraBox()
+  if(token===runId){selected=keep;render();setView(size,...view);mini()}
+ }
+ let gpu='inconnue',model='';try{const g=document.createElement('canvas').getContext('webgl'),x=g.getExtension('WEBGL_debug_renderer_info');gpu=g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER);g.getExtension('WEBGL_lose_context')?.loseContext()}catch{}
+ try{const v=await navigator.userAgentData?.getHighEntropyValues(['model','platformVersion']);if(v)model=v.model+' · Android '+v.platformVersion}catch{}
+ row('Appareil',model||navigator.platform);row('Carte graphique',gpu)
+ row('Écran',innerWidth+' × '+innerHeight+', densité '+Math.round(devicePixelRatio*100)/100)
+ row('Processeur, mémoire',(navigator.hardwareConcurrency||'?')+' cœurs, '+(navigator.deviceMemory||'?')+' Go')
+ row('Chrome',(navigator.userAgent.match(/Chrome\/(\d+)/)||[])[1]||'?')
+ if(modalMode||token!==runId)return
+ showModal('mesure248','<h2>Fluidité · '+document.title.split('— ')[1]+'</h2><p class="small">'+$('mapName').textContent+', tour '+s.turn+'. Faites une capture d’écran de cette page.</p><table class="mesure248">'+rows.map(([a,b])=>'<tr><td>'+a+'</td><td><b>'+text160(b)+'</b></td></tr>').join('')+'</table><button class="wide primary" id="fin248">Retour au plateau</button>')
+ $('fin248').onclick=closeModal
+}
+$('mesure248').onclick=mesure248
 function canStore462(){
  return !preview26&&!busy&&!modalMode&&s.side===0&&s.winner===null&&!plan451&&!s.pending.length
 }

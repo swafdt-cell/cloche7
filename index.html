@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.48</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.49</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -473,8 +473,8 @@ body .app .footer .actions button{min-width:0;line-height:1.15}
 @media(max-width:570px){html body .app{grid-template-rows:44px minmax(0,1fr) auto}}@media(max-width:600px){body .app .top{display:flex!important;flex-wrap:nowrap!important;gap:2px;padding-inline:2px}.app .top .actions{width:auto!important;flex:none}.app .top #newBtn{width:auto!important;flex:none}.app .top #newBtn svg{display:block!important}.app .top #newBtn span{display:none}.app .top #newBtn{min-width:32px;justify-content:center}#strip17{gap:4px}#bar88{gap:3px;margin-left:3px}#bar88 svg,#save88 svg,[data-sound25] svg{width:17px;height:17px}#save88,[data-sound25]{min-width:30px}.app .top .actions{gap:2px}.app .top .actions button{font-size:10px!important;padding:2px 4px!important}#gold88{font-size:12px;gap:3px}#gold88 small{display:none}}
 #cycle40{white-space:nowrap;padding:2px 6px;font-size:14px;min-height:30px;color:#ffe1a3;background:#102625;border:1px solid #977b48}
 #strip17 small.income40{display:inline}
-#board .lamps40{display:none}
-#board.night40 .lamps40{display:inline}
+:is(#board,#sol249) .lamps40{display:none}
+:is(#board,#sol249).night40 .lamps40{display:inline}
 @media(max-width:680px){
 body .app .top{gap:3px;padding-inline:3px}
 #strip17{gap:5px}
@@ -1373,12 +1373,18 @@ body #overlay #modal[data-page=goals63] .roll129{flex:0 1 auto}
 /* V2.45 · le plateau glisse en un seul bloc */
 body .app #boardscroll{overflow:auto;scrollbar-width:none}
 #boardscroll::-webkit-scrollbar{display:none}
-#map246{display:flow-root;width:max-content;transform-origin:0 0}
+#map246{position:relative;display:flow-root;width:max-content;transform-origin:0 0}
 </style><style>
 /* Écran tactile : fond des fenêtres assombri sans flou, trop coûteux pour une petite puce graphique */
 @media(pointer:coarse){html body #overlay.overlay#overlay,html body #modal#modal[data-page]{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 .mesure248{width:100%;border-collapse:collapse;font-size:14px}
 .mesure248 td{padding:3px 6px;border-bottom:1px solid #94572655;text-align:left}
+</style><style>
+/* V2.49 · décor fixe dessous, cases accessibles, brouillard et unités dessus */
+body .app #boardscroll #sol249{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;margin:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
+#sol249 *{touch-action:none}
+body .app #boardscroll #board{position:relative;z-index:1;pointer-events:none;background:none;will-change:transform}
+#boardscroll:active #sol249{cursor:grabbing}
 </style></head><body><svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
 <symbol id="curl128" viewBox="0 0 60 60"><path fill="currentColor" d="M1 1H59L17 4Q5 5 5 17L1 59ZM12 12Q38 4 41 16C44 26 26 27 32 16C28 25 46 22 37 15Q30 9 12 12M12 12Q4 38 16 41C26 44 27 26 16 32C25 28 22 46 15 37Q9 30 12 12M14 14Q28 17 30 30Q17 28 14 14M34 34l5 2 2 5-5-2Z"/></symbol>
 <symbol id="bell128" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="24" cy="7" r="4"/><path d="M6 35Q12 30 12 22Q12 10 24 10T36 22Q36 30 42 35Q24 31 6 35ZM6 35Q24 42 42 35M20 39Q24 49 28 39M12 29Q24 26 36 29M17 25Q16 16 22 14"/></g></symbol>
@@ -1408,7 +1414,7 @@ body .app #boardscroll{overflow:auto;scrollbar-width:none}
 <p>Cercle bleu pour les alliés, losange orange pour les ennemis. Symboles distincts sur la mini-carte.</p>
 <div><button id="mesure248" type="button">Mesurer la fluidité</button></div>
 </section>
-<section id="slots462" aria-labelledby="rubric131" hidden></section><section id="audio462" aria-labelledby="rubric131" hidden><label for="music25">Musique<input type="range" min="0" max="100" step="1" id="music25"><output id="musicOut25"></output></label><label for="air25">Ambiance<input type="range" min="0" max="100" step="1" id="air25"><output id="airOut25"></output></label><label for="fx25">Bruitages<input type="range" min="0" max="100" step="1" id="fx25"><output id="fxOut25"></output></label><p id="state25"></p><div><button id="mute25">Couper le son</button></div></section><p role="status" id="message462"></p></div></div></dialog><div id="stage24" hidden role="dialog" aria-modal="true" aria-live="polite" aria-label="Dialogue de campagne"></div><div id="rotate17"><img alt="" id="mascot17"><h2>Tourne ton écran</h2><p id="rotateHint">Le jeu se joue en paysage. Tourne ton écran ou essaie le plein écran.</p><button id="wide17" class="primary">Passer en plein écran</button></div><div class="app"><header class="top"><div class="brand"><div class="crest">⚑</div><div><div class="eyebrow">Les marches de Brume · V0.38</div><h1>Les Terres Fracturées</h1></div></div><div class="actions"><button id="barracks">Renforts</button><button id="codexBtn">Unités</button><button data-sound25>♫ Son</button><button id="goals63">Objectifs</button><button id="helpBtn">Règles</button><button id="resultBtn" hidden>Bilan</button><button id="newBtn">Menu</button></div></header><div class="hud" id="hud"></div><main class="main"><section class="boardwrap" id="boardwrap"><div class="boardhead"><strong id="mapName"></strong><span class="small muted" id="objective">Éliminez le chef adverse</span></div><div class="boardscroll" id="boardscroll"><div id="map246"><svg class="board" id="board" role="img" aria-label="Plateau de stratégie hexagonal"></svg></div></div><div class="toast" id="toast" aria-live="polite"></div><div class="boardfoot"><svg id="radar" aria-label="Mini-carte interactive, toucher pour déplacer la vue"></svg><div id="scout"></div><div class="legend"><span><i class="dot" style="background:#43d4ff"></i>Déplacement</span><span><i class="dot" style="background:#e89b79"></i>Attaque</span><span><i class="dot" style="background:#d4b77a"></i>Village</span></div><div class="actions"><button id="dangerBtn" aria-pressed="false">Menaces</button><button id="zoomBtn">Zoom +</button></div></div></section><aside class="side"><section class="card" id="selection"></section><section class="card" id="recruitCard"></section><section class="card"><h2>Journal de bataille</h2><div class="log" id="log"></div></section></aside></main><footer class="footer"><div><div id="turnLabel" class="gold" style="font-weight:700"></div><div class="small muted" id="footerHint"></div></div><div class="actions"><button id="undo451" aria-label="Annuler la dernière action" title="Annuler la dernière action" disabled>↶</button><button id="nextBtn" title="Unité suivante">Suivante</button><button class="primary" id="endBtn">Terminer le tour</button></div></footer></div><div class="overlay" id="overlay" hidden><div class="modal" id="modal"></div></div>
+<section id="slots462" aria-labelledby="rubric131" hidden></section><section id="audio462" aria-labelledby="rubric131" hidden><label for="music25">Musique<input type="range" min="0" max="100" step="1" id="music25"><output id="musicOut25"></output></label><label for="air25">Ambiance<input type="range" min="0" max="100" step="1" id="air25"><output id="airOut25"></output></label><label for="fx25">Bruitages<input type="range" min="0" max="100" step="1" id="fx25"><output id="fxOut25"></output></label><p id="state25"></p><div><button id="mute25">Couper le son</button></div></section><p role="status" id="message462"></p></div></div></dialog><div id="stage24" hidden role="dialog" aria-modal="true" aria-live="polite" aria-label="Dialogue de campagne"></div><div id="rotate17"><img alt="" id="mascot17"><h2>Tourne ton écran</h2><p id="rotateHint">Le jeu se joue en paysage. Tourne ton écran ou essaie le plein écran.</p><button id="wide17" class="primary">Passer en plein écran</button></div><div class="app"><header class="top"><div class="brand"><div class="crest">⚑</div><div><div class="eyebrow">Les marches de Brume · V0.38</div><h1>Les Terres Fracturées</h1></div></div><div class="actions"><button id="barracks">Renforts</button><button id="codexBtn">Unités</button><button data-sound25>♫ Son</button><button id="goals63">Objectifs</button><button id="helpBtn">Règles</button><button id="resultBtn" hidden>Bilan</button><button id="newBtn">Menu</button></div></header><div class="hud" id="hud"></div><main class="main"><section class="boardwrap" id="boardwrap"><div class="boardhead"><strong id="mapName"></strong><span class="small muted" id="objective">Éliminez le chef adverse</span></div><div class="boardscroll" id="boardscroll"><div id="map246"><svg class="board" id="sol249" aria-hidden="true"></svg><svg class="board" id="board" role="img" aria-label="Plateau de stratégie hexagonal"></svg></div></div><div class="toast" id="toast" aria-live="polite"></div><div class="boardfoot"><svg id="radar" aria-label="Mini-carte interactive, toucher pour déplacer la vue"></svg><div id="scout"></div><div class="legend"><span><i class="dot" style="background:#43d4ff"></i>Déplacement</span><span><i class="dot" style="background:#e89b79"></i>Attaque</span><span><i class="dot" style="background:#d4b77a"></i>Village</span></div><div class="actions"><button id="dangerBtn" aria-pressed="false">Menaces</button><button id="zoomBtn">Zoom +</button></div></div></section><aside class="side"><section class="card" id="selection"></section><section class="card" id="recruitCard"></section><section class="card"><h2>Journal de bataille</h2><div class="log" id="log"></div></section></aside></main><footer class="footer"><div><div id="turnLabel" class="gold" style="font-weight:700"></div><div class="small muted" id="footerHint"></div></div><div class="actions"><button id="undo451" aria-label="Annuler la dernière action" title="Annuler la dernière action" disabled>↶</button><button id="nextBtn" title="Unité suivante">Suivante</button><button class="primary" id="endBtn">Terminer le tour</button></div></footer></div><div class="overlay" id="overlay" hidden><div class="modal" id="modal"></div></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);let W=12,H=10;const R=32,SQ=Math.sqrt(3),SAVE='terres_fracturees_v049';
@@ -8424,24 +8430,27 @@ function identity44(f){
  }).join('')
  return '<details class="army44" style="--army:'+army.color+'"><summary>'+army.name+' · '+title+'</summary><div><strong>'+hint+'</strong><p>'+tactics44[f]+'</p>'+rows+'</div></details>'
 }
-function renderBoard(){scan27();fogEvents27();$('dangerBtn').setAttribute('aria-pressed',String(!!dangerView));let b=$('board'),u=by(selected),e=by(target);reach=u&&u.side===0&&!u.walked&&!u.acted&&!busy?paths(u):{};const foe126=u&&u.side!==0&&!busy?paths(u,u.maxMp):{};let [lastX,lastY]=center(W-1,H-1);b.setAttribute('viewBox',`0 0 ${lastX+R+4} ${lastY+R*SQ/2+4}`);let threatCells=new Set();if(dangerView)perspective27(0,()=>{for(let e of enemies62())for(let k of attackEnvelope(e,dangerView===2).keys())threatCells.add(k)});let fresh=!groundCache||groundCache!==b.cache23;
- if(fresh){b.innerHTML=`<defs>${defs611()}<linearGradient id="mist27" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#293f48"/><stop offset=".46" stop-color="#192f39"/><stop offset="1" stop-color="#11232e"/></linearGradient>${art.map((_,i)=>i).map(i=>`<symbol id="land${i}" viewBox="0 0 100 100"><image href="${art[i]}" ${[28,29,30,31,36,38,40,42,44,46].includes(i)?'x="-5" y="-5" width="110" height="110"':'width="100" height="100"'}/></symbol>`).join("")}</defs><image pointer-events="none" width="${lastX+R+4}" height="${lastY+R*SQ/2+4}" preserveAspectRatio="none" href="${landscape(lastX+R+4,lastY+R*SQ/2+4)}"/><rect id="sky40" width="100%" height="100%" pointer-events="none"/>${corniche108()}<g id="cells23"></g><g id="fog27" pointer-events="none"></g><g id="units23"></g>`;
+let marks249=''
+function renderBoard(){scan27();fogEvents27();$('dangerBtn').setAttribute('aria-pressed',String(!!dangerView));let b=$('board'),u=by(selected),e=by(target);reach=u&&u.side===0&&!u.walked&&!u.acted&&!busy?paths(u):{};const foe126=u&&u.side!==0&&!busy?paths(u,u.maxMp):{};let [lastX,lastY]=center(W-1,H-1);const sol=$('sol249'),span249=`0 0 ${lastX+R+4} ${lastY+R*SQ/2+4}`;if(b.getAttribute('viewBox')!==span249){b.setAttribute('viewBox',span249);sol.setAttribute('viewBox',span249)}let threatCells=new Set();if(dangerView)perspective27(0,()=>{for(let e of enemies62())for(let k of attackEnvelope(e,dangerView===2).keys())threatCells.add(k)});let fresh=!groundCache||groundCache!==b.cache23;
+ if(fresh){sol.innerHTML=`<defs>${defs611()}<linearGradient id="mist27" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#293f48"/><stop offset=".46" stop-color="#192f39"/><stop offset="1" stop-color="#11232e"/></linearGradient>${art.map((_,i)=>i).map(i=>`<symbol id="land${i}" viewBox="0 0 100 100"><image href="${art[i]}" ${[28,29,30,31,36,38,40,42,44,46].includes(i)?'x="-5" y="-5" width="110" height="110"':'width="100" height="100"'}/></symbol>`).join("")}</defs><image pointer-events="none" width="${lastX+R+4}" height="${lastY+R*SQ/2+4}" preserveAspectRatio="none" href="${landscape(lastX+R+4,lastY+R*SQ/2+4)}"/><rect id="sky40" width="100%" height="100%" pointer-events="none"/>${corniche108()}<g id="cells23"></g>`;b.innerHTML='<g id="marks249"></g><g id="fog27" pointer-events="none"></g><g id="units23"></g>';marks249='';
  b.cache23=groundCache;b.tiles23=new Map();
  }
  const light40=moment40();
- $('sky40').setAttribute('fill',light40[3]);$('sky40').setAttribute('opacity',light40[4]);
- b.classList.toggle('night40',light40[2]<0);
- let html='';let stamps=[];
+ for(const [name,v] of [['fill',light40[3]],['opacity',light40[4]]])if($('sky40').getAttribute(name)!==String(v))$('sky40').setAttribute(name,v);
+ b.classList.toggle('night40',light40[2]<0);sol.classList.toggle('night40',light40[2]<0);
+ let html='';let stamps=[],marks='';
  const sites61=places61();for(let r=0;r<H;r++)for(let q=0;q<W;q++){let t=tile(q,r),[x,y]=center(q,r),k=key(q,r),lit=known27(0,q,r),occ=lit?at(q,r):null,isSel=u&&u.q===q&&u.r===r,isTarget=e&&e.q===q&&e.r===r,can=occ&&canAttack(u,occ,plan451?.q,plan451?.r)&&u.side===0&&!busy,walk=!plan451&&reach[k]!==undefined,threatened=threatCells.has(k),pin=walk&&!takes452(u,q,r)&&weapons(u).some(w=>w.mode==='melee')&&neighbors(q,r).some(([a,b])=>hostile62(0,at(a,b)?.side)&&pincer19(u,a,b,q,r));if(!lit)t=recalled80(k);
  const linked=can&&link46(u,occ)
- const site61=!lit?'':t.ruin612?place61(q,r):sites61.filter(a=>a.q===q&&a.r===r).map(a=>a.name+' · '+a.tip).join(' / ');const state=[site61,!!linked,lit,bowl234(q,r)?.on,s.hild68&&relicAt95(q,r)?.id,t.kind,t.owner,occ?.id,occ?.level,!!isSel,!!isTarget,!!can,walk,reach[k],foe126[k],threatened,pin,walk&&zoc(u,q,r)].join(':');
+ const site61=!lit?'':t.ruin612?place61(q,r):sites61.filter(a=>a.q===q&&a.r===r).map(a=>a.name+' · '+a.tip).join(' / ');const state=[site61,lit,bowl234(q,r)?.on,s.hild68&&relicAt95(q,r)?.id,t.kind,t.owner,occ?.id,occ?.level].join(':');
+ marks+=`${threatened?`<polygon points="${poly(x,y,R-3)}" fill="#df8555" fill-opacity=".25" stroke="#e9a277" stroke-dasharray="3 4"/>`: ''}${foe126[k]!==undefined&&!occ?`<polygon points="${poly(x,y,R-3)}" fill="#e0453a" fill-opacity=".24" stroke="#ff9a8a" stroke-width="1.3" stroke-dasharray="5 3"/>`:''}${walk?`<polygon points="${poly(x,y,R-3)}" fill="${pin?'#e4ad34':'#25beee'}" fill-opacity=".19" stroke="${pin?'#ffc86e':'#bcf2fa'}" stroke-width="1.15"/><text x="${x}" y="${y+19}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" stroke="#1b2b39" stroke-width="2.7" paint-order="stroke">${reach[k]}${zoc(u,q,r)?'!':''}</text>${pin?`<text class="pin19" x="${x}" y="${y-3}" text-anchor="middle" fill="#ffe38b" font-size="13" font-weight="900" stroke="#382706" stroke-width="3" paint-order="stroke">+25%</text>`:''}`:''}${can?`<polygon points="${poly(x,y,R-2)}" fill="#ff9b80" fill-opacity=".19" class="enemyTarget462" stroke="${linked?'#d3bbff':'#ffb39c'}" stroke-width="${linked?3.5:2.5}"/>`:''}${isSel||isTarget?`<polygon points="${poly(x,y,R-2)}" fill="none" stroke="${isSel?'#ffffff':'#ff967e'}" stroke-width="3"/>`:''}`;
  const old=b.tiles23.get(k);
  if(!fresh&&old?.state===state)continue;
- let markup=`<g class="tile" data-k="${k}" aria-label="${site61||(lit||Object.hasOwn(s.memory27[0],k)?ground203(q,r,t.kind):'Inexploré')}${occ?', '+unitName(occ):''}"><polygon class="base" points="${poly(x,y,R)}" fill="transparent" stroke="${station71()?"#392d29":"#588055"}" stroke-width="1.3"/>${terrainArt(t,q,r,x,y)}${threatened?`<polygon points="${poly(x,y,R-3)}" fill="#df8555" fill-opacity=".25" stroke="#e9a277" stroke-dasharray="3 4"/>`: ''}${foe126[k]!==undefined&&!occ?`<polygon points="${poly(x,y,R-3)}" fill="#e0453a" fill-opacity=".24" stroke="#ff9a8a" stroke-width="1.3" stroke-dasharray="5 3"/>`:''}${walk?`<polygon points="${poly(x,y,R-3)}" fill="${pin?'#e4ad34':'#25beee'}" fill-opacity=".19" stroke="${pin?'#ffc86e':'#bcf2fa'}" stroke-width="1.15"/><text x="${x}" y="${y+19}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" stroke="#1b2b39" stroke-width="2.7" paint-order="stroke">${reach[k]}${zoc(u,q,r)?'!':''}</text>${pin?`<text class="pin19" x="${x}" y="${y-3}" text-anchor="middle" fill="#ffe38b" font-size="13" font-weight="900" stroke="#382706" stroke-width="3" paint-order="stroke">+25%</text>`:''}`:''}${can?`<polygon points="${poly(x,y,R-2)}" fill="#ff9b80" fill-opacity=".19" class="enemyTarget462" stroke="${linked?'#d3bbff':'#ffb39c'}" stroke-width="${linked?3.5:2.5}"/>`:''}${isSel||isTarget?`<polygon points="${poly(x,y,R-2)}" fill="none" stroke="${isSel?'#ffffff':'#ff967e'}" stroke-width="3"/>`:''}</g>`;
+ let markup=`<g class="tile" data-k="${k}" aria-label="${site61||(lit||Object.hasOwn(s.memory27[0],k)?ground203(q,r,t.kind):'Inexploré')}${occ?', '+unitName(occ):''}"><polygon class="base" points="${poly(x,y,R)}" fill="transparent" stroke="${station71()?"#392d29":"#588055"}" stroke-width="1.3"/>${terrainArt(t,q,r,x,y)}</g>`;
  if(fresh){html+=markup;stamps.push([k,state])}
  else{let node=old.node;node.insertAdjacentHTML('beforebegin',markup);b.tiles23.set(k,{state,node:node.previousElementSibling});node.remove()}
  }
  if(fresh){let layer=$('cells23');layer.innerHTML=html;let nodes=layer.children;stamps.forEach(([k,state],i)=>b.tiles23.set(k,{state,node:nodes[i]}));}
+ if(marks!==marks249){$('marks249').innerHTML=marks;marks249=marks}
  html='';
  if(!s.fog27&&fogStamp27){$('fog27').innerHTML='';fogStamp27='';radar.tiles26=null}
  if(s.fog27){
@@ -8455,7 +8464,7 @@ function renderBoard(){scan27();fogEvents27();$('dangerBtn').setAttribute('aria-
   const limit=occupied48.has(key(v.q,v.r-1))?43:v.r===0&&v.q%2===0?51:Infinity
   html+=figure(v,limit)
  }
-b.classList.toggle('noFX',!visualEnabled);$('units23').innerHTML=marks53()+html+marker38()+route451(u);b.querySelectorAll('.battlefx').forEach(n=>n.remove());mini();
+b.classList.toggle('noFX',!visualEnabled);sol.classList.toggle('noFX',!visualEnabled);$('units23').innerHTML=marks53()+html+marker38()+route451(u);b.querySelectorAll('.battlefx').forEach(n=>n.remove());mini();
  if(zoom&&!skip462&&visualEvents.length){
  let action=visualEvents.find(v=>v.kind==='strike')||visualEvents[0];
  if(action.to&&(!busy||visualEnabled))pointCamera(...action.to);
@@ -8712,7 +8721,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.48</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.49</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 17 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -8902,16 +8911,16 @@ function lively201(){
  if(preview246||gesture?.moved){timer201=setTimeout(lively201,350);return}
  if(!prefs462.decor){still245();return}
  const box=scroller.getBoundingClientRect(),X=box.left+box.width/2,Y=box.top+box.height/2,near=[]
- if(visualEnabled&&box.width)for(const n of $('board').querySelectorAll('.flag22,.smoke22,.ripple22,.glint')){
+ if(visualEnabled&&box.width)for(const n of $('map246').querySelectorAll('.flag22,.smoke22,.ripple22,.glint')){
   const r=n.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2
   if(x>box.left&&x<box.right&&y>box.top&&y<box.bottom)near.push([n,(x-X)**2+(y-Y)**2])
  }
  const keep=new Set(near.sort((a,b)=>a[1]-b[1]).slice(0,24).map(a=>a[0]))
- for(const n of $('board').querySelectorAll('.live201'))if(!keep.has(n))n.classList.remove('live201')
+ for(const n of $('map246').querySelectorAll('.live201'))if(!keep.has(n))n.classList.remove('live201')
  for(const n of keep)n.classList.add('live201')
 }
 let frame245=0
-function still245(){for(const n of $('board').querySelectorAll('.live201'))n.classList.remove('live201')}
+function still245(){for(const n of $('map246').querySelectorAll('.live201'))n.classList.remove('live201')}
 function cameraBox(){
  if(!timer201)timer201=setTimeout(lively201,350)
  if(preview246||gesture?.moved){frame245||=setTimeout(()=>{frame245=0;cameraFrame245()},120);return}
@@ -8976,7 +8985,7 @@ function navigate(ev){
 }
 radar.onpointerdown=e=>{radar.setPointerCapture(e.pointerId);navigate(e)};
 radar.onpointermove=e=>{if(radar.hasPointerCapture(e.pointerId))navigate(e)};
-scroller.addEventListener('scroll',cameraBox,{passive:true});
+scroller.addEventListener('scroll',()=>{if(!timer201)timer201=setTimeout(lively201,350);frame245||=setTimeout(()=>{frame245=0;cameraFrame245()},120)},{passive:true});
 
 const field=$('board'),fingers=new Map();
 let factor=1,fit=1,ready17=false,gesture=null,pendingCastle=null,recruitSpot=null,lastUnit=null;
@@ -9162,7 +9171,7 @@ document.addEventListener('fullscreenchange',()=>{$('expand17').textContent=docu
 let fromMap17=false;
 document.addEventListener('pointerdown',e=>{fromMap17=scroller.contains(e.target)},true);
 document.addEventListener('click',e=>{if(fromMap17&&e.isTrusted&&e.detail!==0){e.stopImmediatePropagation();e.preventDefault();fromMap17=false}},true);
-$('dangerBtn').onclick=()=>{dangerView=(dangerView+1)%3;$('dangerBtn').textContent=['Menaces','Directes','Après trajet'][dangerView];renderBoard();notify(['Menaces masquées.','Menaces : portée actuelle.','Menaces : déplacement et attaque possibles au prochain tour, estimation sans changement de positions.'][dangerView]);};$('zoomBtn').onclick=()=>{zoom=!zoom;applyZoom();};let fxBtn=document.createElement('button');fxBtn.textContent='FX '+(visualEnabled?'✓':'×');fxBtn.title='Activer / désactiver les animations';fxBtn.setAttribute('aria-pressed',String(visualEnabled));$('zoomBtn').after(fxBtn);fxBtn.onclick=()=>{visualEnabled=!visualEnabled;$('board').classList.toggle('noFX',!visualEnabled);try{localStorage.setItem('terres_fx',visualEnabled?'1':'0')}catch(e){}fxBtn.textContent='FX '+(visualEnabled?'✓':'×');fxBtn.setAttribute('aria-pressed',String(visualEnabled));};
+$('dangerBtn').onclick=()=>{dangerView=(dangerView+1)%3;$('dangerBtn').textContent=['Menaces','Directes','Après trajet'][dangerView];renderBoard();notify(['Menaces masquées.','Menaces : portée actuelle.','Menaces : déplacement et attaque possibles au prochain tour, estimation sans changement de positions.'][dangerView]);};$('zoomBtn').onclick=()=>{zoom=!zoom;applyZoom();};let fxBtn=document.createElement('button');fxBtn.textContent='FX '+(visualEnabled?'✓':'×');fxBtn.title='Activer / désactiver les animations';fxBtn.setAttribute('aria-pressed',String(visualEnabled));$('zoomBtn').after(fxBtn);fxBtn.onclick=()=>{visualEnabled=!visualEnabled;for(const id of ['board','sol249'])$(id).classList.toggle('noFX',!visualEnabled);try{localStorage.setItem('terres_fx',visualEnabled?'1':'0')}catch(e){}fxBtn.textContent='FX '+(visualEnabled?'✓':'×');fxBtn.setAttribute('aria-pressed',String(visualEnabled));};
 document.documentElement.style.setProperty('--meadow','url("'+grass.src+'")');
 try{let v=Number(localStorage.getItem('terres_speed'));if([1,2,4].includes(v))speed=v}catch{}
 let quick=document.createElement('button');quick.id='pace';quick.textContent='×'+speed;quick.title='Vitesse des animations';$('rail17').append(fxBtn,quick);quick.onclick=()=>{speed=speed===1?2:speed===2?4:1;quick.textContent='×'+speed;try{localStorage.setItem('terres_speed',speed)}catch{}}

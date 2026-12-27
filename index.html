@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.51</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.53</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -6160,7 +6160,7 @@ function edge205(u,allies,enemies){
  return foe?sum([u,...allies])/foe:1
 }
 function tactics19(units){
- if(s.difficulty==='easy')return null;const shots205=new Map(),bold205=!prudent205.has(me98);
+ if(s.difficulty==='easy'||s.difficulty==='normal'&&s.hild68?.index<4&&me98>0)return null;const shots205=new Map(),bold205=!prudent205.has(me98);
  const enemies=enemies62(me98),chief=leader(me98),plans=new Map(),urgent=new Set();let exposure=0;
  if(chief)for(const e of enemies){
   if(distance(e.q,e.r,chief.q,chief.r)>e.maxMp+Math.max(...weapons(e).map(w=>w.range)))continue;
@@ -7506,14 +7506,15 @@ function recess76(q,r,occupied){
  return '<g class="recess76" transform="translate('+dx+' '+dy+')"><use href="#mine71_0" x="'+(-size/2)+'" y="'+(-size/2)+'" width="'+size+'" height="'+size+'"/></g>'
 }
 
+function back252(a,o){return a?'<g transform="translate(-15 -17)">'+o+'</g>':o}
 function lodge75(q,r,occupied){
  const chapter=chapters68[s.hild68.index]
  const i=chapter.houses.findIndex(([x,y])=>q===x&&r===y)
  const variant=([ [0,1,3,2,0,1], [1,0,3,1,2,3,2,0,1], [0,3,1,2,0,1,3,0,1,2,3] ][s.hild68.index-4]?.[i]??((q+r)%4))
  const [x,y]=[[22,46],[647,46],[22,649],[647,649]][variant]
- const size=occupied?39:60
- if(sealed187(q,r))return shadow190+art190(1+((q*7+r*3)%5<2?1:0),occupied?-13:0,occupied?-10:-7,occupied?39:56) // V1.90
- return recess76(q,r,occupied)+'<ellipse cy="12" rx="23" ry="8" fill="#190f18" opacity=".48"/><svg class="lodge75" x="'+(occupied?-32:-30)+'" y="'+(occupied?-30:-37)+'" width="'+size+'" height="'+size+'" viewBox="'+x+' '+y+' 585 585" overflow="hidden"><use href="#homes75"/></svg>'+(i%3===2?"":icon76(3,i%2?20:-20,10,19))
+ const size=60
+ if(sealed187(q,r))return shadow190+art190(1+((q*7+r*3)%5<2?1:0),occupied?-15:0,occupied?-24:-7,56) // V1.90
+ return recess76(q,r,occupied)+'<ellipse cy="12" rx="23" ry="8" fill="#190f18" opacity=".48"/><svg class="lodge75" x="'+(occupied?-45:-30)+'" y="'+(occupied?-54:-37)+'" width="'+size+'" height="'+size+'" viewBox="'+x+' '+y+' 585 585" overflow="hidden"><use href="#homes75"/></svg>'+(i%3===2?"":icon76(3,i%2?20:-20,10,19))
 }
 function ledge105(q,r){
  // Chaque tronçon s'arrête aux ouvertures des lacets et de la brèche.
@@ -7709,7 +7710,7 @@ const props200={"gear":[[12,6,"11 - Treuil à saumure"],[15,8,"16 - Bac à sel"]
  const lodge=lodge75
  lodge75=function(q,r,a){
   if(!salt200())return lodge(q,r,a)
-  return shade(25,17,.5)+pic('09 - Poste des sauniers',a?39:59,a?7:23,a?-13:0)
+  return back252(a,shade(25,17,.5)+pic('09 - Poste des sauniers',59,23,0))
  }
  const floor=floor71
  floor71=function(g,w,h,rand){
@@ -7824,10 +7825,10 @@ const names212=["Dune","Récif","Varech","Barque","Navire de Varka","Corsaire","
  }
  const lodge=lodge75
  lodge75=function(q,r,a){
-  if(sea223()){const n=neighbors(q,r).some(p=>kind(...p)==='n')?'Abri de pêche':'Cabane du passeur';return (n==='Abri de pêche'?'':shade(22,14))+pic(n,a?36:54,a?4:20,a?-14:0)}
+  if(sea223()){const n=neighbors(q,r).some(p=>kind(...p)==='n')?'Abri de pêche':'Cabane du passeur';return back252(a,(n==='Abri de pêche'?'':shade(22,14))+pic(n,54,20,0))}
   if(!port212())return lodge(q,r,a)
   const n=r<6?'Poste des sauniers':q===19&&r===18?'Camp orque':neighbors(q,r).some(p=>kind(...p)==='l')&&r>12&&r<18?'Abri de pêche':'Cabane du passeur'
-  return (n==='Abri de pêche'?'':shade(22,14))+pic(n,a?36:54,a?4:20,a?-14:0)
+  return back252(a,(n==='Abri de pêche'?'':shade(22,14))+pic(n,54,20,0))
  }
  const floor=floor71
  floor71=function(g,w,h,rand){
@@ -7937,7 +7938,7 @@ const names228=["pic","cimes","sapins","falaise","basalte","neve","crevasse","co
  const lodge=lodge75
  lodge75=function(q,r,a){
   if(!snow234())return lodge(q,r,a)
-  return shade(22,14)+'<use href="#port212_9" transform="translate('+((a?-14:0)-(a?18:27))+' '+((a?4:20)-(a?39.5:59.2))+') scale('+(a?.36:.54)+' '+(a?.395:.592)+')"/>'
+  return back252(a,shade(22,14)+'<use href="#port212_9" transform="translate(-27 -39.2) scale(.54 .592)"/>')
  }
  const keep=keep76
  keep76=function(q,r,home,a){
@@ -8042,11 +8043,11 @@ function scenery251(t,q,r,x,y,a){
   const fort=k==='c',side=fort?home:t.owner
   const local=!fort&&s.hild68&&({farm:28,mill:29,hamlet:30})[chapters68[s.hild68.index].places.find(p=>p[0]===q&&p[1]===r)?.[2]]
    const id=side==null?local||(seals()&&s.campaign.index===0&&n===1?(q+r)%2?31:30:28+n):36+2*faction(side)+Number(fort)
-  const size=fort?(a?57:66):(a?34:49)
-  o=(fort?'<ellipse cy="12" rx="21" ry="7" fill="#192c27" opacity=".22"/>':'<g style="filter:drop-shadow(0px 3px 2px #22192860)">')+image(id,size,a?(fort?10:-14):0,(a?6:19)-size/2,size,a?.82:1)+(fort?'':'</g>')
+  const size=fort?(a?57:66):49
+  o=(fort?'<ellipse cy="12" rx="21" ry="7" fill="#192c27" opacity=".22"/>':'<g style="filter:drop-shadow(0px 3px 2px #22192860)">')+image(id,size,a?(fort?10:-15):0,(a?(fort?6:2):19)-size/2,size,a&&fort?.82:1)+(fort?'':'</g>')
  }
  if(k==='v'&&!a&&!station71())o+='<g class="lamps40" pointer-events="none"><ellipse cy="1" rx="10" ry="6" fill="#ffb143" opacity=".23"/><path d="M-6 2v-3M1 3v-4M6 1v-3" stroke="#fff195" stroke-width="2.1"/></g>';
- if(k==='v'&&!a&&!station71())o+=`<g transform="translate(-4 -23)"><circle class="smoke22" r="2.7" fill="#fff5df" style="animation-delay:-${n*.7}s"/><circle class="smoke22" r="2" fill="#eee7da" style="animation-delay:-${1.5+n*.7}s"/></g>`
+ if(k==='v'&&!station71())o+=`<g transform="translate(${a?'-19 -40':'-4 -23'})"><circle class="smoke22" r="2.7" fill="#fff5df" style="animation-delay:-${n*.7}s"/><circle class="smoke22" r="2" fill="#eee7da" style="animation-delay:-${1.5+n*.7}s"/></g>`
  if(k==='v'||k==='c'&&home>=0)o+=`<g transform="translate(${home>=0?(station71()?'-73 -38':'8 -11'):'3 -2'})"><path d="M13 -7V-29" stroke="#432e19" stroke-width="2"/><circle cx="13" cy="-29" r="1.7" fill="#ffda91"/><path class="flag22" style="animation-delay:-${n*.41}s" d="M13 -27Q17 -29 22 -27L29 -27L25 -22L29 -17Q24 -16 21 -17Q17 -19 13 -17Z" stroke="#332c24" stroke-width="1" fill="${t.owner==null?'#fff5cf':flag97(t,q,r)}"/></g>`
  if(k==='v'&&s.rule23==='relay'&&s.beacons23.includes(key(q,r)))o+=`<circle cx="0" cy="0" r="26" fill="none" stroke="#ffe07e" stroke-width="2.4" stroke-dasharray="6 3"/><text x="0" y="-17" font-size="21" text-anchor="middle" fill="#ffdf61" stroke="#482906" stroke-width="3" paint-order="stroke">★</text>`;
  if(k==='w'||k==='l')o+=`<path class="ripple22" style="animation-delay:-${n*.78}s" d="M-16 4q4 2 10 0M3 -12q3 1 9 0" fill="none" stroke="#9de9ed"/><path class="glint"  d="M-12 -6q5 -2 9 0m3 13q6 -2 12 -1" stroke="#cfffff" stroke-linecap="round" fill="none" style="animation-delay:-${n*.38}s"/>`
@@ -8858,7 +8859,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.51</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.53</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 17 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>

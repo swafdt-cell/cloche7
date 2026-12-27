@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.49</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.50</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -5616,6 +5616,7 @@ function readSlot(mode,fac=null){
  }}catch{}return null
 }
 function save(keepView=false){
+ clearTimeout(save250);save250=0
  if(preview26||!s)return;scan27();if(!keepView)delete s.view26;
  let mode=s.hild68?'hild68':s.campaign?'campaign':'skirmish',fac=seals()?6:arc37()?faction(0):null,name=slot(mode,fac);
  try{
@@ -8340,7 +8341,7 @@ function commit451(){
  protectBack451=0
  if(!order451(()=>move(by(id),q,r),'Déplacement',true))return cancel451()
  target=null
- save()
+ saveLater250()
  render()
  checkModal()
 }
@@ -8430,7 +8431,126 @@ function identity44(f){
  }).join('')
  return '<details class="army44" style="--army:'+army.color+'"><summary>'+army.name+' · '+title+'</summary><div><strong>'+hint+'</strong><p>'+tactics44[f]+'</p>'+rows+'</div></details>'
 }
+// V2.50 · Décor aplati : même dessin, sans décalages empilés. Chrome reprend chacun d'eux à chaque image, même quand rien ne bouge là.
+const NS250='http://www.w3.org/2000/svg',shape250=new Map()
+// Décalages et agrandissements simples d'un attribut transform, ou null si autre chose (rotation…).
+function simple250(text){
+ let x=0,y=0,kx=1,ky=1
+ for(const [,name,args] of (text||'').matchAll(/(\w+)\(([^)]*)\)/g)){
+  const [a,b]=args.trim().split(/[\s,]+/).map(Number)
+  if(name==='translate'){x+=kx*a;y+=ky*(b||0)}
+  else if(name==='scale'){kx*=a;ky*=b??a}
+  else return null
+ }
+ return kx&&ky?[x,y,kx,ky]:null
+}
+function picture250(href){
+ if(shape250.has(href))return shape250.get(href)
+ const d=href?.startsWith('#')&&document.getElementById(href.slice(1));let r=null
+ const im=d&&(d.tagName==='image'?d:d.tagName==='symbol'&&d.children.length===1&&d.firstElementChild.tagName==='image'&&d.getAttribute('viewBox')==='0 0 100 100'?d.firstElementChild:null)
+ if(im){
+  const g=n=>+im.getAttribute(n)||0,v={x:g('x'),y:g('y'),w:g('width'),h:g('height'),sym:d!==im,par:im.getAttribute('preserveAspectRatio'),href:im.getAttribute('href')}
+  // Une image plus grande que son cadre est rognée par le navigateur : la laisser telle quelle.
+  const plain=[...im.attributes].every(a=>['id','x','y','width','height','href','preserveAspectRatio'].includes(a.name))
+  if(plain&&v.w&&v.h&&(!v.sym||v.x>=0&&v.y>=0&&v.x+v.w<=100&&v.y+v.h<=100))r=v
+ }
+ if(d)shape250.set(href,r)
+ return r
+}
+const has250=(n,list)=>[...n.attributes].every(a=>list.includes(a.name))
+// Renvoie les dessins équivalents, posés directement dans la case, ou null.
+function bake250(n,m){
+ const own=n.hasAttribute('transform')?simple250(n.getAttribute('transform')):[0,0,1,1]
+ if(!own)return null
+ const t=[m[0]+m[2]*own[0],m[1]+m[3]*own[1],m[2]*own[2],m[3]*own[3]],num=k=>+n.getAttribute(k)||0
+ if(n.tagName==='g'){
+  if(!has250(n,['transform','pointer-events']))return null
+  const out=[]
+  for(const c of n.children){const r=bake250(c,t);if(!r)return null;out.push(...r)}
+  return out
+ }
+ const put=(tag,o)=>{const e=document.createElementNS(NS250,tag);for(const k in o)if(o[k]!=null)e.setAttribute(k,typeof o[k]==='number'?+o[k].toFixed(3):o[k]);e.setAttribute('pointer-events','none');return [e]}
+ const op=n.getAttribute('opacity')
+ if(n.tagName==='use'){
+  if(!has250(n,['href','transform','x','y','width','height','opacity']))return null
+  const p=picture250(n.getAttribute('href'));if(!p)return null
+  let k=1,j=1
+  if(p.sym){if(!num('width')||num('width')!==num('height'))return null;k=j=num('width')/100}
+  const side={preserveAspectRatio:p.par,opacity:op&&+op!==1?op:null}
+  // Miroir : un seul transform, sur l'image.
+  if(t[2]<0||t[3]<0)return put('image',{href:p.href,x:num('x')+p.x*k,y:num('y')+p.y*j,width:p.w*k,height:p.h*j,transform:'matrix('+[t[2],0,0,t[3],t[0],t[1]].map(v=>+v.toFixed(3)).join(' ')+')',...side})
+  return put('image',{href:p.href,x:t[0]+t[2]*(num('x')+p.x*k),y:t[1]+t[3]*(num('y')+p.y*j),width:t[2]*p.w*k,height:t[3]*p.h*j,...side})
+ }
+ if(n.tagName==='ellipse'){
+  if(!has250(n,['cx','cy','rx','ry','fill','opacity','transform']))return null
+  return put('ellipse',{cx:t[0]+t[2]*num('cx'),cy:t[1]+t[3]*num('cy'),rx:Math.abs(t[2])*num('rx'),ry:Math.abs(t[3])*num('ry'),fill:n.getAttribute('fill'),'fill-opacity':op})
+ }
+ return null
+}
+function flat250(cell){
+ for(const n of [...cell.children]){
+  if(n.tagName==='polygon')continue
+  const r=bake250(n,[0,0,1,1])
+  if(r)n.replaceWith(...r)
+  else if(n.tagName==='g')for(const c of [...n.children]){const q=bake250(c,[0,0,1,1]);if(q)c.replaceWith(...q)}
+ }
+}
+
+// Sol, murs et poteaux des forteresses : 130 tracés par case deviennent une image vectorielle, nette à tout zoom.
+function fort250(defs){
+ for(const d of defs.querySelectorAll('g[id$="77floor"],g[id$="77wall"],g[id$="77post"]')){
+  let art=new XMLSerializer().serializeToString(d)
+  if(/<(use|image)|class=|var\(/.test(art))continue
+  const need=[...new Set([...art.matchAll(/url\(["']?#([^)"']+)/g)].map(m=>m[1]))].map(id=>document.getElementById(id))
+  if(need.some(n=>!n||!/Gradient$/.test(n.tagName)))continue
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1440" viewBox="-72 -72 144 144"><defs>'+need.map(n=>new XMLSerializer().serializeToString(n)).join('')+'</defs>'+art+'</svg>'
+  const im=document.createElementNS(NS250,'image')
+  for(const [k,v] of Object.entries({x:-72,y:-72,width:144,height:144,href:'data:image/svg+xml,'+encodeURIComponent(svg)}))im.setAttribute(k,v)
+  d.replaceChildren(im)
+ }
+}
 let marks249=''
+// V2.50 · Chaque unité garde son dessin tant qu'il ne change pas.
+const units250=new Map()
+function drawUnits250(b,parts){
+ const g=$('units23')
+ if(units250.host!==g){units250.clear();units250.host=g}
+ const wanted=new Set(parts.map(p=>p[0]))
+ for(const [k,p] of units250)if(!wanted.has(k)){for(const n of p.nodes)n.remove();units250.delete(k)}
+ let at=g.firstChild
+ for(const [k,html] of parts){
+  let p=units250.get(k)
+  if(!p||p.html!==html||p.nodes.some(n=>n.parentNode!==g||n.classList?.contains('speaks24'))){
+   for(const n of p?.nodes||[]){if(n===at)at=at.nextSibling;n.remove()}
+   const box=document.createElementNS(b.namespaceURI,'g')
+   box.innerHTML=html
+   p={html,nodes:[...box.childNodes]}
+   units250.set(k,p)
+   if(k==='lieux')refreshNames246?.()
+  }
+  for(const n of p.nodes){if(n===at)at=at.nextSibling;else g.insertBefore(n,at)}
+ }
+}
+// Une unité animée est refaite au rendu suivant, comme avant.
+function animated250(events){
+ for(const e of events)for(const id of [e.id,e.victim]){const p=units250.get(id);if(p)p.html=null}
+}
+// Mini-carte, sauvegarde et cadre : après la marche.
+let mini250=0,save250=0,moving250=false
+function miniLater250(){
+ clearTimeout(mini250);mini250=0
+ const e=visualEnabled&&!skip462&&visualEvents.find(e=>e.kind==='move')
+ if(!e||!$('dots26')||matchMedia('(prefers-reduced-motion: reduce)').matches)return mini()
+ mini250=setTimeout(()=>{mini250=0;if(s)mini();refreshNames246?.()},walkTime64(e.route?.length||2)/speed+60)
+}
+function saveLater250(){
+ const game=s
+ clearTimeout(save250)
+ save250=setTimeout(()=>{save250=0;if(s===game)save()},900)
+}
+function flush250(){if(save250)save()}
+window.addEventListener('pagehide',flush250)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush250()})
 function renderBoard(){scan27();fogEvents27();$('dangerBtn').setAttribute('aria-pressed',String(!!dangerView));let b=$('board'),u=by(selected),e=by(target);reach=u&&u.side===0&&!u.walked&&!u.acted&&!busy?paths(u):{};const foe126=u&&u.side!==0&&!busy?paths(u,u.maxMp):{};let [lastX,lastY]=center(W-1,H-1);const sol=$('sol249'),span249=`0 0 ${lastX+R+4} ${lastY+R*SQ/2+4}`;if(b.getAttribute('viewBox')!==span249){b.setAttribute('viewBox',span249);sol.setAttribute('viewBox',span249)}let threatCells=new Set();if(dangerView)perspective27(0,()=>{for(let e of enemies62())for(let k of attackEnvelope(e,dangerView===2).keys())threatCells.add(k)});let fresh=!groundCache||groundCache!==b.cache23;
  if(fresh){sol.innerHTML=`<defs>${defs611()}<linearGradient id="mist27" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#293f48"/><stop offset=".46" stop-color="#192f39"/><stop offset="1" stop-color="#11232e"/></linearGradient>${art.map((_,i)=>i).map(i=>`<symbol id="land${i}" viewBox="0 0 100 100"><image href="${art[i]}" ${[28,29,30,31,36,38,40,42,44,46].includes(i)?'x="-5" y="-5" width="110" height="110"':'width="100" height="100"'}/></symbol>`).join("")}</defs><image pointer-events="none" width="${lastX+R+4}" height="${lastY+R*SQ/2+4}" preserveAspectRatio="none" href="${landscape(lastX+R+4,lastY+R*SQ/2+4)}"/><rect id="sky40" width="100%" height="100%" pointer-events="none"/>${corniche108()}<g id="cells23"></g>`;b.innerHTML='<g id="marks249"></g><g id="fog27" pointer-events="none"></g><g id="units23"></g>';marks249='';
  b.cache23=groundCache;b.tiles23=new Map();
@@ -8447,9 +8567,9 @@ function renderBoard(){scan27();fogEvents27();$('dangerBtn').setAttribute('aria-
  if(!fresh&&old?.state===state)continue;
  let markup=`<g class="tile" data-k="${k}" aria-label="${site61||(lit||Object.hasOwn(s.memory27[0],k)?ground203(q,r,t.kind):'Inexploré')}${occ?', '+unitName(occ):''}"><polygon class="base" points="${poly(x,y,R)}" fill="transparent" stroke="${station71()?"#392d29":"#588055"}" stroke-width="1.3"/>${terrainArt(t,q,r,x,y)}</g>`;
  if(fresh){html+=markup;stamps.push([k,state])}
- else{let node=old.node;node.insertAdjacentHTML('beforebegin',markup);b.tiles23.set(k,{state,node:node.previousElementSibling});node.remove()}
+ else{let node=old.node;node.insertAdjacentHTML('beforebegin',markup);flat250(node.previousElementSibling);b.tiles23.set(k,{state,node:node.previousElementSibling});node.remove()}
  }
- if(fresh){let layer=$('cells23');layer.innerHTML=html;let nodes=layer.children;stamps.forEach(([k,state],i)=>b.tiles23.set(k,{state,node:nodes[i]}));}
+ if(fresh){let layer=$('cells23');const box=document.createElementNS(NS250,'g');shape250.clear();fort250(sol);box.innerHTML=html;for(const c of box.children)flat250(c);layer.replaceChildren(...box.children);let nodes=layer.children;stamps.forEach(([k,state],i)=>b.tiles23.set(k,{state,node:nodes[i]}));}
  if(marks!==marks249){$('marks249').innerHTML=marks;marks249=marks}
  html='';
  if(!s.fog27&&fogStamp27){$('fog27').innerHTML='';fogStamp27='';radar.tiles26=null}
@@ -8458,18 +8578,19 @@ function renderBoard(){scan27();fogEvents27();$('dangerBtn').setAttribute('aria-
  if(fresh||stamp!==fogStamp27){$('fog27').innerHTML=fogLayer27();fogStamp27=stamp}
  }
  const visible48=s.units.filter(u=>u.hp>0&&seen27(u)).sort((a,b)=>center(a.q,a.r)[1]-center(b.q,b.r)[1])
+ const parts=[['lieux',marks53()]]
  const occupied48=new Set(visible48.map(v=>key(v.q,v.r)))
  for(const v of visible48){
   // Garder la barre de vie de la case supérieure dégagée, sans révéler le brouillard.
   const limit=occupied48.has(key(v.q,v.r-1))?43:v.r===0&&v.q%2===0?51:Infinity
-  html+=figure(v,limit)
+  parts.push([v.id,figure(v,limit)])
  }
-b.classList.toggle('noFX',!visualEnabled);sol.classList.toggle('noFX',!visualEnabled);$('units23').innerHTML=marks53()+html+marker38()+route451(u);b.querySelectorAll('.battlefx').forEach(n=>n.remove());mini();
+b.classList.toggle('noFX',!visualEnabled);sol.classList.toggle('noFX',!visualEnabled);parts.push(['quete',marker38()],['trajet',route451(u)]);drawUnits250(b,parts);b.querySelectorAll('.battlefx').forEach(n=>n.remove());moving250=visualEvents.length>0;miniLater250();
  if(zoom&&!skip462&&visualEvents.length){
  let action=visualEvents.find(v=>v.kind==='strike')||visualEvents[0];
  if(action.to&&(!busy||visualEnabled))pointCamera(...action.to);
  }
- playVisuals(b);if(modalMode==='talk54'&&talks101()?.queue?.length){const row=talks101().queue[0],line=row.scene.lines[row.pos];if(line[3])frame63(line[3],line[2])}}
+ moving250=false;animated250(visualEvents);playVisuals(b);if(modalMode==='talk54'&&talks101()?.queue?.length){const row=talks101().queue[0],line=row.scene.lines[row.pos];if(line[3])frame63(line[3],line[2])}}
 function notify(msg){$('toast').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',2400);}
 function book33(){
  return '<details class="traitBook33"><summary>2 traits par recrue · Voir les effets</summary>Les deux traits sont tirés au recrutement selon les attaques du soldat. Ils restent acquis après chaque promotion et chaque rappel. Les chefs et les invocations en sont exclus.'+display33({traits33:Object.keys(talents33)})+'Les valeurs affichées avant recrutement sont les valeurs de base. Les pourcentages sont arrondis à l’entier le plus proche. Intelligent réduit aussi le seuil de soin au niveau maximal.</details>'
@@ -8700,7 +8821,7 @@ function closeRoll128(){
 let refreshNames246
 function alignNames128(){
  let frame=0
- const schedule=()=>{if(frame)return;frame=requestAnimationFrame(()=>{
+ const schedule=()=>{if(frame||mini250)return;frame=requestAnimationFrame(()=>{
  frame=0
  const top=document.querySelector('.app>.top').getBoundingClientRect().bottom
  const foot=document.querySelector('.app>.footer').getBoundingClientRect().top
@@ -8709,19 +8830,19 @@ function alignNames128(){
  names.forEach((n,i)=>n.style.visibility=hide[i]?'hidden':'visible')
  })}
  refreshNames246=schedule
- new MutationObserver(schedule).observe($('board'),{childList:true,attributes:true,attributeFilter:['viewBox','width','height']})
+ new MutationObserver(schedule).observe($('board'),{attributes:true,attributeFilter:['viewBox','width','height']})
  $('boardscroll').addEventListener('scroll',schedule,{passive:true})
  window.addEventListener('resize',schedule);schedule()
 }
 
 
-function showModal(mode,html){if(mode==='result')audio25.cue(s.winner===0?'win':'loss');if(mode==='promotion')audio25.cue('rise');drop17();$('modal').dataset.page=mode==='unit161'?'goals63':mode;remount();modalMode=mode;$('modal').classList.remove('closing128');open128(mode,html);audio25.sync();$('overlay').hidden=false;$('modal').scrollTop=0;}
+function showModal(mode,html){flush250();if(mode==='result')audio25.cue(s.winner===0?'win':'loss');if(mode==='promotion')audio25.cue('rise');drop17();$('modal').dataset.page=mode==='unit161'?'goals63':mode;remount();modalMode=mode;$('modal').classList.remove('closing128');open128(mode,html);audio25.sync();$('overlay').hidden=false;$('modal').scrollTop=0;}
 function remount(){if($('roster129')?.firstElementChild)$('recruitCard').append($('roster129').firstElementChild);if($('popupArmy')&&$('popupArmy').contains($('recruitCard')))$('selection').after($('recruitCard'))}
 function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.49</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.50</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 17 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -8923,7 +9044,7 @@ let frame245=0
 function still245(){for(const n of $('map246').querySelectorAll('.live201'))n.classList.remove('live201')}
 function cameraBox(){
  if(!timer201)timer201=setTimeout(lively201,350)
- if(preview246||gesture?.moved){frame245||=setTimeout(()=>{frame245=0;cameraFrame245()},120);return}
+ if(moving250||preview246||gesture?.moved){frame245||=setTimeout(()=>{frame245=0;cameraFrame245()},120);return}
  cameraFrame245()
 }
 function cameraFrame245(){
@@ -9639,6 +9760,7 @@ for(const v of [{"names":["Pisteuse","Pisteur"],"sex":1,"width":37,"format":[1.0
  formats48.set(v.idle,v.format)
  art53.set(v.idle,{...v,style:'trappeur',arms:art108[v.sex].arms})
 }
+function put250(n,name,v){if(n.getAttribute(name)!==v)n.setAttribute(name,v)}
 function choreo53(board,events,walk,rate){
  const actors=new Map()
  function add(id,action){
@@ -9685,13 +9807,13 @@ function choreo53(board,events,walk,rate){
     const p=action(u,t)
     if(p&&(!pose||(p.priority||0)>=(pose.priority||0)))pose=p
    }
-   img.setAttribute('visibility',pose?'hidden':'visible')
-   view.setAttribute('visibility',pose?'visible':'hidden')
+   put250(img,'visibility',pose?'hidden':'visible')
+   put250(view,'visibility',pose?'visible':'hidden')
    if(!pose)continue
    const scale=img.parentNode.transform.baseVal.getItem(1).matrix
    const sign=pose.flip===undefined?1:(pose.flip?-1:1)*Math.sign(scale.a)
-   view.setAttribute('viewBox',pose.frame*96+' 0 96 96')
-   view.setAttribute('transform','translate('+((pose.x||0)/scale.a)+' '+((pose.y||0)/scale.d)+') scale('+sign+' 1)')
+   put250(view,'viewBox',pose.frame*96+' 0 96 96')
+   put250(view,'transform','translate('+((pose.x||0)/scale.a)+' '+((pose.y||0)/scale.d)+') scale('+sign+' 1)')
   }
   if(t<end&&board.isConnected)requestAnimationFrame(draw)
  }

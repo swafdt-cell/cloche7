@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.50</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.51</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -1376,7 +1376,7 @@ body .app #boardscroll{overflow:auto;scrollbar-width:none}
 #map246{position:relative;display:flow-root;width:max-content;transform-origin:0 0}
 </style><style>
 /* Écran tactile : fond des fenêtres assombri sans flou, trop coûteux pour une petite puce graphique */
-@media(pointer:coarse){html body #overlay.overlay#overlay,html body #modal#modal[data-page]{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+@media(pointer:coarse){html.modest251 body #overlay.overlay#overlay,html.modest251 body #modal#modal[data-page]{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 .mesure248{width:100%;border-collapse:collapse;font-size:14px}
 .mesure248 td{padding:3px 6px;border-bottom:1px solid #94572655;text-align:left}
 </style><style>
@@ -1385,6 +1385,11 @@ body .app #boardscroll #sol249{position:absolute;inset:0;z-index:0;display:block
 #sol249 *{touch-action:none}
 body .app #boardscroll #board{position:relative;z-index:1;pointer-events:none;background:none;will-change:transform}
 #boardscroll:active #sol249{cursor:grabbing}
+</style><style>
+/* V2.51 · ornements des pages : peints sur le cadre, ils restent aux coins quand le texte défile */
+#modal .cod128>div>.corner128{display:none!important}
+body #overlay#overlay #modal#modal .cod128>div{border:0 solid transparent!important;border-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'219'%20height%3D'219'%20viewBox%3D'0%200%20219%20219'%3E%3Cg%20fill%3D'%238b471d'%3E%3Cpath%20transform%3D'translate(13%2013)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3Cpath%20transform%3D'translate(206%2013)%20scale(-1%201)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3Cpath%20transform%3D'translate(13%20206)%20scale(1%20-1)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3Cpath%20transform%3D'translate(206%20206)%20scale(-1%20-1)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 73 / 5.7cqw / 0 stretch!important}
+body #overlay#overlay #modal#modal[data-page="sheet39"] .cod128>div.west128{border-image-source:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'219'%20height%3D'219'%20viewBox%3D'0%200%20219%20219'%3E%3Cg%20fill%3D'%238b471d'%3E%3Cpath%20transform%3D'translate(206%2013)%20scale(-1%201)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3Cpath%20transform%3D'translate(13%20206)%20scale(1%20-1)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3Cpath%20transform%3D'translate(206%20206)%20scale(-1%20-1)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important}
 </style></head><body><svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
 <symbol id="curl128" viewBox="0 0 60 60"><path fill="currentColor" d="M1 1H59L17 4Q5 5 5 17L1 59ZM12 12Q38 4 41 16C44 26 26 27 32 16C28 25 46 22 37 15Q30 9 12 12M12 12Q4 38 16 41C26 44 27 26 16 32C25 28 22 46 15 37Q9 30 12 12M14 14Q28 17 30 30Q17 28 14 14M34 34l5 2 2 5-5-2Z"/></symbol>
 <symbol id="bell128" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="24" cy="7" r="4"/><path d="M6 35Q12 30 12 22Q12 10 24 10T36 22Q36 30 42 35Q24 31 6 35ZM6 35Q24 42 42 35M20 39Q24 49 28 39M12 29Q24 26 36 29M17 25Q16 16 22 14"/></g></symbol>
@@ -3883,7 +3888,7 @@ function marks68(mini){
  const map=chapters68[s.hild68.index]
  let html='<g pointer-events="none">'
  for(const [q,r,type,name] of map.places){if(station71()&&!known27(0,q,r))continue;
-  const [x,y]=center(q,r),busy=!type||at(q,r)||tile(q,r).kind==='v'&&['farm','mill','hamlet'].includes(type)||type==='bridge'||(s.hild68?.index===2&&s.hild68.sun92&&q===30&&(r===2||r===4));if(station71()&&at(q,r)&&!mini)continue
+  const [x,y]=center(q,r),busy=!type||tile(q,r).kind==='v'&&['farm','mill','hamlet'].includes(type)||type==='bridge'||(s.hild68?.index===2&&s.hild68.sun92&&q===30&&(r===2||r===4));if(station71()&&at(q,r)&&!mini)continue
   html+='<g transform="translate('+x+' '+y+')">'+(mini?'<circle r="16" fill="#ffd974" stroke="#392315" stroke-width="4"/>':(busy?'':'<g transform="translate(0 -5) scale(.87)">'+art61({type})+'</g>')+'<g transform="translate(0 '+(name==='Crête des bergers'?4:26)+')"><text class="place128" fill="#27190f" style="text-shadow:none;stroke:none;filter:none;font-family:Georgia,serif;font-style:italic" font-size="10" text-anchor="middle" font-weight="600">'+name+'</text></g>')+'</g>'
  }
  return html+'</g>'
@@ -6435,7 +6440,7 @@ function playVisuals(b,events=visualEvents.splice(0)){
  if(!visualEnabled||!events.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const layer=document.createElementNS(b.namespaceURI,'g');layer.setAttribute('class','battlefx');b.append(layer);
  const group=(markup,container=layer)=>{let g=document.createElementNS(b.namespaceURI,'g');g.innerHTML=markup;container.append(g);return g};
- const anim=(g,frames,duration,delay=0,fill='none')=>g?.animate(frames,{duration:duration/speed,delay:delay/speed,fill,easing:'linear'});
+ const anim=(g,frames,duration,delay=0,fill='none')=>{const time={duration:duration/speed,delay:delay/speed,fill,easing:'linear'};if(g?.dataset?.uid)b.querySelector('[data-bar251="'+g.dataset.uid+'"]')?.animate(frames,time);return g?.animate(frames,time)};
  const shift=(x,y)=>`translate(${x}px,${y}px)`;
  const unit=id=>b.querySelector(`[data-uid="${id}"]`);
  let start=0;
@@ -7508,7 +7513,7 @@ function lodge75(q,r,occupied){
  const [x,y]=[[22,46],[647,46],[22,649],[647,649]][variant]
  const size=occupied?39:60
  if(sealed187(q,r))return shadow190+art190(1+((q*7+r*3)%5<2?1:0),occupied?-13:0,occupied?-10:-7,occupied?39:56) // V1.90
- return recess76(q,r,occupied)+'<ellipse cy="12" rx="23" ry="8" fill="#190f18" opacity=".48"/><svg class="lodge75" x="'+(occupied?-32:-30)+'" y="'+(occupied?-30:-37)+'" width="'+size+'" height="'+size+'" viewBox="'+x+' '+y+' 585 585" overflow="hidden"><use href="#homes75"/></svg>'+(occupied||i%3===2?"":icon76(3,i%2?20:-20,10,19))
+ return recess76(q,r,occupied)+'<ellipse cy="12" rx="23" ry="8" fill="#190f18" opacity=".48"/><svg class="lodge75" x="'+(occupied?-32:-30)+'" y="'+(occupied?-30:-37)+'" width="'+size+'" height="'+size+'" viewBox="'+x+' '+y+' 585 585" overflow="hidden"><use href="#homes75"/></svg>'+(i%3===2?"":icon76(3,i%2?20:-20,10,19))
 }
 function ledge105(q,r){
  // Chaque tronçon s'arrête aux ouvertures des lacets et de la brèche.
@@ -7996,11 +8001,21 @@ function terrainArt(t,q,r,x,y){
  return base+'<g class="lameSol" pointer-events="none" transform="translate('+x+' '+y+')"><title>'+relics95[lame].name+'</title>'+mark208(lame,-19,-21,38)+'</g>'
 }
 function sceneryAtelier(t,q,r,x,y){
+ const a=known27(0,q,r)?at(q,r):null
+ if(!a)return scenery251(t,q,r,x,y,null)
+ const drawn=/<(use|image|path|rect)/,own=scenery251(t,q,r,x,y,a)
+ if(drawn.test(own))return own
+ const full=scenery251(t,q,r,x,y,null)
+ if(!drawn.test(full))return own
+ const i=s.hild68?.index,k=t.kind,hall=kitchen81()&&q===dining81.hall[0]&&r===dining81.hall[1]
+ return k==='c'||i>=4&&i<=11&&'dyk'.includes(k)&&!hall?'<g transform="translate('+(x+18)+' '+(y-10)+') scale(.8) translate('+-x+' '+-y+')" pointer-events="none">'+full+'</g>':full
+}
+function scenery251(t,q,r,x,y,a){
  if(t.ruin612){
   const smoke=t.ruin612==='fire'?'<circle class="smoke22" cy="-6" r="4" fill="#534d47"/><circle class="smoke22" cx="4" cy="-5" r="3" fill="#352e26" style="animation-delay:-1.6s"/>':''
   return '<g pointer-events="none" transform="translate('+x+' '+y+')"><ellipse rx="23" ry="13" cy="3" fill="#362d22" opacity=".53"/><g style="filter:grayscale(.89) brightness(.7)"><use href="#land8" x="-22" y="-16" width="38" height="29"/><use href="#land10" x="-6" y="-10" width="26" height="22"/></g>'+smoke+'</g>'
  }
- const k=t.kind,a=known27(0,q,r)?at(q,r):null
+ const k=t.kind
  if(s.hild68){const art=decor104(k,q,r,a);if(art)return '<g pointer-events="none" transform="translate('+x+' '+y+')">'+art+'</g>'}
  const home=yard74()&&q===27&&r===15?1:(s.starts23||MAPS[s.map].starts).findIndex(([i,j])=>i===q&&j===r)
  let seed=Math.imul(1+q+64*r+4096*s.map,0x9e3779b1)>>>0
@@ -8021,7 +8036,7 @@ function sceneryAtelier(t,q,r,x,y){
   }
  }else if(k==='b'){
   o='<g transform="rotate('+(axis22(q,r)*180/Math.PI)+')">'+image(24+n,crossing69()?92:69,0,0,crossing69()?49:39)+'</g>'
- }else if(k==='c'&&station71()){o=keep76(q,r,home,a);if(s.hild68.index===4&&q===1&&r===8&&!a)o+='<use href="#mine71_11" x="-15" y="-16" width="30" height="30"/>'}else if(k==='c'&&home<0){
+ }else if(k==='c'&&station71()){o=keep76(q,r,home,a);if(s.hild68.index===4&&q===1&&r===8)o+='<use href="#mine71_11" x="'+(a?4:-15)+'" y="'+(a?-25:-16)+'" width="30" height="30"/>'}else if(k==='c'&&home<0){
   o=a?'':t.owner==null?image(32+n,42,0,-5):tower47(race47(q,r))
  }else if(k==='v'&&station71()){o=lodge75(q,r,a)}else if(k==='v'||k==='c'){
   const fort=k==='c',side=fort?home:t.owner
@@ -8043,6 +8058,7 @@ function captive213(v){
  const [x,y]=center(v.q,v.r)
  return '<g pointer-events="none" data-team="'+v.side+'" class="unit-art cage213" data-uid="'+v.id+'"><title>'+(v.first||unitName(v))+' · en cage</title><g transform="translate('+x+' '+y+')">'+cage213art(false)+'</g>'+sprite(v.role,v.side,x,y,1,origin53(v),v.level,v.branch,v.rankName,v.sex,37,v.hero60)+'<g transform="translate('+x+' '+y+')">'+cage213art(true)+'<circle cx="-26" cy="-29" r="8" fill="#225897" stroke="#f1f5ff" stroke-width="1.25"/><text x="-26" y="-25" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">'+v.level+'</text></g></g>'
 }
+function bar251(v){return `<g pointer-events="none" data-team="${v.side}" data-bar251="${v.id}"><g transform="translate(${center(v.q,v.r)})">${/<rect x="-20" y="17"[^]*?opacity="\.55"\/>/.exec(figure(v))[0]}</g></g>`}
 function figure(v,maxHeight=Infinity){
  if(v.cage213)return captive213(v)
  let [x,y]=center(v.q,v.r),c=tint97(v),ready=!v.side&&!v.acted,active=selected===v.id
@@ -8533,7 +8549,7 @@ function drawUnits250(b,parts){
 }
 // Une unité animée est refaite au rendu suivant, comme avant.
 function animated250(events){
- for(const e of events)for(const id of [e.id,e.victim]){const p=units250.get(id);if(p)p.html=null}
+ for(const e of events)for(const id of [e.id,e.victim,'barre'+e.id,'barre'+e.victim]){const p=units250.get(id);if(p)p.html=null}
 }
 // Mini-carte, sauvegarde et cadre : après la marche.
 let mini250=0,save250=0,moving250=false
@@ -8581,11 +8597,11 @@ function renderBoard(){scan27();fogEvents27();$('dangerBtn').setAttribute('aria-
  const parts=[['lieux',marks53()]]
  const occupied48=new Set(visible48.map(v=>key(v.q,v.r)))
  for(const v of visible48){
-  // Garder la barre de vie de la case supérieure dégagée, sans révéler le brouillard.
-  const limit=occupied48.has(key(v.q,v.r-1))?43:v.r===0&&v.q%2===0?51:Infinity
+  const limit=v.r===0&&v.q%2===0?51:Infinity
   parts.push([v.id,figure(v,limit)])
  }
-b.classList.toggle('noFX',!visualEnabled);sol.classList.toggle('noFX',!visualEnabled);parts.push(['quete',marker38()],['trajet',route451(u)]);drawUnits250(b,parts);b.querySelectorAll('.battlefx').forEach(n=>n.remove());moving250=visualEvents.length>0;miniLater250();
+b.classList.toggle('noFX',!visualEnabled);sol.classList.toggle('noFX',!visualEnabled);for(const v of visible48)if(!v.cage213&&occupied48.has(key(v.q,v.r+1)))parts.push(['barre'+v.id,bar251(v)])
+parts.push(['quete',marker38()],['trajet',route451(u)]);drawUnits250(b,parts);b.querySelectorAll('.battlefx').forEach(n=>n.remove());moving250=visualEvents.length>0;miniLater250();
  if(zoom&&!skip462&&visualEvents.length){
  let action=visualEvents.find(v=>v.kind==='strike')||visualEvents[0];
  if(action.to&&(!busy||visualEnabled))pointCamera(...action.to);
@@ -8842,7 +8858,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.50</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.51</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 17 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -9531,10 +9547,14 @@ const audio25=(()=>{
 })();
 
 // Préférences locales, indépendantes de la partie et de ses sauvegardes.
-const prefs462={ask:true,large:false,contrast:false,decor:!matchMedia('(pointer:coarse)').matches}
+const touch251=matchMedia('(pointer:coarse)').matches,modest251=touch251&&navigator.deviceMemory<=2
+document.documentElement.classList.toggle('modest251',modest251)
+const prefs462={ask:true,large:false,contrast:false,decor:!modest251,v251:true}
 try{
  const saved=JSON.parse(localStorage.getItem('terres_confort462'))
  for(const k of Object.keys(prefs462))if(typeof saved?.[k]==='boolean')prefs462[k]=saved[k]
+ // Entre la V2.48 et la V2.50, tout écran tactile enregistrait un décor fixe sans l'avoir choisi.
+ if(saved&&!saved.v251&&touch251&&!modest251)prefs462.decor=true
 }catch{}
 function display462(){
  document.body.classList.toggle('large462',prefs462.large)

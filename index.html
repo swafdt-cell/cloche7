@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.55</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.65</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -88,7 +88,7 @@ select{background-color:#192e46}option{color:white;background:#192e46}.portrait{
 .zoom .boardfoot .actions{flex:1}
 }
 .board .tile .base{stroke:#263f2f;stroke-opacity:.23;stroke-width:.7}.board .tile:hover .base{stroke-opacity:.8;stroke:#fff4b1}
-.glint{opacity:.5}.glint.live201{animation:glow 2.8s ease-in-out infinite alternate}
+.glint{opacity:.5}
 @keyframes glow{from{transform:translateX(-4px);opacity:.15}to{transform:translateX(4px);opacity:.94}}
 .board.noFX .glint{animation:none}
 @media(prefers-reduced-motion:reduce){.glint{animation:none}}
@@ -357,9 +357,21 @@ body .app .footer .actions button{min-width:0;line-height:1.15}
 @keyframes stream22{0%{opacity:0;transform:translateX(-6px)}48%{opacity:.85}100%{opacity:0;transform:translateX(7px)}}
 .smoke22{opacity:0}
 @media(prefers-reduced-motion:no-preference){
-.board:not(.noFX) .flag22.live201{transform-box:fill-box;transform-origin:left center;animation:pennant22 1.15s ease-in-out infinite alternate}
-.board:not(.noFX) .smoke22.live201{animation:plume22 3s linear infinite}
-.board:not(.noFX) .ripple22.live201{animation:stream22 3.6s ease infinite}}
+#sol249:not(.noFX) .live201{visibility:hidden}
+#sol249:not(.noFX)~#vif265{display:block}}
+/* V2.65 · vignettes de 72 unités : 1 unité du plateau = 1,389 % */
+#vif265{display:none;position:absolute;inset:0;z-index:0;pointer-events:none;contain:strict}
+#vif265 div{position:absolute;contain:strict}
+#vif265 div>svg{position:static!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;background:none!important;border:0!important;filter:none!important;pointer-events:none}
+#vif265 svg *{opacity:1!important}
+#vif265.pause265 div{animation-play-state:paused}
+#vif265 .vflag22{animation:pennant22 1.15s ease-in-out infinite alternate}
+#vif265 .vsmoke22{animation:plume265 3s linear infinite}
+#vif265 .vripple22{animation:stream265 3.6s ease infinite}
+#vif265 .vglint{animation:glow265 2.8s ease-in-out infinite alternate}
+@keyframes plume265{0%{opacity:0;transform:translate(0,0) scale(.5)}22%{opacity:.68}100%{opacity:0;transform:translate(12.5%,-20.83%) scale(1.7)}}
+@keyframes stream265{0%{opacity:0;transform:translateX(-8.33%)}48%{opacity:.85}100%{opacity:0;transform:translateX(9.72%)}}
+@keyframes glow265{from{transform:translateX(-5.56%);opacity:.15}to{transform:translateX(5.56%);opacity:.94}}
 #preview23{background:#10231f;border:1px solid #496052;border-radius:8px;font-size:12px;line-height:1.42;padding:7px;margin:6px 0;display:flow-root;color:#c5d6c9}
 #preview23 svg{float:left;width:26%;height:68px;margin-right:8px}#preview23 b{color:#f3cf92}
 #modal[data-page=setup] #mapChoice:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}
@@ -1388,8 +1400,8 @@ body .app #boardscroll #board{position:relative;z-index:1;pointer-events:none;ba
 </style><style>
 /* V2.51 · ornements des pages : peints sur le cadre, ils restent aux coins quand le texte défile */
 #modal .cod128>div>.corner128{display:none!important}
-body #overlay#overlay #modal#modal .cod128>div{border:0 solid transparent!important;border-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'219'%20height%3D'219'%20viewBox%3D'0%200%20219%20219'%3E%3Cg%20fill%3D'%238b471d'%3E%3Cpath%20transform%3D'translate(13%2013)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3Cpath%20transform%3D'translate(206%2013)%20scale(-1%201)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3Cpath%20transform%3D'translate(13%20206)%20scale(1%20-1)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3Cpath%20transform%3D'translate(206%20206)%20scale(-1%20-1)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 73 / 5.7cqw / 0 stretch!important}
-body #overlay#overlay #modal#modal[data-page="sheet39"] .cod128>div.west128{border-image-source:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'219'%20height%3D'219'%20viewBox%3D'0%200%20219%20219'%3E%3Cg%20fill%3D'%238b471d'%3E%3Cpath%20transform%3D'translate(206%2013)%20scale(-1%201)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3Cpath%20transform%3D'translate(13%20206)%20scale(1%20-1)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3Cpath%20transform%3D'translate(206%20206)%20scale(-1%20-1)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important}
+#gallery28 .book257>div,body #overlay#overlay #modal#modal .cod128>div{border:0 solid transparent!important;border-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'219'%20height%3D'219'%20viewBox%3D'0%200%20219%20219'%3E%3Cg%20fill%3D'%238b471d'%3E%3Cpath%20transform%3D'translate(13%2013)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3Cpath%20transform%3D'translate(206%2013)%20scale(-1%201)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3Cpath%20transform%3D'translate(13%20206)%20scale(1%20-1)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3Cpath%20transform%3D'translate(206%20206)%20scale(-1%20-1)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 73 / 5.7cqw / 0 stretch!important}
+#gallery28 .book257>div.west257,body #overlay#overlay #modal#modal[data-page="sheet39"] .cod128>div.west128{border-image-source:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'219'%20height%3D'219'%20viewBox%3D'0%200%20219%20219'%3E%3Cg%20fill%3D'%238b471d'%3E%3Cpath%20transform%3D'translate(206%2013)%20scale(-1%201)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3Cpath%20transform%3D'translate(13%20206)%20scale(1%20-1)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3Cpath%20transform%3D'translate(206%20206)%20scale(-1%20-1)'%20d%3D'M1%201H59L17%204Q5%205%205%2017L1%2059ZM12%2012Q38%204%2041%2016C44%2026%2026%2027%2032%2016C28%2025%2046%2022%2037%2015Q30%209%2012%2012M12%2012Q4%2038%2016%2041C26%2044%2027%2026%2016%2032C25%2028%2022%2046%2015%2037Q9%2030%2012%2012M14%2014Q28%2017%2030%2030Q17%2028%2014%2014M34%2034l5%202%202%205-5-2Z'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important}
 </style><style>
 /* V2.54 · zone de déplacement et bandeaux allégés */
 .enemyTarget462{stroke-opacity:0}
@@ -1414,6 +1426,185 @@ body .app .top .actions #hide139#hide139{position:static;min-width:34px;height:a
  body .app.app>.footer #endBtn:not(#brief46){white-space:nowrap}
  body.large462 .app.app>.footer #brief46#brief46 :is(strong,span,em){font-size:15px!important}
 }
+</style><style>
+/* V2.56 · fiche en livre à onglets */
+body #overlay#overlay #modal[data-page=sheet39] .sheet256.cod128>div{text-align:left;gap:5px;justify-content:flex-start;padding:2.5cqw 3.6cqw!important}
+body #overlay#overlay #modal[data-page=sheet39] .sheet256.cod128>div.east128{overflow:hidden}
+.sheet256 .id256{display:flex;align-items:center;gap:1.4cqw;padding-left:max(20px,2.4cqw)}
+.sheet256 .id256>div:last-child{min-width:0;flex:1}
+.sheet256 .face139{margin:0;width:62px;height:64px;border:0;background:none!important}
+.sheet256 .face139 svg{width:62px;height:64px}
+body #overlay #modal .sheet256.cod128 .eyebrow{font:700 max(11px,1.1cqw)/1.2 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0}
+body #overlay #modal .sheet256.cod128 h2{font-size:max(17px,2.1cqw);line-height:1.12;margin:0;text-align:left}
+body #overlay #modal .sheet256.cod128 #name256{font-size:max(18px,2.5cqw)}
+.sheet256 .stats256{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;border-block:1px solid;padding:5px 0;font:700 max(14px,1.6cqw)/1.25 Georgia,serif}
+.sheet256 :is(.small,.muted){font-size:max(12px,1.3cqw);line-height:1.25}
+.sheet256 .head256{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sheet256 .head256 .small{margin:0;text-align:right}
+.sheet256 .record256{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px}
+.sheet256 .record256:empty{display:none}
+body #overlay#overlay #modal .sheet256.cod128 .record256 #service160{margin:0;font:italic max(13px,1.45cqw)/1.2 Georgia,serif!important;text-decoration:underline;text-underline-offset:3px;text-align:left;padding:3px 0!important;min-height:30px;width:auto;flex:0 1 auto;border:0!important;border-radius:0;color:#6e2a17!important}
+.sheet256 .record256 label{display:flex;align-items:center;gap:6px;font-size:13px;margin:0;min-width:0;flex:1 1 150px}
+body #overlay#overlay #modal .sheet256 .record256 #title155{min-width:0;min-height:30px;flex:1;width:0;margin:0;padding:2px 4px!important;font:13px Georgia,serif!important}
+.sheet256 .arm256{font-size:max(13px,1.5cqw);line-height:1.28}
+.sheet256 .arm256>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:max(14px,1.65cqw)}
+.sheet256 .arm256 em{display:block;font-size:max(12px,1.4cqw)}
+.sheet256 .resgrid{font-size:max(13px,1.45cqw);gap:3px 1.8cqw;margin:2px 0}
+.sheet256 .resgrid span{padding:1px 0;align-items:baseline;border-radius:0}
+.sheet256 .tabs256{display:flex;justify-content:space-between;gap:2px;border-bottom:1px solid;padding:0 1.2cqw 6px}
+.sheet256 .tabs256:not(:has(:nth-child(3))){justify-content:space-evenly}
+body #overlay #modal[data-page=sheet39] .sheet256 .tabs256 button{font:700 max(13px,1.65cqw)/1.1 Georgia,serif;padding:7px 1cqw;min-height:34px;border-radius:4px;width:auto}
+body #overlay #modal[data-page=sheet39] .sheet256 .tabs256 button[aria-pressed=true]{background:#703b22!important;color:#ffefcf!important;text-decoration:none}
+body #overlay #modal .sheet256.cod128>div>.leaf256{flex:1 1 0;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#956737 transparent;font-size:max(14px,1.55cqw);line-height:1.34;overscroll-behavior:contain;outline-offset:2px}
+.sheet256 .leaf256 p{margin:0 0 8px;font-size:inherit;line-height:inherit}
+.sheet256 .leaf256 :is(.evoPassive,.talents33,.talents33>div,.small){font-size:inherit;padding:0;border:0;margin:0 0 7px;text-align:left}
+.sheet256 .leaf256 :is(.evoPassive,.talents33)>b{display:block;margin-top:4px}
+body #overlay #modal .sheet256.cod128 #leave39{display:block;width:100%;font:italic max(14px,1.5cqw) Georgia,serif;min-height:36px;padding:3px;margin:4px 0 0;background:none!important;color:#6e2a17!important}
+@media(orientation:portrait){
+ body #overlay#overlay #modal[data-page=sheet39] .sheet256.cod128>div,body #overlay#overlay #modal[data-page=sheet39] .sheet256.cod128>div.east128{padding:22px 24px!important;overflow:visible}
+ body #overlay #modal .sheet256.cod128>div>.leaf256{flex:none;overflow:visible}
+}
+/* V2.56 · promotion : fenêtre sombre, comparaison avant le choix */
+body #overlay #modal[data-page=promotion]{width:min(800px,98vw);max-height:97dvh;padding:12px 16px 0;background:linear-gradient(160deg,#1d232c,#141921);border:1px solid #475261;border-radius:11px;color:#e8edf5;font-family:system-ui,"Segoe UI",sans-serif}
+.who256{display:flex;align-items:center;gap:12px;border-bottom:1px solid #374251;padding-bottom:8px}
+.who256>svg{width:48px;height:48px;flex:none}
+.who256>div{flex:1;min-width:0}
+#modal .who256 .eyebrow{color:#a7b9d1;font:700 11px/1.25 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;margin:0}
+#modal[data-page=promotion] .who256 h2{font:700 19px/1.2 system-ui,sans-serif;color:#f1f5fb;margin:2px 0 0}
+.who256>b{font-size:14px;white-space:nowrap}
+.paths256{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+body #overlay #modal .paths256 button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;text-align:left;margin:0;padding:8px 12px;background:#222a36;border:1px solid #414c5b;border-radius:6px;color:#dee6f2;font:400 13px/1.3 system-ui,sans-serif;white-space:normal;box-shadow:none}
+body #overlay #modal .paths256 button:hover{background:#283447}
+body #overlay #modal .paths256 button[aria-pressed=true]{background:#263850;border-color:#99bfff;box-shadow:inset 0 0 0 1px #99bfff}
+.paths256 .face256{display:flex;align-items:center;gap:10px}
+.paths256 .face256 svg{width:54px;height:54px;flex:none}
+.paths256 .face256 b{display:block;font-size:17px;line-height:1.2;color:#eaf1fa}
+.paths256 [aria-pressed=true] .face256 b{color:#a8cdff}
+.paths256 small{display:block;font-size:12.5px;color:#bfcbda}
+.paths256 .good{color:#9ce3ad}.paths256 .bad{color:#ffab99}
+.paths256 .hit256{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid #ffffff20;padding-top:4px}
+.paths256 .hit256>span:last-child{white-space:nowrap;text-align:right}
+.paths256 .hit256 b{font-size:14.5px}
+body #overlay #modal[data-page=promotion] .duelactions{display:flex;align-items:center;gap:14px;margin:0;padding:8px 0 10px;background:#171d26!important;border:0;box-shadow:none;bottom:0}
+[data-page=promotion] .duelactions span{flex:1;font-size:12.5px;line-height:1.3;color:#bfcbda}
+body #overlay #modal[data-page=promotion] #choose39{flex:0 1 auto;min-width:36%;min-height:40px;margin:0;border:0;border-radius:5px;background:#a7c9fb;color:#111a28;font:700 14px system-ui,sans-serif}
+body #overlay #modal[data-page=promotion] #choose39:disabled{background:#394350;color:#b8c4d4;opacity:1}
+@media(orientation:portrait) and (max-width:620px){.paths256{grid-template-columns:1fr}.who256>b{white-space:normal;text-align:right}[data-page=promotion] .duelactions span{font-size:12px}}
+.sheet256.cod128>div>.resgrid{padding-inline:1.8cqw}
+@media(max-width:760px){body.large462 .sheet256 .tabs256{padding-inline:0}body.large462 #overlay #modal[data-page=sheet39] .sheet256 .tabs256 button{padding-inline:4px}}
+</style><style>
+/* V2.57 · carnet des évolutions en livre */
+body dialog#gallery28#gallery28{width:min(98vw,1130px,204dvh);max-width:none;max-height:97dvh;padding:0!important;border:0!important;background:none!important;box-shadow:0 12px 34px #000b!important;overflow:hidden;container-type:inline-size}
+body #gallery28::backdrop{background:radial-gradient(ellipse,#443123fa,#120c09fc)}
+.book257{display:flex;position:relative;padding:1cqw 1.4cqw 1.6cqw;border-radius:1cqw;background:#572414;box-shadow:inset 0 0 .4cqw .15cqw #130904,inset 0 0 0 .36cqw #955830;color:#392211;font-family:Georgia,serif}
+.book257>div{box-sizing:border-box;width:50%;height:44cqw;display:flex;flex-direction:column;gap:5px;padding:2.5cqw 3.6cqw;background:radial-gradient(ellipse,#fff1ce,#e6c997 78%,#b58855);box-shadow:inset 0 0 2cqw #93491199,0 .22cqw #7d512d,0 .35cqw #e3c88a,0 .48cqw #80522d,0 .62cqw #ceb47b;border-radius:1% 5% 2% 1% / 2%}
+.book257>div+div{border-radius:5% 1% 1% 2% / 2%}
+#gallery28 .book257 #close28#close28{position:absolute;left:1.8cqw;top:1.6cqw;padding:2px!important;min-width:0;width:auto;min-height:0;border:0!important;color:#6e2a17!important;background:none!important;display:grid;place-items:center;z-index:2}
+#gallery28 #close28#close28:before{content:none}
+#gallery28 #close28 svg{width:36px;height:36px}
+body dialog#gallery28#gallery28 .head257{position:static;flex-wrap:nowrap;background:none;border:0;padding-top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-left:max(26px,2.4cqw);border-bottom:1px solid #94643e88;padding-bottom:5px}
+.head257>div{min-width:0;flex:1}
+#gallery28 .head257 #people29#people29{max-width:100%;text-overflow:ellipsis}
+.head257 small{display:block!important;font:700 max(11px,1.1cqw)/1.2 system-ui,sans-serif!important;letter-spacing:.05em;text-transform:uppercase;color:#77471f!important}
+#gallery28 .head257 #people29#people29{font:700 max(17px,2.1cqw)/1.15 Georgia,serif!important;color:#752218!important;background:none!important;border:0!important;padding:1px 0;min-height:30px;width:auto;margin:0}
+.head257 #count257{font:700 max(13px,1.4cqw) Georgia,serif;color:#76280f;white-space:nowrap;padding-right:2.2cqw}
+#gallery28 :is(#families257,#list28){flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#956737 transparent;padding:0!important}
+#gallery28 #families257 button{display:flex;align-items:center;gap:1cqw;width:100%;min-height:max(36px,4.1cqw);margin:0;padding:1px 10px!important;border-bottom:1px solid #93633061!important;text-align:left;font:max(14px,1.6cqw)/1.1 Georgia,serif}
+#families257 button b{flex:1;color:#432311!important}
+#families257 button span{font:max(13px,1.35cqw) system-ui,sans-serif;color:#5d3718}
+#families257 img{width:max(34px,3.9cqw);height:max(34px,3.9cqw);object-fit:contain}
+#gallery28 #families257 button[aria-pressed=true]{background:#fff0c8!important;box-shadow:inset 0 0 0 1px #893a1a!important}
+#families257 .none257{opacity:.68}
+#list28{font-size:max(13px,1.5cqw);line-height:1.3}
+#gallery28 #list28 h2{font-size:max(17px,2.1cqw);margin:0 0 4px;padding-left:2cqw;line-height:1.15;color:#752218!important}
+#gallery28 #list28 h3{font-size:max(16px,1.9cqw);margin:0;line-height:1.15}
+.road257{padding:3px 0 8px}
+.road257 p{margin:3px 0!important}
+.face257{display:flex;align-items:center;gap:1.2cqw}
+.face257 img{width:max(48px,5.4cqw);height:max(48px,5.4cqw);object-fit:contain}
+#gallery28 .face257 small{font-size:max(13px,1.4cqw)!important;line-height:1.25}
+#list28 .hit256{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #93633061;padding:2px 0}
+#list28 .hit256>span:last-child{white-space:nowrap}
+#list28 .hit256 small{display:block;font-size:12px!important}
+#gallery28 #list28 .hit256 b{color:#76280f!important}
+#gallery28 .rest257{font-style:italic;color:#745335!important;border-top:1px solid #93633061;padding-top:6px;margin:4px 0}
+@media(orientation:portrait){body dialog#gallery28#gallery28{overflow:auto}.book257{flex-direction:column}.book257>div{width:100%;height:auto;padding:22px 24px}#gallery28 :is(#families257,#list28){flex:none;overflow:visible}}
+/* V2.57 · bilan de campagne sur parchemin illustré */
+#modal:has(.end257){width:min(720px,98vw);max-height:97dvh}
+.end257 .top257{display:flex;align-items:center;gap:14px;position:relative;isolation:isolate;min-height:80px;padding-right:0}
+.end257 .top257 .face257b{width:66px;height:66px;border-radius:6px;border:2px solid #a87b41;box-shadow:0 2px 6px #51251144;flex:none}
+.end257 .top257>div{min-width:0;flex:1;max-width:66%}
+.end257 .place257{font:15px/1.25 Georgia,serif;color:#392311}
+.end257 .art257{position:absolute;right:-10px;top:calc(50% - 5px);translate:0 -50%;height:98px;width:270px;object-fit:contain;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 26%)}
+.lost122 .art257{filter:saturate(.32)}
+#modal .stats122:is(.end257 *,.night257 *,.sum257 *){gap:0;margin:9px 0;padding:8px 0;border-block:1px solid #b78b53}
+#modal .stats122:is(.end257 *,.night257 *,.sum257 *) span{background:none;border:0;border-radius:0;padding:0 8px;min-width:0;flex:1 1 auto;letter-spacing:0;text-transform:none;font:500 12.5px/1.3 system-ui,sans-serif;color:#64411f;text-align:center}
+#modal .stats122:is(.end257 *,.night257 *,.sum257 *) span+span{border-left:1px solid #b8874e80}
+#modal .stats122:is(.end257 *,.sum257 *) b{font:700 17px/1.25 Georgia,serif;color:#382415}
+.end257 p{margin:6px 0}
+.end257 .small:has(>p){border-left:3px solid #a8753c;padding-left:11px}
+.end257 .small:has(>p) p{margin:3px 0}
+.foot257{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media(orientation:landscape){.end257{display:flex;flex-direction:column;max-height:97dvh;box-sizing:border-box}.end257>*{flex:none}.end257>.small{flex:0 1 auto;min-height:48px;overflow:auto;scrollbar-width:thin}.end257 .foot257{flex-wrap:nowrap}}
+#modal .end257 .foot257 .link117{width:auto;flex:none;margin:0;padding:8px 6px;min-height:40px}
+body #overlay #modal .end257 .foot257 .go117{width:auto;min-width:0;margin:0 0 0 auto;padding:9px 16px!important;min-height:42px;border-radius:5px;background:#73301e!important;border:0!important;box-shadow:none!important;color:#ffefce!important;font:700 14px/1.25 system-ui,sans-serif}
+body #overlay #modal .end257 .foot257 .go117:hover{background:#913e25!important}
+/* V2.57 · bilan d'escarmouche sombre */
+body #overlay #modal:has(.night257){width:min(660px,96vw);padding:18px 22px 16px;background:linear-gradient(140deg,#202832,#141920);border:1px solid #455364;border-radius:10px;color:#f1f3f7;font-family:system-ui,"Segoe UI",sans-serif}
+#modal .night257 .eyebrow{color:#acc0d6;font:700 11.5px/1.3 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:0}
+#modal .night257 h2{font:700 29px/1.15 system-ui,sans-serif;color:#a8e6bf;margin:3px 0}
+#modal .night257.lost257 h2{color:#ffb19a}
+#modal .night257 p{margin:0;font-size:15px}
+#modal .stats122:is(.night257 *){margin:16px 0;padding:12px 0;border-color:#ffffff30}
+#modal .stats122:is(.night257 *) span{color:#c6d5e5;flex:1 1 0}
+#modal .stats122:is(.night257 *) span+span{border-color:#ffffff25}
+#modal .stats122:is(.night257 *) b{font:700 21px/1.3 system-ui,sans-serif;color:#fff}
+body #overlay #modal .night257 .foot257 button{width:auto;margin:0;min-height:42px;padding:9px 18px;border:0;border-radius:5px;background:none;box-shadow:none;color:#f1f3f7;font:600 14px system-ui,sans-serif}
+body #overlay #modal .night257 .foot257 .primary{background:#a8caf7;color:#172131}
+</style><style>
+/* V2.58 · accueil et campagnes en livre */
+:is([data-page=home117],[data-page=cloche117]) .wax128{display:none}
+body #overlay #modal:is([data-page=home117],[data-page=cloche117]) .cod128 button.row117{position:relative;padding-right:3cqw;align-items:center}
+body #overlay #modal:is([data-page=home117],[data-page=cloche117]) .cod128 button.row117>svg{grid-row:1/3}
+body #overlay #modal:is([data-page=home117],[data-page=cloche117]) .cod128 .row117 span{font:bold max(16px,2.16cqw)/1.15 Georgia,serif}
+body #overlay #modal:is([data-page=home117],[data-page=cloche117]) .cod128 .row117 small{font-size:max(13px,1.56cqw);line-height:1.2}
+:is([data-page=home117],[data-page=cloche117]) .cod128 .row117:after{content:'›';position:absolute;right:1cqw;top:50%;translate:0 -50%;font:max(18px,2.4cqw) Georgia,serif;color:#84401a}
+body #overlay #modal:is([data-page=home117],[data-page=cloche117]) .cod128 button.go117{font:bold max(15px,1.8cqw)/1.15 Georgia,serif;color:#fff0c8!important;background:#7d2f19!important;box-shadow:inset 0 0 0 .22cqw #782310,inset 0 0 0 .34cqw #dcb074!important;border-radius:.35cqw;padding:max(9px,1.1cqw) 2cqw;min-width:63%;min-height:40px;align-self:center;width:auto;text-decoration:none}
+body #overlay #modal:is([data-page=home117],[data-page=cloche117]) .cod128 button.go117:hover{background:#953c21!important;color:#fff0c8!important}
+[data-page=home117] .cod128 .foot258{border-top:1px solid #a87a4c88}
+body #modal[data-page=home117] .cod128 .art117{height:14.4cqw;object-fit:contain;mask-image:none}
+.menu258 .list258 h2{margin-top:4px!important}
+.menu258 .view258 h2,.menu258 .go117{text-wrap:balance}
+.menu258 .view258 .go117{margin-block:4px}
+.menu258 .list258 .foot117,.menu258 .view258>.foot117{justify-content:space-between!important;width:100%;border-top:1px solid #a87a4c88}
+.menu258 .view258>.foot117:has(>:only-child){justify-content:center!important}
+body #overlay #modal .menu258.cod128 .row117[aria-pressed=true]{background:#98531d1c!important;box-shadow:inset .35cqw 0 #873218!important;color:#792313!important}
+body #modal .menu258.cod128 .art117{height:11.6cqw;object-fit:contain;mask-image:none}
+body #modal .menu258.cod128 .art117.low258{height:8.4cqw}
+body #modal .menu258.cod128 .art117.map258{height:9.2cqw;object-fit:cover;border-radius:.4cqw;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+body #modal .menu258.cod128 .story117{font:max(13px,1.55cqw)/1.28 Georgia,serif;text-align:left}
+body #overlay #modal .menu258.cod128 .diff258{flex-direction:row;justify-content:space-evenly;width:100%}
+body #overlay #modal .menu258.cod128 .diff258 button{font-size:max(14px,1.7cqw);min-height:36px;width:auto;padding:4px 8px}
+body #overlay #modal .menu258.cod128 .link117{font:italic max(13px,1.6cqw) Georgia,serif;min-height:34px;width:auto;padding:3px 6px;color:#6b2717!important}
+.menu258 .chap174{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:100%}
+body #overlay #modal .menu258.cod128 .chap174 button{font:bold max(13px,1.5cqw) Georgia,serif;min-height:34px;padding:2px;border:1px solid #a87a4c77!important;border-radius:3px}
+body #overlay #modal .menu258.cod128 .chap174 button[aria-pressed=true]{background:#7d2f19!important;color:#fff0c8!important}
+@media(orientation:portrait){body #modal .menu258.cod128 .art117,body #modal[data-page=home117] .cod128 .art117{height:26cqw}}
+body #modal .menu258.cod128 .story117{display:block;overflow:visible;-webkit-line-clamp:none;max-height:none}
+.menu258 .view258{overflow-y:auto;scrollbar-width:none}
+@media(max-width:760px) and (orientation:landscape){
+body #overlay #modal:is([data-page=home117],[data-page=cloche117]) .cod128 .eye117{letter-spacing:.03em!important;font-size:11.5px!important}
+body #overlay #modal:is([data-page=home117],[data-page=cloche117]) .cod128 button.go117{font-size:13px;padding:7px 6px;min-height:36px}
+body #overlay #modal .menu258.cod128 button.go117{width:100%}
+body #modal .menu258.cod128 .art117.low258{height:6.4cqw}
+body #overlay #modal .menu258.cod128 .view258 h2{font-size:16px!important;line-height:1.1}
+body #modal .menu258.cod128 .art117.low258:has(~.story117){display:none}
+body #overlay #modal .menu258.cod128 .chap174 button{min-height:30px;font-size:12.5px}
+.menu258 .view258 .go117{margin-block:2px}
+body #overlay #modal .menu258.cod128 .diff258 button{min-height:32px;font-size:13.5px}
+body #overlay #modal .menu258.cod128 .link117{min-height:30px}
+body #overlay #modal[data-page=home117] .cod128 .row117 small{font-size:12px}
+}
 </style></head><body><svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
 <symbol id="curl128" viewBox="0 0 60 60"><path fill="currentColor" d="M1 1H59L17 4Q5 5 5 17L1 59ZM12 12Q38 4 41 16C44 26 26 27 32 16C28 25 46 22 37 15Q30 9 12 12M12 12Q4 38 16 41C26 44 27 26 16 32C25 28 22 46 15 37Q9 30 12 12M14 14Q28 17 30 30Q17 28 14 14M34 34l5 2 2 5-5-2Z"/></symbol>
 <symbol id="bell128" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="24" cy="7" r="4"/><path d="M6 35Q12 30 12 22Q12 10 24 10T36 22Q36 30 42 35Q24 31 6 35ZM6 35Q24 42 42 35M20 39Q24 49 28 39M12 29Q24 26 36 29M17 25Q16 16 22 14"/></g></symbol>
@@ -1427,7 +1618,7 @@ body .app .top .actions #hide139#hide139{position:static;min-width:34px;height:a
 </svg></div></div><script>
 // V1.37 · logo et nom dès le début du chargement.
 {const el=document.getElementById('intro124');Promise.all(Array.from(el.querySelectorAll('img'),im=>im.decode())).then(()=>{if(el.isConnected){el.dataset.t137=performance.now();el.classList.add('ready124')}},()=>{})}
-</script><dialog id="gallery28" aria-label="Spécialisations"><header><div><small>CARNET DES ÉVOLUTIONS</small><select id="people29" aria-label="Peuple"><option value="0">Elfes</option><option value="1">Orques</option><option value="2">Humains</option><option value="3">Nains</option><option value="4">Morts-vivants</option><option value="5">Drakes</option></select></div><button id="close28" class="primary">Retour</button></header><div id="list28"></div></dialog><dialog id="overwrite26" aria-labelledby="ask26"><h2 id="ask26">Remplacer la partie ?</h2><p id="warning26"></p><button id="keep26" class="primary" autofocus>Conserver ma partie</button><button id="replace26">Remplacer et commencer</button></dialog><dialog id="sound25" aria-labelledby="head25"><div class="cod128 options131"><div class="west128"><svg aria-hidden="true" class="corner128 a128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 b128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 c128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 d128" viewBox="0 0 60 60"><use href="#curl128"/></svg>
+</script><dialog id="gallery28" aria-label="Carnet des évolutions"><div class="book257"><button id="close28" class="primary" aria-label="Retour" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12L15 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="west257"><header class="head257"><div><small>Carnet des évolutions</small><select id="people29" aria-label="Peuple"><option value="0">Elfes</option><option value="1">Orques</option><option value="2">Humains</option><option value="3">Nains</option><option value="4">Morts-vivants</option><option value="5">Drakes</option></select></div><span id="count257"></span></header><div id="families257"></div></div><div class="east257"><div id="list28" tabindex="0"></div></div></div></dialog><dialog id="overwrite26" aria-labelledby="ask26"><h2 id="ask26">Remplacer la partie ?</h2><p id="warning26"></p><button id="keep26" class="primary" autofocus>Conserver ma partie</button><button id="replace26">Remplacer et commencer</button></dialog><dialog id="sound25" aria-labelledby="head25"><div class="cod128 options131"><div class="west128"><svg aria-hidden="true" class="corner128 a128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 b128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 c128" viewBox="0 0 60 60"><use href="#curl128"/></svg><svg aria-hidden="true" class="corner128 d128" viewBox="0 0 60 60"><use href="#curl128"/></svg>
  <header><span class="eye117">Les Terres Fracturées</span><h2 id="head25">Options</h2></header>
  <nav aria-label="Options"><button data-tab462="play462"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8H12M18 8H35M5 20H23M29 20H35M5 32H10M16 32H35"/><circle cx="15" cy="8" r="3"/><circle cx="26" cy="20" r="3"/><circle cx="13" cy="32" r="3"/></svg>Confort</button><button data-tab462="audio462"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 30V10L32 5V26M14 15L32 10"/><ellipse cx="9" cy="31" rx="5" ry="3.5"/><ellipse cx="27" cy="27" rx="5" ry="3.5"/></svg>Son</button><button data-tab462="slots462"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 5H31V34H7Q3 30 7 26H31M7 5Q3 5 4 12V30M11 5V25M19 5V18L23 14L27 18V5M9 30H29"/></svg>Sauvegardes</button><button id="rules121"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#book128" width="40" height="40"/></svg>Règles</button></nav>
  <button id="done25"><span class="wax128" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#bell128"/></svg></span>Retour</button></div>
@@ -3022,6 +3213,12 @@ function tale200(){
  const list=names.length>1?names.slice(0,-1).join(', ')+' et '+names.at(-1):names[0]
  return 'La troisième nuit, le vent tourne. Une barque se couche, puis les deux autres. '+(list?'Quand la mer recule, Hild est sur une grève noire, avec '+list+'.':'Quand la mer recule, Hild est seule sur une grève noire.')+(save151()>=30?' Le coffre s’est ouvert sur les rochers. Il reste une poignée de pièces.':'')+(all.length-1>ids.length?'\n\nLes autres ne répondent pas. Hild refuse de graver leurs noms.':'')
 }
+// V2.62 · Force de la compagnie, de 0 à 1 ; moitié en facile. Rien ne change pour une compagnie faible.
+const force262=(list,from,span)=>Math.max(0,Math.min(1,(list.reduce((n,a)=>n+(a.level||1),0)-from)/span))*(s.difficulty==='easy'?.5:1)
+function train262(list,force){
+ const strong=Math.round(force*list.length),top=force>.9?3:2
+ list.slice(0,strong).forEach(a=>{while(a.level<top&&options(a).length)Object.assign(a,applyNode(a,options(a)[0],0));a.hp=a.maxHp;a.mp=a.maxMp})
+}
 function salt200setup(cp){
  const h=s.hild68,spots=[[6,11],[6,14],[5,14]],crew=copy(cp.crew200||[])
  h.sea200=copy(cp.sea200||[]);h.sea203=copy(cp.sea203||[]) // V2.03 : les recrues de niveau 1 ne reviennent pas, mais le Livre les garde
@@ -3032,7 +3229,9 @@ function salt200setup(cp){
  rename87(living(0).filter(a=>a!==leader(0)),3)
  for(const u of living(1))u.garde200=true
  for(const [role,q,r] of plan200.troops)s.units.push(makeUnit(1,role,q,r))
- h.gold200=s.gold[1]
+ h.force262=force262(crew,6,6)
+ train262(living(1).filter(a=>!chief66(a)),h.force262)
+ h.gold200=Math.round(s.gold[1]*(1+1*h.force262))
 }
 const inNave200=(q,r)=>distance(q,r,...plan200.nave)<=4
 // Après chaque déplacement : le premier Nain dans la nef fait craquer le sel ; premières rencontres avec la garnison.
@@ -3170,6 +3369,9 @@ function port212setup(cp){
  chief(3,yard,'spear',2,'Saelis',1,'Le Maître du chantier','cautious')
  for(const [role,q,r,side] of plan212.troops)if(side!==2&&!at(q,r)){const a=makeUnit(side,role,q,r);a.fort69=[0,jail,varka,yard][side];s.units.push(a)}
  for(const p of camp213()){Object.assign(tile(...p),{kind:'d',owner:null})}
+ h.force262=force262(cp.reserve||[],9,14)
+ train262(s.units.filter(a=>[1,3].includes(a.side)&&a.hp>0&&!chief66(a)&&!a.cage213),h.force262)
+ for(const i of [1,3])s.gold[i]=Math.round(s.gold[i]*(1+1*h.force262))
  groundCache=null
  for(const [side,home] of [[1,jail],[3,yard]]){for(const p of [home,...neighbors(...home)])if(tile(...p).kind==='c')tile(...p).owner=side;for(const p of plan212.houses)if(distance(...p,...home)<=4)tile(...p).owner=side}
 }
@@ -4100,7 +4302,7 @@ function thought87(a){
 function memorial87(h){
  const dead=h.fallen87||[]
  if(!dead.length)return ''
- return '<div class="small"><p class="muted">Hild pense à ceux qui ne remonteront pas.</p>'+dead.slice(0,3).map(a=>'<p>'+thought87(a)+'<br><span class="muted">'+a.rank+' · niveau '+a.level+' · '+a.chapters+' chapitres</span></p>').join('')
+ return '<div class="small"><p class="muted">Hild pense à ceux qui ne remonteront pas.</p>'+dead.slice(0,3).map(a=>'<p>'+thought87(a)+'<br><span class="muted">'+a.rank+' · niveau '+a.level+' · '+a.chapters+(a.chapters>1?' chapitres':' chapitre')+'</span></p>').join('')
   +(dead.length>3?'<p class="muted">Et aussi '+dead.slice(3).map(a=>a.name).join(', ')+'.</p>':'')+'</div>'
 }
 // Tours de référence par chapitre : I à VIII. Le chapitre VIII se tient six tours.
@@ -4292,10 +4494,20 @@ function beats230(p){
  }
  return out
 }
+// V2.58 · Regroupe les phrases de la mission, trois paragraphes et 300 caractères au plus par passage.
+function mission258(text){
+ const out=[]
+ for(const t of tales230(text,120)){
+  const last=out.at(-1)
+  if(last&&last.length<3&&last.join('').length+t.length<=300)last.push(t)
+  else out.push([t])
+ }
+ return out
+}
 function interlude111(){
  const h=s.hild68,m=chapters68[h.index],next=chapters68[h.index+1],roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII']
  const recruits=news90(h.index).replace(/<[^>]+>/g,'').trim()
- const pages=[{eye:'LA SEPTIÈME CLOCHE · FIN DU CHAPITRE '+roman[h.index],title:m.name,name:'Le récit',text:conclusionPiquet(m),art:h.index===14&&h.promise223==='refusee'?"img/193f948b57e34a03.webp":h.choice212==='captifs'&&h.index===12?"img/d8751efe71d7ee6f.webp":art111[h.index]},
+ const pages=[{eye:'LA SEPTIÈME CLOCHE · FIN DU CHAPITRE '+roman[h.index],title:m.name,name:'Le récit',text:conclusionPiquet(m),art:picture257(h)},
   next&&{eye:'LA SEPTIÈME CLOCHE · CHAPITRE '+roman[h.index+1],title:next.name,cue:recruits,name:'Votre mission',text:next.text,face:portraits108.Hild}].filter(Boolean)
  if(!next)Object.assign(pages[0],{text:pages[0].text+'\n\nÀ suivre : XVIII · Ceux qui cherchaient encore.',done:'Terminer'})
  if(h.index===10){const [story,...talk]=conclusionPiquet(m).split('<br><br>') // V1.94 : fin de la première partie
@@ -4303,13 +4515,13 @@ function interlude111(){
    {eye:'LA SEPTIÈME CLOCHE · FIN DU CHAPITRE '+roman[h.index],title:'Au-delà de la porte marine',name:'Dagna et Hild',text:talk.join('\n\n'),art:finale194[1],pre:true},
    {eye:'LA SEPTIÈME CLOCHE · FIN DE L’ACTE II',title:'La septième cloche',name:'Fin de l’acte II',text:closing194,art:finale194[1],pre:true},
    {eye:'LA SEPTIÈME CLOCHE · EN MER',title:'La tempête',name:'Le récit',text:tale200(),art:'img/9a4f02635265f47e.webp',pre:true},mission)}
- const beats=pages.flatMap(p=>p.name==='Votre mission'?tales230(p.text,120).map((text,i,l)=>({...p,kind:'card',name:'',text,cue:i===l.length-1?p.cue:''})):beats230(p))
+ const beats=pages.flatMap(p=>p.name==='Votre mission'?mission258(p.text).map((paras,i,l)=>({...p,kind:'card',name:'',text:paras.join(' '),paras,cue:i===l.length-1?p.cue:''})):beats230(p))
  const panel=document.createElement('div')
  panel.style.cssText='position:fixed;inset:0;background:#0d171e;z-index:2147483647;display:flex;flex-direction:column'
  panel.innerHTML='<iframe title="Intermède" style="flex:1;border:0;width:100%"></iframe><button id="close111" style="position:absolute;top:max(8px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:auto;min-height:36px;margin:0;padding:6px 13px;border:1px solid #ffffff55;border-radius:18px;background:#0d171ebb;color:#f6ead3;font:600 13px system-ui;box-shadow:none">Passer »</button>'
  document.body.append(panel)
  $('close111').onclick=()=>{panel.remove();next?next68():home117()}
- panel.firstChild.srcdoc="<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>La Septième Cloche<\/title><style>\n*{box-sizing:border-box}html{-webkit-tap-highlight-color:transparent;height:100%}[hidden]{display:none!important}\nbody{margin:0;height:100%;overflow:hidden;background:#0d171e;color:#f6ead3;font:17px/1.45 system-ui;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}\n#back{position:fixed;inset:-40px;background:center/cover no-repeat;filter:blur(26px) brightness(.42) saturate(1.1);transition:opacity .5s}\n#shade{position:fixed;inset:0;background:linear-gradient(#0d171e99,#0d171e22 35%,#0d171edd)}\nmain{position:relative;height:100%;max-width:1100px;margin:auto;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));cursor:pointer}\nheader{flex:none;padding-right:96px;min-height:36px}#eye{display:block;color:#ebc583;font:700 10px/1.5 system-ui;letter-spacing:1.6px}\nh1{font:normal 19px/1.15 Georgia,serif;margin:0}\n#scene{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:4px 0}\n#art{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 14px #0008)}\n#dialog{flex:none;width:100%;max-width:820px;margin:0 auto;min-height:104px;display:flex;align-items:center;gap:14px;touch-action:pan-y}\n#face{flex:none;width:84px;height:84px;border:2px solid #d9a860;border-radius:8px;box-shadow:0 3px 10px #000a}\narticle{flex:1;min-width:0}#lead{margin:0 0 5px;font:italic 15px/1.35 Georgia,serif;color:#d5dfe2;text-shadow:0 1px 3px #000}\n#name{display:block;font:700 15px/1.2 Georgia,serif;color:#8a3412;margin-bottom:2px}\n.talk #bubble{background:linear-gradient(112deg,#f8e8c5,#e9cc98);color:#24190e;border:1px solid #bc9159;border-radius:10px;padding:9px 14px 10px;box-shadow:0 4px 14px #0007}\n.talk #text{font:500 17px/1.38 system-ui}\n.tale #text{font:19px/1.45 Georgia,serif;text-align:center;text-wrap:balance;text-shadow:0 1px 4px #000,0 0 12px #000a}\n.card header{text-align:center;padding:0;margin:auto 0 12px}.card h1{font-size:clamp(28px,6vw,46px);margin-top:4px}.card #eye{font-size:12px}\n.card #dialog{min-height:0;margin-bottom:auto}.card #text{font:18px/1.45 Georgia,serif}\n#cue{flex:none;margin:0 auto 10px;padding:5px 12px;border:1px solid #d9a86077;border-radius:20px;font-size:14px;color:#ffe2a8}#cue:empty{display:none}\n.bar{flex:none;display:flex;align-items:center;gap:10px;width:100%;max-width:820px;margin:7px auto 0}\n#track{flex:1;display:flex;gap:4px}#track i{flex:1;max-width:34px;height:4px;border-radius:2px;background:#ffffff33}#track i.on{background:#f1ce8e}\nbutton{background:#1c303ccc;color:#ffe8ba;border:1px solid #68767a;border-radius:7px;font:600 14px system-ui;padding:8px 13px;min-height:38px;cursor:pointer}button:disabled{opacity:.35}#next{background:#f1ce8e;color:#292014;border-color:#ffc875;min-width:92px}\n@media(max-height:430px){#dialog{min-height:92px}#face{width:72px;height:72px}.tale #text{font-size:17px;line-height:1.38}.talk #text{font-size:16px}h1{font-size:17px}.card h1{font-size:28px}.bar{margin-top:4px}button{min-height:34px;padding:5px 12px}}\n@media(max-width:520px){.card #dialog{flex-direction:column;text-align:center}.card article{flex:none;width:100%}#scene{align-items:center}#dialog{min-height:170px}.tale #text{font-size:18px}#face{width:68px;height:68px}}\n@media(prefers-reduced-motion:no-preference){.in{animation:in .32s ease-out}@keyframes in{from{opacity:0;transform:translateY(7px)}}#art.fresh{animation:art .7s ease-out}@keyframes art{from{opacity:0}}}\n<\/style><div id=\"back\"><\/div><div id=\"shade\"><\/div>\n<main><header><small id=\"eye\"><\/small><h1 id=\"title\"><\/h1><\/header><div id=\"scene\" hidden><img id=\"art\" alt=\"\"><\/div><p id=\"cue\"><\/p>\n<div id=\"dialog\"><img id=\"face\" alt=\"\" hidden><article aria-live=\"polite\"><p id=\"lead\" hidden><\/p><div id=\"bubble\"><strong id=\"name\" hidden><\/strong><div id=\"text\"><\/div><\/div><\/article><\/div>\n<div class=\"bar\"><div id=\"track\" aria-hidden=\"true\"><\/div><span id=\"count\" hidden><\/span><button id=\"prev\" aria-label=\"Revenir au passage précédent\">‹<\/button><button id=\"next\">Suite<\/button><\/div><\/main>\n<script>const data=DATA,$=id=>document.getElementById(id);let i=0,slide=null\n$('track').innerHTML=data.map(()=>'<i><\/i>').join('')\nfor(const p of data)if(p.art)new Image().src=p.art\nfunction draw(){const p=data[i],end=i===data.length-1\n document.body.className=p.kind\n $('eye').textContent=p.eye.replace('LA SEPTIÈME CLOCHE · ','');$('title').textContent=p.title;$('cue').textContent=p.cue||''\n $('name').textContent=p.name||'';$('name').hidden=!p.name;$('lead').textContent=p.lead||'';$('lead').hidden=!p.lead;$('text').textContent=p.text\n $('scene').hidden=!p.art\n if(p.art&&$('art').getAttribute('src')!==p.art){$('art').src=p.art;$('back').style.backgroundImage='url(\"'+p.art+'\")';$('art').classList.remove('fresh');void $('art').offsetWidth;$('art').classList.add('fresh')}\n $('face').hidden=!p.face;if(p.face)$('face').src=p.face\n $('dialog').classList.remove('in');void $('dialog').offsetWidth;$('dialog').classList.add('in')\n ;[...$('track').children].forEach((n,j)=>n.className=j<=i?'on':'')\n $('prev').disabled=!i;$('count').textContent=(i+1)+' / '+data.length;$('next').textContent=end?(p.done||'Commencer'):'Suite'}\nfunction step(n){if(i===data.length-1&&n>0){parent.document.getElementById('close111').click();return}i=Math.max(0,Math.min(data.length-1,i+n));draw()}\n$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1)\n// Toucher l’écran avance ; glisser vers la droite revient. Le dernier passage demande le bouton.\ndocument.querySelector('main').onpointerdown=e=>{slide=e.target.closest('button')?null:e.clientX}\ndocument.querySelector('main').onpointerup=e=>{if(slide===null)return;const d=e.clientX-slide;slide=null;if(d>35)step(-1);else if(i<data.length-1)step(1)}\nonkeydown=e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();step(1)}if(e.key==='ArrowLeft')step(-1)}\ndraw()<\/script><\/html>".replace('DATA',()=>JSON.stringify(beats).replace(/</g,'\\u003c'))
+ panel.firstChild.srcdoc="<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>La Septième Cloche<\/title><style>\n*{box-sizing:border-box}html{-webkit-tap-highlight-color:transparent;height:100%}[hidden]{display:none!important}\nbody{margin:0;height:100%;overflow:hidden;background:#0d171e;color:#f6ead3;font:17px/1.45 system-ui;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}\n#back{position:fixed;inset:-40px;background:center/cover no-repeat;filter:blur(26px) brightness(.42) saturate(1.1);transition:opacity .5s}\n#shade{position:fixed;inset:0;background:linear-gradient(#0d171e99,#0d171e22 35%,#0d171edd)}\nmain{position:relative;height:100%;max-width:1100px;margin:auto;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));cursor:pointer}\nheader{flex:none;padding-right:96px;min-height:36px}#eye{display:block;color:#ebc583;font:700 10px/1.5 system-ui;letter-spacing:1.6px}\nh1{font:normal 19px/1.15 Georgia,serif;margin:0}\n#scene{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:4px 0}\n#art{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 14px #0008)}\n#dialog{flex:none;width:100%;max-width:820px;margin:0 auto;min-height:104px;display:flex;align-items:center;gap:14px;touch-action:pan-y}\n#face{flex:none;width:84px;height:84px;border:2px solid #d9a860;border-radius:8px;box-shadow:0 3px 10px #000a}\narticle{flex:1;min-width:0}#lead{margin:0 0 5px;font:italic 15px/1.35 Georgia,serif;color:#d5dfe2;text-shadow:0 1px 3px #000}\n#name{display:block;font:700 15px/1.2 Georgia,serif;color:#8a3412;margin-bottom:2px}\n.talk #name{font-size:18px;color:#f2cb88}.talk #text,.talk #name{text-shadow:0 1px 3px #000}\n.talk #text{font:500 17px/1.38 system-ui}\n.tale #text{font:19px/1.45 Georgia,serif;text-align:center;text-wrap:balance;text-shadow:0 1px 4px #000,0 0 12px #000a}\n.card header{text-align:center;padding:0;margin:auto 0 12px}.card h1{font-size:clamp(28px,6vw,46px);margin-top:4px}.card #eye{font-size:12px}\n.card header{padding-inline:80px}.card header:after{content:'◆';display:flex;align-items:center;justify-content:center;gap:10px;color:#d9af6b;font-size:11px;margin-top:10px;height:14px;background:linear-gradient(90deg,transparent,#c8a265,transparent) center/280px 1px no-repeat;text-shadow:0 0 0 #d9af6b}.card #dialog{min-height:0;margin-bottom:auto;width:auto;max-width:720px}.card #text p{margin:0 0 7px;text-wrap:balance}.card #text p:last-child{margin:0}.card #text{font:18px/1.45 Georgia,serif}\n#cue{flex:none;margin:0 auto 10px;padding:5px 12px;border:1px solid #d9a86077;border-radius:20px;font-size:14px;color:#ffe2a8}#cue:empty{display:none}\n.bar{flex:none;display:flex;align-items:center;gap:10px;width:100%;max-width:820px;margin:7px auto 0}\n#track{flex:1;display:flex;gap:4px}#track i{flex:1;max-width:34px;height:4px;border-radius:2px;background:#ffffff33}#track i.on{background:#f1ce8e}\n#count{flex:none;margin-right:auto;color:#e3ddcf;font:13px system-ui}#track{flex:0 1 auto!important;min-width:0;overflow:hidden}#track i{width:30px;min-width:1px}#prev,#next{flex:none}button{background:#1c303ccc;color:#ffe8ba;border:1px solid #68767a;border-radius:7px;font:600 14px system-ui;padding:8px 13px;min-height:38px;cursor:pointer}button:disabled{opacity:.35}#next{background:#f1ce8e;color:#292014;border-color:#ffc875;min-width:92px}\n@media(max-height:430px){#dialog{min-height:92px}#face{width:72px;height:72px}.tale #text{font-size:17px;line-height:1.38}.talk #text{font-size:16px}h1{font-size:17px}.card h1{font-size:28px}.bar{margin-top:4px}button{min-height:34px;padding:5px 12px}}\n@media(max-width:520px){.card #dialog{flex-direction:column;text-align:center}.card article{flex:none;width:100%}#scene{align-items:center}#dialog{min-height:170px}.tale #text{font-size:18px}#face{width:68px;height:68px}}\n@media(prefers-reduced-motion:no-preference){.in{animation:in .17s ease-out}.card .in{animation-duration:.35s}@keyframes in{from{opacity:0}}#art.fresh{animation:art .7s ease-out}@keyframes art{from{opacity:0}}}\n<\/style><div id=\"back\"><\/div><div id=\"shade\"><\/div>\n<main><header><small id=\"eye\"><\/small><h1 id=\"title\"><\/h1><\/header><div id=\"scene\" hidden><img id=\"art\" alt=\"\"><\/div><p id=\"cue\"><\/p>\n<div id=\"dialog\"><img id=\"face\" alt=\"\" hidden><article aria-live=\"polite\"><p id=\"lead\" hidden><\/p><div id=\"bubble\"><strong id=\"name\" hidden><\/strong><div id=\"text\"><\/div><\/div><\/article><\/div>\n<div class=\"bar\"><div id=\"track\" aria-hidden=\"true\"><\/div><span id=\"count\"><\/span><button id=\"prev\" aria-label=\"Revenir au passage précédent\">‹<\/button><button id=\"next\">Suite<\/button><\/div><\/main>\n<script>const data=DATA,$=id=>document.getElementById(id);let i=0,slide=null\n$('track').innerHTML=data.map(()=>'<i><\/i>').join('')\nfor(const p of data)if(p.art)new Image().src=p.art\nfunction draw(){const p=data[i],end=i===data.length-1\n document.body.className=p.kind\n $('eye').textContent=p.eye.replace('LA SEPTIÈME CLOCHE · ','');$('title').textContent=p.title;$('cue').textContent=p.cue||''\n $('name').textContent=p.name||'';$('name').hidden=!p.name;$('lead').textContent=p.lead||'';$('lead').hidden=!p.lead;$('text').replaceChildren(...(p.paras?p.paras.map(t=>Object.assign(document.createElement('p'),{textContent:t})):[p.text]))\n $('scene').hidden=!p.art\n if(p.art&&$('art').getAttribute('src')!==p.art){$('art').src=p.art;$('back').style.backgroundImage='url(\"'+p.art+'\")';$('art').classList.remove('fresh');void $('art').offsetWidth;$('art').classList.add('fresh')}\n $('face').hidden=!p.face;if(p.face)$('face').src=p.face\n $('dialog').classList.remove('in');void $('dialog').offsetWidth;$('dialog').classList.add('in')\n ;[...$('track').children].forEach((n,j)=>n.className=j<=i?'on':'')\n $('prev').disabled=!i;$('count').textContent=(i+1)+' / '+data.length;$('next').textContent=end?(p.done||'Commencer'):p.kind!=='card'&&data[i+1].kind==='card'?'Chapitre suivant ›':'Suite'}\nfunction step(n){if(i===data.length-1&&n>0){parent.document.getElementById('close111').click();return}i=Math.max(0,Math.min(data.length-1,i+n));draw()}\n$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1)\n// Toucher l’écran avance ; glisser vers la droite revient. Le dernier passage demande le bouton.\ndocument.querySelector('main').onpointerdown=e=>{slide=e.target.closest('button')?null:e.clientX}\ndocument.querySelector('main').onpointerup=e=>{if(slide===null)return;const d=e.clientX-slide;slide=null;if(d>35)step(-1);else if(i<data.length-1)step(1)}\nonkeydown=e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();step(1)}if(e.key==='ArrowLeft')step(-1)}\ndraw()<\/script><\/html>".replace('DATA',()=>JSON.stringify(beats).replace(/</g,'\\u003c'))
 }
 function saves112(back=menu68){
  const data={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);data[k]=localStorage.getItem(k)}}catch{}
@@ -4343,27 +4555,62 @@ function chapters174(saved){
  const top=saved?saved.hild68.index:Math.max(-1,...Object.keys(list).map(Number))
  return Object.keys(list).map(Number).filter(i=>i<=top).sort((a,b)=>a-b).map(i=>[i,list[i]])
 }
+// V2.58 · Campagnes : les deux récits à gauche, la reprise ou le départ à droite.
+let campaign258=0
 function menu68(){
- const saved=readSlot('hild68'),i=saved?saved.hild68.index:0
- showModal('cloche117','<div class="cloche117"><div><img class="art117" src="'+art111[i]+'" alt=""><div class="eye117 gold117">La Septième Cloche · 17 chapitres</div><h1>Le jour où la montagne s’est tue</h1><p class="story117">'+chapters68[0].text+'</p></div>'
-  +'<div class="parch117">'+(saved?'<button class="go117" id="resume68">▶ Continuer · Chapitre '+roman117[saved.hild68.index]+' · Tour '+saved.turn+'</button><div style="border-top:1px solid #a8824a88;margin:4px 0 8px"></div>':'')
-  +(()=>{const l=chapters174(saved);return l.length?'<div class="eye117">Rejouer un chapitre atteint</div><div class="chap174" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:0 0 8px">'+l.map(([i])=>'<button class="p117" style="display:inline-block;width:auto;min-width:2.6em;margin:0;padding:3px 9px" data-chap174="'+i+'" title="'+chapters68[i].name+'">'+roman117[i]+'</button>').join('')+'</div><div style="border-top:1px solid #a8824a88;margin:4px 0 8px"></div>':''})()
-  +'<div class="eye117">Nouvelle campagne</div><div class="diff117">'+['easy','normal','hard'].map(k=>'<button class="p117" data-level117="'+k+'">'+levels117[k]+'</button>').join('')+'</div>'
-  +'<select id="level68" hidden><option value="easy">Facile</option><option value="normal" selected>Normale</option><option value="hard">Difficile</option></select>'
-  +'<button class="'+(saved?'p117':'go117')+'" id="new68">'+(saved?'Commencer · prologue puis chapitre I':'▶ Commencer · prologue puis chapitre I')+'</button>'
-  +'<div class="foot117"><button class="link117" id="book108">Revoir le prologue</button><button class="link117" id="saves112">Sauvegardes</button><button class="link117" id="back68">‹ Accueil</button></div></div></div>')
- $('book108').onclick=()=>book108();$('saves112').onclick=()=>saves112()
- $('level68').onchange=()=>{for(const b of document.querySelectorAll('[data-level117]'))b.toggleAttribute('data-on117',b.dataset.level117===$('level68').value)};$('level68').onchange()
- for(const b of document.querySelectorAll('[data-level117]'))b.onclick=()=>{$('level68').value=b.dataset.level117;$('level68').onchange()}
- if(saved)$('resume68').onclick=()=>resumeGame462(saved)
- for(const b of document.querySelectorAll('[data-chap174]'))b.onclick=()=>{
-  const i=+b.dataset.chap174,cp=read174()[i]
-  if(!cp)return
-  if(!confirm('Rejouer le chapitre '+roman117[i]+' · '+chapters68[i].name+' depuis son début ? Vous repartez avec la compagnie et l’or que vous aviez en y entrant. '+(saved?'La partie en cours (chapitre '+roman117[saved.hild68.index]+') sera remplacée et ':'')+'les chapitres suivants seront à refaire.'))return
-  closeModal();launch68(cp)
+ const saved=readSlot('hild68'),old=readSlot('campaign',6)
+ let level='normal',chapter=null
+ const row=(i,icon,name,meta)=>'<button class="row117" data-camp258="'+i+'"><svg class="icon128" viewBox="0 0 48 48" aria-hidden="true"><use href="#'+icon+'"/></svg><span>'+name+'</span><small>'+meta+'</small></button>'
+ showModal('cloche117','<div class="cloche117 menu258"><div class="list258"><div><div class="eye117">Les Terres Fracturées</div><h2>Campagnes</h2></div><div>'+row(0,'bell128','La Septième Cloche','17 chapitres'+(saved?' · en cours au '+roman117[saved.hild68.index]:''))+row(1,'book128','Les Deux Sceaux','3 actes · 12 batailles'+(old?' · en cours':''))+'</div>'
+  +'<div class="foot117"><button class="link117" id="back68">‹ Accueil</button><button class="link117" id="saves112">Sauvegardes</button></div></div><div class="view258"></div></div>')
+ const right=$('modal').querySelector('.view258'),eye=t=>'<div class="eye117">'+t+'</div>',art=(src,c='')=>'<img class="art117 '+c+'" src="'+src+'" alt="">',link=(id,t)=>'<button class="link117" id="'+id+'">'+t+'</button>'
+ const levels=id=>'<div class="diff117 diff258">'+['easy','normal','hard'].map(k=>'<button data-level117="'+k+'">'+levels117[k]+'</button>').join('')+'</div><select id="'+id+'" hidden>'+['easy','normal','hard'].map(k=>'<option value="'+k+'">'+levels117[k]+'</option>').join('')+'</select>'
+ function bindLevels(id){
+  const sel=$(id),show=()=>{for(const b of right.querySelectorAll('[data-level117]'))b.toggleAttribute('data-on117',b.dataset.level117===sel.value)}
+  sel.value=level;sel.onchange=()=>{level=sel.value;show()};show()
+  for(const b of right.querySelectorAll('[data-level117]'))b.onclick=()=>{sel.value=b.dataset.level117;sel.onchange()}
  }
- $('back68').onclick=()=>home117()
- $('new68').onclick=()=>{if(saved&&!confirm('Remplacer la sauvegarde de La Septième Cloche ?'))return;const difficulty=$('level68').value;closeModal();book108(()=>launch68({index:0,reserve:[],difficulty}))}
+ function draw(view=''){
+  for(const b of $('modal').querySelectorAll('[data-camp258]'))b.setAttribute('aria-pressed',String(+b.dataset.camp258===campaign258))
+  if(campaign258===1)return seals258(view)
+  const list=chapters174(saved),replay=list.length?link('replay258','Rejouer un chapitre atteint ›'):''
+  if(view==='replay'){
+   chapter=list.some(([i])=>i===chapter)?chapter:list.at(-1)[0]
+   right.innerHTML=eye('Rejouer un chapitre atteint')+'<div class="chap174">'+list.map(([i])=>'<button data-chap174="'+i+'" aria-pressed="'+(i===chapter)+'" title="'+chapters68[i].name+'">'+roman117[i]+'</button>').join('')+'</div>'+art(art111[chapter],'low258')+'<h2>'+chapters68[chapter].name+'</h2><button class="go117" id="again258">Rejouer · Chapitre '+roman117[chapter]+'</button><div class="foot117">'+link('view258','‹ Retour')+'</div>'
+   for(const b of right.querySelectorAll('[data-chap174]'))b.onclick=()=>{chapter=+b.dataset.chap174;draw('replay')}
+   $('again258').onclick=()=>{
+    const i=chapter,cp=read174()[i]
+    if(!cp)return
+    if(!confirm('Rejouer le chapitre '+roman117[i]+' · '+chapters68[i].name+' depuis son début ? Vous repartez avec la compagnie et l’or que vous aviez en y entrant. '+(saved?'La partie en cours (chapitre '+roman117[saved.hild68.index]+') sera remplacée et ':'')+'les chapitres suivants seront à refaire.'))return
+    closeModal();launch68(cp)
+   }
+   $('view258').onclick=()=>draw();return
+  }
+  if(saved&&view!=='new'){
+   const i=saved.hild68.index
+   right.innerHTML=eye('La Septième Cloche · Chapitre '+roman117[i])+art(art111[i])+'<h2>'+chapters68[i].name+'</h2><div class="meta117">Tour '+saved.turn+' · Difficulté '+(levels117[saved.difficulty]||'Normale').toLowerCase()+'</div><button class="go117" id="resume68">Continuer · Chapitre '+roman117[i]+' · Tour '+saved.turn+' ›</button>'+replay+'<div class="foot117">'+link('book108','Revoir le prologue')+link('fresh258','Nouvelle campagne')+'</div>'
+   $('resume68').onclick=()=>resumeGame462(saved);$('fresh258').onclick=()=>draw('new')
+  }else{
+   right.innerHTML=eye('Nouvelle campagne')+art(art111[0],'low258')+'<h2>Le jour où la montagne s’est tue</h2><p class="story117">'+chapters68[0].text+'</p>'+levels('level68')+'<button class="go117" id="new68">Commencer · Prologue puis chapitre I</button>'+(saved?'':replay)+'<div class="foot117">'+(saved?link('view258','‹ Retour'):'')+link('book108','Revoir le prologue')+'</div>'
+   bindLevels('level68');if($('view258'))$('view258').onclick=()=>draw()
+   $('new68').onclick=()=>{if(saved&&!confirm('Remplacer la sauvegarde de La Septième Cloche ?'))return;const difficulty=$('level68').value;closeModal();book108(()=>launch68({index:0,reserve:[],difficulty}))}
+  }
+  if($('replay258'))$('replay258').onclick=()=>draw('replay')
+  $('book108').onclick=()=>book108()
+ }
+ function seals258(view){
+  if(view==='rules'){
+   right.innerHTML=eye('Les Deux Sceaux')+'<h2>Règles et renforts</h2><p class="story117">Trois actes · 15 scénarios · Deux fins · Compagnons et alliances facultatives.</p><p class="story117">En normal et difficile, les pertes ne donnent aucun renfort. En facile, aux chapitres X à XII, un piquier et un archer rejoignent la compagnie si la réserve compte moins de deux soldats.</p><div class="foot117">'+link('view258','‹ Retour')+'</div>'
+   $('view258').onclick=()=>draw();return
+  }
+  right.innerHTML=eye(old?'Partie en cours':'Trois actes · Deux fins')+art(mapArt60,'map258')+'<h2>Les Deux Sceaux</h2>'+(old?'<button class="go117" id="resume53">Continuer · '+chapter53(old.campaign.checkpoint).name+' ›</button>':'')+'<p class="story117">Deux villes ont reçu l’ordre de détruire leurs digues. Les deux lettres portent le sceau d’Ysandre. La reine n’en a signé aucune.</p>'+levels('level53')+'<button class="'+(old?'link117':'go117')+'" id="new53">Nouvelle aventure'+(old?' · remplacer cette partie':'')+'</button><div class="foot117">'+link('rules258','Règles et renforts')+'</div>'
+  bindLevels('level53');if(old)$('resume53').onclick=()=>resumeGame462(old)
+  $('new53').onclick=()=>{if(!old||confirm('Remplacer la partie des Deux Sceaux, acte I ?'))launch53()}
+  $('rules258').onclick=()=>draw('rules')
+ }
+ for(const b of $('modal').querySelectorAll('[data-camp258]'))b.onclick=()=>{campaign258=+b.dataset.camp258;draw()}
+ $('back68').onclick=()=>home117();$('saves112').onclick=()=>saves112()
+ draw()
 }
 const roman117=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'],levels117={easy:'Facile',normal:'Normale',hard:'Difficile',expert:'Expert'}
 // Partie réellement en cours (pas l'aperçu affiché derrière l'accueil au premier lancement).
@@ -4402,17 +4649,18 @@ $('overlay').addEventListener('click',e=>{if(e.target===$('overlay')&&modalMode=
 function home117(){
  const v=live117(),cloche=v?null:readSlot('hild68'),ver=(document.title.match(/V\d+\.\d+/)||[''])[0]
  let card
- if(v){const w=where117(v);card='<div class="eye117">Partie en cours</div>'+(w.art?'<img class="art117" src="'+w.art+'" alt="">':'')+'<h2>'+(v.hild68?'Chapitre '+roman117[v.hild68.index]+' · ':'')+w.title+'</h2><div class="meta117">'+w.eye.split(' · ')[0]+' · Tour '+v.turn+' · '+(levels117[v.difficulty]||'Normale')+' · '+v.units.filter(u=>u.side===0&&u.hp>0).length+' unités</div><button class="go117" id="continue117">▶ Continuer</button>'}
- else if(cloche)card='<div class="eye117">Partie en cours</div><img class="art117" src="'+art111[cloche.hild68.index]+'" alt=""><h2>Chapitre '+roman117[cloche.hild68.index]+' · '+chapters68[cloche.hild68.index].name+'</h2><div class="meta117">La Septième Cloche · Tour '+cloche.turn+' · '+(levels117[cloche.difficulty]||'Normale')+'</div><button class="go117" id="continue117">▶ Continuer</button>'
- else card='<div class="eye117">Nouvelle partie</div><img class="art117" src="'+art111[0]+'" alt=""><h2>La Septième Cloche</h2><div class="meta117">Prologue illustré puis chapitre I · difficulté normale (autres choix dans La Septième Cloche)</div><button class="go117" id="continue117">▶ Commencer La Septième Cloche</button>'
+ const now=(eye,art,where,title,meta,label)=>'<div class="eye117">'+eye+'</div>'+(art?'<img class="art117" src="'+art+'" alt="">':'')+'<div><div class="eye117">'+where+'</div><h2>'+title+'</h2></div><div class="meta117">'+meta+'</div><button class="go117" id="continue117">'+label+' ›</button>'
+ if(v){const w=where117(v),n=v.units.filter(u=>u.side===0&&u.hp>0).length;card=now('Partie en cours',w.art||(v.campaign?.seals?mapArt60:''),w.eye,w.title,'Tour '+v.turn+' · '+(levels117[v.difficulty]||'Normale')+' · '+n+' unité'+(n>1?'s':''),'Continuer')}
+ else if(cloche)card=now('Partie en cours',art111[cloche.hild68.index],'La Septième Cloche · Chapitre '+roman117[cloche.hild68.index],chapters68[cloche.hild68.index].name,'Tour '+cloche.turn+' · '+(levels117[cloche.difficulty]||'Normale'),'Continuer')
+ else card=now('Nouvelle partie',art111[0],'Campagne · 17 chapitres','La Septième Cloche','Prologue illustré · Difficulté normale','Commencer La Septième Cloche')
  showModal('home117','<div class="home117"><div><div class="title117"><img src="'+portraits108.Hild+'" alt=""><div><div class="eye117 gold117">Chroniques · '+ver+'</div><h1>Les Terres<br>Fracturées</h1></div></div>'
-  +'<button class="row117" id="cloche117"><span>La Septième Cloche</span><small>Campagne · 17 chapitres ›</small></button>'
-  +'<button class="row117" id="skirmish117"><span>Escarmouche</span><small>Carte au choix ›</small></button>'
-  +'<button class="row117" id="modes117"><span>Autres modes</span><small>Deux Sceaux, combats, évolutions ›</small></button>'
-  +'<div class="tools117"><button id="sound117">♫ Son et options</button><button id="saves117">⇅ Sauvegardes</button><button id="install117">⤓ Installer le jeu</button></div></div>'
+  +'<div><button class="row117" id="cloche117"><span>Campagnes</span><small>La Septième Cloche et Les Deux Sceaux</small></button>'
+  +'<button class="row117" id="skirmish117"><span>Escarmouche</span><small>Choisir une carte</small></button>'
+  +'<button class="row117" id="modes117"><span>Autres modes</span><small>Combats et évolutions</small></button></div>'
+  +'<div class="tools117 foot258"><button id="sound117">Son et options</button><button id="saves117">Sauvegardes</button><button id="install117">Installer le jeu</button></div></div>'
   +'<div class="parch117">'+card+'</div></div>')
  $('continue117').onclick=v?()=>{closeModal();checkModal()}:cloche?()=>resumeGame462(cloche):()=>{closeModal();book108(()=>launch68({index:0,reserve:[],difficulty:'normal'}))}
- $('cloche117').onclick=menu68
+ $('cloche117').onclick=()=>{campaign258=v?.campaign?.seals?1:0;menu68()}
  $('skirmish117').onclick=()=>{setup(!live117());for(const id of ['start53','start68','elf28','arena16','original37'])if($(id))$(id).hidden=true
   const b=document.createElement('button');b.className='wide';b.id='home117back';b.textContent='‹ Accueil';b.onclick=home117;$('modeChoices').before(b)}
  $('modes117').onclick=modes117
@@ -4422,11 +4670,11 @@ function home117(){
 }
 // Les anciens modes restent accessibles : ils passent par l'ancien écran, dont on actionne le bouton.
 function modes117(){
- showModal('modes117','<div class="parch117"><div class="eye117">Autres modes</div><h2>Hors de La Septième Cloche</h2>'
-  +'<div style="display:grid;gap:7px;margin-top:10px"><button class="p117" id="seals117">Les Deux Sceaux · campagne</button><button class="p117" id="arena117">Découvrir les combats</button><button class="p117" id="elf117">Mes évolutions découvertes</button></div>'
+ showModal('modes117','<div class="parch117"><div class="eye117">Autres modes</div><h2>Combats et évolutions</h2>'
+  +'<div style="display:grid;gap:7px;margin-top:10px"><button class="p117" id="arena117">Découvrir les combats</button><button class="p117" id="elf117">Mes évolutions découvertes</button></div>'
   +'<div class="foot117"><span></span><button class="link117" id="back117">‹ Accueil</button></div></div>')
  const old=id=>()=>{setup(!live117());$(id).click()}
- $('seals117').onclick=old('start53');$('arena117').onclick=old('arena16')
+ $('arena117').onclick=old('arena16')
  // La galerie des évolutions est une fenêtre à part : à sa fermeture, on revient ici plutôt qu'à l'ancien écran.
  $('elf117').onclick=()=>{old('elf28')();$('gallery28')?.addEventListener('close',()=>{if(modalMode==='setup')modes117()},{once:true})}
  $('back117').onclick=home117
@@ -4520,8 +4768,11 @@ function name155(u){
 function sheet155(u){
  if(!eligible155(u))return ''
  const list=titles155(u)
- return '<button id="service160">États de service · '+(u.kills100||0)+' '+(u.kills100===1?'ennemi vaincu':'ennemis vaincus')+'</button>'+(list.length?'<label class="honor155">Titre <select id="title155" aria-label="Titre affiché"><option value="">Automatique · '+list.at(-1)+'</option>'+list.map(t=>'<option '+(u.title155===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')+
- (u.scale155?'<p><b>Écaille de Sareth</b> · +15 points de résistance physique, +20 de protection. Renvoie 3 dégâts par coup reçu en mêlée. Perdue à la mort.</p>':'')+
+ return '<button id="service160">États de service · '+(u.kills100||0)+(u.kills100>1?' vaincus':' vaincu')+'</button>'+(list.length?'<label class="honor155">Titre <select id="title155" aria-label="Titre affiché"><option value="">Auto · '+list.at(-1)+'</option>'+list.map(t=>'<option '+(u.title155===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')
+}
+function relics256(u){
+ if(!eligible155(u))return ''
+ return (u.scale155?'<p><b>Écaille de Sareth</b> · +15 points de résistance physique, +20 de protection. Renvoie 3 dégâts par coup reçu en mêlée. Perdue à la mort.</p>':'')+
  (chief66(u)&&s.hild68.pot155?'<p><b>Marmite des Veilleurs</b> · Hild et ses voisins alliés récupèrent 4 PV au début du tour. Seul le meilleur soin entre marmite et village s’applique, le soigneur s’y ajoute.</p>':'')
 }
 function reward155(h){
@@ -4564,16 +4815,15 @@ function end68(){
  const h=s.hild68,m=chapters68[h.index],won=s.winner===0,next=chapters68[h.index+1]
  if(won&&reward155(h))return
  if(won&&promise223(h))return
- const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'],alive=living(0).length,stat=(k,v)=>'<span>'+k+'<b>'+v+'</b></span>'
- showModal('result','<div class="parch117 end122 '+(won?'won122':'lost122')+'"><div class="head117"><img src="'+portraits108.Hild+'" alt=""><div><div class="eye117">La Septième Cloche · Chapitre '+roman[h.index]+' · '+m.name+'</div><h2>'+(won?h.total?'Victoire totale':'Victoire':'Défaite')+'</h2></div></div>'
-  +'<div class="stats122">'+stat('Tour',h.at86&&won?h.at86:s.turn)+(won&&ref86[h.index]!=null?stat('Référence',ref86[h.index]):'')+(won&&next&&ref86[h.index]!=null?stat('Prime',(rush86(h)?'+'+rush86(h)+' pièces':'aucune')):'')+(won&&next?stat('Or reporté',save151()+' / '+carry220(h.index+1)+' pièces'):'')+(won&&h.chest222?stat('Caisse','+'+h.chest222+' pièces'):'')+stat(won?'Compagnie':'Survivants',alive)+'</div>'
+ const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'],alive=living(0).length
+ const why=won?'':h.loss223||(h.varka221?'Varka est tombée, et la route des îles avec elle.':h.breach?'Les morts ont pris le réfectoire avant la fin de l’évacuation.':'Hild est tombée.')
+ const go=!won?'':next&&h.index!==10?'Chapitre '+roman[h.index+1]+' · '+next.name+' ›':h.index===10?'Fin de l’acte II ›':'Fin provisoire ›'
+ showModal('result','<div class="parch117 end122 end257 '+(won?'won122':'lost122')+'"><header class="top257"><img class="face257b" src="'+portraits108.Hild+'" alt=""><div><div class="eye117">La Septième Cloche · Chapitre '+roman[h.index]+'</div><h2>'+(won?h.total?'Victoire totale':'Victoire':'Défaite')+'</h2><div class="place257">'+m.name+'</div></div><img class="art257" src="'+picture257(h)+'" alt="" onerror="this.remove()"></header>'
+  +numbers257([['Tour',h.at86&&won?h.at86:s.turn],won&&ref86[h.index]!=null&&['Référence',ref86[h.index]],won&&next&&ref86[h.index]!=null&&['Prime',rush86(h)?'+'+rush86(h)+' pièces':'aucune'],won&&next&&['Or reporté',save151()+' / '+carry220(h.index+1)+' pièces'],won&&h.chest222&&['Caisse','+'+h.chest222+' pièces'],[won?'Compagnie':'Survivants',alive]].filter(Boolean))
   +(h.reward155?'<p>✦ '+h.reward155+'</p>':'')+(h.lost155?'<p>'+h.lost155+'</p>':'')
-  +(won?memorial87(h)+(next?'':news90(h.index)):'')
-  +(won?'':'<p>'+(h.loss223?h.loss223+' Reprenez au départ de ce chapitre avec la compagnie d’origine.':h.varka221?'Varka est tombée, et la route des îles avec elle. Reprenez au départ de ce chapitre avec la compagnie d’origine.':h.breach?'Les morts ont pris le réfectoire avant la fin de l’évacuation.':'Hild est tombée. Reprenez au départ de ce chapitre avec la compagnie d’origine.')+'</p>')
-  +(won&&next&&h.index!==10?'<button class="go117" id="next68">Suivant ›<small>Chapitre '+roman[h.index+1]+' · '+next.name+'</small></button>':won?'<button class="go117" id="next68">'+(h.index===10?'Fin de l’acte II':'Fin provisoire')+' ›<small>Chapitre '+roman[h.index]+' · '+m.name+'</small></button>':'')
-  +(won?'':'<button class="go117" id="retry68">Reprendre le chapitre</button>')
-  +'<button class="link117" id="memResult160">Livre des anciens</button>'
-  +'<div class="foot122">'+(won?'<button class="link117" id="retry68">Rejouer ce chapitre</button>':'')+'<button class="link117" id="home68">Menu principal</button></div></div>')
+  +(won?memorial87(h)+(next?'':news90(h.index)):'<p><b>'+why+'</b>'+(h.breach&&!h.loss223&&!h.varka221?'':' Reprenez au départ de ce chapitre avec la compagnie d’origine.')+'</p>')
+  +'<div class="foot257"><button class="link117" id="memResult160">Livre des anciens</button>'+(won?'<button class="link117" id="retry68">Rejouer ce chapitre</button>':'')+'<button class="link117" id="home68">Menu principal</button>'
+  +(won?'<button class="go117" id="next68">'+go+'</button>':'<button class="go117" id="retry68">Reprendre le chapitre</button>')+'</div></div>')
  $('memResult160').onclick=()=>memory160(end68)
  if($('next68'))$('next68').onclick=interlude111
  $('retry68').onclick=()=>launch68(h.checkpoint)
@@ -7139,11 +7389,63 @@ function journal39(f,r){
  const entries=discoveries39.filter(x=>x.f===f&&(!r||x.role===r)&&(x.role==="guide69"||TYPES[f][x.role]));
  return entries.length?'<div class="book39">'+entries.map(x=>'<div><img alt="" src="'+pic(f,x.role,x.level,x.sex,x.b,x.name)+'"><div><small>'+safe39(x.from)+' → Niv. '+x.level+'</small><br><b>'+safe39(x.name)+'</b></div></div>').join('')+'</div>':'<p class="muted">Les promotions que tu obtiens avec ces unités apparaîtront ici.</p>'
 }
+// V2.57 · Carnet des évolutions en livre : familles à gauche, voies découvertes à droite.
+// Toutes les voies d'une famille, suivies depuis l'unité de base. Sert au compteur et aux comparaisons, jamais à montrer une voie inconnue.
+function roads257(f,role){
+ const guide=role==='guide69',d=TYPES[f][guide?'bow':role],out=[],seen=new Set()
+ const base={side:0,role:guide?'bow':role,origin53:f,sex:0,level:1,xp:0,hp:d[2],maxHp:d[2],atk:d[3],range:d[4],maxMp:d[5],heal:d[6],armor:0,branch:null,rankName:null,perks:basePerks(f,role)}
+ if(guide)Object.assign(base,{guide69:true,hp:26,maxHp:26,atk:10,maxMp:5,range:2,perks:{}})
+ function walk(u,from){
+  if(u.level>=cap(u))return
+  options(u).forEach((n,i)=>{
+   const v=applyNode(u,n,i),names=[0,1].map(sex=>nodeName({...u,sex},n)),id=[v.level,from?.[0],names[0]].join('|')
+   if(seen.has(id))return
+   seen.add(id);out.push({level:v.level,from,names,n,u,v});walk(v,names)
+  })
+ }
+ walk(base,null)
+ return out
+}
+const found257=(r,rows)=>rows.find(x=>x.level===r.level&&r.names.includes(x.name)&&(!r.from||r.from.includes(x.from)))
+function book257(f){
+ return [...Object.keys(TYPES[f]),'guide69'].map(role=>{
+  const rows=discoveries39.filter(x=>x.f===f&&x.role===role)
+  if(role==='guide69'&&!rows.length)return null // les Trappeurs n'apparaissent qu'une fois promus
+  const roads=roads257(f,role).map(r=>({...r,seen:found257(r,rows)})),kept=roads.filter(r=>r.seen)
+  // Un nom gardé d'une ancienne version reste au carnet, sans comparaison.
+  const old=rows.filter(x=>!kept.some(r=>r.seen===x||r.names.includes(x.name)&&r.level===x.level))
+  return {role,name:role==='guide69'?'Trappeur nain':TYPES[f][role][0],total:roads.length,kept,old,more:new Set(roads.map(r=>r.level)).size}
+ }).filter(Boolean)
+}
 function gallery28(f=1){
- const g=$('gallery28'),sel=$('people29');
- sel.value=f;
- function draw(){$('list28').innerHTML=journal39(Number(sel.value));g.scrollTop=0}
- sel.onchange=draw;$('close28').onclick=()=>g.close();draw();g.showModal()
+ const g=$('gallery28'),sel=$('people29'),list=$('list28'),left=$('families257')
+ let pick=null
+ sel.value=f
+ function draw(){
+  const f=Number(sel.value),book=book257(f),fam=book.find(x=>x.role===pick)||book.find(x=>x.kept.length||x.old.length)||book[0],face=x=>'<img alt="" src="'+pic(f,x.role,x.level,x.sex,x.b,x.name)+'">'
+  pick=fam.role
+  $('count257').textContent=book.reduce((n,x)=>n+x.kept.length,0)+' / '+book.reduce((n,x)=>n+x.total,0)+' voies'
+  left.innerHTML=book.map(x=>'<button data-family257="'+x.role+'" aria-pressed="'+(x===fam)+'"'+(x.kept.length||x.old.length?'':' class="none257"')+'><img alt="" src="'+pic(f,x.role,1,1)+'"><b>'+x.name+'</b><span>'+x.kept.length+' / '+x.total+'</span></button>').join('')
+  const rest=fam.total-fam.kept.length
+  list.innerHTML='<h2>'+fam.name+'</h2>'+fam.kept.sort((a,b)=>a.level-b.level).map(r=>'<section class="road257"><div class="face257">'+face(r.seen)+'<div><h3>'+safe39(r.seen.name)+'</h3><small>'+safe39(r.seen.from)+' → Niveau '+r.level+'<br>'+r.v.maxHp+' PV · '+r.v.maxMp+' pas'+(r.v.armor?' · '+r.v.armor+' armure':'')+(r.v.heal?' · '+r.v.heal+' soins':'')+'</small></div></div><p>'+[r.n.desc,...perkText(r.n.perks)].filter(Boolean).join(' · ')+'</p>'+hits256(r.u,r.v)+'</section>').join('')
+   +fam.old.map(x=>'<section class="road257"><div class="face257">'+face(x)+'<div><h3>'+safe39(x.name)+'</h3><small>'+safe39(x.from)+' → Niveau '+x.level+'</small></div></div></section>').join('')
+   +(fam.kept.length||fam.old.length?'':'<p class="muted">Les promotions que tu obtiens avec ces unités apparaîtront ici.</p>')
+   +(rest?'<p class="rest257">'+(rest===1?'Une voie reste':rest+' voies restent')+' à découvrir.</p>':'')
+   +(fam.kept.length?'<p class="small muted">Valeurs de base, sans les traits. Dégâts de la série complète.</p>':'')
+  list.scrollTop=0
+  left.querySelectorAll('[data-family257]').forEach(b=>b.onclick=()=>{pick=b.dataset.family257;const y=left.scrollTop;draw();left.scrollTop=y})
+ }
+ sel.onchange=()=>{pick=null;draw();left.scrollTop=0};$('close28').onclick=()=>g.close();draw();g.showModal()
+}
+// V2.57 · Bilans.
+const numbers257=rows=>'<div class="stats122">'+rows.map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join('')+'</div>'
+// L'image du récit de fin de chapitre, avec les variantes du XIII et du XV.
+const picture257=h=>h.index===14&&h.promise223==='refusee'?"img/193f948b57e34a03.webp":h.choice212==='captifs'&&h.index===12?"img/d8751efe71d7ee6f.webp":art111[h.index]
+function skirmish257(won,reason){
+ showModal('result','<div class="night257 '+(won?'':'lost257')+'"><div class="eyebrow">Fin de bataille · Escarmouche</div><h2>'+(won?'Victoire':'Défaite')+'</h2><p>'+reason+'</p>'
+  +numbers257([['Tours',s.turn],['Ennemis vaincus',s.stats.kills],['Soldats perdus',s.stats.lost],['Promotions',s.stats.promoted]])
+  +'<div class="foot257"><button id="review">Revoir le champ de bataille</button><button class="primary" id="replay">Menu principal</button></div></div>')
+ $('replay').onclick=()=>setup(false);$('review').onclick=closeModal
 }
 function drain39(u){
  return origin53(u)===4?({bow:'Drain 40 %',rider:'Drain 25 %',spear:'Dévoration sur K.-O.'}[u.role]||''):''
@@ -7207,12 +7509,22 @@ function scroll161(u){
  audio25.cue('paper128')
 }
 
+// V2.56 · Fiche en livre : identité, armes et résistances à gauche, trois onglets à droite.
 function sheet39(u){
  if(busy||modalMode)return;
- showModal('sheet39','<div class="sheet128"><div><button id="back39" aria-label="Retour au jeu" title="Retour au jeu"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 4L7 12L15 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="face139">'+icon(u.role,u.side,u)+'</div><div class="eyebrow">'+FACTIONS[origin53(u)].name+' · Niv. '+u.level+'</div><h2>'+(eligible155(u)?name155(u):unitName(u))+'</h2>'+sheet155(u)+'<p>'+(u.guide69?'Éclaireur des Veilleurs · Hachette et filet lesté':defType(u)[7])+'</p>'+office66(u)+display33(u)+unitArms(u)+'</div><div>'+terrainTable(u)+(u.side===0?'<h2>Mes évolutions découvertes</h2>'+journal39(origin53(u),u.guide69?"guide69":u.role):'')+'<button id="leave39" class="wide primary">Retour au plateau</button></div></div>');
+ const mark=u.meneur66?'XP fixe':u.level>=cap(u)?'XP · soin intégral':'XP',name=()=>eligible155(u)?name155(u):unitName(u)
+ const stats=[u.hp+' / '+u.maxHp+' PV',u.maxMp+' pas',mark+' '+(u.xp||0)+' / '+maxXp(u),u.armor?u.armor+' armure':'',u.heal?u.heal+' soins':''].filter(Boolean)
+ const arms=weapons(u).map(w=>'<div class="arm256"><div><b>'+w.name+'</b><strong>'+w.power+' dégâts</strong></div><div>'+w.count+' frappes · '+kind176(w,u)+' · '+modeName(w.mode)+' (1'+(w.range>1?'–'+w.range:'')+')</div>'+(special(u,w)?'<em>'+abilityDescription(u,w)+'</em>':'')+'</div>').join('')
+ const tabs=[['Aptitudes','<p>'+(u.guide69?'Éclaireur des Veilleurs · Hachette et filet lesté':defType(u)[7])+'</p>'+office66(u)+relics256(u)+display33(u)+scout256(u)+passive256(u)+note256(u)],['Terrains',terrainTable(u)]]
+ if(u.side===0)tabs.push(['Évolutions','<h2>Mes évolutions découvertes</h2>'+journal39(origin53(u),u.guide69?'guide69':u.role)])
+ showModal('sheet39','<div class="sheet128 sheet256"><div><button id="back39" aria-label="Retour au jeu" title="Retour au jeu"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 4L7 12L15 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><header class="id256"><div class="face139">'+icon(u.role,u.side,u)+'</div><div><div class="eyebrow">'+FACTIONS[origin53(u)].name+' · Niveau '+u.level+'</div><h2 id="name256">'+name()+'</h2><div class="small">'+light256(u)+'</div></div></header>'+
+  '<div class="stats256">'+stats.map(t=>'<b>'+t+'</b>').join('')+'</div>'+ails256(u)+'<div class="record256">'+sheet155(u)+'</div>'+arms+'<div class="head256"><h2>Résistances</h2><div class="small muted">+ : dégâts réduits · − : vulnérabilité</div></div>'+guard256(u)+'</div>'+
+  '<div><div class="tabs256">'+tabs.map((t,i)=>'<button data-tab256="'+i+'" aria-pressed="'+!i+'">'+t[0]+'</button>').join('')+'</div><div class="leaf256" tabindex="0">'+tabs.map((t,i)=>'<section data-leaf256="'+i+'"'+(i?' hidden':'')+'>'+t[1]+'</section>').join('')+'<button id="leave39" class="wide primary">Retour au plateau</button></div></div></div>');
  const top141=document.createElement('div');top141.className='top139';top141.append($('back39'));$('modal').prepend(top141)
+ const leaf=$('modal').querySelector('.leaf256'),tabBtns=[...$('modal').querySelectorAll('[data-tab256]')]
+ for(const b of tabBtns)b.onclick=()=>{tabBtns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));leaf.querySelectorAll('[data-leaf256]').forEach(x=>{x.hidden=x.dataset.leaf256!==b.dataset.tab256});leaf.scrollTop=0}
  if($('service160'))$('service160').onclick=()=>memory160(()=>sheet39(u),u)
- if($('title155'))$('title155').onchange=ev=>{u.title155=ev.target.value;save();render()}
+ if($('title155'))$('title155').onchange=ev=>{u.title155=ev.target.value;$('name256').textContent=name();save();render()}
  $('back39').onclick=$('leave39').onclick=()=>{closeModal();checkModal()}
 }
 function finish39(u,i){
@@ -7231,21 +7543,25 @@ async function rise166(token){
   await new Promise(done=>{const wait=()=>token!==runId||!s.pending.includes(u.id)||modalMode!=='promotion'?done():setTimeout(wait,150);setTimeout(wait,150)})
  }
 }
+function hits256(u,v){
+ const now=weapons(u),to=(a,b)=>a===b?String(b):a+' → '+b
+ return weapons(v).map((w,k)=>{const a=now[k]||w,fx=label39(v,w);return '<span class="hit256"><span>'+w.name+(fx?'<small>'+fx+'</small>':'')+'</span><span><b class="'+(w.power>a.power?'good':w.power<a.power?'bad':'')+'">'+to(a.power,w.power)+'</b> dég. / '+to(a.count,w.count)+' coups'+(w.range!==a.range?' · portée '+to(a.range,w.range):'')+'</span></span>'}).join('')
+}
 function promotionDialog(u){
  const opts=options(u);
  if(opts.length===1){finish39(u,0);return}
  let pick=null;
- showModal('promotion','<div class="eyebrow">'+unitName(u)+' · Niveau '+(u.level+1)+'</div><h2>Choisir une évolution</h2><div class="paths39">'+opts.map((n,i)=>{
- const v=applyNode(u,n,i),changes=[['maxHp','PV'],['atk','attaque'],['maxMp','pas'],['armor','pts d’armure'],['heal','soins']].filter(([k])=>v[k]!==u[k]).map(([k,t])=>(v[k]>u[k]?'+':'')+(v[k]-u[k])+' '+t);
- return '<button aria-pressed="false" data-branch="'+i+'">'+icon(v.role,v.side,v)+'<b>'+nodeName(u,n)+'</b><span>'+n.desc+'</span><strong class="good">'+changes.join(' · ')+'</strong>'+perkText(n.perks).map(t=>'<small class="gold">'+t+'</small>').join('')+'</button>'
- }).join('')+'</div><div id="preview39" class="small muted">Sélectionne une voie pour comparer ses attaques. Le choix devient définitif à la confirmation.</div><div class="duelactions"><button id="choose39" class="primary" disabled>Confirmer l’évolution</button></div>');
+// V2.56 · Chaque voie montre ses gains et ses dégâts (total de la série) avant le choix.
+ showModal('promotion','<header class="who256">'+icon(u.role,u.side,u)+'<div><div class="eyebrow">'+(eligible155(u)?name155(u):unitName(u))+' · Niveau '+u.level+' → '+(u.level+1)+'</div><h2>Choisir une évolution</h2></div><b>'+u.hp+' / '+u.maxHp+' PV · '+u.maxMp+' pas</b></header><div class="paths256">'+opts.map((n,i)=>{
+  const v=applyNode(u,n,i),gains=[['maxHp','PV'],['atk','attaque'],['maxMp','pas'],['armor','pts d’armure'],['heal','soins']].filter(([k])=>v[k]!==u[k]).map(([k,t])=>'<strong class="'+(v[k]>u[k]?'good':'bad')+'">'+(v[k]>u[k]?'+':'−')+Math.abs(v[k]-u[k])+' '+t+'</strong>')
+  const arms=hits256(u,v)
+  return '<button aria-pressed="false" data-branch="'+i+'"><span class="face256">'+icon(v.role,v.side,v)+'<span><b>'+nodeName(u,n)+'</b><small>'+v.hp+' / '+v.maxHp+' PV · '+v.maxMp+' pas'+(v.armor?' · '+v.armor+' armure':'')+'</small></span></span><span class="gain256">'+gains.join(' · ')+'</span><span class="desc256">'+[n.desc,...perkText(n.perks)].filter(Boolean).join(' · ')+'</span>'+arms+'</button>'
+ }).join('')+'</div><div class="duelactions"><span>Dégâts de la série complète, avant défense. Le choix devient définitif à la confirmation.</span><button id="choose39" class="primary" disabled>Confirmer l’évolution</button></div>');
  const buttons=$('modal').querySelectorAll('[data-branch]');
  buttons.forEach(b=>b.onclick=()=>{
  pick=Number(b.dataset.branch);
  buttons.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
- const v=applyNode(u,opts[pick],pick);
- $('preview39').innerHTML='<b>'+v.hp+' / '+v.maxHp+' PV après promotion</b> · '+weapons(v).map(w=>w.name+' '+w.power+' dég. en '+w.count+' frappes'+(label39(v,w)?' · '+label39(v,w):'')).join('　/　');
- $('choose39').disabled=false;$('choose39').textContent='Confirmer · '+unitName(v)
+ $('choose39').disabled=false;$('choose39').textContent='Confirmer · '+nodeName(u,opts[pick])
  });
  $('choose39').onclick=()=>{if(pick!==null)finish39(u,pick)}
 }
@@ -7407,7 +7723,7 @@ function backdrop70(g,w,h,rand,line,spot,wash){
  const i=s.hild68.index
  if(i===2){
   const tone=g.createLinearGradient(0,0,0,h)
-  tone.addColorStop(0,'#e6eeffce');tone.addColorStop(.46,'#ffb34358');tone.addColorStop(1,'#963e23aa')
+  tone.addColorStop(0,'#d8cfae7a');tone.addColorStop(.46,'#ffb34358');tone.addColorStop(1,'#963e23aa')
   g.fillStyle=tone;g.fillRect(0,0,w,h)
  }
  if(i===1){
@@ -8064,12 +8380,238 @@ function sceneryAtelier(t,q,r,x,y){
  const i=s.hild68?.index,k=t.kind,hall=kitchen81()&&q===dining81.hall[0]&&r===dining81.hall[1]
  return k==='c'||i>=4&&i<=11&&'dyk'.includes(k)&&!hall?'<g transform="translate('+(x+18)+' '+(y-10)+') scale(.8) translate('+-x+' '+-y+')" pointer-events="none">'+full+'</g>':full
 }
+// V2.59 · Forêts composées des chapitres I à IV, XVI et XVII : les arbres suivent les cases voisines et s'écartent sous une unité.
+// Saison × 3 + espèce (sapin, chêne, pin) : [largeur pour 1 de haut, image]. Le dessin dépend seulement de la case.
+const woods259=[[0.8263,"img/edae7393e4f50e8d.webp"],[1.1211,"img/6acc6845b668f3ad.webp"],[0.9947,"img/a33687a61e8a05ea.webp"],[0.8316,"img/ff11bdc74f016bb9.webp"],[1.1105,"img/9331d39c6cd5a0bb.webp"],[0.9842,"img/546e826355328b30.webp"],[0.8316,"img/caf4f0932dd160b6.webp"],[1.1316,"img/027e4d2773139a82.webp"],[0.9737,"img/fa7d698cb5c41514.webp"]]
+function wooded259(){return [0,1,2,3,15,16].includes(s.hild68?.index)}
+function hash259(q,r,n){
+ let h=Math.imul(q+1,374761393)^Math.imul(r+1,668265263)^Math.imul(n+1,2246822519)^Math.imul((s.map||0)+1,3266489917)
+ h=Math.imul(h^(h>>>13),1274126177)
+ return ((h^(h>>>16))>>>0)/4294967296
+}
+// Une même essence domine par zones de quelques cases.
+function patch259(q,r){
+ const f=(a,b)=>hash259(a,b,900),i=Math.floor(q/4),j=Math.floor(r/4),e=t=>t*t*(3-2*t),x=e(q/4-i),y=e(r/4-j)
+ return (f(i,j)*(1-x)+f(i+1,j)*x)*(1-y)+(f(i,j+1)*(1-x)+f(i+1,j+1)*x)*y
+}
+// 0 été, 1 hiver. Au III, la neige descend du haut de la carte.
+function cold259(r){const i=s.hild68.index;return i===2?Math.max(0,Math.min(1,(10-r)/5)):i===1||i===3?0:1}
+function grove259(q,r,a){
+ const R=n=>hash259(q,r,n),near=neighbors(q,r).map(p=>tile(...p)?.kind),n=near.filter(k=>k==='f').length
+ const fill=a||near.some(k=>'wlvcb'.includes(k))?0:Math.max(0,Math.min(1,(n-3)*.32)),area=patch259(q,r),land=cold259(r)
+ const size=a?28:35+n*1.35+5*fill,birch=land<.2&&R(700)<.24,count=a||birch?2:2+Number(n>=2)+Number(fill>.54),list=[]
+ for(let i=0;i<count;i++){
+  const dir=(i/count+R(501)*.8)*2*Math.PI,rad=i===0&&count>2?4:15+R(83+i)*4
+  const x=a?(i?18:-17):Math.cos(dir)*rad,y=9+(a?(i?7:-5):Math.sin(dir)*rad*.69)
+  if(birch&&!i){list.push(['birch',a?-16:x*.4,a?y:12,a?31:size*1.08]);continue}
+  const flake=land+.29*(R(240+i)-.5),season=flake<.32?0:flake<.72?1:2,v=area*.65+R(i+301)*.35
+  let kind=v>.62?1:v<.39?2:0
+  if(kind===1&&(area<.72&&R(991+i)<.48||season===2&&R(611+i)<.7))kind=R(77+i)<.7?0:2
+  list.push([season*3+kind,x,y,size*(i===0?1.09:.55+R(94+i)*.37)])
+ }
+ list.sort((a,b)=>a[2]-b[2])
+ const f=v=>+v.toFixed(3)
+ return '<ellipse cx="3" cy="7" rx="25" ry="12" fill="#192436" opacity=".2"/>'+list.map(([k,x,y,h])=>k==='birch'
+  ?'<use href="#land6" transform="translate('+f(x)+' '+f(y-h/2)+') scale('+f(h/100)+') translate(-50 -50)" width="100" height="100"/>'
+  :'<use href="#wood259_'+k+'" transform="translate('+f(x-h*woods259[k][0]/2)+' '+f(y-h*.926)+') scale('+f(h*woods259[k][0]/100)+' '+f(h/100)+')"/>').join('')
+}
+// V2.60 · Massifs des chapitres I à IV, XVI et XVII. À partir de six cases contiguës : un grand sommet au plus par tranche de neuf cases,
+// jamais deux à moins de trois cases, puis crêtes et contreforts. Pic, crête, contrefort en été, puis en hiver.
+const mounts260=["img/1085036a1562ba9b.webp","img/dd2ffca40b34edc2.webp","img/237160d79d584814.webp","img/7bf526ae4f9fcd61.webp","img/79a34bb17466c0d0.webp","img/99b572b36874ff03.webp"]
+let range260=null,shape260='',ready260=null
+function massif260(){
+ if(ready260===s.tiles)return range260
+ ready260=s.tiles;queueMicrotask(()=>{ready260=null}) // une vérification de la carte par rendu
+ const all=new Map(),tops=[]
+ for(let q=0;q<W;q++)for(let r=0;r<H;r++)if(tile(q,r)?.kind==='m')all.set(key(q,r),{q,r})
+ const shape=s.map+':'+[...all.keys()].join(' ')
+ if(shape===shape260)return range260
+ const near=c=>neighbors(c.q,c.r).map(p=>all.get(key(...p))).filter(Boolean),seen=new Set()
+ for(const start of all.values()){
+  if(seen.has(start))continue
+  const group=[start];seen.add(start)
+  for(const c of group)for(const b of near(c))if(!seen.has(b)){seen.add(b);group.push(b)}
+  if(group.length<6)continue
+  for(const c of group){c.big=true;c.score=near(c).length*.15+patch259(c.q*1.3,c.r*1.3)*.65+hash259(c.q,c.r,235)*.25+(all.has(key(c.q,c.r-1))?.35:0)}
+  let left=Math.ceil(group.length/9)
+  for(const c of [...group].sort((a,b)=>b.score-a.score)){
+   if(!left)break
+   if(tops.some(t=>distance(c.q,c.r,t.q,t.r)<3))continue
+   c.summit=true;left--;tops.push(c)
+  }
+ }
+ shape260=shape;return range260=all
+}
+function mount260(q,r,a){
+ const all=massif260(),c=all.get(key(q,r))||{},R=n=>hash259(q,r,n),near=neighbors(q,r).map(p=>all.get(key(...p))).filter(Boolean),n=near.length
+ const up=inside(q,r-1),i=s.hild68.index,cold=i===0||i>14||i===2&&r<8?3:0
+ const peak=near.every(b=>hash259(b.q,b.r,226)<R(226))||n>2&&R(12)>.57
+ let kind=peak?0:n===1||n===2&&R(44)<.42?2:1,w=(kind===0?62+n*3:64+n*2)*(.91+.17*R(65)),h=w*[.94,.56,.63][kind]
+ if(c.big){
+  const height=patch259(q*1.6,r*1.5)
+  kind=c.summit?0:n<3?2:near.some(b=>b.summit)&&R(75)>.38?0:height>.48?1:2
+  w=c.summit?83+9*R(265):54+14*height+6*R(14)
+  h=c.summit?91+14*R(12):kind===0?48+16*height:31+height*16+12*R(123)
+  if(c.summit&&!all.has(key(q,r-2)))h=Math.min(80,h)
+  if(!up)h=Math.min(48,h)
+ }
+ // Bas devant un village, un chemin ou toute case lisible.
+ if(up&&!all.has(key(q,r-1)))h=Math.min(49,h)
+ if(a){w*=.78;h=Math.min(38,h*.7)}
+ const x=(R(7)-.5)*7-(a?9:0),y=a?12:18,f=v=>+v.toFixed(3)
+ return '<ellipse cx="'+f(x+5)+'" cy="10" rx="'+f(w*.55)+'" ry="14" fill="#192436" opacity=".24"/><use href="#mount260_'+(cold+kind)+'" transform="translate('+f(x-w/2)+' '+f(y-h)+') scale('+f(w/100)+' '+f(h/100)+')"/>'
+}
+// V2.61 · Villages des chapitres I à IV. Neutre : grange ou maison, moulin aux seuls lieux qui portent ce nom. Tenu : village du peuple qui l'occupe.
+// p0 à p5 suivent l'ordre des factions ; _1 est la version enneigée. [hauteur pour 1 de large, image]
+const homes261={p0_0:[0.83,"img/e5d7676d27999961.webp"],p1_0:[0.795,"img/dfaaea9216fda5a2.webp"],p2_0:[0.86,"img/9e3811b794a2a0ba.webp"],p3_0:[0.805,"img/e61e61d65e9d2ad8.webp"],p4_0:[1.005,"img/800e68680a225749.webp"],p5_0:[0.875,"img/ce1ae145e94c2854.webp"],farm_0:[1.0471,"img/b463ba3abf1c7d37.webp"],mill_0:[1.4815,"img/98f053bf1e23a934.webp"],hamlet_0:[1.0363,"img/ccaada4d8492da13.webp"],p0_1:[0.83,"img/2a5247b8b547453e.webp"],p1_1:[0.81,"img/49b87a77c17f4548.webp"],p2_1:[0.865,"img/03912b429146dde8.webp"],p3_1:[0.805,"img/82ceb0b15ed7f732.webp"],p4_1:[1.005,"img/1b1bf74fcba06b4a.webp"],p5_1:[0.88,"img/848e74ef95e410cb.webp"],farm_1:[1.0417,"img/9c9fe2f18468a8ce.webp"],mill_1:[1.5038,"img/a34abd20f71d2b06.webp"],hamlet_1:[1.0526,"img/75b0d0e45bd9e614.webp"]}
+function homed261(){return s.hild68?.index<4}
+function cold261(r){const i=s.hild68.index;return i===0||i===2&&r<8?1:0}
+function defs261(){
+ if(!homed261())return ''
+ const i=s.hild68.index,seasons=i===0?['1']:i===2?['0','1']:['0']
+ return Object.entries(homes261).filter(([k])=>seasons.includes(k.at(-1))).map(([k,v])=>'<image id="home261_'+k+'" href="'+v[1]+'" width="100" height="100" preserveAspectRatio="none"/>').join('')
+}
+// Puits, marché et porte gardent leur dessin tant qu'ils sont neutres : null.
+function kind261(t,q,r){
+ if(!homed261())return null
+ const place=chapters68[s.hild68.index].places.find(p=>p[0]===q&&p[1]===r)?.[2]
+ if(t.owner==null&&['well','square','gate'].includes(place))return null
+ return t.owner!=null?'p'+faction(t.owner):['farm','mill','hamlet'].includes(place)?place:hash259(q,r,806)<.5?'hamlet':'farm'
+}
+function home261(k,r,a){
+ const w={mill:36,farm:46,hamlet:45,p4:43,p5:45,p1:50}[k]||47,h=w*homes261[k+'_'+cold261(r)][0],f=v=>+v.toFixed(3)
+ return '<use href="#home261_'+k+'_'+cold261(r)+'" transform="translate('+f(-w/2-(a?15:0))+' '+f((a?1:18)-h)+') scale('+f(w/100)+' '+f(h/100)+')"/>'
+}
+// Fumée au bout de la cheminée (ou du feu de camp), rien au-dessus des tombes, des nids et des toits sans foyer.
+const smoke261={farm:[-15,-30],hamlet:[-9,-30],p1:[-7,-4],p2:[7,-24]}
+// La nuit : lueur au sol, les fenêtres sont déjà éclairées sur le dessin.
+const glow261=k=>'<g class="lamps40" pointer-events="none"><ellipse cy="13" rx="19" ry="8" fill="'+(k==='p4'?'#c58bff':k==='p5'?'#ff8a3d':'#ffb143')+'" opacity=".26"/></g>'
+// V2.63 · Fortifications des chapitres I à IV : remparts, tours et donjon du peuple qui tient le château. _1 est la version enneigée.
+const forts263={keep0_0:[1.055,"img/b9600bb8484cc01a.webp"],tower0_0:[1.8841,"img/f45823a0f033fa04.webp"],keep1_0:[0.9783,"img/66548eeb963d20fc.webp"],tower1_0:[1.5854,"img/dff5b787f57341db.webp"],keep2_0:[1.0455,"img/8ceb554cb6493313.webp"],tower2_0:[1.8056,"img/8cc8a25351404a86.webp"],keep3_0:[0.9348,"img/bb26323ab8785c0b.webp"],tower3_0:[1.5476,"img/85911fc47b1605f6.webp"],keep4_0:[1.0455,"img/059f5732cfa63537.webp"],tower4_0:[2.0968,"img/2cf1cf9f5e12469a.webp"],keep5_0:[0.9609,"img/79965426977bce25.webp"],tower5_0:[1.6667,"img/4ecde9b5bb3735c7.webp"],logs_0:[0.7875,"img/7806c474b14de465.webp"],stock_0:[0.875,"img/bc409ee5854d5610.webp"],keep0_1:[1.0407,"img/8b22b2c4c51ccc83.webp"],tower0_1:[1.8571,"img/054717ea511d5c7f.webp"],keep1_1:[0.9783,"img/c15d6db5436cf94f.webp"],tower1_1:[1.6667,"img/327b9287f4fcb16b.webp"],keep2_1:[1.036,"img/f69e2a3cf9a3ad99.webp"],tower2_1:[1.8056,"img/4f47e3e9aa17b060.webp"],keep3_1:[0.9478,"img/efc23fc4d521c62b.webp"],tower3_1:[1.5476,"img/d6e208e322949b82.webp"],keep4_1:[1.0455,"img/5a0be4a2d7056fd5.webp"],tower4_1:[2.0968,"img/4ab79c09baea57c7.webp"],keep5_1:[0.9739,"img/64fc5df46e651ab9.webp"],tower5_1:[1.6456,"img/5b81c4ad7e49ec42.webp"],logs_1:[0.8,"img/1ba6f35c156ffd4b.webp"],stock_1:[0.9125,"img/00bd403aafccb43f.webp"]}
+const stone263=[['#535443','#c9b385','#ffe599','#5da84a'],['#402429','#81452b','#cc8346','#ffe2ad'],['#484151','#a69684','#ebd9b3','#4167ac'],['#443338','#856655','#e8a542','#ffd450'],['#2d253d','#5c506e','#b3a5b7','#d576ff'],['#362536','#65443f','#b16946','#ff8323']]
+function defsForts263(){
+ if(!homed261())return ''
+ const i=s.hild68.index,seasons=i===0?['1']:i===2?['0','1']:['0']
+ return Object.entries(forts263).filter(([k])=>seasons.includes(k.at(-1))).map(([k,v])=>'<image id="fort263_'+k+'" href="'+v[1]+'" width="100" height="100" preserveAspectRatio="none"/>').join('')
+}
+// Nid du III : pas de château de pierre, son dessin ne change pas.
+const gone263=(q,r)=>s.hild68?.index===2&&s.hild68.sun92&&distance(q,r,30,3)<=1
+function piece263(k,r,w,x,foot){
+ k+='_'+cold261(r)
+ const h=w*forts263[k][0],f=v=>+v.toFixed(3)
+ return '<use href="#fort263_'+k+'" transform="translate('+f(x-w/2)+' '+f(foot-h)+') scale('+f(w/100)+' '+f(h/100)+')"/>'
+}
+// Une tour aux angles extérieurs, à plus de 60 px l'une de l'autre, en partant des coins du château : quatre tours symétriques pour sept cases.
+let towers263
+function posts263(){
+ const cells=Object.keys(s.tiles).filter(k=>s.tiles[k].kind==='c'&&!gone263(...parse(k))),sign=s.hild68.index+':'+cells.join(';')
+ if(towers263?.sign===sign)return towers263.at
+ const at={},seen=new Set()
+ for(const start of cells){
+  if(seen.has(start))continue
+  const bag=[start];seen.add(start)
+  for(const k of bag)for(const p of neighbors(...parse(k))){const n=key(...p);if(cells.includes(n)&&!seen.has(n)){seen.add(n);bag.push(n)}}
+  const pts=bag.map(k=>center(...parse(k))),mx=pts.reduce((a,p)=>a+p[0],0)/pts.length,my=pts.reduce((a,p)=>a+p[1],0)/pts.length,found=[]
+  bag.forEach((k,j)=>{for(let i=0;i<6;i++){
+   const X=32*Math.cos(i*Math.PI/3),Y=32*Math.sin(i*Math.PI/3),x=pts[j][0]+X,y=pts[j][1]+Y
+   if(pts.filter(p=>Math.hypot(p[0]-x,p[1]-y)<33).length===1)found.push({k,X,Y,x,y,d:Math.round(Math.min(Math.abs(x-mx),Math.abs(y-my))),a:Math.round(100*Math.atan2(y-my,x-mx))})
+  }})
+  const kept=[]
+  for(const p of found.sort((a,b)=>b.d-a.d||a.a-b.a))if(kept.every(o=>Math.hypot(o.x-p.x,o.y-p.y)>60)){kept.push(p);(at[p.k]||=[]).push(p)}
+ }
+ towers263={sign,at};return at
+}
+function fort263(q,r,home,a){
+ const f=race47(q,r),posts=(posts263()[key(q,r)]||[]).slice().sort((a,b)=>a.Y-b.Y),shade=(x,y,w,h)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="#171a24" opacity=".32"/>'
+ const post=p=>shade(+(p.X+1).toFixed(2),+(p.Y+3).toFixed(2),12,5)+piece263('tower'+f,r,22,p.X,p.Y+6)
+ let o=posts.filter(p=>p.Y<0).map(post).join('')
+ if(home>=0)o+=shade(0,a?4:13,24,8)+piece263('keep'+f,r,a?50:56,0,a?6:18)
+ else if(!a&&hash259(q,r,263)<.5){
+  // Réserves dans la cour, à l'écart des remparts.
+  o+=shade(1,5,9,3)+piece263(hash259(q,r,264)<.5?'logs':'stock',r,18,0,7)
+ }
+ return o+posts.filter(p=>p.Y>=0).map(post).join('')
+}
+// Plaques de neige dans les cours enneigées, avant les remparts.
+function snow263(g){
+ for(const k in s.tiles){
+  const [q,r]=parse(k);if(s.tiles[k].kind!=='c'||gone263(q,r)||!cold261(r))continue
+  const [x,y]=center(q,r)
+  // Trois plaques irrégulières par case, faites de petites touches qui se chevauchent.
+  for(let i=0;i<3;i++){
+   const a=6.28*hash259(q,r,270+i),d=6+15*hash259(q,r,280+i),X=x+Math.cos(a)*d,Y=y+Math.sin(a)*d*.8
+   for(let j=0;j<9;j++){
+    const b=6.28*hash259(q,r,300+i*9+j),e=8*hash259(q,r,330+i*9+j)
+    g.fillStyle=j<5?'#dfeaf34d':'#f6fafd66';g.beginPath();g.ellipse(X+Math.cos(b)*e*1.3,Y+Math.sin(b)*e*.55,2+3*hash259(q,r,360+i*9+j),1.2+1.4*hash259(q,r,390+i*9+j),0,0,7);g.fill()
+   }
+  }
+ }
+}
+function wall263(g,line,x,y,X,Y,f,cold){
+ const [base,face,cap,light]=stone263[f],n=6,pt=(t,h)=>[x+(X-x)*t,y+(Y-y)*t-h]
+ g.save();g.lineCap='round'
+ for(const [z,c,w] of [[-1,'#17142066',10],[0,'#2b2027',6],[3,base,7],[5,face,6],[8,base,6],[9,cap,3]])line([pt(0,z),pt(1,z)],w,c)
+ for(let i=0;i<n;i++){
+  const t=(i+.5)/n,[a,b]=pt(t,0),h=12+(f===4||f===1?i%2*3:f===0?2:0)
+  line([pt(t,1),pt(t,6)],4,face);line([pt((i+.06)/n,3),pt((i+.94)/n,3)],.75,base)
+  if(i%2===0&&f!==1)line([pt(t,3),pt(t,6)],1.3,f===4||f===5?light:base)
+  if(f===2||f===3){
+   line([pt(t,8),pt(t,h)],4.7,base);line([pt(t,9),pt(t,h)],3.3,face);line([pt(t-.04,h),pt(t+.04,h)],2,cap)
+   if(f===3){g.fillStyle=light;g.fillRect(a-.8,b-11,1.6,1.6)}
+  }else{
+   g.fillStyle=base;g.beginPath();g.moveTo(a-3,b-8);g.lineTo(a+(f===1?2:0),b-h-2);g.lineTo(a+3,b-8);g.fill()
+   line([[a,b-9],[a+(f===1?1:0),b-h]],1.6,i%2?cap:light)
+  }
+  if(cold){line([pt(i/n,10),pt((i+1)/n,10)],2,'#dbe9f5');g.fillStyle='#fff';g.beginPath();g.ellipse(a,b-h,1.9,1.2,0,0,7);g.fill()}
+ }
+ g.restore()
+}
+// V2.64 · Sols et rives des chapitres I et III : la neige se défait en plaques au lieu d’un bord flou, les rives gèlent dans la neige.
+const frosty264=()=>s.hild68&&[0,2].includes(s.hild68.index)
+const white264=(q,r)=>tile(q,r).kind==='m'||r<5||r>16||q<6
+// Chapitre I : plein hiver, demi-mesure sur la case voisine. Chapitre III : de moins en moins de neige vers le sud.
+function cold264(q,r){return s.hild68.index===0?white264(q,r)?1:neighbors(q,r).some(p=>white264(...p))?.5:0:Math.max(0,Math.min(1,(10.2-r)/6))}
+const bare264=(q,r)=>frosty264()&&cold264(q,r)>.7
+const grain264=(()=>{let n=7411;const a=new Float32Array(65536);for(let i=0;i<65536;i++)a[i]=((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296);return a})()
+function noise264(x,y){
+ const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=u*u*(3-2*u),b=v*v*(3-2*v),at=(p,q)=>grain264[(p&255)+((q&255)<<8)]
+ return (at(i,j)*(1-a)+at(i+1,j)*a)*(1-b)+(at(i,j+1)*(1-a)+at(i+1,j+1)*a)*b
+}
+// Rend l'épaisseur de neige de chaque pixel (0 à 1), réutilisée pour les rives.
+function snow264(g,cv,density){
+ const m=document.createElement('canvas'),soft=document.createElement('canvas');m.width=soft.width=cv.width;m.height=soft.height=cv.height
+ const c=m.getContext('2d');c.scale(density,density)
+ for(let q=-4;q<=W+3;q++)for(let r=-4;r<=H+3;r++){
+  const a=Math.max(0,Math.min(W-1,q)),b=Math.max(0,Math.min(H-1,r)),v=cold264(a,b);if(!v)continue
+  const [x,y]=center(q,r);c.fillStyle='rgba(255,255,255,'+v+')';c.beginPath()
+  for(let i=0;i<6;i++)c.lineTo(x+33*Math.cos(i*Math.PI/3),y+33*Math.sin(i*Math.PI/3));c.fill()
+ }
+ // Le flou perd de la matière au bord de l'image : on le rapporte à celui d'une feuille pleine.
+ const full=document.createElement('canvas'),fs=document.createElement('canvas');full.width=fs.width=cv.width;full.height=fs.height=cv.height;full.getContext('2d').fillRect(0,0,cv.width,cv.height)
+ const whole=blur171(fs.getContext('2d',{willReadFrequently:true}),full,44*density)
+ const base=blur171(soft.getContext('2d',{willReadFrequently:true}),m,44*density),im=g.getImageData(0,0,cv.width,cv.height),p=im.data,thick=new Float32Array(cv.width*cv.height)
+ for(let i=0,k=0;k<thick.length;k++,i+=4){
+  const v=Math.min(1,base[i+3]/(whole[i+3]||1));if(v<.03)continue
+  const x=k%cv.width/density,y=Math.floor(k/cv.width)/density,wide=noise264(x/46,y/34),fine=noise264(x/13+40,y/10+9),dust=noise264(x/3.1,y/2.6)
+  const loose=1-v*v*v,t=(v-.5)*1.25+((wide-.5)*1.15+(fine-.5)*.62)*loose+(dust-.5)*.16,snow=Math.max(0,Math.min(1,t*3.4+.35))
+  if(!snow)continue
+  thick[k]=snow
+  // Ombre douce des congères, puis liseré de dégel brun au bord des plaques.
+  const drift=(noise264(x/64+11,y/20+x/120)-.5)*34+(noise264(x/21+5,y/9)-.5)*14+(dust-.5)*8-6,melt=snow*(1-snow)*4,a=snow*.95
+  const col=[233+drift,239+drift*.8,246+drift*.45],mud=[-26,-24,-22]
+  for(let j=0;j<3;j++)p[i+j]=p[i+j]+(col[j]-p[i+j])*a+mud[j]*melt*.8
+ }
+ g.putImageData(im,0,0);m.width=m.height=soft.width=soft.height=full.width=full.height=fs.width=fs.height=0;return thick
+}
+const ice264=[[222,232,241],[196,213,227],[229,239,246],[176,212,227],[96,168,190],[41,126,150],[24,80,113]]
 function scenery251(t,q,r,x,y,a){
  if(t.ruin612){
   const smoke=t.ruin612==='fire'?'<circle class="smoke22" cy="-6" r="4" fill="#534d47"/><circle class="smoke22" cx="4" cy="-5" r="3" fill="#352e26" style="animation-delay:-1.6s"/>':''
   return '<g pointer-events="none" transform="translate('+x+' '+y+')"><ellipse rx="23" ry="13" cy="3" fill="#362d22" opacity=".53"/><g style="filter:grayscale(.89) brightness(.7)"><use href="#land8" x="-22" y="-16" width="38" height="29"/><use href="#land10" x="-6" y="-10" width="26" height="22"/></g>'+smoke+'</g>'
  }
  const k=t.kind
+ if(k==='f'&&wooded259())return '<g pointer-events="none" transform="translate('+x+' '+y+')">'+grove259(q,r,a)+'</g>'
+ if(k==='m'&&wooded259())return '<g pointer-events="none" transform="translate('+x+' '+y+')">'+mount260(q,r,a)+'</g>'
  if(s.hild68){const art=decor104(k,q,r,a);if(art)return '<g pointer-events="none" transform="translate('+x+' '+y+')">'+art+'</g>'}
  const home=yard74()&&q===27&&r===15?1:(s.starts23||MAPS[s.map].starts).findIndex(([i,j])=>i===q&&j===r)
  let seed=Math.imul(1+q+64*r+4096*s.map,0x9e3779b1)>>>0
@@ -8077,10 +8619,11 @@ function scenery251(t,q,r,x,y,a){
  const n=seed%4
  if(cave45(s.map)&&(k==='m'||k==='g'))return '<g pointer-events="none" transform="translate('+x+' '+y+')">'+cavernArt45(k,n,a)+'</g>'
  const image=(id,w,dx,dy,h=w,opacity=1)=>'<use href="#land'+id+'" transform="translate('+dx+' '+dy+') scale('+(w/100)+' '+(h/100)+') translate(-50 -50)" width="100" height="100" opacity="'+opacity+'"/>'
- let o=''
+ let o='',own261=null
  if((lamps72()||yard74()||kitchen81()||gare90()||picket103()||mouth164())&&k==="j"&&!neighbors(q,r).some(p=>tile(...p).kind!=="j"))return "";if(station71()&&(!'cv'.includes(k)))return mining71(k,q,r,x,y,a,n);if(s.hild68)o=relief70(k,q,r,n,seed,a)||(toll69()?citadel70(q,r,k,image,a):'')
  if(o)return '<g transform="translate('+x+' '+y+')" pointer-events="none">'+o+'</g>'
  if(k==='p'&&(toll69()&&(inner93?inner93.has(q+','+r):q>=24&&q<=35&&r>=6&&r<=15)||s.hild68?.index===1&&fields91().some(p=>p[0]===q&&p[1]===r)))return ''
+ if(k==='p'&&bare264(q,r))return ''
  const j='pfmwsl'.indexOf(k)
  if(j>=0){
   const sparse=k==='p'||k==='w'
@@ -8090,17 +8633,19 @@ function scenery251(t,q,r,x,y,a){
   }
  }else if(k==='b'){
   o='<g transform="rotate('+(axis22(q,r)*180/Math.PI)+')">'+image(24+n,crossing69()?92:69,0,0,crossing69()?49:39)+'</g>'
- }else if(k==='c'&&station71()){o=keep76(q,r,home,a);if(s.hild68.index===4&&q===1&&r===8)o+='<use href="#mine71_11" x="'+(a?4:-15)+'" y="'+(a?-25:-16)+'" width="30" height="30"/>'}else if(k==='c'&&home<0){
+ }else if(k==='c'&&station71()){o=keep76(q,r,home,a);if(s.hild68.index===4&&q===1&&r===8)o+='<use href="#mine71_11" x="'+(a?4:-15)+'" y="'+(a?-25:-16)+'" width="30" height="30"/>'}else if(k==='c'&&homed261()&&!gone263(q,r)){o=fort263(q,r,home,a)}else if(k==='c'&&home<0){
   o=a?'':t.owner==null?image(32+n,42,0,-5):tower47(race47(q,r))
  }else if(k==='v'&&station71()){o=lodge75(q,r,a)}else if(k==='v'||k==='c'){
   const fort=k==='c',side=fort?home:t.owner
+  own261=fort?null:kind261(t,q,r)
   const local=!fort&&s.hild68&&({farm:28,mill:29,hamlet:30})[chapters68[s.hild68.index].places.find(p=>p[0]===q&&p[1]===r)?.[2]]
    const id=side==null?local||(seals()&&s.campaign.index===0&&n===1?(q+r)%2?31:30:28+n):36+2*faction(side)+Number(fort)
   const size=fort?(a?57:66):49
-  o=(fort?'<ellipse cy="12" rx="21" ry="7" fill="#192c27" opacity=".22"/>':'<g style="filter:drop-shadow(0px 3px 2px #22192860)">')+image(id,size,a?(fort?10:-15):0,(a?(fort?6:2):19)-size/2,size,a&&fort?.82:1)+(fort?'':'</g>')
+  o=(fort?'<ellipse cy="12" rx="21" ry="7" fill="#192c27" opacity=".22"/>':'<g style="filter:drop-shadow(0px 3px 2px #22192860)">')+(own261?home261(own261,r,a):image(id,size,a?(fort?10:-15):0,(a?(fort?6:2):19)-size/2,size,a&&fort?.82:1))+(fort?'':'</g>')
  }
- if(k==='v'&&!a&&!station71())o+='<g class="lamps40" pointer-events="none"><ellipse cy="1" rx="10" ry="6" fill="#ffb143" opacity=".23"/><path d="M-6 2v-3M1 3v-4M6 1v-3" stroke="#fff195" stroke-width="2.1"/></g>';
- if(k==='v'&&!station71())o+=`<g transform="translate(${a?'-19 -40':'-4 -23'})"><circle class="smoke22" r="2.7" fill="#fff5df" style="animation-delay:-${n*.7}s"/><circle class="smoke22" r="2" fill="#eee7da" style="animation-delay:-${1.5+n*.7}s"/></g>`
+ if(own261&&!a)o=glow261(own261)+o
+ if(k==='v'&&!a&&!own261&&!station71())o+='<g class="lamps40" pointer-events="none"><ellipse cy="1" rx="10" ry="6" fill="#ffb143" opacity=".23"/><path d="M-6 2v-3M1 3v-4M6 1v-3" stroke="#fff195" stroke-width="2.1"/></g>';
+ if(k==='v'&&!station71()&&(!own261||smoke261[own261]))o+=`<g transform="translate(${own261?(smoke261[own261][0]-(a?15:0))+' '+(smoke261[own261][1]-(a?17:0)):a?'-19 -40':'-4 -23'})"><circle class="smoke22" r="2.7" fill="#fff5df" style="animation-delay:-${n*.7}s"/><circle class="smoke22" r="2" fill="#eee7da" style="animation-delay:-${1.5+n*.7}s"/></g>`
  if(k==='v'||k==='c'&&home>=0)o+=`<g transform="translate(${home>=0?(station71()?'-73 -38':'8 -11'):'3 -2'})"><path d="M13 -7V-29" stroke="#432e19" stroke-width="2"/><circle cx="13" cy="-29" r="1.7" fill="#ffda91"/><path class="flag22" style="animation-delay:-${n*.41}s" d="M13 -27Q17 -29 22 -27L29 -27L25 -22L29 -17Q24 -16 21 -17Q17 -19 13 -17Z" stroke="#332c24" stroke-width="1" fill="${t.owner==null?'#fff5cf':flag97(t,q,r)}"/></g>`
  if(k==='v'&&s.rule23==='relay'&&s.beacons23.includes(key(q,r)))o+=`<circle cx="0" cy="0" r="26" fill="none" stroke="#ffe07e" stroke-width="2.4" stroke-dasharray="6 3"/><text x="0" y="-17" font-size="21" text-anchor="middle" fill="#ffdf61" stroke="#482906" stroke-width="3" paint-order="stroke">★</text>`;
  if(k==='w'||k==='l')o+=`<path class="ripple22" style="animation-delay:-${n*.78}s" d="M-16 4q4 2 10 0M3 -12q3 1 9 0" fill="none" stroke="#9de9ed"/><path class="glint"  d="M-12 -6q5 -2 9 0m3 13q6 -2 12 -1" stroke="#cfffff" stroke-linecap="round" fill="none" style="animation-delay:-${n*.38}s"/>`
@@ -8196,16 +8741,16 @@ function landscape(w,h){
   }
  }
  if(s.hild68?.index===0){
-  g.fillStyle='#bad6ec65';g.fillRect(0,0,w,h)
+  g.fillStyle='#bad6ec4d';g.fillRect(0,0,w,h)
   for(let q=0;q<W;q++)for(let r=0;r<H;r++){
    const [x,y]=center(q,r)
    if(tile(q,r).kind==='m'||r<5||r>16||q<6){
-    wash(x,y,69,'#eff8ffca')
-    for(let n=0;n<35;n++)spot(x+rand()*74-37,y+rand()*58-29,rand()*3+.6,rand()*1.7+.4,'#f8fdff88')
+    for(let n=0;n<140;n++)rand() // V2.64 : neige peinte par snow264, mêmes tirages pour la suite
    }
   }
  }
  if(s.hild68)backdrop70(g,w,h,rand,line,spot,wash)
+ const thick=frosty264()?snow264(g,cv,density):null
  // Join settlements by the shortest available dry paths, without affecting movement.
  const nodes=Object.keys(s.tiles).filter(k=>'vb'.includes(s.tiles[k].kind)).concat((s.starts23||MAPS[s.map].starts).map(p=>key(...p)));
  let reached=new Set([nodes[0]]),paths22=[];
@@ -8269,10 +8814,11 @@ function landscape(w,h){
   g.restore();
   corners.forEach(([a,b],i)=>{
    let [A,B]=corners[(i+1)%6],X=a+A-x,Y=b+B-y;
-   if(!neighbors(q,r).some(p=>{let [u,v]=center(...p);return Math.hypot(u-X,v-Y)<1&&tile(...p).kind==='c'}))walls.push([[a,b],[A,B],f])
+   if(!neighbors(q,r).some(p=>{let [u,v]=center(...p);return Math.hypot(u-X,v-Y)<1&&tile(...p).kind==='c'}))walls.push([[a,b],[A,B],f,homed261()&&cold261(r)])
   })
  }
- for(const [[x,y],[X,Y],f] of walls)wall47(g,line,x,y,X,Y,f)
+ if(homed261()){snow263(g);walls.sort((a,b)=>a[0][1]+a[1][1]-b[0][1]-b[1][1])}
+ for(const [[x,y],[X,Y],f,cold] of walls)homed261()?wall263(g,line,x,y,X,Y,f,cold):wall47(g,line,x,y,X,Y,f)
  if(water.length){
  let mask=document.createElement('canvas');mask.width=cv.width;mask.height=cv.height;
  let m=mask.getContext('2d');m.scale(density,density);m.lineCap='round';m.lineWidth=48;m.strokeStyle='white';
@@ -8314,6 +8860,7 @@ function landscape(w,h){
  let d=Math.min(5.999,Math.max(0,(v-42)/35)),ix=Math.floor(d);
  let c=palette[ix].map((a,j)=>a+(palette[ix+1][j]-a)*(d-ix)),noise=rand()*10+6*Math.sin(y*.65+x*.09)+3*Math.cos(y*1.6-x*.07);
  if(v>101&&v<108)noise+=36;
+ const f=thick?thick[i>>2]:0;if(f)c=c.map((a,j)=>a+(ice264[ix][j]+(ice264[ix+1][j]-ice264[ix][j])*(d-ix)-a)*f)
  for(let j=0;j<3;j++)p[i-3+j]=c[j]+noise;
  }
  g.putImageData(im,0,0);mask.width=mask.height=soft.width=soft.height=0;
@@ -8701,7 +9248,9 @@ function notify(msg){$('toast').textContent=msg;clearTimeout(toastTimer);toastTi
 function book33(){
  return '<details class="traitBook33"><summary>2 traits par recrue · Voir les effets</summary>Les deux traits sont tirés au recrutement selon les attaques du soldat. Ils restent acquis après chaque promotion et chaque rappel. Les chefs et les invocations en sont exclus.'+display33({traits33:Object.keys(talents33)})+'Les valeurs affichées avant recrutement sont les valeurs de base. Les pourcentages sont arrondis à l’entier le plus proche. Intelligent réduit aussi le seuil de soin au niveau maximal.</details>'
 }
-function unitArms(u){const [trait,hint]=traits21[origin53(u)];return `<div class="evoPassive"><b>${trait}</b><div>${hint}</div><b>${links44[origin53(u)][0]}</b><div>${links44[origin53(u)][1]}</div>${origin53(u)===4&&u.role==="mage"?"<div>Relève les ennemis vaincus dans un rayon de 2 cases sous forme de squelettes à mi-vie. Hors chefs et invocations.</div>":""}</div>${perkText(perks(u)).length?`<div class="evoPassive"><b>Spécialisation · ${unitName(u)}</b>${perkText(perks(u)).map(t=>`<div>${t}</div>`).join('')}</div>`:''}<div class="line"></div><h2>Attaques</h2><div class="small gold">${alignment(u)} · ${phase()} · ${signed(lightBonus(u))} dégâts</div>${skirmisher(u)?'<div class="small good">Éclaireur : ignore les zones de contrôle.</div>':''}${u.poison?'<div class="small bad">Empoisonné : −5 PV par tour jusqu’à guérison.</div>':''}${u.slow?'<div class="small bad">Entravé : −'+(u.slow===3?3:2)+' pas au prochain tour.</div>':''}${weapons(u).map(w=>`<div class="weaponline"><b>${w.name}</b><span>${w.count} frappes · ${w.power} dégâts · ${kind176(w,u)} · ${modeName(w.mode)} (1${w.range>1?'–'+w.range:''})</span>${special(u,w)?`<span class="gold">${abilityDescription(u,w)}</span>`:''}</div>`).join('')}<h2 style="margin-top:9px">Résistances</h2><div class="resgrid">${(elements176?[...Object.keys(DAMAGE).filter(k=>k!=='magic'),...Object.keys(ELEMENT176)]:Object.keys(DAMAGE)).map(k=>{let v=resistance(u,k);return `<span>${DAMAGE[k]||ELEMENT176[k]} <b class="${v>0?'good':v<0?'bad':''}">${signed(v)}</b></span>`}).join('')}</div><div class="small muted">+ : dégâts réduits · − : vulnérabilité</div>${origin53(u)>=4||origin53(u)===1&&u.role==='spear'?'':u.role==='spear'?'<div class="small gold" style="margin-top:5px">Anti-cavalerie : bonus de base +5, modifié par la spécialisation.</div>':u.role==='rider'?'<div class="small gold" style="margin-top:5px">Charge : bonus de base +2 en plaine ou village, modifié par la spécialisation.</div>':u.role==='mage'?'<div class="small gold" style="margin-top:5px">Magie : ignore 50% de la protection de base, davantage selon la spécialisation.</div>':''}`;}
+function passive256(u){const [trait,hint]=traits21[origin53(u)];return `<div class="evoPassive"><b>${trait}</b><div>${hint}</div><b>${links44[origin53(u)][0]}</b><div>${links44[origin53(u)][1]}</div>${origin53(u)===4&&u.role==="mage"?"<div>Relève les ennemis vaincus dans un rayon de 2 cases sous forme de squelettes à mi-vie. Hors chefs et invocations.</div>":""}</div>${perkText(perks(u)).length?`<div class="evoPassive"><b>Spécialisation · ${unitName(u)}</b>${perkText(perks(u)).map(t=>`<div>${t}</div>`).join('')}</div>`:''}`}
+const light256=u=>`${alignment(u)} · ${phase()} · ${signed(lightBonus(u))} dégâts`,scout256=u=>`${skirmisher(u)?'<div class="small good">Éclaireur : ignore les zones de contrôle.</div>':''}`,ails256=u=>`${u.poison?'<div class="small bad">Empoisonné : −5 PV par tour jusqu’à guérison.</div>':''}${u.slow?'<div class="small bad">Entravé : −'+(u.slow===3?3:2)+' pas au prochain tour.</div>':''}`,guard256=u=>`<div class="resgrid">${(elements176?[...Object.keys(DAMAGE).filter(k=>k!=='magic'),...Object.keys(ELEMENT176)]:Object.keys(DAMAGE)).map(k=>{let v=resistance(u,k);return `<span>${DAMAGE[k]||ELEMENT176[k]} <b class="${v>0?'good':v<0?'bad':''}">${signed(v)}</b></span>`}).join('')}</div>`,note256=u=>`${origin53(u)>=4||origin53(u)===1&&u.role==='spear'?'':u.role==='spear'?'<div class="small gold" style="margin-top:5px">Anti-cavalerie : bonus de base +5, modifié par la spécialisation.</div>':u.role==='rider'?'<div class="small gold" style="margin-top:5px">Charge : bonus de base +2 en plaine ou village, modifié par la spécialisation.</div>':u.role==='mage'?'<div class="small gold" style="margin-top:5px">Magie : ignore 50% de la protection de base, davantage selon la spécialisation.</div>':''}`
+function unitArms(u){return `${passive256(u)}<div class="line"></div><h2>Attaques</h2><div class="small gold">${light256(u)}</div>${scout256(u)}${ails256(u)}${weapons(u).map(w=>`<div class="weaponline"><b>${w.name}</b><span>${w.count} frappes · ${w.power} dégâts · ${kind176(w,u)} · ${modeName(w.mode)} (1${w.range>1?'–'+w.range:''})</span>${special(u,w)?`<span class="gold">${abilityDescription(u,w)}</span>`:''}</div>`).join('')}<h2 style="margin-top:9px">Résistances</h2>${guard256(u)}<div class="small muted">+ : dégâts réduits · − : vulnérabilité</div>${note256(u)}`;}
 function terrainTable(u){return `<h2 style="margin-top:9px">Terrains · protection / coût</h2><div class="resgrid">${Object.entries(TERR).map(([k,v])=>`<span>${v.name} <b>${groundDefense(u,0,0,k)}% / ${costLabel45(u,0,0,k)}</b></span>`).join('')}</div>`;}
 function likeness(u,n,i,level){
  return icon(u.role,u.side,{role:u.role,side:u.side,sex:u.sex,level,branch:i,rankName:nodeName(u,n)})
@@ -8841,7 +9390,7 @@ function open128(mode,html){
  const old=animate?[...prev.children].slice(0,2):null
  m.innerHTML=html
  const split=mode==='setup'||mode==='codex'
- const paper=!split&&!['home117','cloche117','pause117','sheet39','memory160','barracks','goals63','unit161','talk54','recall','attack'].includes(mode)&&!m.querySelector('.parch117')
+ const paper=!split&&!['home117','cloche117','pause117','sheet39','memory160','barracks','goals63','unit161','talk54','recall','attack','promotion'].includes(mode)&&!m.querySelector('.parch117,.night257')
  m.classList.toggle('paper132',paper)
  if(split){
   const pages=document.createElement('div')
@@ -8948,7 +9497,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.55</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.65</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 17 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -9017,7 +9566,7 @@ function setup(initial=false){if(!initial)remember26();
  if($('cancel'))$('cancel').onclick=()=>{closeModal();checkModal()}
  update()
 }
-function checkModal(){if(busy||modalMode||!s)return;if(check24())return;let u=s.pending.map(by).find(v=>v&&v.side===0);if(u&&s.winner!==1){promotionDialog(u);return;}if(talk100()||offer81()||offer69()||offer90()||offer95()||offer200()||offer228()||offer234())return;if(s.winner===null)return;if(s.hild68)return end68();if(seals())return result53();let c=s.campaign,win=s.winner===0,final=!!c&&c.index===MISSIONS.length-1,cp=win&&c?nextCheckpoint():null;let reason=c?.reason||s.reason23||(win?'Le commandant ennemi est tombé.':!leader(0)?'Votre commandant est tombé.':'Le temps imparti est écoulé.');showModal('result',`<div class="eyebrow">${c?title37()+' · '+mission().name:'Fin de bataille'}</div><h2>${win?(final?'Campagne remportée !':'Victoire !'):'Votre armée a été vaincue'}</h2><p>${reason}</p>${quest38()?`<div class="campaignNote"><b>◆ ${info38().title} · ${state38(quest38())}</b><div>${quest38().status==='open'?'La mission principale est terminée.':quest38().report}</div></div>`:''}<div class="choices"><div class="card"><span class="small muted">Tours</span><div class="resultnum">${s.turn}</div></div><div class="card"><span class="small muted">Ennemis vaincus</span><div class="resultnum">${s.stats.kills}</div></div><div class="card"><span class="small muted">Soldats perdus</span><div class="resultnum">${s.stats.lost}</div></div><div class="card"><span class="small muted">Promotions</span><div class="resultnum">${s.stats.promoted}</div></div></div>${c&&win?`<div class="campaignNote"><b>${cp.reserve.length} soldats conservés</b><div>${cp.reserve.filter(u=>u.level>1).length} soldats promus · chef conservé</div><div>Les morts ne rejoignent pas la réserve. Les survivants retrouvent tous leurs PV au rappel.</div>${!final?`<div>Report d’or : +${cp.carry} pour la prochaine mission.</div>`:`<div class="line"></div><b>Bilan de campagne</b>${quest38()?`<div>Objectifs facultatifs réussis · ${cp.history.filter(h=>h.optional38).length} / ${cp.history.filter(h=>h.offered38).length}</div>`:''}<div>${cp.history.reduce((n,h)=>n+h.lost,0)} pertes · ${cp.history.reduce((n,h)=>n+h.kills,0)} ennemis vaincus · ${cp.history.reduce((n,h)=>n+h.turns,0)} tours</div>`}</div>`:''}${c&&!win?'<p class="small muted">Recommencer restaure l’armée et l’or du début de cette mission. Les pertes des missions déjà remportées restent définitives.</p>':''}${c&&win&&!final?'<button class="primary wide" id="advance">Mission suivante</button>':c&&!win?'<button class="primary wide" id="retry">Recommencer la mission</button>':''}<button class="${c&&!final?'':'primary '}wide" id="replay">Menu principal</button><button class="wide" id="review">Revoir le champ de bataille</button>${c?'<button class="wide" id="read24">Carnet de route</button>':''}`);if($('read24'))$('read24').onclick=journal24;if($('advance'))$('advance').onclick=nextMission;if($('retry'))$('retry').onclick=()=>startCampaign(copy(c.checkpoint));$('replay').onclick=()=>setup(false);$('review').onclick=closeModal;}
+function checkModal(){if(busy||modalMode||!s)return;if(check24())return;let u=s.pending.map(by).find(v=>v&&v.side===0);if(u&&s.winner!==1){promotionDialog(u);return;}if(talk100()||offer81()||offer69()||offer90()||offer95()||offer200()||offer228()||offer234())return;if(s.winner===null)return;if(s.hild68)return end68();if(seals())return result53();let c=s.campaign,win=s.winner===0,final=!!c&&c.index===MISSIONS.length-1,cp=win&&c?nextCheckpoint():null;let reason=c?.reason||s.reason23||(win?'Le commandant ennemi est tombé.':!leader(0)?'Votre commandant est tombé.':'Le temps imparti est écoulé.');if(!c)return skirmish257(win,reason);showModal('result',`<div class="sum257"><div class="eyebrow">${c?title37()+' · '+mission().name:'Fin de bataille'}</div><h2>${win?(final?'Campagne remportée !':'Victoire !'):'Votre armée a été vaincue'}</h2><p>${reason}</p>${quest38()?`<div class="campaignNote"><b>◆ ${info38().title} · ${state38(quest38())}</b><div>${quest38().status==='open'?'La mission principale est terminée.':quest38().report}</div></div>`:''}${numbers257([['Tours',s.turn],['Ennemis vaincus',s.stats.kills],['Soldats perdus',s.stats.lost],['Promotions',s.stats.promoted]])}${c&&win?`<div class="campaignNote"><b>${cp.reserve.length} soldats conservés</b><div>${cp.reserve.filter(u=>u.level>1).length} soldats promus · chef conservé</div><div>Les morts ne rejoignent pas la réserve. Les survivants retrouvent tous leurs PV au rappel.</div>${!final?`<div>Report d’or : +${cp.carry} pour la prochaine mission.</div>`:`<div class="line"></div><b>Bilan de campagne</b>${quest38()?`<div>Objectifs facultatifs réussis · ${cp.history.filter(h=>h.optional38).length} / ${cp.history.filter(h=>h.offered38).length}</div>`:''}<div>${cp.history.reduce((n,h)=>n+h.lost,0)} pertes · ${cp.history.reduce((n,h)=>n+h.kills,0)} ennemis vaincus · ${cp.history.reduce((n,h)=>n+h.turns,0)} tours</div>`}</div>`:''}${c&&!win?'<p class="small muted">Recommencer restaure l’armée et l’or du début de cette mission. Les pertes des missions déjà remportées restent définitives.</p>':''}${c&&win&&!final?'<button class="primary wide" id="advance">Mission suivante</button>':c&&!win?'<button class="primary wide" id="retry">Recommencer la mission</button>':''}<button class="${c&&!final?'':'primary '}wide" id="replay">Menu principal</button><button class="wide" id="review">Revoir le champ de bataille</button>${c?'<button class="wide" id="read24">Carnet de route</button>':''}</div>`);if($('read24'))$('read24').onclick=journal24;if($('advance'))$('advance').onclick=nextMission;if($('retry'))$('retry').onclick=()=>startCampaign(copy(c.checkpoint));$('replay').onclick=()=>setup(false);$('review').onclick=closeModal;}
 $('barracks').onclick=()=>{recruitSpot=null;openRecruit17()};function veterans130(){
  const campaign=s.hild68||s.campaign,card=$('recruitCard')
  card.querySelector('.vets130')?.remove()
@@ -9136,6 +9685,7 @@ let timer201=0
 function lively201(){
  timer201=0
  if(preview246||gesture?.moved){timer201=setTimeout(lively201,350);return}
+ $('vif265')?.classList.remove('pause265')
  if(!prefs462.decor){still245();return}
  const box=scroller.getBoundingClientRect(),X=box.left+box.width/2,Y=box.top+box.height/2,near=[]
  if(visualEnabled&&box.width)for(const n of $('map246').querySelectorAll('.flag22,.smoke22,.ripple22,.glint')){
@@ -9144,10 +9694,29 @@ function lively201(){
  }
  const keep=new Set(near.sort((a,b)=>a[1]-b[1]).slice(0,24).map(a=>a[0]))
  for(const n of $('map246').querySelectorAll('.live201'))if(!keep.has(n))n.classList.remove('live201')
- for(const n of keep)n.classList.add('live201')
+ for(const [n,v] of vif265)if(!keep.has(n)){v.remove();vif265.delete(n)}
+ for(const n of keep){if(!vif265.has(n))vignette265(n);n.classList.add('live201')}
+}
+// V2.65 · Copie animée d'un élément du sol, placée en proportion du plateau pour suivre le zoom.
+const vif265=new Map()
+function vignette265(n){
+ const sol=$('sol249'),base=sol.viewBox.baseVal,m=sol.getScreenCTM().inverse().multiply(n.getScreenCTM()),d=72*Math.hypot(m.a,m.b)
+ let layer=$('vif265');if(!layer){layer=document.createElement('div');layer.id='vif265';layer.setAttribute('aria-hidden','true');sol.after(layer)}
+ const box=document.createElement('div'),svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),copy=n.cloneNode(true)
+ const kind=['flag22','smoke22','ripple22','glint'].find(c=>n.classList.contains(c))
+ box.className='v'+kind;box.style.animationDelay=n.style.animationDelay
+ box.style.left=100*(m.e-base.x-d/2)/base.width+'%';box.style.top=100*(m.f-base.y-d/2)/base.height+'%'
+ box.style.width=100*d/base.width+'%';box.style.height=100*d/base.height+'%'
+ if(kind==='flag22'){const b=n.getBBox();box.style.transformOrigin=100*(b.x+36)/72+'% '+100*(b.y+b.height/2+36)/72+'%'}
+ svg.setAttribute('viewBox','-36 -36 72 72');copy.removeAttribute('class');copy.removeAttribute('style')
+ svg.append(copy);box.append(svg);layer.append(box);vif265.set(n,box)
 }
 let frame245=0
-function still245(){for(const n of $('map246').querySelectorAll('.live201'))n.classList.remove('live201')}
+function still245(){
+ for(const n of $('map246').querySelectorAll('.live201'))n.classList.remove('live201')
+ for(const v of vif265.values())v.remove()
+ vif265.clear()
+}
 function cameraBox(){
  if(!timer201)timer201=setTimeout(lively201,350)
  if(moving250||preview246||gesture?.moved){frame245||=setTimeout(()=>{frame245=0;cameraFrame245()},120);return}
@@ -9229,7 +9798,7 @@ function begin246(){
  preview246={w,h,left:box.left,top:box.top,vw:v.width,vh:v.height,fit:min,max:Math.max(min*3,2.1,zoom23()*1.25),
   baseX:b.left-box.left,baseY:b.top-box.top,baseW:b.width,baseH:b.height,
   f:factor,bw:b.width,bh:b.height,sx:scroller.scrollLeft,sy:scroller.scrollTop}
- still245()
+ $('vif265')?.classList.add('pause265')
  map246.style.willChange='transform'
  return preview246
 }
@@ -9358,7 +9927,7 @@ scroller.onpointermove=e=>{
  }
  if(preview246){move246(preview246,preview246.f,e.clientX,e.clientY,gesture.origin);return}
  let dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
- if(Math.hypot(dx,dy)>7){if(!gesture.moved)still245();gesture.moved=true;drop17()}
+ if(Math.hypot(dx,dy)>7){if(!gesture.moved)$('vif265')?.classList.add('pause265');gesture.moved=true;drop17()}
  if(gesture.moved){scroller.scrollLeft=gesture.sx-dx;scroller.scrollTop=gesture.sy-dy}
 };
 function release17(e){
@@ -10877,7 +11446,7 @@ const cliffs105=["img/aa2e49ddfe4969c9.webp","img/1c4d3ed053936317.webp","img/0d
 // V1.87 · décor du XI : porte marine, mer, quai, rayon de jour, fontaine, balcon, maison condamnée, barricade, cordages
 const props187=["img/98b5a2ac0ab00bfc.webp","img/411135b458f21892.webp","img/bd4c45fe5a0259fa.webp","img/851a59eee834b922.webp","img/0e693fb92cdbfc19.webp","img/3cad970f60c96e3b.webp","img/3dcfc8a3ad8f37d6.webp","img/69d49658129c813e.webp","img/52ce228b016f162e.webp"]
 function defs611(){
- return (s.hild68?.sun92?cliffs105.map((src,i)=>'<image id="ledge105_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(snow234()?urls228.map((src,i)=>'<image id="ice228_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([12,13,14].includes(s.hild68?.index)?cage216.map((src,i)=>'<image id="cage216_'+i+'" href="'+src+'" width="100" height="100"/>').join(''):'')+([12,13,14,15,16].includes(s.hild68?.index)?urls212.map((src,i)=>'<image id="port212_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.index===11?urls200.map((src,i)=>'<image id="salt200_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.index===10?props187.map((src,i)=>'<image id="prop187_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([2,4,7,8].includes(s.hild68?.index)?props104.map((src,i)=>'<image id="prop104_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(station71()?housing75+defs77():"")+(s.hild68?.index===2?'<image id="lamp104" href="'+mines71[9]+'" width="36" height="36"/ >'.replace("/ >", "/>"):"")+(station71()?mines71.map((src,i)=>'<symbol id="mine71_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(""):"")+(s.hild68?reliefSet70.map((src,i)=>'<symbol id="ridge70_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(''):'')+'<radialGradient id="sun611"><stop stop-color="#ffe087" stop-opacity=".85"/><stop offset=".76" stop-color="#ffdc66" stop-opacity=".45"/><stop offset="1" stop-color="#ffdf73" stop-opacity="0"/></radialGradient>'+tiles611.map((img,id)=>'<image id="scene611_'+id+'" href="'+img+'" width="100" height="100"/>').join('')
+ return defsForts263()+defs261()+(wooded259()?mounts260.map((src,i)=>'<image id="mount260_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(wooded259()?woods259.map((w,i)=>'<image id="wood259_'+i+'" href="'+w[1]+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.sun92?cliffs105.map((src,i)=>'<image id="ledge105_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(snow234()?urls228.map((src,i)=>'<image id="ice228_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([12,13,14].includes(s.hild68?.index)?cage216.map((src,i)=>'<image id="cage216_'+i+'" href="'+src+'" width="100" height="100"/>').join(''):'')+([12,13,14,15,16].includes(s.hild68?.index)?urls212.map((src,i)=>'<image id="port212_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.index===11?urls200.map((src,i)=>'<image id="salt200_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.index===10?props187.map((src,i)=>'<image id="prop187_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([2,4,7,8].includes(s.hild68?.index)?props104.map((src,i)=>'<image id="prop104_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(station71()?housing75+defs77():"")+(s.hild68?.index===2?'<image id="lamp104" href="'+mines71[9]+'" width="36" height="36"/ >'.replace("/ >", "/>"):"")+(station71()?mines71.map((src,i)=>'<symbol id="mine71_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(""):"")+(s.hild68?reliefSet70.map((src,i)=>'<symbol id="ridge70_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(''):'')+'<radialGradient id="sun611"><stop stop-color="#ffe087" stop-opacity=".85"/><stop offset=".76" stop-color="#ffdc66" stop-opacity=".45"/><stop offset="1" stop-color="#ffdf73" stop-opacity="0"/></radialGradient>'+tiles611.map((img,id)=>'<image id="scene611_'+id+'" href="'+img+'" width="100" height="100"/>').join('')
 }
 function art61(a){
  if(a.type==='camp62')return campArt62(a.camp)
@@ -11058,6 +11627,7 @@ function read54(){
  },opts)
  overlay.addEventListener('touchcancel',()=>touch=null,opts)
  overlay.addEventListener('touchend',e=>{
+  if(modalMode!=='talk54'){listeners.abort();return}
   if(e.cancelable)e.preventDefault()
   if(!touch||e.touches.length)return
   const p=e.changedTouches[0],x=p.clientX-touch.clientX,y=p.clientY-touch.clientY
@@ -11391,7 +11961,7 @@ function result60(){
  else if(i<11)buttons.push(['Continuer · '+act60(i+1)+' · '+romans60[i+1],()=>next()])
  buttons.push(['Carnet de route',()=>journal54()],['Menu des campagnes',()=>setup()])
  const recap=s.stats
- showModal('result','<div class="eyebrow">Les Deux Sceaux · '+act60(i)+'</div><h2>'+(!won?'Défaite':i===11?'Épilogue':mission().name)+'</h2>'+atlasMap60()+'<p>'+(s.campaign.reason||'La reine est tombée.')+'</p><p class="gold">Tour '+s.turn+' · '+recap.kills+' ennemis vaincus · '+recap.lost+' pertes · '+recap.promoted+' promotions · '+(won&&i<11?Math.min(25,Math.floor(s.gold[0]/2))+' or transmis':s.gold[0]+' or')+'</p>'+(won&&i===11?epilogue60():'')+archive60()+buttons.map(([label],k)=>'<button class="wide '+(!k?'primary':'')+'" id="choice53'+k+'">'+label+'</button>').join(''))
+ showModal('result','<div class="eyebrow">Les Deux Sceaux · '+act60(i)+'</div><h2>'+(!won?'Défaite':i===11?'Épilogue':mission().name)+'</h2>'+atlasMap60()+'<p>'+(s.campaign.reason||'La reine est tombée.')+'</p><div class="sum257">'+numbers257([['Tour',s.turn],['Ennemis vaincus',recap.kills],['Pertes',recap.lost],['Promotions',recap.promoted],won&&i<11?['Or transmis',Math.min(25,Math.floor(s.gold[0]/2))]:['Or',s.gold[0]]])+'</div>'+(won&&i===11?epilogue60():'')+archive60()+buttons.map(([label],k)=>'<button class="wide '+(!k?'primary':'')+'" id="choice53'+k+'">'+label+'</button>').join(''))
  buttons.forEach(([,fn],k)=>$('choice53'+k).onclick=fn)
 }
 function guild60(){

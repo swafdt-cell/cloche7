@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.71</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.75</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -1675,7 +1675,7 @@ const titles=['des Aulnes','des Braises','d’Azur','des Forges','des Brumes','d
 const names87=[[["Aelith","Ilyra","Sylwen","Naëlle","Lisaë","Thalwen","Faëlis","Liriane","Ysil","Énora","Maelis","Seliane","Ivrel","Caëlle","Nimeth","Orlaïs","Velyane","Aëris","Lunéa","Shaëla","Iswen","Elwyne","Miravel","Aénor"],["Aerion","Thalan","Ilvar","Caelis","Faendor","Lisandre","Sylvaël","Arlen","Noriel","Vaelin","Ithrandel","Merion","Celvan","Taerith","Ylvain","Oronel","Galwë","Emrys","Faelar","Ithilas","Saelvan","Aurel","Lothiel","Évrin"]],[["Urzha","Grakka","Shagra","Morgha","Yazga","Throkka","Buzga","Ragha","Ozka","Krasha","Durga","Ghazra","Zugra","Hraka","Mogra","Uthra","Brakka","Skarra","Zhora","Gorza"],["Grok","Urzag","Thrak","Mogdur","Brug","Kazgor","Snorg","Gordak","Ruk","Zogar","Drakh","Hruk","Murgash","Ulgrim","Krom","Bazrag","Throg","Vrok","Skulg","Ozrak","Gharn","Nazruk"]],[["Ysolde","Mahaut","Aliénor","Béatrix","Clémence","Adélaïde","Héloïse","Isaure","Jehanne","Margot","Perrine","Sibylle","Agnès","Blanche","Guillemette","Ermengarde","Oriane","Mélisende","Constance","Aude","Bertille","Gisèle"],["Bernard","Thibault","Aubin","Gauvain","Enguerrand","Raoul","Bertrand","Guillaume","Arnaud","Évrard","Foulques","Gautier","Hugues","Lambert","Renaud","Tristan","Amaury","Baudouin","Josselin","Mathurin","Odon","Perceval"]],[["Helga","Thyra","Sigrun","Ingrid","Ragna","Astrid","Gudrun","Hervor","Bodil","Ylva","Asgerd","Solveig","Tova","Freydis","Kelda","Brynja","Dísa","Hlif","Eydis","Jorunn","Vigdis","Saunn"],["Borin","Brokk","Eitri","Hrolf","Grimnir","Ulfar","Bjarni","Torvald","Hakon","Arnulf","Gunnar","Ketil","Ragnar","Sigvald","Bodvar","Orm","Halfdan","Snorri","Stein","Vigund","Hrafn","Ottar","Egil","Asmund"]],[["Ombeline","Mélusine","Sidonie","Ursule","Brunehaut","Frédégonde","Radegonde","Clotilde","Berthe","Ermessinde","Gerberge","Liutgarde","Waldrade","Théodora","Fastrade","Galswinthe"],["Ansgar","Wulfstan","Grimbald","Gondebaud","Sigebert","Thierry","Clodomir","Waleran","Hrodgar","Leudast","Ebroïn","Ragnachar","Childebert","Gontran","Chramn","Wandrille"]],[["Vyrsa","Ithraxa","Zhaela","Saphryx","Kesthra","Orvexa","Tyrrha","Valzira","Nyxara","Ashkara","Ixalith","Rhazia","Sythra","Draevya","Khessa","Zarith"],["Vorax","Kaltharion","Ixtor","Ryzzak","Tharzul","Vesrak","Ozrith","Khazdrak","Ignarath","Zorvath","Skarion","Draxil","Thyron","Valkar","Ryxos","Azhur"]]]
 function identity(f,id,sex){
  const pool=names87[f]?.[sex]||given[sex]
- const used=new Set([...(s?.units||[]),...(s?.hild68?.reserve||[]),...(s?.campaign?.reserve||[])].map(a=>a.first).concat("Garek Varg Sareth Aldren Maëlys Garin Grimoald Keld Morne Brann Sigvald Bertil Ragna Runa Dagna Orso Hild Varn Varka Ilvaren Saelis Thalwen Osmond Caldris Kezrath Vharok Skarn Drezga".split(" ")))
+ const used=new Set([...(s?.units||[]),...(s?.hild68?.reserve||[]),...(s?.campaign?.reserve||[])].map(a=>a.first).concat("Garek Varg Sareth Aldren Maëlys Garin Grimoald Keld Morne Brann Sigvald Bertil Ragna Runa Dagna Orso Hild Varn Varka Ilvaren Saelis Thalwen Osmond Caldris Kezrath Vharok Skarn Drezga Hurgan".split(" ")))
  const start=(((s?.seed33||0)^Math.imul(id,2654435761))>>>0)%pool.length
  for(let k=0;k<pool.length;k++){const n=pool[(start+k)%pool.length];if(!used.has(n))return n}
  for(let k=2;;k++){const n=pool[start]+' '+['II','III','IV','V','VI','VII','VIII','IX','X'][(k-2)%9]+(k>10?' '+k:'');if(!used.has(n))return n}
@@ -2079,6 +2079,7 @@ function atlas36(layout,rule,fog){
 function lift101(){const h=s?.hild68,old=s?.queue100;if(!h||!old?.length)return;delete s.queue100;for(const o of old)scene101(o.title,o.lines)}
 function bind23(){
  if(s?.hild68?.secure)seal157(s.hild68)
+ sturdy274()
  try{if(s?.hild68&&s.starts23)twins98();lift101()}catch(err){console.error(err)}
  sunCourt92(s?.hild68?.index===2&&!s.hild68.sun92)
  tollCourt93(s?.hild68?.index===3&&!s.hild68.toll93)
@@ -2363,7 +2364,7 @@ function rail72(g,w,h){
   const [x,y]=center(q,r)
   g.beginPath();for(let i=0;i<6;i++)g.lineTo(x+33*Math.cos(i*Math.PI/3),y+33*Math.sin(i*Math.PI/3));g.closePath();g.fill()
  }
- for(const [i,road] of (mouth164()||kitchen81()||lake95()||salt200()?[]:yard74()?lines74:gare90()?plan90.tracks:picket103()?plan103.tracks:tracks72).entries()){
+ for(const [i,road] of (mouth164()||quar273()||kitchen81()||lake95()||salt200()?[]:yard74()?lines74:gare90()?plan90.tracks:picket103()?plan103.tracks:tracks72).entries()){
   g.beginPath()
   road.forEach(p=>g.lineTo(...center(...p)))
   g.lineJoin='round'
@@ -2371,7 +2372,7 @@ function rail72(g,w,h){
    g.lineWidth=width;g.strokeStyle=col;g.setLineDash(dash);g.stroke()
   }
  }
- for(const p of (salt200()?plan200.lights:mouth164()?lamps164:kitchen81()?lamps81:lake95()?plan95.lights:yard74()?lamps74:gare90()?plan90.lights:picket103()?plan103.lights:lights72)){
+ for(const p of (salt200()?plan200.lights:quar273()?plan273.lights:mouth164()?lamps164:kitchen81()?lamps81:lake95()?plan95.lights:yard74()?lamps74:gare90()?plan90.lights:picket103()?plan103.lights:lights72)){
   const [x,y]=center(...p),l=g.createRadialGradient(x,y,0,x,y,145)
   l.addColorStop(0,'#ffcb60c9');l.addColorStop(.42,'#ffa43860');l.addColorStop(1,'#ff902000')
   g.fillStyle=l;g.fillRect(x-145,y-145,290,290)
@@ -2569,7 +2570,7 @@ function order82(roles,commander,wave=false){
  const wait=chapter===15&&s.difficulty!=='easy'&&h.force221>.8?1:Math.max(2,gap+(s.difficulty==='easy'?1:0)-(alarm||outmatched||s.difficulty==='hard'?1:0))
  if(n-(h.elite82??-100)<wait||thin&&!alarm&&funds<price82(basic,2)+reserve)return regular
  if(chapter<8&&!alarm&&!outmatched&&funds<price82(basic,2)+reserve)return regular
- if((chapter>=20||[15,16,17].includes(chapter)&&h.force221>.8)&&n-(h.third82??-1)>=(chapter===15?2:8)&&(alarm||outmatched||!thin)){
+ if((chapter>=20||[15,16,17,18].includes(chapter)&&h.force221>.8)&&n-(h.third82??-1)>=(chapter===15?2:8)&&(alarm||outmatched||!thin)){
   const role=roles.find(r=>cap({side:me98,role:r})>=3&&price82(r,3)+saveGold<=funds)
   if(role)return [role,3]
  }
@@ -2897,6 +2898,7 @@ TERR.k={name:'Pilier de soutènement',cost:Infinity,def:0}
 TERR.d={name:'Quai',cost:1,def:0}
 // V2.03 : nom d’une case tel que le joueur le voit. Au XII, le même terrain sert au sel, aux engins et au sol de la grotte.
 function ground203(q,r,kind){
+ if(quar273()){const on=p=>p[0]===q&&p[1]===r,own=on(plan273.rope)?'Corde de la cloche':gate273(q,r)?'Barricade des familles':on(plan273.seekers)?'Cache des chercheurs':kind==='j'&&plan273.wall.some(on)?'Galerie murée':'';if(own)return own}
  if(bols234()){const own={j:'Paroi',p:'Neige',d:'Rivière gelée',g:'Moraine',m:'Sommet',f:'Sapins',b:'Pont',v:q===plan234.barn[0]&&r===plan234.barn[1]?'Grange du pont':''}[kind];if(own)return own}
  if(ice228()){const own={j:'Paroi',p:'Neige',d:'Glace',g:'Moraine',m:'Sommet',f:'Sapins',x:'Crevasse',c:inRefuge228(q,r)?'Refuge':'',v:'Cabane'}[kind];if(own)return own}
  if(isle223()){const i=plan223.bells.findIndex(p=>p[0]===q&&p[1]===r),own={j:'Falaise',p:'Lande',n:'Mer',f:'Pins',k:plan223.names[i],d:plan223.quay.some(p=>p[0]===q&&p[1]===r)?'Quai':distance(q,r,...plan223.hall)<=6?'Ruelle':'Plage'}[kind];if(own)return own}
@@ -2931,7 +2933,8 @@ const foes90=[
  ['guard','spear','bow','mage','rider'],                    // XIV · corsaires elfes et gardes du comptoir
  ['guard','spear','bow','mage','rider'],                    // XV · flotte de Caldris
  ['guard','spear','bow','rider','mage'],                    // XVI · Drakes du glacier
- ['guard','spear','bow','rider','mage','wolf']              // XVII · pillards du col
+ ['guard','spear','bow','rider','mage','wolf'],             // XVII · pillards du col
+ ['guard','bow','mage','rider','wolf']                      // XVIII · bande de Hurgan, équipage de Varka (trolls seulement au départ)
 ]
 function pool90(side,index=s?.hild68?.index,ram=s?.hild68?.ram90){
  const all=rolesFor(side)
@@ -3043,7 +3046,7 @@ function rock73(g,m){
  return strata73[m]=cv
 }
 function floor71(g,w,h,rand){
- const deep=salt200()||mouth164()||lamps72()||yard74()||kitchen81()||gare90()||lake95()||picket103()
+ const deep=salt200()||mouth164()||quar273()||lamps72()||yard74()||kitchen81()||gare90()||lake95()||picket103()
  g.fillStyle=g.createPattern(rock73(g,1),'repeat');g.fillRect(0,0,w,h)
  const layer=document.createElement('canvas');layer.width=layer.height=460
  const brush=layer.getContext('2d')
@@ -3061,7 +3064,7 @@ function floor71(g,w,h,rand){
   g.drawImage(layer,Math.round(x-rx),Math.round(y-ry))
  }
  if(yard74()){for(const p of [[7,14,126,126],[22,6,155,100],[18,17,118,88]])patch(2,...p)}else if(deep&&!gare90())for(const p of [[11,7,160,105],[19,9,147,113],[23,14,140,220],[24,18,125,155],[9,23,165,129],[26,26,155,112],[31,19,130,165],[37,12,135,105]])patch(2,...p)
- const work=salt200()?[...s.starts23,...plan200.houses]:mouth164()?[...s.starts23,...chapters68[10].houses,...lamps164]:kitchen81()?[dining81.camp,dining81.hall,...dining81.homes]:yard74()?[...s.starts23,chapters68[6].tower,...chapters68[6].houses,[9,8],[19,11]]:gare90()?[...s.starts23,...chapters68[4].houses]:lake95()?[...s.starts23,...chapters68[8].houses]:picket103()?[...s.starts23,...plan103.houses]:deep?[...s.starts23,...chapters68[5].houses,[7,14],[19,7],[26,8]]:[...s.starts23,...chapters68[4].houses,[6,4],[14,12],[19,4],[7,9],[16,7]]
+ const work=salt200()?[...s.starts23,...plan200.houses]:quar273()?[...s.starts23,...plan273.houses,...plan273.lights]:mouth164()?[...s.starts23,...chapters68[10].houses,...lamps164]:kitchen81()?[dining81.camp,dining81.hall,...dining81.homes]:yard74()?[...s.starts23,chapters68[6].tower,...chapters68[6].houses,[9,8],[19,11]]:gare90()?[...s.starts23,...chapters68[4].houses]:lake95()?[...s.starts23,...chapters68[8].houses]:picket103()?[...s.starts23,...plan103.houses]:deep?[...s.starts23,...chapters68[5].houses,[7,14],[19,7],[26,8]]:[...s.starts23,...chapters68[4].houses,[6,4],[14,12],[19,4],[7,9],[16,7]]
  for(const [q,r] of work)patch(0,q,r,deep?117:145,deep?91:110)
  function glow(x,y,r,col){
   const grad=g.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,col);grad.addColorStop(1,col.slice(0,7)+'00')
@@ -3098,8 +3101,8 @@ function floor71(g,w,h,rand){
  }
 
  if(deep){
-  for(const road of (mouth164()||kitchen81()||lake95()||salt200()?[]:yard74()?lines74:gare90()?plan90.tracks:picket103()?plan103.tracks:tracks72))for(let i=1;i<road.length;i++)ballast(...center(...road[i-1]),...center(...road[i]))
-  for(const l of (salt200()?plan200.lights:mouth164()?lamps164:kitchen81()?lamps81:lake95()?plan95.lights:yard74()?lamps74:gare90()?plan90.lights:picket103()?plan103.lights:lights72))glow(...center(...l),112,'#ffb64752')
+  for(const road of (mouth164()||quar273()||kitchen81()||lake95()||salt200()?[]:yard74()?lines74:gare90()?plan90.tracks:picket103()?plan103.tracks:tracks72))for(let i=1;i<road.length;i++)ballast(...center(...road[i-1]),...center(...road[i]))
+  for(const l of (salt200()?plan200.lights:quar273()?plan273.lights:mouth164()?lamps164:kitchen81()?lamps81:lake95()?plan95.lights:yard74()?lamps74:gare90()?plan90.lights:picket103()?plan103.lights:lights72))glow(...center(...l),112,'#ffb64752')
   g.fillStyle='#26222c'
   const [right]=center(W-1,0),bottom=center(0,H-1)[1]
   g.fillRect(0,0,w,center(1,0)[1]);g.fillRect(0,bottom,w,h-bottom)
@@ -3122,8 +3125,8 @@ function floor71(g,w,h,rand){
  }
 }
 function baseMine81(k,q,r,x,y,a,n){
- const lamp=mouth164()?lamps164.some(([x,y])=>q===x&&r===y):picket103()?plan103.lights.some(([x,y])=>q===x&&r===y):lake95()?plan95.lights.some(([x,y])=>q===x&&r===y):yard74()?lamps74.some(([x,y])=>q===x&&r===y):gare90()?plan90.lights.some(([x,y])=>q===x&&r===y):lamps72()?lights72.some(([x,y])=>q===x&&r===y):[4,12,20].includes(q)&&[3,8,13].includes(r)
- let id=k==='j'?[0,0,1,0,0,4,0,0,0,0,5][(q*3+r*5)%11]:k==='k'?3:a?-1:yard74()||gare90()||lake95()||picket103()||mouth164()?k==='y'?8:lamp?9:-1:lamps72()?lamp?9:['10,9','19,7','26,8','32,13','24,16'].includes(key(q,r))?8:['6,16','13,25','22,25','28,22'].includes(key(q,r))?10:-1:q===1&&r===8?11:lamp?9:[6,14,19].includes(q)&&[4,12].includes(r)?8:[7,16].includes(q)&&[7,9].includes(r)?10:-1
+ const lamp=quar273()?plan273.lights.some(([x,y])=>q===x&&r===y):mouth164()?lamps164.some(([x,y])=>q===x&&r===y):picket103()?plan103.lights.some(([x,y])=>q===x&&r===y):lake95()?plan95.lights.some(([x,y])=>q===x&&r===y):yard74()?lamps74.some(([x,y])=>q===x&&r===y):gare90()?plan90.lights.some(([x,y])=>q===x&&r===y):lamps72()?lights72.some(([x,y])=>q===x&&r===y):[4,12,20].includes(q)&&[3,8,13].includes(r)
+ let id=k==='j'?[0,0,1,0,0,4,0,0,0,0,5][(q*3+r*5)%11]:k==='k'?3:a?-1:yard74()||gare90()||lake95()||picket103()||mouth164()||quar273()?k==='y'?8:lamp?9:-1:lamps72()?lamp?9:['10,9','19,7','26,8','32,13','24,16'].includes(key(q,r))?8:['6,16','13,25','22,25','28,22'].includes(key(q,r))?10:-1:q===1&&r===8?11:lamp?9:[6,14,19].includes(q)&&[4,12].includes(r)?8:[7,16].includes(q)&&[7,9].includes(r)?10:-1
  if(id<0)return ''
  const size=k==='y'?50:k==='j'?71:k==='k'||id===11?56:38
  return '<g pointer-events="none" transform="translate('+x+' '+(y-4)+')"><ellipse cy="12" rx="20" ry="9" fill="#180f1770"/><use href="#mine71_'+id+'" x="'+(-size/2)+'" y="'+(-size/2)+'" width="'+size+'" height="'+size+'"/></g>'
@@ -3550,6 +3553,12 @@ function open221(){
 }
 function scene221(title,lines){(s.hild68.queue??=[]).push({scene:{title,chapter:chapters68[13].name,turn:s.turn,lines,intervention:true},pos:0})}
 // Mort du marchand : les cages s’ouvrent. Mort de Varka : défaite.
+// V2.74 · Varka plus solide du XIV au XVI et au XVIII : 52 PV. Une partie en cours reçoit la différence.
+const tough274=52
+function sturdy274(v=s){
+ if(![13,14,15,17].includes(v?.hild68?.index))return
+ for(const u of v.units)if(u.first==='Varka'&&u.hp>0&&!u.tough274){const more=u.level>3?12:Math.max(0,tough274-u.maxHp);u.tough274=true;u.maxHp+=more;u.hp+=more}
+}
 function verdict221(u){
  if(!mist221())return
  const h=s.hild68
@@ -3578,12 +3587,15 @@ const isle223=()=>s?.hild68?.index===14
 const sea223=()=>mist221()||isle223()||ice228()||bols234()
 // V2.34 · Chapitre XVII, Les bols retournés : la carte du I, l’hiver, abordée par l’est.
 const bols234=()=>s?.hild68?.index===16
+// V2.73 · Chapitre XVIII, Ceux qui cherchaient encore : Roncefer retrouvée, la cloche au milieu.
+const quar273=()=>s?.hild68?.index===17
+const plan273={"rows":["jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjdddjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjdddddvdjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjddcccddjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjddcccdddjjjjjjjjdjddddddddddvjjjjjjjjjj","jjjjjdddddcdddddjjjjjdvjddjjjjjjjddjdjjjjjjjjj","jjjjjddvddddddddjjjjjdjjddjjjjjjjddjddjjjjjjjj","jjjjddddjjdjjdddjjjjdjjjddjjjjjjjddjjjdjjjjjjj","jjjddddjjjjjjdddddjddvjjddjvjdjjvddjjjvdjdjjjj","jjjddddjjjjjjjdddddddddkdddddddddddkdddddcddjj","jjjdddjdddjjjjddddddddddddddkdkdddddddddcccdjj","jjjdddddddjjjjjddddddddkdddddddddddkddddcccdjj","jjjddvjjdjjjjjjjddddjjjjddvjdddvjddjjvjddddjjj","jjjdddjjjjjjjjjjjjjjddjjddjjjjjjjddjjjdjjjjjjj","jjjdddjjjjjvjjjjjjjjjdjjddjjjjjjjddjjddjjjjjjj","jjdcccdyddvdddjjjjjjjjdvddjdjdjdjdddjdjjjjjjjj","jjdcccddddddddjjjjjjjddjdjdjdvdjdjdjvjjjjjjjjj","jjddcdddyddddvddjdjdjdjjjjjjjjjjjjjjjjjjjjjjjj","jjjjvjjjjjdddjjjdjdjdjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj"],"camp":[4,17],"forge":[10,5],"sea":[41,11],"rope":[17,11],"seekers":[8,12],"gates":[[15,10],[15,11],[15,12],[16,10],[17,9],[18,10],[18,13],[19,10],[19,11],[19,12]],"wall":[[10,12],[11,12],[12,12],[13,12],[14,12]],"houses":[[5,13],[4,19],[10,16],[7,7],[12,3],[11,15],[13,18],[21,9],[26,13],[27,9],[31,13],[32,9],[37,13],[38,9],[22,6],[35,5],[23,16],[36,17],[29,17]],"lights":[[4,13],[8,17],[13,7],[19,11],[25,11],[31,12],[36,11],[28,5],[30,17]],"hur":[["guard",9,7],["bow",14,7,true],["spear",15,8,true],["guard",21,11,true],["guard",5,10],["bow",22,12,true],["mage",12,16],["spear",29,10],["wolf",12,17],["guard",38,11]],"var":[["guard",39,11],["spear",40,10],["bow",40,12],["mage",41,9],["guard",38,10],["spear",38,12]]}
 const snow234=()=>ice228()||bols234()
 const plan234={"rows":["pppppppppppppdppppppppppppppjjjjjjjjjjjj","pppppppppppppdppppppppppppppjjjjpppjjjjj","pppppppppppppdpppppppppppppppmppppppppjj","pppppppppppppdppppppppppppmmmmmmppppppjj","pppppppppppppdpmmmmmmmmmppmmmmmmppppppjj","pppppppmpmpmdmmmvmmmmmmmmpmmppmmmmpppfpj","pppppmmmmvmmdmmmmmmmmmmmmpmmppmmmmppfffj","pfffmmmmmmmmdpmppppppppcccmmpppmmmppfffj","pffmmdmpmpmpddpppppppppcccppppmmmmppppjj","pffmmdmppppppdppppppppppcpppppmmmpgpppjj","ppmmmmdppppppdpppppfpvppppppppmmmpggppjj","ppmmmpdppppppdpvppffpppppppppppppppgppjj","ppppppddpppppbpppppfppppppmmpppvpppgppjj","pppppppdppppbppppppppppppvmmpfffppgcccpj","pcccppvpdbdddppppppvppfffpmmpfffppgcccpj","pcccppppppppdppppppppfffffppppffffppcppj","ppcpvpppppppddfffffpppfffpppppffffppppjj","pppppppppppppdfffffpppppppppppppfpppppjj","pppppfffffpvpdfffffppppppppppppppvppppjj","pppppffffmmmmdmmmmpvpmpmpmpmpmmmpppppmjj","mmmmmmmmmmmmdmmmmmmmmmmmmmmmmmmmmmmmmmjj","mmmmmmmmmmmmdmmmmmmmmmmmmmmmmmmmmmmmmmmj","mmmmmmmmmmmmdmmmmmmmmmmmmmmmjjjjmmmmjjjj","mmmmmmmmmmmmdmmmmmmmmmmmmmmmjjjjjjjjjjjj"],"camp":[36,14],"post":[24,8],"west":[2,15],"houses":[[4,16],[6,14],[9,6],[16,5],[15,11],[11,18],[19,14],[21,10],[25,13],[19,19],[31,12],[33,18]],"bowls":[[29,10],[25,13],[19,14],[16,5],[12,12],[11,18]],"barn":[15,11],"ska":[["guard",25,12],["spear",28,11],["bow",21,9],["guard",20,15],["bow",26,13],["guard",19,13],["mage",23,10],["spear",20,11]],"dre":[["rider",7,13],["guard",14,12],["rider",5,17],["bow",16,6],["guard",16,12],["bow",11,17],["rider",8,14],["mage",5,14]]}
 // V2.28 · Chapitre XVI, Le glacier qui marche.
 const ice228=()=>s?.hild68?.index===15
 const plan228={"rows":["jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj","jjjjjjpjjjjjjjjdjjjjjjjjpjjjjjjjjpjjjjjj","jjjppppddjjjddddddjjjfffpppjjjppppppjjjj","jjpppppdddddddddddpppgffpppppjvpppppppjj","jjppppppdddddddddddpggggpppppjpppcppppjj","jppppcppddddxddddddpggggppppppjpcccppppj","jpppcccppddddxxdddddpggvgpppppjpcccppppj","jpppcccppdddddxxdddddpggggppppjppppppppj","jjpppppppdddddddxdddddgggmmmpppppjjjjjpj","jjppppppppdddddddddddddpgmmmpppppfffppjj","jppppppppppdddddddddddddggmgpppvfffffppj","jppppfppppppdddddddddddddpggggppfffffppj","jpppfffppppppddddddddxxdddggggppfffffppj","jpppfffppmmmppdddddxxxdddddpggggppfpppjj","jjpppppggmmmggpddxxdddddddddvggmppppvpjj","jjjppppgggmgggppdddddddddddddgmmmpppppjj","jjjppgggggggggggpddddddddddxdpmmmppppjjj","jjpppggggpppgggvpddddddddxxdddgggpppppjj","jjppffgffpppppggggdddddxxddddddpppppppjj","jjppfffffpvpppggggpddxxddddddddppppppppj","jjppfffffpppppppgmggddddddddddddpppppppj","jjppppfpppppppppmmmgpdddddddddddpcccpppj","jjpppppppppcppppmmmggddddddddddxxcccppjj","jjppppppppcccpppppgggpdddddddxxxdpcpppjj","jppppppvppcccpppppgggpdddddxxdddddpppppj","jppppppppppppppppppppppdddddddddddpppppj","jpppjjjppppppjjjppppppjjjddddddjjjpppppj","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj"],"camp":[11,23],"refuge":[33,5],"west":[5,6],"east":[34,22],"houses":[[10,19],[7,24],[15,17],[23,6],[28,14],[31,10],[36,14],[30,3]],"kez":[["guard",31,17],["rider",30,20],["bow",23,16],["spear",28,10],["guard",32,19],["bow",27,6],["rider",32,15],["mage",29,22]],"vha":[["guard",9,9],["rider",11,11],["bow",12,13],["spear",8,12],["guard",7,9],["bow",10,8],["mage",8,8]],"varka":[17,25],"orcs":[["guard",15,23],["spear",17,22]]}
-const plan223={"rows":["nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn","nnnnnnnnnnnnnnnndddddnnnnnnnnnnnnnnnnnnn","nnnnnnnnnnnnnddddddddddddnnnnnnnnnnnnnnn","nnnnnnnnnnnnddddpppcccddddddddddnnnnnnnn","nnnnnnnnnnddddpppppcccppppddddddddnnnnnn","nnnnnnnddddddpppvpppcpppvppppppddddnnnnn","nnnnndddddpppppppppppppppppppppppdddnnnn","nnnnddddddpppjjjpppppppppjjjppppppdddnnn","nnndddddddpppjjjjjpppppjjjjjpppppppdddnn","nndddddddpppppjjjjppvppjjjjppppppppdddnn","nndddpppppppppjjjppdddppjjjppppppppdddnn","ndddpppppppppvpppppdddpppppvpppfpppdddnn","ndddpppppfpppppppppdddpppppppfffffpdddnn","ndddppvfffffpppppppdddpppppppfffffvdddnn","ndddpppfffffpppppjjdddjjpppppfffffpdddnn","nndddppfffffppppjdddddddjpppppfffppdddnn","nnddddppfffpppppjdkccckdjppppppppdddddnn","nnndddppppppppppjddcccddddppppppdddddnnn","nnnnddddpppppkpdddvdcdvddddkppppdddddnnn","nnnnnddddppppdddddddddddddddppppdddddnnn","nnnnnnnddddpdddddpjdddjpdddddpppddddnnnn","nnnnnnnnddddvddppppdddppppddvppddddnnnnn","nnnnnnnnnddddpppkppdddppkppppdddddnnnnnn","nnnnnnnnnnnddddpppdcccddddddddddnnnnnnnn","nnnnnnnnnnnndddddddcccdddddddnnnnnnnnnnn","nnnnnnnnnnnnnnndddddcddnndnnnnnnnnnnnnnn","nnnnnnnnnnnnnnndnnnndnnnndnnnnnnnnnnnnnn","nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"],"camp":[20,24],"hall":[20,17],"fort":[20,4],"varka":[7,7],"wreck":[34,18],"bells":[[18,16],[22,16],[13,18],[27,18],[16,22],[24,22]],"houses":[[18,18],[22,18],[12,21],[28,21],[6,13],[34,13],[13,11],[27,11],[20,9],[16,5],[24,5]],"quay":[[15,24],[25,24],[15,25],[25,25],[15,26],[25,26]],"names":["Cloche des cuisines","Cloche du puits","Cloche de la forge","Cloche du lavoir","Cloche des rails","Cloche de l’école"],"flag":[3,4],"boat":[37,19],"fleet":[[13,1],[27,1]],"sails":[[5,20],[36,21]],"cargo":[[16,25],[22,25],[19,20]],"guards":[["guard",19,14,2],["guard",21,14,2],["spear",20,14,1],["bow",20,15,1]],"van":[["guard",18,9],["guard",22,9],["spear",20,8],["bow",19,8],["bow",21,8]],"post":[["guard",18,6],["bow",22,6],["spear",20,6]],"storm":[["guard",19,7],["guard",9,20],["spear",32,21],["bow",20,7],["spear",8,20],["guard",31,21],["mage",21,7],["bow",9,21]],"last":[["guard",18,7],["spear",22,7],["bow",19,6],["guard",21,6]],"orcs":[["guard",9,7],["guard",8,9],["spear",9,8],["bow",7,8],["guard",8,6]]}
+const plan223={"rows":["nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn","nnnnnnnnnnnnnnnndddddnnnnnnnnnnnnnnnnnnn","nnnnnnnnnnnnnddddddddddddnnnnnnnnnnnnnnn","nnnnnnnnnnnnddddpppcccddddddddddnnnnnnnn","nnnnnnnnnnddddpppppcccppppddddddddnnnnnn","nnnnnnnddddddpppvpppcpppvppppppddddnnnnn","nnnnndddddpppppppppppppppppppppppdddnnnn","nnnnddddddpppjjjpppppppppjjjppppppdddnnn","nnndddddddpppjjjjjpppppjjjjjpppppppdddnn","nndddddddpppppjjjjppvppjjjjppppppppdddnn","nndddpppppppppjjjppdddppjjjppppppppdddnn","ndddpppppppppvpppppdddpppppvpppfpppdddnn","ndddpppppfpppppppppdddpppppppfffffpdddnn","ndddppvfffffpppppppdddpppppppfffffvdddnn","ndddpppfffffpppppjjdddjjpppppfffffpdddnn","nndddppfffffppppjdddddddjpppppfffppdddnn","nnddddppfffpppppjdkccckdjppppppppdddddnn","nnndddppppppppppjddcccddddppppppdddddnnn","nnnnddddpppppkpdddvdcdvddddkppppdddddnnn","nnnnnddddppppdddddddddddddddppppdddddnnn","nnnnnnnddddpdddddpjdddjpdddddpppddddnnnn","nnnnnnnnddddvddppppdddppppddvppddddnnnnn","nnnnnnnnnddddpppkppdddppkppppdddddnnnnnn","nnnnnnnnnnnddddpppdcccddddddddddnnnnnnnn","nnnnnnnnnnnndddddddcccdddddddnnnnnnnnnnn","nnnnnnnnnnnnnnndddddcddnndnnnnnnnnnnnnnn","nnnnnnnnnnnnnnndnnnndnnnndnnnnnnnnnnnnnn","nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"],"camp":[20,24],"hall":[20,17],"fort":[20,4],"varka":[7,7],"wreck":[34,18],"bells":[[18,16],[22,16],[13,18],[27,18],[16,22],[24,22]],"houses":[[18,18],[22,18],[12,21],[28,21],[6,13],[34,13],[13,11],[27,11],[20,9],[16,5],[24,5]],"quay":[[15,24],[25,24],[15,25],[25,25],[15,26],[25,26]],"names":["Cloche des cuisines","Cloche du puits","Cloche de la forge","Cloche du lavoir","Cloche des rails","Cloche de l’école"],"flag":[3,4],"boat":[37,19],"fleet":[[13,1],[27,1]],"sails":[[5,20],[36,21]],"cargo":[[16,25],[22,25],[19,20]],"guards":[["guard",19,14,2],["guard",21,14,2],["spear",20,14,1],["bow",20,15,1]],"van":[["guard",18,9],["guard",22,9],["spear",20,8],["bow",19,8],["bow",21,8]],"post":[["guard",18,6],["bow",22,6],["spear",20,6]],"storm":[["guard",12,23],["guard",28,23],["spear",12,22],["spear",28,22],["bow",11,22],["guard",19,7],["bow",20,7],["mage",21,7]],"last":[["guard",18,7],["spear",22,7],["bow",19,6],["guard",21,6]],"orcs":[["guard",9,7],["guard",8,9],["spear",9,8],["bow",7,8],["guard",8,6]]}
 chapters68.push({
  name:'L’île aux six cloches',w:40,h:28,starts:[plan223.camp,plan223.fort],style:'brutal',boss:'Caldris',
  houses:plan223.houses.map(p=>[...p]),
@@ -3629,23 +3641,23 @@ function isle223setup(cp){
 }
 // Les assauts : effectif et niveaux suivent la difficulté et la force de la compagnie.
 function wave223(list,n,high,top){
- list.slice(0,n).forEach(([role,q,r],i)=>post223unit(1,role,q,r,i<top?3:i<top+high?2:1,{fort69:plan223.fort,rush223:true}))
+ list.slice(0,n).forEach(([role,q,r],i)=>post223unit(1,role,q,r,i<top?3:i<top+high?2:1,{fort69:plan223.fort,rush223:true,...(r>15?{shore274:true}:{})}))
 }
-// Fin de manche : grand assaut au tour 3, naufragés au 4, dernière poussée au 5, Varka au 6.
+// Fin de manche : grand assaut au tour 2 (V2.74, au tour 3 avant), naufragés au 4, dernière poussée au 5, Varka au 6.
 function tide223(){
  const h=s?.hild68
  if(!isle223()||s.winner!==null)return
  const force=h.force221,step={easy:-1,hard:1}[s.difficulty]||0
- for(const t of [3,4,5,6])if(s.turn>=t&&(h.tide223||0)<t){
+ for(const t of [2,4,5,6])if(s.turn>=t&&(h.tide223||0)<t){
   h.tide223=t
-  if(t===3){
-   wave223(plan223.storm,Math.min(8,6+Math.min(0,step)+Math.round(2*force)),1+Math.max(0,step)+Math.round(2*force),force>.8||step>0?1:0)
+  if(t===2){
+   wave223(plan223.storm,step?Math.min(8,(step<0?5:6)+Math.round(2*force)):8,(step<0?1:step?4:3)+Math.round(2*force),force>.8||step>0?1:0)
    log('Des voiles rouges accostent des deux côtés de la ville.')
    scene223('Les voiles rouges',[...(leader(1)?[line63('Caldris','Toutes les chaloupes à l’eau. Je veux être assis dans leur cuisine ce soir.',leader(1))]:[]),line63('Orso','Ils sont des deux côtés, mère !',leader(2)),line63('Hild','Je les vois. Reste derrière moi, pour une fois.',leader(0))])
   }
   if(t===4)castaways223()
   if(t===5){
-   wave223(plan223.last,Math.max(2,2+Math.min(0,step)+Math.round(force)),Math.max(0,step)+Math.round(2*force),0)
+   wave223(plan223.last,step?Math.max(2,(step<0?1:2)+Math.round(force)):3,Math.max(0,step)+Math.round(2*force),0)
    if(h.choice212==='coques'){
     const u=post223unit(1,'guard',20,7,3,{fort69:plan223.fort,rush223:true,first:'Ilvaren',sex:1,lieutenant66:true,office53:'Ilvaren · Le Geôlier'})
     scene223('Le geôlier',[line63('Ilvaren','Tu as pris nos navires, Hild. Il me restait une barque, et tes captifs me l’ont volée.',u),line63('Hild','Ils ont bien fait.',leader(0))])
@@ -3675,7 +3687,7 @@ function varka223(){
  for(const p of [home,...neighbors(...home)])Object.assign(tile(...p),{kind:'c',owner:3})
  groundCache=null
  const p=at(...home)?spot223(home):home,u=veteran66(makeUnit(3,'leader',...p),'guard',3,'Varka · La Capitaine')
- Object.assign(u,{meneur66:true,first:'Varka',sex:0,fort69:home,style69:'cautious'});s.units.push(u)
+ Object.assign(u,{meneur66:true,first:'Varka',sex:0,fort69:home,style69:'cautious'});s.units.push(u);sturdy274()
  for(const [role,q,r] of plan223.orcs)post223unit(3,role,q,r,2,{fort69:home})
  scan27();log('Une voile au sanglier double la pointe. Varka débarque au nord.')
  scene223('La voile au sanglier',[line63('Varka','Hild ! Le tour de l’île est fait. Je tiens l’anse du nord. Monte !',u),line63('Hild','Ne meurs pas. Personne ici ne connaît la mer comme toi.',leader(0)),...(leader(1)?[line63('Caldris','Le sanglier. Bien. Ça m’évitera de le chercher.',leader(1))]:[])])
@@ -3695,7 +3707,7 @@ function verdict223(u){
 }
 // Ce que chacun sait sans voir : l’assaut vise le quartier haut, les Orques le camp corsaire.
 const near223=(p,d)=>living(0).some(a=>distance(a.q,a.r,...p)<=d)
-const aim223=u=>u.side===1?u.rush223?plan223.hall:[20,8]:u.side===2?plan223.hall:near223(plan223.fort,9)?plan223.fort:[14,6]
+const aim223=u=>u.side===1?u.shore274?plan223.camp:u.rush223?plan223.hall:[20,8]:u.side===2?plan223.hall:near223(plan223.fort,9)?plan223.fort:[14,6]
 // Orso garde la maison commune, ses Nains le quartier haut. Varka reste à son camp, ses Orques attendent Hild pour entrer dans celui de Caldris.
 function post223(u,q,r){
  if(u.side===1)return !!u.rush223||chief66(u)||distance(q,r,...plan223.fort)<=7
@@ -3728,10 +3740,10 @@ const ending223=()=>{
  return ['Le soir, les six cloches sonnent, l’une après l’autre. Orso pose la main sur chaque poteau pour l’arrêter.',
   ...(no?['Hild — La cloche reste à ceux du fond.','Varka ne crie pas.','Varka — J’ai porté tes gens. J’ai saigné sur ton île. Un Nain m’a donné sa parole, et tu la reprends.','Varka — Cette cloche est à moi. J’irai la prendre à Roncefer. Ne sois pas devant.',
    'Son navire quitte le port avant la nuit.'+(who?' Sur le quai, '+who+(many?' ont déjà fait leur sac.':' a déjà fait son sac.'):s.hild68.joined223!==0?' Sur le quai, des Nains de l’île ont déjà fait leur sac.':''),
-   'Il reste les navires de Caldris, et un pilote corsaire qui tient à la vie. Aucun ne peut franchir la passe sans balise. Le pilote déposera la compagnie de l’autre côté du massif, au pied des glaces.']
+   'Il reste les navires de Caldris, et un pilote corsaire qui tient à la vie. Sans balise, il n’entrera dans la passe qu’à l’oreille, un soir où le vent porte la cloche de Roncefer. Le vent souffle de la mer. Le pilote déposera la compagnie de l’autre côté du massif, au pied des glaces.']
   :['Hild — Tu auras ta cloche, Varka. Quand le dernier sera sorti.','Elles se serrent la main. Orso regarde ses pieds, puis sa mère.',
    ...(who?[who+(many?' restent':' reste')+' sur l’île. Il faut préparer les navires pour les familles, et Orso manque de bras.']:[]),
-   'La passe reste fermée tant que la dernière balise manque. Varka déposera la compagnie de l’autre côté du massif, au pied des glaces.']),
+   'Sans la dernière balise, la passe reste fermée aux navires chargés. Un équipage seul la tenterait à l’oreille, un soir où le vent porte la cloche de Roncefer. Ce soir, il souffle de la mer. Varka déposera la compagnie de l’autre côté du massif, au pied des glaces.']),
   'Il faudra remonter à pied jusqu’au col.','Hild — Combien de lits ?','Orso regarde la montagne.','Orso — Tous.'].join('\n\n')
 }
 chapters68.push({
@@ -3761,7 +3773,7 @@ function ice228setup(cp){
  Object.assign(leader(1),{sex:0,office53:'Kezrath · La Braise de l’est',fort69:east,style69:'brutal'})
  for(const u of living(1))u.fort69=east
  const v=chief221(2,west,'guard',3,'Vharok',1,'Le Gardien des roches','cautious');v.fort69=west
- const step=({easy:-1,hard:1}[s.difficulty]||0)-(!alone&&s.difficulty==='hard'?1:0),elite=Math.max(0,(alone?0:1)+step+Math.round(6*h.force221)),top=Math.max(0,Math.round(3*h.force221-1)+(step>0?1:0))
+ const step=({easy:-1,hard:1}[s.difficulty]||0)-(!alone&&s.difficulty==='hard'?1:0),elite=Math.max(0,(alone?0:{easy:1,hard:3}[s.difficulty]||2)+step+Math.round(6*h.force221)),top=Math.max(0,Math.round(3*h.force221-1)+(step>0?1:0))
  plan228.kez.slice(0,(alone?5:6)+Math.round(2*h.force221)).forEach(([role,q,r],i)=>post223unit(1,role,q,r,i<top?3:i<elite?2:1,{fort69:east}))
  plan228.vha.slice(0,(alone?4:5)+Math.round(2*h.force221)).forEach(([role,q,r],i)=>post223unit(2,role,q,r,i<top?3:i<elite?2:1,{fort69:west}))
  for(const [home,side] of [[east,1],[west,2],[camp,0]])for(const p of [home,...neighbors(...home)])if(tile(...p).kind==='c')tile(...p).owner=side
@@ -3872,7 +3884,7 @@ function post228(u,q,r){
  if(u.side===3){if(u.meneur66)return distance(q,r,...plan228.varka)<=1;const h=leader(0);return tile(q,r).kind!=='c'&&(!h||distance(q,r,h.q,h.r)<=5||distance(q,r,h.q,h.r)<distance(u.q,u.r,h.q,h.r))}
  return chief66(u)||!guard228(u)||distance(q,r,...u.fort69||plan228.east)<=8
 }
-const levy228=(side=me98)=>side===3?3:Math.round((({easy:2,hard:5}[s.difficulty]||4)-(s.hild68.promise223==='refusee'||s.difficulty==='hard'?1:0))*(.6+.7*s.hild68.force221))
+const levy228=(side=me98)=>side===3?3:Math.round((({easy:2,hard:5}[s.difficulty]||4)-(s.hild68.promise223==='refusee'||s.difficulty==='hard'?1:0))*(.6+.7*s.hild68.force221))+(s.difficulty==='hard'&&s.hild68.promise223!=='refusee'?2:0)
 const ending228=()=>{
  const h=s.hild68,v=varka228()
  return 'La nuit, le glacier craque comme une porte. '+(h.scale228==='rendue'?'Deux Drakes de Vharok dorment contre le mur de la source. Personne ne les chasse.':h.total?'Les derniers Drakes tournent un moment au-dessus du refuge, puis descendent boire. Hild défend qu’on tire.':'Hild laisse la source ouverte. Au matin, il y a des traces de griffes dans la neige, et l’eau est toujours tiède.')
@@ -3966,7 +3978,150 @@ const aim234=u=>{
 const post234=(u,q,r)=>chief66(u)||u.side!==1||u.id%4>0||s.turn>9||distance(q,r,...plan234.post)<=7
 const levy234=()=>Math.round(({easy:.8,hard:1.7}[s.difficulty]||1.5)*(.5+.8*s.hild68.force221))
 const ending234=()=>(s.hild68.free234?'':'La vieille Naine est dans la grange du pont, derrière un verrou. Elle sort en se frottant les mains.\n\n')+'Hild s’accroupit devant le dernier bol et pose la main dessus. Trois coups. Un silence. Trois autres coups.\n\nLa vieille Naine — Ils sonnent tous les soirs. Je leur disais que c’était la glace.\n\nHild — Ils vous ont crue ?\n\nLa vieille Naine — Jusqu’à hier. Une bande est descendue par la cage.\n\nHild remet le bol à l’endroit et se relève.\n\nHild — On ne dort pas ici.'
-function valley68(i){return i===16?colMap234():i===15?iceMap228():i===14?isleMap223():i===13?islet221():i===12?portMap212():i===11?saltMap200():i===10?mouthMap164():i===9?picketMap103():i===7?map81():i===6?yardMap74():i===5?shafts72():i===4?hall71():i===1?pasture91():i===2?sunMap92():i===3?tollMap93():i===0?bolsMap94():i===8?lakeMap95():layout70(i)}
+chapters68.push({
+ name:'Ceux qui cherchaient encore',w:46,h:22,starts:[plan273.camp,plan273.forge],style:'brutal',boss:'Hurgan',
+ houses:plan273.houses.map(p=>[...p]),
+ places:[[4,14,'','Gare basse'],[10,3,'','Fonderie'],[11,18,'','Anciennes cuisines'],[8,11,'','Chercheurs'],[17,9,'','Beffroi'],[29,10,'','Place de la fontaine'],[39,11,'','Porte marine'],[28,5,'','Ruelle des pêcheurs'],[30,16,'','Quai bas']],
+ text:'Hild descend par la grande cage. En bas, la cloche sonne pour ceux qui se sont perdus au fond. Les pillards l’ont suivie jusqu’au beffroi. Les familles ont barricadé la cour et allumé toutes les lampes.',
+ advice:'Vainquez les chefs qui veulent la cloche, sans la laisser partir. Hild doit survivre.',
+ ending:''
+})
+function bellMap273(){return {rows:[...plan273.rows],starts:copy(chapters68[17].starts),variant:6818,beacons:[]}}
+const LAND273=3,time273=()=>s.difficulty==='easy'?10:8,turns273=()=>s.difficulty==='easy'?4:3
+const no273=()=>s.hild68.promise223==='refusee'
+// Varka doit encore débarquer : la bataille ne peut pas finir avant.
+const due273=()=>quar273()&&no273()&&!s.hild68.sea273
+const gate273=(q,r)=>!!s?.hild68?.gates273?.[key(q,r)]
+function beffroi273setup(cp){
+ const h=s.hild68,{camp,forge}=plan273
+ h.sea200=copy(cp.sea200||[]);h.sea203=copy(cp.sea203||[]);h.choice212=cp.choice212;h.promise223=cp.promise223;h.aboard226=copy(cp.aboard226||[])
+ // Comme au XVI (V2.70), seuls comptent les niveaux payables avec l’or de départ.
+ const paid=Math.min(Math.floor(s.gold[0]/recallGoldPerLevel79),(cp.reserve||[]).reduce((n,a)=>n+(a.level||1),0))
+ h.force221=(s.difficulty==='easy'?.3:.5)*force221([{level:Math.max(1,paid)}]);h.gates273=Object.fromEntries(plan273.gates.map(p=>[key(...p),1]))
+ s.gold[1]={easy:100,hard:200}[s.difficulty]||150
+ s.sides98=[{name:'Compagnie de Hild',team:0},{name:'Bande de Hurgan',team:1,home:forge}]
+ s.starts23=[camp,forge]
+ Object.assign(leader(1),{sex:1,office53:'Hurgan · Le Fondeur',fort69:forge,style69:'brutal'})
+ for(const u of living(1))u.fort69=forge
+ const step=s.difficulty==='easy'?-1:s.difficulty==='hard'&&!no273()?1:0,elite=Math.max(0,step+Math.round((no273()?4:7)*h.force221)),top=Math.max(0,Math.round(2*h.force221-1)+(step>0?1:0))
+ plan273.hur.slice(0,Math.max(1,(no273()?1:3)+Math.round((no273()?5:7)*h.force221)+step)).forEach(([role,q,r,hold],i)=>post223unit(1,role,q,r,i<top?3:i<elite?2:1,{fort69:forge,...(hold?{hold273:true}:{})}))
+ for(const [home,side] of [[forge,1],[camp,0]])for(const p of [home,...neighbors(...home)])if(tile(...p).kind==='c')tile(...p).owner=side
+ for(const p of plan273.houses)tile(...p).owner=distance(...p,...camp)<=6?0:distance(...p,...forge)<=6?1:null
+ groundCache=null
+}
+function scene273(title,lines){(s.hild68.queue??=[]).push({scene:{title,chapter:chapters68[17].name,turn:s.turn,lines,intervention:true},pos:0})}
+const cook273=text=>line63('La cuisinière',text,plan273.rope)
+function open273(){
+ const hild=leader(0),hur=leader(1)
+ scene273('La gare basse',[line63('Hild','Pas une lampe éteinte. Qui brûle toute cette huile ?',hild),cook273('Nous ! Il en manque onze. Qu’ils voient au moins le chemin.'),line63('Hild','Gardez la cour. J’arrive.',hild)])
+ scene273('La fonderie',[line63('Hurgan','Le four est chaud ? Alors il me faut cette cloche. Du bronze pour deux hivers.',hur),cook273('Du bronze ? Viens, j’ai une casserole pour toi.'),line63('Hurgan','Elle y passera aussi. Cassez-moi ces barricades.',hur)])
+}
+// Tour 3 : le navire. Promesse tenue, les vétérans soignés chez Orso ; promesse refusée, Varka vient prendre la cloche.
+function sail273(){
+ const h=s.hild68,home=plan273.sea,hur=leader(1),hild=leader(0)
+ h.sea273=true
+ if(no273()){
+  s.factions[2]=1;s.returning[2]=null;s.revived[2]=false;if(s.memory27)s.memory27[2]??={}
+  s.gold[2]={easy:100,hard:200}[s.difficulty]||150
+  s.sides98.push({name:'Équipage de Varka',team:2,home});s.starts23.push(home)
+  for(const p of [home,...neighbors(...home)])if(tile(...p).kind==='c')tile(...p).owner=2
+  const p=at(...home)?spot223(home):home,v=chief221(2,p,'guard',3,'Varka',0,'La Capitaine','cautious');v.fort69=home;sturdy274()
+  const step=s.difficulty==='easy'?-1:0,elite=Math.max(0,step+Math.round(3*h.force221))
+  plan273.var.slice(0,Math.max(step<0?1:2,1+step+Math.round(6*h.force221))).forEach(([role,q,r],i)=>post223unit(2,role,q,r,i<elite?2:1,{fort69:home,hold273:true}))
+  scan27();log('Varka débarque à la porte marine. Elle vient prendre la cloche.')
+  return scene273('La porte marine',[line63('Varka','Je t’avais dit de ne pas être devant, Hild. Dès que ces barricades tombent, je monte.',v),line63('Hild','Demande-la à ceux qui la sonnent.',hild),...(hur?[line63('Hurgan','Encore du monde pour ma cloche ? Cognez aussi sur ceux-là !',hur)]:[])])
+ }
+ const back=(h.sea200||[]).filter(a=>h.aboard226?.includes(a.id)),crew=[]
+ h.sea200=(h.sea200||[]).filter(a=>!back.includes(a));h.aboard226=[]
+ for(const v of back.length?back:[null,null]){
+  const [q,r]=spot223(home),a=v||stranger214(crew.length?'bow':'guard',q,r)
+  Object.assign(a,{side:0,q,r,hp:a.maxHp,mp:a.maxMp,acted:false,walked:false,poison:false,slow:false});s.units.push(a);crew.push(a)
+ }
+ h.crew273=crew.map(a=>a.first);scan27()
+ const names=list226(h.crew273),many=crew.length>1
+ log('Un navire accoste à la porte marine : '+names+(many?' rejoignent':' rejoint')+' la compagnie.');notify(names+(many?' débarquent':' débarque')+' à la porte marine')
+ scene273('La porte marine',[line63(crew[0].first,'Hild ! On a passé les récifs à l’oreille. Tant que la cloche sonnait, on tenait le cap.',crew[0]),line63(crew.at(-1).first,back.length?'Orso garde nos lits. Il dit qu’il en faudra d’autres.':'Orso n’a plus que nous à envoyer. Varka garde le navire.',crew.at(-1)),line63('Hild','Remontez l’avenue. La cloche doit encore sonner ce soir.',hild)])
+}
+// Fin de manche : le navire, les barricades, puis la corde. Le compte suit l’unité posée sur la corde : la déloger le remet à zéro, même si une autre prend sa place.
+function round273(){
+ if(!quar273()||s.winner!==null)return
+ const h=s.hild68
+ if(s.turn>=LAND273&&!h.sea273)sail273()
+ if(s.turn>=time273()&&h.gates273){
+  delete h.gates273;for(const u of s.units)delete u.hold273
+  log('Les barricades cèdent. La cour du beffroi est ouverte.');notify('Les barricades cèdent')
+  scene273('Les barricades',[cook273('Ça lâche ! Les petits derrière le beffroi, tout de suite !'),...(leader(1)?[line63('Hurgan','À la corde !',leader(1))]:[])])
+ }
+ const x=at(...plan273.rope)
+ if(!x||!hostile62(0,x.side)||!leader(x.side)){h.pull273=null;return}
+ h.pull273={id:x.id,n:h.pull273?.id===x.id?h.pull273.n+1:1}
+ log('Un ennemi décroche la cloche : '+h.pull273.n+' tour'+(h.pull273.n>1?'s':'')+' sur '+turns273()+'.');notify('Cloche · '+h.pull273.n+'/'+turns273())
+ if(h.pull273.n>=turns273()){h.loss223='La cloche est partie. Au fond, ceux qui marchaient vers elle ne savent plus où aller.';s.winner=1;log('Défaite. La cloche est partie.');return}
+ if(!h.told273){h.told273=true;scene273('La corde',[cook273('Hild ! Ils la décrochent !')])}
+}
+// Un seul ennemi par camp va à la corde, et y reste. Une bande sans chef ne s’occupe plus de la cloche. Les autres se battent.
+function pull273(u){
+ if(!quar273()||!u.side)return null
+ const h=s.hild68,rope=plan273.rope,strike=(q,r)=>enemies62(u.side).map(e=>({e,b:bestWeapon(u,e,q,r)})).filter(x=>x.b).sort((a,b)=>b.b.p.hit-a.b.p.hit)[0]
+ if(h.gates273){
+  if(!u.hold273)return null
+  if(u.hp>=u.maxHp&&!enemies62(u.side).some(a=>distance(a.q,a.r,u.q,u.r)<=4))return {q:u.q,r:u.r,pull273:true}
+  delete u.hold273;return null
+ }
+ if(chief66(u)||!leader(u.side))return null
+ const x=at(...rope)
+ if(x&&x!==u)return null
+ const field=routeField(u,[rope]),here=field[key(u.q,u.r)]
+ if(!Number.isFinite(here)||living(u.side).some(a=>a!==u&&!chief66(a)&&(field[key(a.q,a.r)]??Infinity)<here))return null
+ const [q,r]=x===u?rope:[[u.q,u.r],...Object.keys(paths(u)).map(parse)].sort((a,b)=>(field[key(...a)]??Infinity)-(field[key(...b)]??Infinity))[0]
+ const hit=strike(q,r)
+ return {q,r,pull273:true,...(hit?{attack:hit.e,weaponIndex:hit.b.w.i}:{})}
+}
+// Varka vaincue rappelle son équipage : elle doit pouvoir entendre l’assemblée.
+function verdict273(u){
+ if(!quar273()||u.side!==2||!chief66(u))return
+ s.hild68.knelt273=true;s.gold[2]=0
+ s.units=s.units.filter(a=>a===u||a.side!==2)
+ for(const t of Object.values(s.tiles))if(t.owner===2)t.owner=null
+ log('Varka met un genou à terre. Son équipage regagne le navire.')
+}
+function offer273(){
+ const h=s?.hild68
+ if(!quar273()||s.winner!==null||s.side!==0||h.seek273)return false
+ const u=at(...plan273.seekers);if(u?.side!==0)return false
+ h.seek273=true;for(const p of plan273.wall)tile(...p).kind='d'
+ groundCache=null
+ log('Les chercheurs ouvrent la galerie murée. Elle mène droit au beffroi.')
+ const seek=text=>line63('Un chercheur',text,plan273.seekers)
+ scene273('Les chercheurs',[seek('Des pas… On a cru que c’étaient les nôtres.'),line63(chief66(u)?'Hild':u.first,'Il en manque combien ?',u),seek('Onze. On tape, on écoute, on recommence. On avait muré la galerie pour mieux entendre. Passez, le beffroi est au bout.')])
+ save();return talk100()
+}
+const levy273=()=>Math.round(({easy:1,hard:no273()?2:3}[s.difficulty]||2)*(.5+(no273()?.4:.9)*s.hild68.force221))
+const goal273=()=>{
+ const l=[1,2].map(leader).filter(Boolean).map(a=>a.first),n=s.hild68.pull273?.n
+ return (l.length?'Vaincre '+l.join(' et '):due273()?'Garder la cloche':'La cloche est sauve')+(n?' · Cloche '+n+'/'+turns273():'')
+}
+// L’assemblée, puis le sort de la cloche. Les conséquences sont écrites sur les boutons.
+function choose273(h){
+ if(!quar273()||h.bell273)return false
+ const no=no273()
+ showModal('intro53','<div class="eyebrow">Ceux qui cherchaient encore</div><h2>L’assemblée du beffroi</h2><p>La cuisinière a posé les bols sur les marches. Personne ne mange. Varka est restée debout, près de la porte.</p><p>« Votre fils l’a promise sans nous demander », dit la cuisinière.</p><p>« Je sais, dit Hild. Moi, je vous demande. »</p><p>« Mes petits n’ont pas vu le jour depuis l’automne, dit une mère. Qu’elle l’emporte, et qu’on parte. »</p><p>« Mon frère est encore en bas, dit un chercheur. Si elle se tait, il marche vers quoi ? »</p><p>Ils se tournent tous vers Hild.</p><button id="keep273" class="wide primary">Laisser la cloche aux familles<small> · Elles passeront l’hiver au col. '+(no?'Varka repart sans son dû':'Hild reprend sa parole à Varka')+'</small></button><button id="give273" class="wide primary">Confier la cloche à Varka<small> · Les familles partiront par la mer. Roncefer se taira</small></button>')
+ const done=v=>{if(h.bell273)return;h.bell273=v;save();closeModal();end68()}
+ $('keep273').onclick=()=>done('familles');$('give273').onclick=()=>done('varka')
+ return true
+}
+const ending273=()=>{
+ const h=s.hild68,no=no273()
+ return (h.bell273==='varka'
+  ?['Hild pose la main sur le bronze.','Hild — Elle sonne jusqu’au dernier chargement. Pas avant.','Varka — Pas avant.',
+    ...(no?['Varka — Tu pouvais dire oui sur l’île.','Hild — Sur l’île, je ne leur avais pas demandé.']:['Varka — La dette est payée. Je porterai tes gens.']),
+    'Au troisième soir, une lampe remonte de la galerie. Puis une autre. Le chercheur court, tombe, se relève.','Ils sont neuf sur onze.','La cuisinière compte les bols et en range deux.','On décroche la cloche le lendemain. Douze Nains la portent jusqu’à la porte marine. Derrière eux, personne ne parle.']
+  :['Hild rend la corde à la cuisinière.','Hild — Elle reste.',
+    ...(no?['Varka se relève en s’appuyant sur son arme.','Varka — Deux fois non. Au moins, cette fois, tu leur as demandé.']:['Varka — Ton fils, je pouvais comprendre. Il avait peur. Toi, tu m’as serré la main.','Hild — Oui.']),
+    'Son navire part sans lanterne.','La cuisinière sonne trois coups. Tout le monde écoute.','Du fond, quelqu’un répond. Trois coups sur un étai.','Un chercheur — C’est lui. C’est mon frère.','Hild — On monte au col avec ceux qui peuvent marcher. Les autres attendront les leurs.','La cuisinière — Combien de lits, là-haut ?','Hild — Pas assez.']).join('\n\n')
+}
+const next273=()=>s.hild68.bell273==='varka'?'XIX · Le septième amer.':'XIX · À toute volée.'
+function valley68(i){return i===17?bellMap273():i===16?colMap234():i===15?iceMap228():i===14?isleMap223():i===13?islet221():i===12?portMap212():i===11?saltMap200():i===10?mouthMap164():i===9?picketMap103():i===7?map81():i===6?yardMap74():i===5?shafts72():i===4?hall71():i===1?pasture91():i===2?sunMap92():i===3?tollMap93():i===0?bolsMap94():i===8?lakeMap95():layout70(i)}
 function reliefB(g,scale=1){
 let seed=8874
 const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),j=n=>(rand()-.5)*2*n
@@ -4139,17 +4294,17 @@ function marks68(mini){
  let html='<g pointer-events="none">'
  for(const [q,r,type,name] of map.places){if(station71()&&!known27(0,q,r))continue;
   const [x,y]=center(q,r),busy=!type||tile(q,r).kind==='v'&&['farm','mill','hamlet'].includes(type)||type==='bridge'||(s.hild68?.index===2&&s.hild68.sun92&&q===30&&(r===2||r===4));if(station71()&&at(q,r)&&!mini)continue
-  html+='<g transform="translate('+x+' '+y+')">'+(mini?'<circle r="16" fill="#ffd974" stroke="#392315" stroke-width="4"/>':(busy?'':'<g transform="translate(0 -5) scale(.87)">'+art61({type})+'</g>')+'<g transform="translate(0 '+(name==='Crête des bergers'?4:26)+')"><text class="place128" fill="#27190f" style="text-shadow:none;'+(type==='bridge'?'stroke:#f6e6bd;stroke-width:2.8px;stroke-linejoin:round;paint-order:stroke;':'stroke:none;')+'filter:none;font-family:Georgia,serif;font-style:italic" font-size="10" text-anchor="middle" font-weight="600">'+name+'</text></g>')+'</g>'
+  html+='<g transform="translate('+x+' '+y+')">'+(mini?'<circle r="16" fill="#ffd974" stroke="#392315" stroke-width="4"/>':(busy?'':'<g transform="translate(0 -5) scale(.87)">'+art61({type})+'</g>')+'<g transform="translate(0 '+(name==='Crête des bergers'?4:26)+')"><text class="place128" fill="#27190f" style="text-shadow:none;'+(type==='bridge'||quar273()||outer275()?'stroke:#f6e6bd;stroke-width:2.8px;stroke-linejoin:round;paint-order:stroke;':'stroke:none;')+'filter:none;font-family:Georgia,serif;font-style:italic" font-size="10" text-anchor="middle" font-weight="600">'+name+'</text></g>')+'</g>'
  }
  return html+'</g>'
 }
 // V2.35 · Grands chapitres de surface joués à découvert : L’île aux six cloches (XV), Le glacier qui marche (XVI, V2.37) et Les bols retournés (XVII).
-const open235=i=>i>=14&&i<=16
+const open235=i=>i>=14&&i<=17 // XVIII compris : les familles ont allumé toutes les lampes
 function launch68(cp){
  sunCourt92(false)
  tollCourt93(false)
  bolsCourt94(false)
- start(0,3,cp.difficulty,null,cp.index===16?1:cp.index===15?5:cp.index>=12?0:cp.index===8?2:cp.index>=5?4:cp.index===2?5:cp.index>=3?2:1,2,cp.index===2||cp.index===5?'siege3':'siege2',cp.index>=4&&!open235(cp.index),6801+cp.index,chapters68[cp.index].style,cp)
+ start(0,3,cp.difficulty,null,cp.index===16||cp.index===17?1:cp.index===15?5:cp.index>=12?0:cp.index===8?2:cp.index>=5?4:cp.index===2?5:cp.index>=3?2:1,2,cp.index===2||cp.index===5?'siege3':'siege2',cp.index>=4&&!open235(cp.index),6801+cp.index,chapters68[cp.index].style,cp)
  open100(cp.index)
  setTimeout(()=>{if(s?.hild68?.index===cp.index&&!modalMode&&!busy)checkModal()},400)
 }
@@ -4171,6 +4326,7 @@ const chiefs87=[
  {role:'guard',level:3,lieutenant:'bow',escort:'guard'},
  {role:'guard',level:3,lieutenant:'mage',escort:'spear'},
  {role:'guard',level:3,lieutenant:'bow',escort:'spear'},
+ {role:'guard',level:3,lieutenant:'bow',escort:'guard'},
  {role:'guard',level:3,lieutenant:'bow',escort:'guard'}]
 function chief87(i){
  const c=chiefs87[i],old=leader(1)
@@ -4198,7 +4354,7 @@ function deploy68(cp){
  rename87(cp.reserve,3);rename87(s.hild68.reserve,3);rename87(living(0).filter(a=>a!==h),3)
  if(i)s.units=s.units.filter(a=>a.side!==0||a===h)
  const carried=Math.min(cp.savings151||0,carry220(i))
- s.gold=[[42,65,84,108,92,112,120,88,100,120,105,40,60,80,100,100,100][i]+(cp.bonus86||0)+(cp.chest222||0)+carried,Math.round([40,30,90,45,60,65,38,0,80,70,50,80,60,100,220,150,150][i]*({easy:.75,hard:1.25}[s.difficulty]||1))];if(cp.chest222)log('Caisse du marchand : +'+cp.chest222+' pièces.');if(cp.bonus86)log('Prime de rapidité du chapitre précédent : +'+cp.bonus86+' pièces.');if(carried)log('Or économisé au chapitre précédent : +'+carried+' pièces (90 % des économies, maximum '+carry220(i)+').');deploy69();twins98(true);if(i===7)company81();if(i===9)picket103setup()
+ s.gold=[[42,65,84,108,92,112,120,88,100,120,105,40,60,80,100,100,100,100][i]+(cp.bonus86||0)+(cp.chest222||0)+carried,Math.round([40,30,90,45,60,65,38,0,80,70,50,80,60,100,220,150,150,150][i]*({easy:.75,hard:1.25}[s.difficulty]||1))];if(cp.chest222)log('Caisse du marchand : +'+cp.chest222+' pièces.');if(cp.bonus86)log('Prime de rapidité du chapitre précédent : +'+cp.bonus86+' pièces.');if(carried)log('Or économisé au chapitre précédent : +'+carried+' pièces (90 % des économies, maximum '+carry220(i)+').');deploy69();twins98(true);if(i===7)company81();if(i===9)picket103setup()
  if(i===10)for(const [role,q,r] of [['guard',17,8],['spear',17,9],['guard',17,10],['bow',18,9],['bow',20,5],['spear',20,12]])s.units.push(makeUnit(1,role,q,r))
  if(i===11)salt200setup(cp)
  if(i===12)port212setup(cp)
@@ -4206,6 +4362,8 @@ function deploy68(cp){
  if(i===14)isle223setup(cp)
  if(i===15)ice228setup(cp)
  if(i===16)bols234setup(cp)
+ if(i===17)beffroi273setup(cp)
+ sturdy274()
  if(i===1)s.hild68.pasture91=true
  if(i===2){
   s.hild68.sun92=true
@@ -4359,6 +4517,7 @@ const lines100={
   Sigvald:'Le puits ouest est à vous… Fermez-le, avant que le sel ne cède encore.',
   Ragna:'J’ai remonté la première benne de sel de Roncefer… et la dernière.',
   Varn:'Personne n’a payé… Comptez encore. Comptez les barques.',
+  Hurgan:'Elle aurait fait… de si belles marmites.',
   Skarn:'Je t’ai entendue venir… Ça n’a servi à rien.',
   Drezga:'Mes loups… Laissez-les partir.',
   Kezrath:'La source… Ne la laissez pas geler.',
@@ -4391,6 +4550,7 @@ function scene101(title,lines,dead){
  ;(s.hild68.queue??=[]).push({scene:{title,chapter:chapters68[s.hild68.index].name,turn:s.turn,lines:lines.map(([who,text])=>line63(who,text,speaker101(who,dead))),intervention:true},pos:0})
 }
 function open100(i){
+ if(i===17)return open273()
  if(i===16)return open234()
  if(i===15)return open228()
  if(i===14)return open223()
@@ -4424,7 +4584,7 @@ function mark100(u,killer){
  if(!s?.hild68)return
  if(killer?.side===0&&u.side>0){killer.kills100=(killer.kills100||0)+1;if(chief66(u)&&u.first)(killer.chiefs100??=[]).push(u.first)}
  if(u.side>0&&chief66(u)&&lines100.death[u.first]&&!(ice228()&&u.side===3)){
-  const lines=[[u.first,lines100.death[u.first]]],r=lines100.react[u.first]
+  const lines=[[u.first,quar273()&&u.first==='Varka'?'Assez ! Rangez vos lames. Je ne mourrai pas pour une cloche. Mais j’entendrai ce que tu diras d’elle.':lines100.death[u.first]]],r=lines100.react[u.first]
   if(r&&s.units.some(a=>a!==u&&a.hp>0&&a.first===r[0]&&chief66(a)))lines.push(r)
   scene101(u.first==='Varka'?'Varka se replie':u.first+' tombe',lines,u)
  }
@@ -4468,7 +4628,7 @@ function next68(){
  for(const u of living(0).filter(eligible155))u.journey160=record160(u).route
  const reserve=living(0).filter(a=>!chief66(a)&&!a.summoned&&!a.guest221).map(a=>({...a,service24:(a.service24||0)+1}))
  const h=s.hild68
- launch68((h.index===10?cp=>wreck200(cp,h):cp=>({...cp,sea200:h.sea200,sea203:h.sea203,choice212:h.choice212,promise223:h.promise223,aboard226:h.aboard226}))({index:h.index+1,pot155:!!h.pot155,history:[...h.history||[],{name:chapters68[h.index].name,total:!!h.total,turn:s.turn,bonus86:rush86(h),fallen87:(h.fallen87||[]).map(a=>a.name),lost160:[...(h.lost160||[]),...(h.fallen87||[]).filter(a=>!h.lost160?.some(b=>b.id===a.id)).map(a=>({...a,index:h.index,legacy:true}))]}],bonus86:rush86(h),chest222:h.chest222||0,savings151:save151(),difficulty:s.difficulty,reserve:[...h.reserve,...reserve],hero:copy(leader(0)),nextId:s.uid}))
+ launch68((h.index===10?cp=>wreck200(cp,h):cp=>({...cp,sea200:h.sea200,sea203:h.sea203,choice212:h.choice212,promise223:h.promise223,aboard226:h.aboard226,bell273:h.bell273}))({index:h.index+1,pot155:!!h.pot155,history:[...h.history||[],{name:chapters68[h.index].name,total:!!h.total,turn:s.turn,bonus86:rush86(h),fallen87:(h.fallen87||[]).map(a=>a.name),lost160:[...(h.lost160||[]),...(h.fallen87||[]).filter(a=>!h.lost160?.some(b=>b.id===a.id)).map(a=>({...a,index:h.index,legacy:true}))]}],bonus86:rush86(h),chest222:h.chest222||0,savings151:save151(),difficulty:s.difficulty,reserve:[...h.reserve,...reserve],hero:copy(leader(0)),nextId:s.uid}))
 }
 function book108(then){
  const panel=document.createElement('div')
@@ -4496,7 +4656,8 @@ const art111=[
  "img/07feff5a8052d987.webp", // XIV : la brume se lève
  "img/c849de1c2042b3f2.webp", // XV : les six cloches. Le refus a sa propre image (interlude111).
  "img/7683f3770bf2b5da.webp", // XVI : les bols retournés
- "img/bc6614c0ea5d7ef0.webp" // XVII : trois coups sous le bol
+ "img/bc6614c0ea5d7ef0.webp", // XVII : trois coups sous le bol
+ "img/b9fafe5ef43c991c.webp" // XVIII : illustration provisoire (celle du XI)
 ]
 const finale194=["img/b9fafe5ef43c991c.webp","img/fc98d394975131c3.webp"] // V1.94 : fin de la première partie
 const closing194="Au matin, les familles descendent jusqu’à la porte marine. Trois barques pour tout un quartier. Hild embarque avec la compagnie.\n\nHild — Gardez la cloche, et sonnez-la. Je reviens avec des navires." // V1.99
@@ -4529,11 +4690,11 @@ function mission258(text){
  return out
 }
 function interlude111(){
- const h=s.hild68,m=chapters68[h.index],next=chapters68[h.index+1],roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII']
+ const h=s.hild68,m=chapters68[h.index],next=chapters68[h.index+1],roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII']
  const recruits=news90(h.index).replace(/<[^>]+>/g,'').trim()
  const pages=[{eye:'LA SEPTIÈME CLOCHE · FIN DU CHAPITRE '+roman[h.index],title:m.name,name:'Le récit',text:conclusionPiquet(m),art:picture257(h)},
   next&&{eye:'LA SEPTIÈME CLOCHE · CHAPITRE '+roman[h.index+1],title:next.name,cue:recruits,name:'Votre mission',text:next.text,face:portraits108.Hild}].filter(Boolean)
- if(!next)Object.assign(pages[0],{text:pages[0].text+'\n\nÀ suivre : XVIII · Ceux qui cherchaient encore.',done:'Terminer'})
+ if(!next)Object.assign(pages[0],{text:pages[0].text+'\n\nÀ suivre : '+next273(),done:'Terminer'})
  if(h.index===10){const [story,...talk]=conclusionPiquet(m).split('<br><br>') // V1.94 : fin de la première partie
   const mission=pages[1];pages.splice(0,pages.length,{eye:'LA SEPTIÈME CLOCHE · FIN DU CHAPITRE '+roman[h.index],title:m.name,name:'Le récit',text:story,art:finale194[0]},
    {eye:'LA SEPTIÈME CLOCHE · FIN DU CHAPITRE '+roman[h.index],title:'Au-delà de la porte marine',name:'Dagna et Hild',text:talk.join('\n\n'),art:finale194[1],pre:true},
@@ -4585,7 +4746,7 @@ function menu68(){
  const saved=readSlot('hild68'),old=readSlot('campaign',6)
  let level='normal',chapter=null
  const row=(i,icon,name,meta)=>'<button class="row117" data-camp258="'+i+'"><svg class="icon128" viewBox="0 0 48 48" aria-hidden="true"><use href="#'+icon+'"/></svg><span>'+name+'</span><small>'+meta+'</small></button>'
- showModal('cloche117','<div class="cloche117 menu258"><div class="list258"><div><div class="eye117">Les Terres Fracturées</div><h2>Campagnes</h2></div><div>'+row(0,'bell128','La Septième Cloche','17 chapitres'+(saved?' · en cours au '+roman117[saved.hild68.index]:''))+row(1,'book128','Les Deux Sceaux','3 actes · 12 batailles'+(old?' · en cours':''))+'</div>'
+ showModal('cloche117','<div class="cloche117 menu258"><div class="list258"><div><div class="eye117">Les Terres Fracturées</div><h2>Campagnes</h2></div><div>'+row(0,'bell128','La Septième Cloche','18 chapitres'+(saved?' · en cours au '+roman117[saved.hild68.index]:''))+row(1,'book128','Les Deux Sceaux','3 actes · 12 batailles'+(old?' · en cours':''))+'</div>'
   +'<div class="foot117"><button class="link117" id="back68">‹ Accueil</button><button class="link117" id="saves112">Sauvegardes</button></div></div><div class="view258"></div></div>')
  const right=$('modal').querySelector('.view258'),eye=t=>'<div class="eye117">'+t+'</div>',art=(src,c='')=>'<img class="art117 '+c+'" src="'+src+'" alt="">',link=(id,t)=>'<button class="link117" id="'+id+'">'+t+'</button>'
  const levels=id=>'<div class="diff117 diff258">'+['easy','normal','hard'].map(k=>'<button data-level117="'+k+'">'+levels117[k]+'</button>').join('')+'</div><select id="'+id+'" hidden>'+['easy','normal','hard'].map(k=>'<option value="'+k+'">'+levels117[k]+'</option>').join('')+'</select>'
@@ -4636,7 +4797,7 @@ function menu68(){
  $('back68').onclick=()=>home117();$('saves112').onclick=()=>saves112()
  draw()
 }
-const roman117=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'],levels117={easy:'Facile',normal:'Normale',hard:'Difficile',expert:'Expert'}
+const roman117=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII'],levels117={easy:'Facile',normal:'Normale',hard:'Difficile',expert:'Expert'}
 // Partie réellement en cours (pas l'aperçu affiché derrière l'accueil au premier lancement).
 function live117(){return s&&!preview26&&s.winner==null?s:null}
 function where117(v){
@@ -4676,7 +4837,7 @@ function home117(){
  const now=(eye,art,where,title,meta,label)=>'<div class="eye117">'+eye+'</div>'+(art?'<img class="art117" src="'+art+'" alt="">':'')+'<div><div class="eye117">'+where+'</div><h2>'+title+'</h2></div><div class="meta117">'+meta+'</div><button class="go117" id="continue117">'+label+' ›</button>'
  if(v){const w=where117(v),n=v.units.filter(u=>u.side===0&&u.hp>0).length;card=now('Partie en cours',w.art||(v.campaign?.seals?mapArt60:''),w.eye,w.title,'Tour '+v.turn+' · '+(levels117[v.difficulty]||'Normale')+' · '+n+' unité'+(n>1?'s':''),'Continuer')}
  else if(cloche)card=now('Partie en cours',resume267(cloche.hild68),'La Septième Cloche · Chapitre '+roman117[cloche.hild68.index],chapters68[cloche.hild68.index].name,'Tour '+cloche.turn+' · '+(levels117[cloche.difficulty]||'Normale'),'Continuer')
- else card=now('Nouvelle partie',art111[0],'Campagne · 17 chapitres','La Septième Cloche','Prologue illustré · Difficulté normale','Commencer La Septième Cloche')
+ else card=now('Nouvelle partie',art111[0],'Campagne · 18 chapitres','La Septième Cloche','Prologue illustré · Difficulté normale','Commencer La Septième Cloche')
  showModal('home117','<div class="home117"><div><div class="title117"><img src="'+portraits108.Hild+'" alt=""><div><div class="eye117 gold117">Chroniques · '+ver+'</div><h1>Les Terres<br>Fracturées</h1></div></div>'
   +'<div><button class="row117" id="cloche117"><span>Campagnes</span><small>La Septième Cloche et Les Deux Sceaux</small></button>'
   +'<button class="row117" id="skirmish117"><span>Escarmouche</span><small>Choisir une carte</small></button>'
@@ -4724,6 +4885,7 @@ function conclusionPiquet(m){
  if(isle223())return ending223()
  if(ice228())return ending228()
  if(bols234())return ending234()
+ if(quar273())return ending273()
  if(!picket103())return m.ending
  const reste=s.units.filter(u=>u.side===2&&u.hp>0)
  if(reste.some(u=>chief66(u)))return m.ending
@@ -4839,7 +5001,8 @@ function end68(){
  const h=s.hild68,m=chapters68[h.index],won=s.winner===0,next=chapters68[h.index+1]
  if(won&&reward155(h))return
  if(won&&promise223(h))return
- const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'],alive=living(0).length
+ if(won&&choose273(h))return
+ const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII'],alive=living(0).length
  const why=won?'':h.loss223||(h.varka221?'Varka est tombée, et la route des îles avec elle.':h.breach?'Les morts ont pris le réfectoire avant la fin de l’évacuation.':'Hild est tombée.')
  const go=!won?'':next&&h.index!==10?'Chapitre '+roman[h.index+1]+' · '+next.name+' ›':h.index===10?'Fin de l’acte II ›':'Fin provisoire ›'
  showModal('result','<div class="parch117 end122 end257 '+(won?'won122':'lost122')+'"><header class="top257"><img class="face257b" src="'+portraits108.Hild+'" alt=""><div><div class="eye117">La Septième Cloche · Chapitre '+roman[h.index]+'</div><h2>'+(won?h.total?'Victoire totale':'Victoire':'Défaite')+'</h2><div class="place257">'+m.name+'</div></div><img class="art257" src="'+picture257(h)+'" alt="" onerror="this.remove()"></header>'
@@ -5239,7 +5402,7 @@ const mission=()=>{if(seals())return s.campaign.mission37;
  return {...m,limit:s.map===3?50:30}
 };
 const turnLimit=()=>mission()?.limit||[40,50,65][s.size23]||40;
-const objectiveText=()=>{if(bols234()){const l=[1,2].map(leader).filter(Boolean).map(a=>a.first);return l.length?'Vaincre '+l.join(' et '):'Le col est repris'}if(ice228())return goal228();if(isle223())return "Vaincre Caldris";if(mist221()){const l=chiefs221().filter(n=>!beaten221(n));return l.length?"Vaincre "+l.join(" et "):"Tenir l’îlot"}if(port212())return s.hild68.choice212?"Le port est libre":"Sauver les captifs OU prendre le chantier";if(salt200())return goal200();if(kitchen81())return s.hild68.secure?"Évacuation réussie · Terminer via Objectifs":"Réfectoire · "+s.hild68.held+"/6 tours tenus";if(lake95())return s.hild68.secure?'Brann est vaincu · Terminer via Objectifs':'Vaincre Brann';if(crossing69()||twin74()||picket103())return goal69();if(s.hild68)return 'Vaincre '+chapters68[s.hild68.index].boss;if(seals())return progress53();let m=mission();if(!m){
+const objectiveText=()=>{if(quar273())return goal273();if(bols234()){const l=[1,2].map(leader).filter(Boolean).map(a=>a.first);return l.length?'Vaincre '+l.join(' et '):'Le col est repris'}if(ice228())return goal228();if(isle223())return "Vaincre Caldris";if(mist221()){const l=chiefs221().filter(n=>!beaten221(n));return l.length?"Vaincre "+l.join(" et "):"Tenir l’îlot"}if(port212())return s.hild68.choice212?"Le port est libre":"Sauver les captifs OU prendre le chantier";if(salt200())return goal200();if(kitchen81())return s.hild68.secure?"Évacuation réussie · Terminer via Objectifs":"Réfectoire · "+s.hild68.held+"/6 tours tenus";if(lake95())return s.hild68.secure?'Brann est vaincu · Terminer via Objectifs':'Vaincre Brann';if(crossing69()||twin74()||picket103())return goal69();if(s.hild68)return 'Vaincre '+chapters68[s.hild68.index].boss;if(seals())return progress53();let m=mission();if(!m){
  if(s.rule23==='relay'||s.rule23==='majority'){
  let relay=s.rule23==='relay',n=relay?s.beacons23.filter(k=>s.tiles[k].owner===0).length:villages(0);
  return (relay?'Relais ★ ':'Majorité ')+n+'/'+(relay?2:goal23())+' · Maintien '+s.streak23[0]+'/2 · IA '+s.streak23[1]+'/2'
@@ -5850,10 +6013,10 @@ function plan27(u,tactics){
 }
 function newRecruit27(){if(kitchen81()||salt200()&&!s.hild68.open200)return false; // V1.84 : Halvard recrute au XI
  if(mouth164()&&living(me98).length>=Math.round(({easy:10,hard:14}[s.difficulty]||12)*(1+.5*force191())))return false // V1.85 : plafond de la garde
- if(levee189()||mist221()&&spent221(me98)>=levy221()||isle223()&&spent221(me98)>=levy223()||ice228()&&(!leader(me98)||spent221(me98)>=levy228())||bols234()&&(!leader(me98)||!s.hild68.up234[me98]||spent221(me98)>=levy234()))return false // V1.88 : levée limitée
+ if(levee189()||mist221()&&spent221(me98)>=levy221()||isle223()&&spent221(me98)>=levy223()||ice228()&&(!leader(me98)||spent221(me98)>=levy228())||bols234()&&(!leader(me98)||!s.hild68.up234[me98]||spent221(me98)>=levy234())||quar273()&&(!leader(me98)||spent221(me98)>=levy273()))return false // V1.88 : levée limitée
  if(seals()&&s.campaign.index>=4&&(living(me98).length>=(s.difficulty==="hard"?10:s.difficulty==="easy"?5:7)||!leader(me98)))return false;
  const done=!s.fog27?aiRecruit():(plan=>count168(purchase82(plan),plan?.[3]))(perspective27(me98,()=>aiRecruit(true)))
- if(done&&sea223())(s.hild68.levy221??={})[me98]=spent221(me98)+1
+ if(done&&(sea223()||quar273()))(s.hild68.levy221??={})[me98]=spent221(me98)+1
  if(done&&isle223()){const u=s.units.at(-1);if(s.turn<6||u.id%3)u.rush223=true}
  if(done&&mouth164()){s.levee188=(s.levee188||0)+1;veteran191(s.units.at(-1))}
  return done
@@ -6093,7 +6256,7 @@ function nextCheckpoint(){let c=s.campaign,old=c.checkpoint;let roster=[...c.res
 function nextMission(){if(s.winner!==0||!s.campaign||s.campaign.index>=MISSIONS.length-1)return;startCampaign(nextCheckpoint());}
 function recallDialog(){let c=(s.hild68||s.campaign);if(!c||busy)return;let cells=recruitCells(0);showModal('recall',`<div class="eyebrow">Campagne · réserve</div><h2>Rappeler vos vétérans</h2><p class="small muted">Or : ${s.gold[0]} · places : ${cells.length} · armée de ${living(0).length} unité${living(0).length>1?"s":""}. Rappel : ${recallGoldPerLevel79} or par niveau. La réserve conserve les niveaux, les traits et l’expérience. Le rappel restaure les PV.</p>${!c.reserve.length?'<p>La réserve est vide.</p>':c.reserve.slice().sort((a,b)=>b.level-a.level||b.xp-a.xp).map(u=>`<div class="veteranRow"><div class="portrait">${icon(u.role,0,u)}</div><div><b>${unitName(u)} · ${u.first}</b>${display33(u)}${u.service24?`<div class="small gold">★ ${u.service24} victoire(s) en service</div>`:''}<div class="small muted">Niv. ${u.level} · ${u.maxHp} PV · XP ${(u.level>=cap(u)?'soin ':'')+u.xp+'/'+maxXp(u)}</div><div class="small gold">${perkText(perks(u)).join(' · ')}</div></div><button data-recall="${u.id}" ${!cells.length||s.gold[0]<recallCost(u)||s.winner!==null||s.side!==0?'disabled':''}>${recallCost(u)} or</button></div>`).join('')}<button class="wide" id="recallBack">Retour au champ de bataille</button>`);$('modal').querySelectorAll('[data-recall]').forEach(b=>b.onclick=()=>{if(order451(()=>recall(Number(b.dataset.recall)),"Rappel")){save();render();recallDialog();}});$('recallBack').onclick=()=>{closeModal();checkModal();};}
 function costLabel45(u,q,r,kind){const n=cost(u,q,r,kind);return Number.isFinite(n)?n:'vol requis'}
-function cost(u,q,r,kind=null){let t=kind||tile(q,r).kind,f=origin53(u);if(!kind&&s.trails108?.[key(q,r)]?.side===u.side&&s.trails108[key(q,r)].id!==u.id&&['m','f'].includes(t))return 1;if(t==='j'||t==='k'||t==='y')return Infinity;if(flies(u))return 1;if(t==='g'&&f===3)return 1;if(f>=4)return TERR[t].cost;if(f===3&&(t==='m'||t==='f'&&['bow','spear','cheap'].includes(u.role)))return 1;if(f===0&&t==='f')return u.role==='rider'?2:1;if(t==='f'&&perk(u,'forestCost'))return perk(u,'forestCost');if(t==='m'&&perk(u,'mountainCost'))return perk(u,'mountainCost');if(u.role==='rider'&&['m','w','f'].includes(t))return t==='f'?3:4;if(u.role==='bow'&&t==='f')return 1;if(u.role==='spear'&&origin53(u)===1&&t==='m')return 2;return TERR[t].cost;}
+function cost(u,q,r,kind=null){if(!kind&&u.side>0&&gate273(q,r))return Infinity;let t=kind||tile(q,r).kind,f=origin53(u);if(!kind&&s.trails108?.[key(q,r)]?.side===u.side&&s.trails108[key(q,r)].id!==u.id&&['m','f'].includes(t))return 1;if(t==='j'||t==='k'||t==='y')return Infinity;if(flies(u))return 1;if(t==='g'&&f===3)return 1;if(f>=4)return TERR[t].cost;if(f===3&&(t==='m'||t==='f'&&['bow','spear','cheap'].includes(u.role)))return 1;if(f===0&&t==='f')return u.role==='rider'?2:1;if(t==='f'&&perk(u,'forestCost'))return perk(u,'forestCost');if(t==='m'&&perk(u,'mountainCost'))return perk(u,'mountainCost');if(u.role==='rider'&&['m','w','f'].includes(t))return t==='f'?3:4;if(u.role==='bow'&&t==='f')return 1;if(u.role==='spear'&&origin53(u)===1&&t==='m')return 2;return TERR[t].cost;}
 function groundDefense(u,q,r,kind=null){let t=kind||tile(q,r).kind,base=TERR[t].def;if(flies(u))return Math.min(base,25);if(origin53(u)>=4)return base;if(u.role==='bow'&&t==='f')base=45;if(u.role==='rider'&&['f','m'].includes(t))base=Math.max(0,base-15);if(u.role==='spear'&&origin53(u)===1&&t==='m')base=60;if(origin53(u)===3&&'mg'.includes(t))base+=10;return Math.min(75,base+(t==='f'?perk(u,'forest'):t==='m'?perk(u,'mountain'):0));}
 function zoc(u,q,r){if(skirmisher(u))return false;return neighbors(q,r).some(([a,b])=>{let e=at(a,b);return e&&!e.cage213&&hostile62(u.side,e.side)});}
 function paths(u,limit=u.mp,stopZoc=true,routeTo=null,sortie=false){let origin=key(u.q,u.r),best={[origin]:0},prev={},queue=[origin];while(queue.length){queue.sort((a,b)=>best[a]-best[b]);let k=queue.shift(),[q,r]=parse(k);if(k!==origin&&stopZoc&&halts255(u,q,r))continue;for(let [a,b] of neighbors(q,r)){if(u.meneur66&&!sortie&&tile(a,b).kind!=='c')continue;let v=key(a,b);if(s.fog27&&!known27(u.side,a,b))continue;let occ=at(a,b);if(occ&&!allied62(occ.side,u.side)&&!ghost(u))continue;if(act64()&&s.campaign.index===1&&!seals().cross64&&!u.side&&chief66(u)&&a>=16&&(a!==16||b!==9||seals().count!==2))continue;let c=best[k]+cost(u,a,b);if(c<=limit&&(best[v]===undefined||c<best[v])){best[v]=c;prev[v]=k;if(!queue.includes(v))queue.push(v)}}}if(routeTo!==null){if(best[routeTo]===undefined)return [];let route=[routeTo];while(route[0]!==origin){let k=prev[route[0]];if(!k)return [];route.unshift(k);}return route.map(k=>center(...parse(k)));}delete best[origin];for(let k of Object.keys(best)){if(at(...parse(k))||u.side===1&&!u.meneur66&&(s.return68===k||twin74()&&living(1).some(a=>a.return69===k)))delete best[k];}return best;}
@@ -6264,12 +6427,12 @@ function kill(u,byUnit){
   say63(u.first+' · '+c.name,c.reserve&&!c.blocked&&!c.supplied?'Mon cor… Il est brisé. La réserve n’entendra pas le signal.':'Reprenez la bannière. Je ne peux plus la porter.',u,'La bannière tombe')
  }
  if(seals()&&chief66(u)&&u.side===1&&seen27(u))say63(u.first,'Vous avez brisé ma garde… Cela ne fera pas remonter le fleuve.',u,'Le dernier ordre')
- death60(u,byUnit);mark100(u,byUnit);loss160(u);death155(u,byUnit);remember55(u);remember87(u);u.hp=0;drop38(u);drop95(u);fall208(u);verdict212(u);verdict221(u);verdict223(u);verdict228(u);verdict234(u);if(origin53(u)===4&&!chief66(u)&&!u.summoned&&!s.revived[u.side]){s.revived[u.side]=true;s.returning[u.side]=u.id}if(raises(byUnit,u)){let v=makeUnit(byUnit.side,'guard',u.q,u.r,false);v.summoned=true;if(byUnit.fort69){v.fort69=byUnit.fort69;v.style69=byUnit.style69}v.hp=Math.ceil(v.maxHp/2);s.units.push(v);if(seals()&&seen27(byUnit))say63(byUnit.first,'Debout, toi qui viens de tomber. La Veille réclame encore un soldat.',byUnit,'La Veille');log('Un squelette se relève avec '+v.hp+' PV.')}s.pending=s.pending.filter(id=>id!==u.id);if(u.side===0)s.stats.lost++;else if(byUnit?.side===0)s.stats.kills++;if(!(port212()&&u.side===2&&chief66(u)))log(`${unitName(u)} tombe au combat.`);if(seals()){
+ death60(u,byUnit);mark100(u,byUnit);loss160(u);death155(u,byUnit);remember55(u);remember87(u);u.hp=0;drop38(u);drop95(u);fall208(u);verdict212(u);verdict221(u);verdict223(u);verdict228(u);verdict234(u);verdict273(u);if(origin53(u)===4&&!chief66(u)&&!u.summoned&&!s.revived[u.side]){s.revived[u.side]=true;s.returning[u.side]=u.id}if(raises(byUnit,u)){let v=makeUnit(byUnit.side,'guard',u.q,u.r,false);v.summoned=true;if(byUnit.fort69){v.fort69=byUnit.fort69;v.style69=byUnit.style69}v.hp=Math.ceil(v.maxHp/2);s.units.push(v);if(seals()&&seen27(byUnit))say63(byUnit.first,'Debout, toi qui viens de tomber. La Veille réclame encore un soldat.',byUnit,'La Veille');log('Un squelette se relève avec '+v.hp+' PV.')}s.pending=s.pending.filter(id=>id!==u.id);if(u.side===0)s.stats.lost++;else if(byUnit?.side===0)s.stats.kills++;if(!((port212()||quar273())&&u.side===2&&chief66(u)))log(`${unitName(u)} tombe au combat.`);if(seals()){
  if(u.courier53&&s.campaign.index===0){s.winner=1;s.campaign.reason='Bastien est tombé avec les deux lettres.'}
  if(!seals().ready64&&u.id===seals().escort){seals().escort=null;seals().pins.W=[u.q,u.r];event53('Le témoin attend une nouvelle escorte.')}
  if(u.side>0&&chief66(u)){log('Chef vaincu. La mission continue.');return}
 }if(u.side===1&&chief66(u)&&salt200()){log(u.first+' tombe. La garnison n’a plus de roi.');return}if(u.side===1&&chief66(u)&&lake95()){seal157(s.hild68);s.hild68.at86??=s.turn;s.hild68.offer95=true;log(u.first+' tombe. Les ferrailleurs n’ont plus de chef.');return}if(u.side===1&&chief66(u)&&(crossing69()||twin74()&&leader(1))){log(u.first+' tombe. '+(yard74()?'Le second chef tient encore le triage.':toll69()?'La seconde tour tient encore.':'Les derniers Drakes se replient vers les nids.'));return}
- if(isle223()&&s.winner===1)return;if(s.sides98&&chief66(u)&&u.side>0){const left=s.units.filter(a=>a.hp>0&&chief66(a)&&hostile62(0,a.side)&&!(mist221()&&a.side===2));if(!hostile62(0,u.side)){log(port212()?'Varka, blessée, regagne son navire. Son équipage continue le combat.':u.first+' tombe. '+name62(u.side)+' n’a plus de chef.');return}if(due221()&&!left.length){log(u.first+' tombe. La cloche a déjà appelé quelqu’un.');return}if(left.length&&!port212()){log(u.first+' tombe. '+left.map(a=>a.first).join(' et ')+' tient encore.');return}s.winner=0;if(ice228())s.hild68.total=true;log(bols234()?'Victoire ! Le col est repris.':ice228()?'Victoire ! Les Drakes n’ont plus de chef.':port212()?'Victoire ! Le port est libre.':isle223()?'Victoire ! L’île est sauve.':mist221()?'Victoire ! La route des îles est libre.':'Victoire ! Tous les chefs ennemis sont vaincus.');return}
+ if(isle223()&&s.winner===1)return;if(s.sides98&&chief66(u)&&u.side>0){const left=s.units.filter(a=>a.hp>0&&chief66(a)&&hostile62(0,a.side)&&!(mist221()&&a.side===2));if(!hostile62(0,u.side)){log(port212()?'Varka, blessée, regagne son navire. Son équipage continue le combat.':u.first+' tombe. '+name62(u.side)+' n’a plus de chef.');return}if(due221()&&!left.length){log(u.first+' tombe. La cloche a déjà appelé quelqu’un.');return}if(due273()&&!left.length){log(u.first+' tombe. Au large, une voile passe les récifs.');return}if(left.length&&!port212()){log((quar273()&&u.side===2?'':u.first+' tombe. ')+left.map(a=>a.first).join(' et ')+' tient encore.');return}s.winner=0;if(ice228())s.hild68.total=true;log(quar273()?'Victoire ! La cloche est sauve.':bols234()?'Victoire ! Le col est repris.':ice228()?'Victoire ! Les Drakes n’ont plus de chef.':port212()?'Victoire ! Le port est libre.':isle223()?'Victoire ! L’île est sauve.':mist221()?'Victoire ! La route des îles est libre.':'Victoire ! Tous les chefs ennemis sont vaincus.');return}
  if(chief66(u)){s.winner=1-u.side;log(s.winner===0?'Victoire ! Le chef ennemi est vaincu.':'Défaite. Votre chef est tombé.');}}
 function attack(u,e,index){if(!canAttack(u,e)||s.winner!==null)return false;let w=available(u,e).find(w=>w.i===index);if(!w)return false;let p=predict(u,e,w),{hit,ret}=p;if(hit&&pack108(u,e,w))delete e.pack108;u.acted=true;u.walked=true;u.mp=0;
  if(hit&&p.afterB&&origin53(u)===5&&flies(u)&&!marked21(e,u.side)){
@@ -6676,7 +6839,7 @@ async function enemyTurn(resume=false){const prev=[scroller.scrollLeft,scroller.
  if(tactics?.combo?.lead.a===u&&tactics.focus===plan.attack.id&&plan.q===tactics.combo.lead.q&&plan.r===tactics.combo.lead.r&&seen27(u)&&seen27(plan.attack))log('Assaut coordonné · '+unitName(u)+' ouvre la voie.');
  if(tactics?.urgent.has(plan.attack.id)&&!chief66(u))log('Défense du chef · '+unitName(u)+' intervient.');
  s.audible27=true;try{attack(u,plan.attack,plan.weaponIndex)}finally{delete s.audible27}}else if(plan.retreat)log(`${unitName(u)} se replie pour recevoir des soins.`);}u.walked=true;u.acted=true;u.mp=0;save();render();await delay462(visualEnabled?(plan?.attack?combatDelay18+400:430):100);}catch(err){incident201(err);u.walked=true;u.acted=true;u.mp=0;await delay462(100)}await rise166(token);await interrupt63(token);}
- if(token!==runId)return;if(s.winner===null){if(twin74()&&!s.sides98){for(const boss of living(1).filter(chief66))recruitFort69(boss)}else while(recruits<maxRecruit&&newRecruit27()){s.aiRecruits=++recruits;}s.aiRecruits=0;}if(token!==runId)return;if(!await advance98(token))break}me98=1;if(token!==runId)return;if(s.winner===null&&s.fronts62)await extraTurns62(token);if(token!==runId)return;if(s.winner===null)finishRound();land212();bell221();tide223();hold228();enemy462=0;skip462=false;busy=false;render();if(zoom)scroller.scrollTo(...prev);save();checkModal();}
+ if(token!==runId)return;if(s.winner===null){if(twin74()&&!s.sides98){for(const boss of living(1).filter(chief66))recruitFort69(boss)}else while(recruits<maxRecruit&&newRecruit27()){s.aiRecruits=++recruits;}s.aiRecruits=0;}if(token!==runId)return;if(!await advance98(token))break}me98=1;if(token!==runId)return;if(s.winner===null&&s.fronts62)await extraTurns62(token);if(token!==runId)return;if(s.winner===null)finishRound();land212();bell221();tide223();hold228();round273();enemy462=0;skip462=false;busy=false;render();if(zoom)scroller.scrollTo(...prev);save();checkModal();}
 const visualEvents=[];let visualEnabled=!matchMedia('(prefers-reduced-motion: reduce)').matches;try{let v=localStorage.getItem('terres_fx');if(v!==null)visualEnabled=v==='1';}catch(e){}
 let combatDelay18=0;
 let light52=false
@@ -6799,6 +6962,12 @@ function rise269(b,g,v,end,tools){
  const spark=group('<circle r="9.6" fill="none" stroke="#ffdc6b" stroke-width="2.4"/><g fill="#ffe89a" stroke="#8a5a10" stroke-width=".7">'+rays+'</g>')
  anim(spark,[{opacity:0,transform:at(.5)},{opacity:1,transform:at(1),offset:.34},{opacity:1,transform:at(1.04),offset:.55},{opacity:0,transform:at(1.2)}],590,end+80,'both')
 }
+// Point d'éclat d'un coup au corps à corps, depuis le centre de la cible : au bord touché, là où l'arme arrive,
+// à l'écart de son niveau (-19,-13), de ses états (18,-15) et des barres de vie des deux unités.
+function contact272(ux,uy){
+ if(Math.abs(ux)<.1)return uy>0?[-1,-19]:[2,4]
+ return uy>0?(ux>0?[-2,-16]:[9,-5]):[ux>0?-7:8,1]
+}
 function playVisuals(b,events=visualEvents.splice(0)){
  if(skip462)return;
  audio25.events(events);
@@ -6853,7 +7022,7 @@ function playVisuals(b,events=visualEvents.splice(0)){
 
  if(!actor?.querySelector(".pose53"))anim(actor,[{transform:shift(0,0)},{transform:shift(-ux*5,-uy*5),offset:.28},{transform:shift(ux*(shot?3:16),uy*(shot?3:16)),offset:.55},{transform:shift(0,0)}],295,t);
  const v52=effect52(e),{kind,path,trail,arc,spin,z,impact,mote}=v52
- const px=x-ux*10,py=y-uy*10-5
+ const spot272=shot?[-ux*10,-uy*10-5]:contact272(ux,uy),px=x+spot272[0],py=y+spot272[1]
  if(shot)shot268(e,v52,actor,hit,{group,anim,shift})
  const force=force266(e);pulse(impact,px,py,hit-18,135,angle,z*(.72+.4*force))
  if(!light52){
@@ -7848,10 +8017,10 @@ function icon76(index,x,y,size){
  return '<svg class="asset76_'+index+'" x="'+(x-size/2)+'" y="'+(y-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+left+' '+top+' 627 627" overflow="hidden"><use href="#gates76"/></svg>'
 }
 function keep76(q,r,home,occupied){
- const ch=chapters68[s.hild68.index],forts=ch.tower?[...s.starts23,ch.tower]:s.starts23
+ const ch=chapters68[s.hild68.index],forts=quar273()?[plan273.camp,plan273.forge,plan273.sea]:ch.tower?[...s.starts23,ch.tower]:s.starts23;if(quar273()&&q===plan273.sea[0]&&r===plan273.sea[1])home=2
  const i=forts.findIndex(p=>distance(q,r,...p)<=1)
  const [x,y]=center(q,r),[cx,cy]=center(...forts[i])
- const type=i===0||picket103()&&s.sides98?.[i]?.team===0?'forge':faction(1)===4?'crypt':'iron'
+ const type=i===0||quar273()&&i===2&&!no273()||picket103()&&s.sides98?.[i]?.team===0?'forge':faction(1)===4?'crypt':'iron'
  const loc=home>=0?'core':x===cx?(y<cy?'north':'gate'):(x<cx?'w':'e')+(y<cy?'n':'s')
  return '<use class="'+(home>=0?'keep76':'court76')+'" href="#'+type+'77'+loc+'"/>'
 }
@@ -8009,7 +8178,7 @@ function decor187(k,q,r,a){
  return ''
 }
 function decor104(k,q,r,a){
- if(mouth164()){const d=decor187(k,q,r,a);if(d)return d}
+ if(mouth164()||quar273()&&q>17){const d=quar273()?decor187(k,q-14,r-2,a):decor187(k,q,r,a);if(d)return d}
  const pic=(i,w,h,dy=0)=>'<use href="#prop104_'+i+'" transform="translate('+(-w/2)+' '+(dy-h/2)+') scale('+w/100+' '+h/100+')"/>'
  const shadow='<ellipse cy="12" rx="22" ry="9" fill="#140f1866"/>'
  if(cliff104(q,r))return '<g/>'
@@ -8225,6 +8394,7 @@ const names212=["Dune","Récif","Varech","Barque","Navire de Varka","Corsaire","
   return '<g/>'
  }
  decor104=function(k,q,r,a){
+  if(k==='j'&&outer275()&&!winter275())return cliff275(q,r)
   if(isle223())return isle(k,q,r,a)
   if(mist221())return mist(k,q,r,a)
   if(!port212())return before(k,q,r,a)
@@ -8283,7 +8453,6 @@ const names212=["Dune","Récif","Varech","Barque","Navire de Varka","Corsaire","
   const at2=(i,j)=>i<0||j<0||i>=nx||j>=ny?-1:cls[j*nx+i]
   const base=[[24,74,98],[152,154,120],[211,184,128],[111,132,72],[116,114,104]]
   const mix=(a,b,t)=>a.map((v,n)=>v+(b[n]-v)*Math.max(0,Math.min(1,t)))
-  const FACE=21 // hauteur de falaise, en demi-pixels
   for(let i=0;i<nx;i++){
    let foot=-1 // bord bas de la roche rencontré en remontant la colonne
    for(let j=ny-1;j>=0;j--){
@@ -8302,13 +8471,8 @@ const names212=["Dune","Récif","Varech","Barque","Navire de Varka","Corsaire","
      if(k===3&&rand()<.09)c=mix(c,rand()<.5?[70,96,44]:[172,178,98],.6)
      if(k===4){
       const below=at2(i,j+1);if(below!==4&&below!==-1)foot=j
-      const up=foot-j
-      if(foot>=0&&up<=FACE+3*Math.sin(x*.09)+2*Math.sin(x*.31)){
-       const strip=Math.sin(x*.21+Math.sin(x*.07)*2)+.5*Math.sin(x*.53),t=up/FACE
-       c=mix([72,62,56],[190,176,148],t*.85+.1).map(v=>v*(.86+.13*strip)+n*14)
-       if(t>.92)c=mix(c,[128,146,82],.75)
-      }else{
-       const tuft=Math.sin(x*.05+y*.03)+Math.sin(y*.061-x*.024);c=mix(c,[96,112,66],.1+.5*Math.max(0,Math.min(1,.5+(tuft+.5*Math.sin(x*.13-y*.09)+n*1.2)*.8)));if(rand()<.05)c=mix(c,[60,58,56],.5)
+      {
+       const tuft=Math.sin(x*.05+y*.03)+Math.sin(y*.061-x*.024);c=mix(c,[104,124,62],.3+.5*Math.max(0,Math.min(1,.5+(tuft+.5*Math.sin(x*.13-y*.09)+n*1.2)*.8)));if(rand()<.05)c=mix(c,[60,58,56],.5)
       }
       for(const [a,b] of [[0,-1],[1,0],[-1,0]]){const o=at2(i+a,j+b);if(o!==4&&o!==-1)c=mix(c,[54,48,44],.5)}
      }else{foot=-1;if(at2(i,j-1)===4||at2(i,j-3)===4||at2(i,j-6)===4)c=mix(c,[40,34,32],.34)}
@@ -8324,6 +8488,7 @@ const names212=["Dune","Récif","Varech","Barque","Navire de Varka","Corsaire","
    else if(k===3)for(let i=0;i<9;i++){const a=x+rand()*50-25,b=y+rand()*44-22;g.strokeStyle=rand()<.5?'#56713a':'#a2ad5c';g.lineWidth=1;g.beginPath();g.moveTo(a,b);g.lineTo(a-1.5,b-4);g.moveTo(a+1,b);g.lineTo(a+2.5,b-4.5);g.stroke()}
    else if(k===2)for(let i=0;i<7;i++){const a=x+rand()*50-25,b=y+rand()*44-22,z=.6+rand()*1.3;dot(a,b+.5,z*1.3,z*.7,'#7d674466');dot(a,b,z,z*.65,rand()<.3?'#f3e6c6':'#a58c63')}
   }
+  court275(g,rand)
   // quais : tablier continu sur pilotis
   const hex=(x,y,n)=>{g.beginPath();for(let i=0;i<6;i++)g.lineTo(x+n*Math.cos(i*Math.PI/3),y+n*Math.sin(i*Math.PI/3));g.closePath()}
   const deck=m.quay.map(p=>[...center(...p),...p])
@@ -8352,7 +8517,7 @@ const names228=["pic","cimes","sapins","falaise","basalte","neve","crevasse","co
  const before=decor104
  decor104=function(k,q,r,a){
   if(!snow234())return before(k,q,r,a)
-  if(k==='b')return a?'<g/>':shade(27,6,.3)+'<g transform="rotate(-28)" stroke="#33231a" stroke-width="1.3"><rect x="-31" y="-10" width="62" height="20" fill="#7d5a3b"/><path d="M-23-10v20M-15-10v20M-7-10v20M1-10v20M9-10v20M17-10v20M25-10v20"/><path d="M-31-10h62M-31 10h62" stroke="#e4edf3" stroke-width="3.4"/></g>'
+  if(k==='b')return bridge271(q,r,(id,...o)=>land275(26,...o))
   const h=mark(q,r),side=(q+r)%2?11:-11
   if(k==='c'||k==='v')return ''
   if(k==='j')return neighbors(q,r).some(p=>kind(...p)!=='j')||h%4===0?shade(27,15,.4)+pic(h%5<3?'falaise':'basalte',66,27):'<g/>'
@@ -8414,15 +8579,32 @@ const names228=["pic","cimes","sapins","falaise","basalte","neve","crevasse","co
    if(k==='g')for(let i=0;i<13;i++){const a=x+rand()*52-26,b=y+rand()*46-23,z=2+rand()*4.5;dot(a+1,b+z*.6,z*1.25,z*.6,'#2d363f77');dot(a,b,z,z*.72,['#6b7075','#7d8286','#5c6268'][Math.floor(rand()*3)]);dot(a-z*.2,b-z*.28,z*.62,z*.34,rand()<.5?'#e6edf2':'#a9aeb1')}
    if(k==='p'&&(q*7+r*5)%6===0)for(let i=0;i<3;i++){const a=x+rand()*40-20,b=y+rand()*36-18;dot(a,b,1.5+rand()*2.5,1+rand(),'#8d979f')}
   }
+  court275(g,rand)
  }
 }
 
 // V2.34 · Un bol : à l’envers tant qu’il écoute, à l’endroit ensuite. Il n’apparaît qu’une fois la case découverte.
 const cups241=["img/d59f9a16fad20903.webp","img/1ed33b67da8494ae.webp"]
 function cup234(b){return '<title>'+(b.on?'Bol retourné':'Bol')+'</title><image href="'+cups241[+b.on]+'" x="-19" y="-19" width="38" height="38"/>'}
+// V2.73 · Barricades tant qu’elles tiennent, planches de la galerie murée, lampe des chercheurs, cloche et son compte.
+const mark273=(q,r)=>{
+ if(!quar273())return ''
+ const h=s.hild68,k=key(q,r)
+ return gate273(q,r)?'g':k===key(...plan273.rope)?h.pull273?.n||0:h.seek273?'s':''
+}
+function prop273(q,r,x,y){
+ const h=s.hild68,on=p=>p[0]===q&&p[1]===r,put=o=>'<g class="prop273" pointer-events="none" transform="translate('+x+' '+y+')">'+o+'</g>'
+ if(gate273(q,r))return put('<title>Barricade des familles</title>'+shadow190+'<image x="-26" y="-29" width="52" height="52" href="'+props104[0]+'"/>')
+ if(!h.seek273&&(on(plan273.wall[0])||on(plan273.wall.at(-1))))return put('<title>Galerie murée</title>'+'<use href="#mine71_6" x="-27" y="-28" width="54" height="54"/>')
+ if(on(plan273.seekers)&&!h.seek273)return put('<title>Chercheurs</title><use href="#mine71_9" x="-34" y="-32" width="34" height="34"/>')
+ if(!on(plan273.rope))return ''
+ const n=h.pull273?.n
+ return put('<title>Corde de la cloche</title><ellipse cy="12" rx="22" ry="8" fill="#190f18" opacity=".5"/>'+art190(5,0,-8,66)+(n?'<g transform="translate(20 -26)"><circle r="11" fill="#8f1f1f" stroke="#ffe3b0" stroke-width="2"/><text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#fff4d8">'+n+'/'+turns273()+'</text></g>':''))
+}
 function terrainArt(t,q,r,x,y){
  let base=sceneryAtelier(t,q,r,x,y)
  const cup=bowl234(q,r)
+ if(quar273())base+=prop273(q,r,x,y)
  if(cup&&(known27(0,q,r)||Object.hasOwn(s.memory27[0],key(q,r))))base+='<g class="cup234" pointer-events="none" transform="translate('+(x+15)+' '+(y+13)+')">'+cup234(cup)+'</g>'
  const lame=s.hild68&&relicAt95(q,r)?.id
  if(!lame)return base
@@ -8522,11 +8704,48 @@ function mount260(q,r,a){
 // V2.61 · Villages des chapitres I à IV. Neutre : grange ou maison, moulin aux seuls lieux qui portent ce nom. Tenu : village du peuple qui l'occupe.
 // p0 à p5 suivent l'ordre des factions ; _1 est la version enneigée. [hauteur pour 1 de large, image]
 const homes261={p0_0:[0.83,"img/e5d7676d27999961.webp"],p1_0:[0.795,"img/dfaaea9216fda5a2.webp"],p2_0:[0.86,"img/9e3811b794a2a0ba.webp"],p3_0:[0.805,"img/e61e61d65e9d2ad8.webp"],p4_0:[1.005,"img/800e68680a225749.webp"],p5_0:[0.875,"img/ce1ae145e94c2854.webp"],farm_0:[1.0471,"img/b463ba3abf1c7d37.webp"],mill_0:[1.4815,"img/98f053bf1e23a934.webp"],hamlet_0:[1.0363,"img/ccaada4d8492da13.webp"],p0_1:[0.83,"img/2a5247b8b547453e.webp"],p1_1:[0.81,"img/49b87a77c17f4548.webp"],p2_1:[0.865,"img/03912b429146dde8.webp"],p3_1:[0.805,"img/82ceb0b15ed7f732.webp"],p4_1:[1.005,"img/1b1bf74fcba06b4a.webp"],p5_1:[0.88,"img/848e74ef95e410cb.webp"],farm_1:[1.0417,"img/9c9fe2f18468a8ce.webp"],mill_1:[1.5038,"img/a34abd20f71d2b06.webp"],hamlet_1:[1.0526,"img/75b0d0e45bd9e614.webp"]}
-function homed261(){return s.hild68?.index<4}
-function cold261(r){const i=s.hild68.index;return i===0||i===2&&r<8?1:0}
+const outer275=()=>s?.hild68?.index>=12&&s.hild68.index<=16
+const winter275=()=>[15,16].includes(s?.hild68?.index)
+function homed261(){return s.hild68?.index<4||outer275()}
+// Le camp le plus proche donne le peuple du château. Le refuge du XVI reste neutre.
+function race275(q,r){
+ if(refuge275(q,r))return faction(0)
+ const homes=(s.sides98||[]).map((c,i)=>[c.home||(i?null:s.starts23[0]),i]).filter(c=>c[0])
+ homes.sort((a,b)=>distance(q,r,...a[0])-distance(q,r,...b[0]))
+ return faction(homes[0]?.[1]??0)
+}
+const refuge275=(q,r)=>s.hild68?.index===15&&distance(q,r,...plan228.refuge)<=1
+const core275=(q,r)=>[...(s.sides98||[]).map(c=>c.home),...s.starts23].some(p=>p&&p[0]===q&&p[1]===r)
+// Cour pavée et remparts, comme groundCache le fait pour I à IV.
+function court275(g,rand){
+ const walls=[],line=(pts,w,c)=>{g.beginPath();g.moveTo(...pts[0]);for(const p of pts.slice(1))g.lineTo(...p);g.lineCap='round';g.lineJoin='round';g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+ for(const id in s.tiles)if(s.tiles[id].kind==='c'){
+  const [q,r]=parse(id),[x,y]=center(q,r),corners=Array.from({length:6},(_,i)=>[x+R*Math.cos(i*Math.PI/3),y+R*Math.sin(i*Math.PI/3)]),f=race275(q,r),[floor,ink]=masonry47[f]
+  g.save();g.beginPath();for(const p of corners)g.lineTo(...p);g.closePath();g.clip();g.fillStyle=ink;g.fillRect(x-33,y-30,66,60)
+  for(let j=-7;j<=7;j++)for(let i=-5;i<=5;i++){g.fillStyle=floor;g.globalAlpha=.67+rand()*.32;g.fillRect(x+i*8+(j%2)*4,y+j*4,7.6,3.55)}
+  g.restore()
+  corners.forEach(([a,b],i)=>{const [A,B]=corners[(i+1)%6],X=a+A-x,Y=b+B-y
+   if(!neighbors(q,r).some(p=>{const [u,v]=center(...p);return Math.hypot(u-X,v-Y)<1&&tile(...p).kind==='c'}))walls.push([[a,b],[A,B],f,cold261(r)])})
+ }
+ snow263(g);walls.sort((a,b)=>a[0][1]+a[1][1]-b[0][1]-b[1][1])
+ for(const [[x,y],[X,Y],f,cold] of walls)wall263(g,line,x,y,X,Y,f,cold)
+}
+const land275=(id,w,dx,dy,h=w)=>'<use href="#land'+id+'" transform="translate('+dx+' '+dy+') scale('+(w/100)+' '+(h/100)+') translate(-50 -50)" width="100" height="100"/>'
+// Blocs de roche de la planche Tuiles104 sur le pourtour des falaises.
+function cliff275(q,r){
+ // Seulement les bords tournés vers le joueur : dessous, dessous à gauche, dessous à droite.
+ const [,y0]=center(q,r)
+ // Aux XIV et XV, les petits plateaux sont couverts en entier : un massif plutôt qu’un anneau.
+ if(s.hild68.index===12&&!neighbors(q,r).some(p=>tile(...p).kind!=='j'&&center(...p)[1]>y0+5))return '<g/>'
+ const w=68+6*hash259(q,r,275),i=hash259(q,r,276)<.62?6:7
+ return '<ellipse cy="19" rx="31" ry="10" fill="#1c1a16" opacity=".32"/><use href="#prop104_'+i+'" transform="translate('+(-w/2).toFixed(1)+' '+(27-w*.92).toFixed(1)+') scale('+(w/100).toFixed(3)+' '+(w*.92/100).toFixed(3)+')"/>'
+}
+// Les cabanes sur pilotis restent sur le sable et au bord de l’eau.
+const hut275=(q,r)=>s.hild68.index===12||!winter275()&&neighbors(q,r).filter(p=>'dn'.includes(tile(...p).kind)).length>2
+function cold261(r){const i=s.hild68.index;return i===0||winter275()||i===2&&r<8?1:0}
 function defs261(){
  if(!homed261())return ''
- const i=s.hild68.index,seasons=i===0?['1']:i===2?['0','1']:['0']
+ const i=s.hild68.index,seasons=i===0||winter275()?['1']:i===2?['0','1']:['0']
  return Object.entries(homes261).filter(([k])=>seasons.includes(k.at(-1))).map(([k,v])=>'<image id="home261_'+k+'" href="'+v[1]+'" width="100" height="100" preserveAspectRatio="none"/>').join('')
 }
 // Puits, marché et porte gardent leur dessin tant qu'ils sont neutres : null.
@@ -8549,7 +8768,7 @@ const forts263={keep0_0:[1.055,"img/b9600bb8484cc01a.webp"],tower0_0:[1.8841,"im
 const stone263=[['#535443','#c9b385','#ffe599','#5da84a'],['#402429','#81452b','#cc8346','#ffe2ad'],['#484151','#a69684','#ebd9b3','#4167ac'],['#443338','#856655','#e8a542','#ffd450'],['#2d253d','#5c506e','#b3a5b7','#d576ff'],['#362536','#65443f','#b16946','#ff8323']]
 function defsForts263(){
  if(!homed261())return ''
- const i=s.hild68.index,seasons=i===0?['1']:i===2?['0','1']:['0']
+ const i=s.hild68.index,seasons=i===0||winter275()?['1']:i===2?['0','1']:['0']
  return Object.entries(forts263).filter(([k])=>seasons.includes(k.at(-1))).map(([k,v])=>'<image id="fort263_'+k+'" href="'+v[1]+'" width="100" height="100" preserveAspectRatio="none"/>').join('')
 }
 // Nid du III : pas de château de pierre, son dessin ne change pas.
@@ -8580,10 +8799,12 @@ function posts263(){
  towers263={sign,at};return at
 }
 function fort263(q,r,home,a){
- const f=race47(q,r),posts=(posts263()[key(q,r)]||[]).slice().sort((a,b)=>a.Y-b.Y),shade=(x,y,w,h)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="#171a24" opacity=".32"/>'
+ if(outer275()&&home<0&&core275(q,r))home=9
+ const f=outer275()?race275(q,r):race47(q,r),posts=(posts263()[key(q,r)]||[]).slice().sort((a,b)=>a.Y-b.Y),shade=(x,y,w,h)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="#171a24" opacity=".32"/>'
  const post=p=>shade(+(p.X+1).toFixed(2),+(p.Y+3).toFixed(2),12,5)+piece263('tower'+f,r,22,p.X,p.Y+6)
  let o=posts.filter(p=>p.Y<0).map(post).join('')
- if(home>=0)o+=shade(0,a?4:13,24,8)+piece263('keep'+f,r,a?50:56,0,a?6:18)
+ if(outer275()&&refuge275(q,r)&&distance(q,r,...plan228.refuge)===0)o+='<use href="#ice228_8" transform="translate('+(a?'-34 -38':'-32 -38')+') scale('+(a?.4:.64)+')"/>'
+ else if(home>=0)o+=shade(0,a?4:13,24,8)+piece263('keep'+f,r,a?50:56,0,a?6:18)
  else if(!a&&hash259(q,r,263)<.5){
   // Réserves dans la cour, à l'écart des remparts.
   o+=shade(1,5,9,3)+piece263(hash259(q,r,264)<.5?'logs':'stock',r,18,0,7)
@@ -8707,7 +8928,7 @@ function scenery251(t,q,r,x,y,a){
  if(cave45(s.map)&&(k==='m'||k==='g'))return '<g pointer-events="none" transform="translate('+x+' '+y+')">'+cavernArt45(k,n,a)+'</g>'
  const image=(id,w,dx,dy,h=w,opacity=1)=>'<use href="#land'+id+'" transform="translate('+dx+' '+dy+') scale('+(w/100)+' '+(h/100)+') translate(-50 -50)" width="100" height="100" opacity="'+opacity+'"/>'
  let o='',own261=null
- if((lamps72()||yard74()||kitchen81()||gare90()||picket103()||mouth164())&&k==="j"&&!neighbors(q,r).some(p=>tile(...p).kind!=="j"))return "";if(station71()&&(!'cv'.includes(k)))return mining71(k,q,r,x,y,a,n);if(s.hild68)o=relief70(k,q,r,n,seed,a)||(toll69()?citadel70(q,r,k,image,a):'')
+ if((lamps72()||yard74()||kitchen81()||gare90()||picket103()||mouth164()||quar273())&&k==="j"&&!neighbors(q,r).some(p=>tile(...p).kind!=="j"))return "";if(station71()&&(!'cv'.includes(k)))return mining71(k,q,r,x,y,a,n);if(s.hild68)o=relief70(k,q,r,n,seed,a)||(toll69()?citadel70(q,r,k,image,a):'')
  if(o)return '<g transform="translate('+x+' '+y+')" pointer-events="none">'+o+'</g>'
  if(k==='p'&&(toll69()&&(inner93?inner93.has(q+','+r):q>=24&&q<=35&&r>=6&&r<=15)||s.hild68?.index===1&&fields91().some(p=>p[0]===q&&p[1]===r)))return ''
  if(k==='p'&&bare264(q,r))return ''
@@ -8720,11 +8941,11 @@ function scenery251(t,q,r,x,y,a){
   }
  }else if(k==='b'){
   o=bridge271(q,r,image)
- }else if(k==='c'&&station71()){o=keep76(q,r,home,a);if(s.hild68.index===4&&q===1&&r===8)o+='<use href="#mine71_11" x="'+(a?4:-15)+'" y="'+(a?-25:-16)+'" width="30" height="30"/>'}else if(k==='c'&&homed261()&&!gone263(q,r)){o=fort263(q,r,home,a)}else if(k==='c'&&home<0){
+ }else if(k==='c'&&station71()&&!outer275()){o=keep76(q,r,home,a);if(s.hild68.index===4&&q===1&&r===8||quar273()&&q===plan273.camp[0]&&r===plan273.camp[1])o+='<use href="#mine71_11" x="'+(a?4:-15)+'" y="'+(a?-25:-16)+'" width="30" height="30"/>'}else if(k==='c'&&homed261()&&!gone263(q,r)){o=fort263(q,r,home,a)}else if(k==='c'&&home<0){
   o=a?'':t.owner==null?image(32+n,42,0,-5):tower47(race47(q,r))
- }else if(k==='v'&&station71()){o=lodge75(q,r,a)}else if(k==='v'||k==='c'){
+ }else if(k==='v'&&station71()&&!(outer275()&&!hut275(q,r))){o=lodge75(q,r,a)}else if(k==='v'||k==='c'){
   const fort=k==='c',side=fort?home:t.owner
-  own261=fort?null:kind261(t,q,r)
+  own261=fort||outer275()&&hut275(q,r)?null:kind261(t,q,r)
   const local=!fort&&s.hild68&&({farm:28,mill:29,hamlet:30})[chapters68[s.hild68.index].places.find(p=>p[0]===q&&p[1]===r)?.[2]]
    const id=side==null?local||(seals()&&s.campaign.index===0&&n===1?(q+r)%2?31:30:28+n):36+2*faction(side)+Number(fort)
   const size=fort?(a?57:66):49
@@ -8733,7 +8954,7 @@ function scenery251(t,q,r,x,y,a){
  if(own261&&!a)o=glow261(own261)+o
  if(k==='v'&&!a&&!own261&&!station71())o+='<g class="lamps40" pointer-events="none"><ellipse cy="1" rx="10" ry="6" fill="#ffb143" opacity=".23"/><path d="M-6 2v-3M1 3v-4M6 1v-3" stroke="#fff195" stroke-width="2.1"/></g>';
  if(k==='v'&&!station71()&&(!own261||smoke261[own261]))o+=`<g transform="translate(${own261?(smoke261[own261][0]-(a?15:0))+' '+(smoke261[own261][1]-(a?17:0)):a?'-19 -40':'-4 -23'})"><circle class="smoke22" r="2.7" fill="#fff5df" style="animation-delay:-${n*.7}s"/><circle class="smoke22" r="2" fill="#eee7da" style="animation-delay:-${1.5+n*.7}s"/></g>`
- if(k==='v'||k==='c'&&home>=0)o+=`<g transform="translate(${home>=0?(station71()?'-73 -38':'8 -11'):'3 -2'})"><path d="M13 -7V-29" stroke="#432e19" stroke-width="2"/><circle cx="13" cy="-29" r="1.7" fill="#ffda91"/><path class="flag22" style="animation-delay:-${n*.41}s" d="M13 -27Q17 -29 22 -27L29 -27L25 -22L29 -17Q24 -16 21 -17Q17 -19 13 -17Z" stroke="#332c24" stroke-width="1" fill="${t.owner==null?'#fff5cf':flag97(t,q,r)}"/></g>`
+ if(k==='v'||k==='c'&&home>=0)o+=`<g transform="translate(${home>=0?(station71()&&!outer275()?'-73 -38':'8 -11'):'3 -2'})"><path d="M13 -7V-29" stroke="#432e19" stroke-width="2"/><circle cx="13" cy="-29" r="1.7" fill="#ffda91"/><path class="flag22" style="animation-delay:-${n*.41}s" d="M13 -27Q17 -29 22 -27L29 -27L25 -22L29 -17Q24 -16 21 -17Q17 -19 13 -17Z" stroke="#332c24" stroke-width="1" fill="${t.owner==null?'#fff5cf':flag97(t,q,r)}"/></g>`
  if(k==='v'&&s.rule23==='relay'&&s.beacons23.includes(key(q,r)))o+=`<circle cx="0" cy="0" r="26" fill="none" stroke="#ffe07e" stroke-width="2.4" stroke-dasharray="6 3"/><text x="0" y="-17" font-size="21" text-anchor="middle" fill="#ffdf61" stroke="#482906" stroke-width="3" paint-order="stroke">★</text>`;
  if(k==='w'||k==='l')o+=`<path class="ripple22" style="animation-delay:-${n*.78}s" d="M-16 4q4 2 10 0M3 -12q3 1 9 0" fill="none" stroke="#9de9ed"/><path class="glint"  d="M-12 -6q5 -2 9 0m3 13q6 -2 12 -1" stroke="#cfffff" stroke-linecap="round" fill="none" style="animation-delay:-${n*.38}s"/>`
  return `<g transform="translate(${x} ${y})" pointer-events="none">${o}</g>`
@@ -9300,7 +9521,7 @@ function renderBoard(){scan27();fogEvents27();$('dangerBtn').setAttribute('aria-
  const sites61=places61();for(let r=0;r<H;r++)for(let q=0;q<W;q++){let t=tile(q,r),[x,y]=center(q,r),k=key(q,r),lit=known27(0,q,r),occ=lit?at(q,r):null,isSel=u&&u.q===q&&u.r===r,isTarget=e&&e.q===q&&e.r===r,can=occ&&canAttack(u,occ,plan451?.q,plan451?.r)&&u.side===0&&!busy,walk=!plan451&&reach[k]!==undefined,threatened=threatCells.has(k),pin=walk&&!takes452(u,q,r)&&weapons(u).some(w=>w.mode==='melee')&&neighbors(q,r).some(([a,b])=>hostile62(0,at(a,b)?.side)&&seen27(at(a,b))&&pincer19(u,a,b,q,r));if(!lit)t=recalled80(k);
  if(walk)area254.push([k,q,r,x,y,stop254(u,q,r),pin])
  const linked=can&&link46(u,occ)
- const site61=!lit?'':t.ruin612?place61(q,r):sites61.filter(a=>a.q===q&&a.r===r).map(a=>a.name+' · '+a.tip).join(' / ');const state=[site61,lit,bowl234(q,r)?.on,s.hild68&&relicAt95(q,r)?.id,t.kind,t.owner,occ?.id,occ?.level].join(':');
+ const site61=!lit?'':t.ruin612?place61(q,r):sites61.filter(a=>a.q===q&&a.r===r).map(a=>a.name+' · '+a.tip).join(' / ');const state=[site61,lit,bowl234(q,r)?.on,mark273(q,r),s.hild68&&relicAt95(q,r)?.id,t.kind,t.owner,occ?.id,occ?.level].join(':');
  marks+=`${threatened?`<polygon points="${poly(x,y,R-3)}" fill="#df8555" fill-opacity=".25" stroke="#e9a277" stroke-dasharray="3 4"/>`: ''}${foe126[k]!==undefined&&!occ?`<polygon points="${poly(x,y,R-3)}" fill="#e0453a" fill-opacity=".24" stroke="#ff9a8a" stroke-width="1.3" stroke-dasharray="5 3"/>`:''}${can?`<polygon points="${poly(x,y,R-2)}" fill="#ff5b45" fill-opacity=".15" class="enemyTarget462" stroke="${linked?'#d3bbff':'#ffb39c'}" stroke-width="${linked?3.5:2.5}"/>${grip254(x,y,linked?'#d3bbff':isTarget?'#fff5b4':'#ff7765',linked?3.5:2.9)}`:''}${isSel||isTarget?`<polygon points="${poly(x,y,R-3)}" fill="none" stroke="${isSel?'#4e3417':'#59232a'}" stroke-width="5"/><polygon points="${poly(x,y,R-3)}" fill="none" stroke="${isSel?(u.side?'#ffffff':'#ffda67'):'#fff4cf'}" stroke-width="${isSel?2.9:2}"/>`:''}`;
  const old=b.tiles23.get(k);
  if(!fresh&&old?.state===state)continue;
@@ -9584,9 +9805,9 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.71</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.75</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
- <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 17 chapitres</button><div id="modeInfo" class="campaignNote"></div>
+ <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 18 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
  <label>Votre peuple</label><div class="fac12" id="facChoices"></div>
  <p class="small" id="trait"></p><div id="banner44"></div>
@@ -9653,7 +9874,7 @@ function setup(initial=false){if(!initial)remember26();
  if($('cancel'))$('cancel').onclick=()=>{closeModal();checkModal()}
  update()
 }
-function checkModal(){if(busy||modalMode||!s)return;if(check24())return;let u=s.pending.map(by).find(v=>v&&v.side===0);if(u&&s.winner!==1){promotionDialog(u);return;}if(talk100()||offer81()||offer69()||offer90()||offer95()||offer200()||offer228()||offer234())return;if(s.winner===null)return;if(s.hild68)return end68();if(seals())return result53();let c=s.campaign,win=s.winner===0,final=!!c&&c.index===MISSIONS.length-1,cp=win&&c?nextCheckpoint():null;let reason=c?.reason||s.reason23||(win?'Le commandant ennemi est tombé.':!leader(0)?'Votre commandant est tombé.':'Le temps imparti est écoulé.');if(!c)return skirmish257(win,reason);showModal('result',`<div class="sum257"><div class="eyebrow">${c?title37()+' · '+mission().name:'Fin de bataille'}</div><h2>${win?(final?'Campagne remportée !':'Victoire !'):'Votre armée a été vaincue'}</h2><p>${reason}</p>${quest38()?`<div class="campaignNote"><b>◆ ${info38().title} · ${state38(quest38())}</b><div>${quest38().status==='open'?'La mission principale est terminée.':quest38().report}</div></div>`:''}${numbers257([['Tours',s.turn],['Ennemis vaincus',s.stats.kills],['Soldats perdus',s.stats.lost],['Promotions',s.stats.promoted]])}${c&&win?`<div class="campaignNote"><b>${cp.reserve.length} soldats conservés</b><div>${cp.reserve.filter(u=>u.level>1).length} soldats promus · chef conservé</div><div>Les morts ne rejoignent pas la réserve. Les survivants retrouvent tous leurs PV au rappel.</div>${!final?`<div>Report d’or : +${cp.carry} pour la prochaine mission.</div>`:`<div class="line"></div><b>Bilan de campagne</b>${quest38()?`<div>Objectifs facultatifs réussis · ${cp.history.filter(h=>h.optional38).length} / ${cp.history.filter(h=>h.offered38).length}</div>`:''}<div>${cp.history.reduce((n,h)=>n+h.lost,0)} pertes · ${cp.history.reduce((n,h)=>n+h.kills,0)} ennemis vaincus · ${cp.history.reduce((n,h)=>n+h.turns,0)} tours</div>`}</div>`:''}${c&&!win?'<p class="small muted">Recommencer restaure l’armée et l’or du début de cette mission. Les pertes des missions déjà remportées restent définitives.</p>':''}${c&&win&&!final?'<button class="primary wide" id="advance">Mission suivante</button>':c&&!win?'<button class="primary wide" id="retry">Recommencer la mission</button>':''}<button class="${c&&!final?'':'primary '}wide" id="replay">Menu principal</button><button class="wide" id="review">Revoir le champ de bataille</button>${c?'<button class="wide" id="read24">Carnet de route</button>':''}</div>`);if($('read24'))$('read24').onclick=journal24;if($('advance'))$('advance').onclick=nextMission;if($('retry'))$('retry').onclick=()=>startCampaign(copy(c.checkpoint));$('replay').onclick=()=>setup(false);$('review').onclick=closeModal;}
+function checkModal(){if(busy||modalMode||!s)return;if(check24())return;let u=s.pending.map(by).find(v=>v&&v.side===0);if(u&&s.winner!==1){promotionDialog(u);return;}if(talk100()||offer81()||offer69()||offer90()||offer95()||offer200()||offer228()||offer234()||offer273())return;if(s.winner===null)return;if(s.hild68)return end68();if(seals())return result53();let c=s.campaign,win=s.winner===0,final=!!c&&c.index===MISSIONS.length-1,cp=win&&c?nextCheckpoint():null;let reason=c?.reason||s.reason23||(win?'Le commandant ennemi est tombé.':!leader(0)?'Votre commandant est tombé.':'Le temps imparti est écoulé.');if(!c)return skirmish257(win,reason);showModal('result',`<div class="sum257"><div class="eyebrow">${c?title37()+' · '+mission().name:'Fin de bataille'}</div><h2>${win?(final?'Campagne remportée !':'Victoire !'):'Votre armée a été vaincue'}</h2><p>${reason}</p>${quest38()?`<div class="campaignNote"><b>◆ ${info38().title} · ${state38(quest38())}</b><div>${quest38().status==='open'?'La mission principale est terminée.':quest38().report}</div></div>`:''}${numbers257([['Tours',s.turn],['Ennemis vaincus',s.stats.kills],['Soldats perdus',s.stats.lost],['Promotions',s.stats.promoted]])}${c&&win?`<div class="campaignNote"><b>${cp.reserve.length} soldats conservés</b><div>${cp.reserve.filter(u=>u.level>1).length} soldats promus · chef conservé</div><div>Les morts ne rejoignent pas la réserve. Les survivants retrouvent tous leurs PV au rappel.</div>${!final?`<div>Report d’or : +${cp.carry} pour la prochaine mission.</div>`:`<div class="line"></div><b>Bilan de campagne</b>${quest38()?`<div>Objectifs facultatifs réussis · ${cp.history.filter(h=>h.optional38).length} / ${cp.history.filter(h=>h.offered38).length}</div>`:''}<div>${cp.history.reduce((n,h)=>n+h.lost,0)} pertes · ${cp.history.reduce((n,h)=>n+h.kills,0)} ennemis vaincus · ${cp.history.reduce((n,h)=>n+h.turns,0)} tours</div>`}</div>`:''}${c&&!win?'<p class="small muted">Recommencer restaure l’armée et l’or du début de cette mission. Les pertes des missions déjà remportées restent définitives.</p>':''}${c&&win&&!final?'<button class="primary wide" id="advance">Mission suivante</button>':c&&!win?'<button class="primary wide" id="retry">Recommencer la mission</button>':''}<button class="${c&&!final?'':'primary '}wide" id="replay">Menu principal</button><button class="wide" id="review">Revoir le champ de bataille</button>${c?'<button class="wide" id="read24">Carnet de route</button>':''}</div>`);if($('read24'))$('read24').onclick=journal24;if($('advance'))$('advance').onclick=nextMission;if($('retry'))$('retry').onclick=()=>startCampaign(copy(c.checkpoint));$('replay').onclick=()=>setup(false);$('review').onclick=closeModal;}
 $('barracks').onclick=()=>{recruitSpot=null;openRecruit17()};function veterans130(){
  const campaign=s.hild68||s.campaign,card=$('recruitCard')
  card.querySelector('.vets130')?.remove()
@@ -11058,13 +11279,14 @@ function objectives63(){
  }else{
   if(s.hild68){
    const h=s.hild68,ch=chapters68[h.index]
-   if(bols234()){for(const n of ['Skarn','Drezga'])need('Vaincre '+n,!s.units.some(a=>a.hp>0&&a.side>0&&chief66(a)&&a.first===n));bonus('Libérer la vieille Naine',!!h.free234)}else if(ice228()){const l=['Kezrath',...(h.scale228==='rendue'?[]:['Vharok'])],down=n=>!s.units.some(a=>a.hp>0&&a.side>0&&chief66(a)&&a.first===n);need('Amener Hild au refuge',!!h.at228||won);need('Tenir le refuge trois tours, avec Hild dans l’enceinte',won||!!h.secure,h.held228+' / '+HOLD228);bonus('Victoire totale : vaincre '+l.join(' et '),l.every(down))}else if(salt200()){need('Mettre Hild à l’abri au poste des sauniers',won||!!h.secure);if(h.open200)bonus('Vaincre les ennemis',!living(1).length)}else if(port212()){const c=h.choice212;need('Sauver '+h.cage212.map(a=>a.first).join(' et ')+' : vaincre Ilvaren, à la prison<br><b>OU</b><br>Prendre le chantier : vaincre Saelis avant le départ des coques',!!c)}else if(mist221()){for(const n of chiefs221())need('Vaincre '+n,beaten221(n));if(due221()&&chiefs221().every(beaten221))need('Tenir l’îlot jusqu’au troisième coup de cloche',false);bonus('Vaincre Osmond, le marchand, avant la fin de la bataille : Nains vendus libérés et sa caisse, 50 pièces pour le chapitre suivant',!!h.freed221,h.freed221?'+50 pièces':'')}else if(!crossing69()&&!kitchen81()&&!twin74()&&!picket103())need('Vaincre '+ch.boss,won||lake95()&&!!h.secure)
+   if(quar273()){for(const n of ['Hurgan',...(h.sea273&&no273()?['Varka']:[])])need('Vaincre '+n,!s.units.some(a=>a.hp>0&&a.side>0&&chief66(a)&&a.first===n));if(due273())need('Garder la cloche',false);bonus('Rejoindre les chercheurs',!!h.seek273)}else if(bols234()){for(const n of ['Skarn','Drezga'])need('Vaincre '+n,!s.units.some(a=>a.hp>0&&a.side>0&&chief66(a)&&a.first===n));bonus('Libérer la vieille Naine',!!h.free234)}else if(ice228()){const l=['Kezrath',...(h.scale228==='rendue'?[]:['Vharok'])],down=n=>!s.units.some(a=>a.hp>0&&a.side>0&&chief66(a)&&a.first===n);need('Amener Hild au refuge',!!h.at228||won);need('Tenir le refuge trois tours, avec Hild dans l’enceinte',won||!!h.secure,h.held228+' / '+HOLD228);bonus('Victoire totale : vaincre '+l.join(' et '),l.every(down))}else if(salt200()){need('Mettre Hild à l’abri au poste des sauniers',won||!!h.secure);if(h.open200)bonus('Vaincre les ennemis',!living(1).length)}else if(port212()){const c=h.choice212;need('Sauver '+h.cage212.map(a=>a.first).join(' et ')+' : vaincre Ilvaren, à la prison<br><b>OU</b><br>Prendre le chantier : vaincre Saelis avant le départ des coques',!!c)}else if(mist221()){for(const n of chiefs221())need('Vaincre '+n,beaten221(n));if(due221()&&chiefs221().every(beaten221))need('Tenir l’îlot jusqu’au troisième coup de cloche',false);bonus('Vaincre Osmond, le marchand, avant la fin de la bataille : Nains vendus libérés et sa caisse, 50 pièces pour le chapitre suivant',!!h.freed221,h.freed221?'+50 pièces':'')}else if(!crossing69()&&!kitchen81()&&!twin74()&&!picket103())need('Vaincre '+ch.boss,won||lake95()&&!!h.secure)
    if(ref86[h.index]!=null&&chapters68[h.index+1])bonus(h.index===2?'Prime de rapidité : cour sécurisée ou victoire au tour '+(ref86[2]-10)+' au plus tard pour 30 pièces. −3 par tour ensuite, aucune dès le tour '+ref86[2]:h.index>2?'Prime de rapidité : 30 pièces pour une victoire au tour '+(ref86[h.index]-10)+' au plus tard. −3 par tour ensuite, aucune dès le tour '+ref86[h.index]:'Prime de rapidité : finir avant le tour '+ref86[h.index]+' (3 pièces par tour d’avance, au plus 30)',(won||h.secure)&&rush86(h)>0,'+'+rush86(h))
    if(h.secure)bonus('Or reportable · 90 % des économies, maximum '+maxCarry159+' pièces hors prime',true,save151()+' pièces')
    if(crossing69()){need(goal69(),h.secure||won);bonus('Vaincre toutes les unités ennemies',!living(1).length)}
    if(kitchen81()){need('Tenir le réfectoire : '+h.held+'/6 tours',won||h.secure);bonus('Vaincre toutes les unités ennemies',cleared81());if(!h.secure)risk('Laisser un mort atteindre le chaudron du réfectoire.')}
    if(twin74()||picket103())for(const name of picket103()?plan103.bosses:yard74()?['Keld','Morne']:['Aldren','Maëlys'])need('Vaincre '+name,!s.units.some(a=>a.hp>0&&a.side>0&&a.meneur66&&a.first===name))
   }else need(siege66()?'Vaincre le chef de clan dans son fort. Sans village, chaque camp perd tout revenu régulier. Au tour 1, chaque village rapporte 3 or dès sa première capture. Le chef peut sortir pour prendre une maison ou se soigner.':m?.story||objectiveText(),won)
+  if(quar273())risk('Laisser partir la cloche : un ennemi reste '+(turns273()===4?'quatre':'trois')+' tours à la corde.')
   risk(isle223()?(h=>h.tide223>=6?'Perdre Hild, Orso ou Varka.':'Perdre Hild ou Orso.')(s.hild68):mist221()?'Perdre Hild ou Varka.':s.hild68?'Perdre Hild.':'Perdre votre chef ou laisser l’adversaire remplir ses conditions de victoire.')
   if(!siege66())risk('Ne pas avoir gagné à la fin du tour '+(m?.limit||turnLimit())+'.')
   if(quest38())bonus(info38().title,quest38().status==='done')
@@ -11359,7 +11581,7 @@ function known239(side){
  return Object.values(memory)
 }
 function wait239(u,plan){
- if(!plan||plan.attack||!u.side||chief66(u)||!patient239())return plan
+ if(!plan||plan.pull273||plan.attack||!u.side||chief66(u)||!patient239())return plan
  const foes=known239(u.side),boss=leader(u.side)
  // Le chef menacé passe avant la prudence, un village à prendre aussi.
  if(!foes.length||boss&&foes.some(a=>distance(a.q,a.r,boss.q,boss.r)<=4)||tile(plan.q,plan.r).kind==='v'&&tile(plan.q,plan.r).owner!==u.side)return plan
@@ -11377,7 +11599,7 @@ function mainPlan62(u,tactics){
  if(!port212()&&!sea223()||!u.side||!plan||plan.q===u.q&&plan.r===u.r||(bols234()?post234:ice228()?post228:isle223()?post223:mist221()?post221:post212)(u,plan.q,plan.r))return plan
  return plan27(u,null)
 }
-function orders62(u,tactics){if(bols234()&&still234(u))return {q:u.q,r:u.r};if(kitchen81())return assault81(u);if(s.hild68?.calm87&&!chief66(u)){if(s.turn<=s.hild68.calm87&&!enemies62(u.side).some(a=>distance(a.q,a.r,u.q,u.r)<=4))return {q:u.q,r:u.r};s.hild68.calm87=0}if(u.patrol72){const plan=patrol72(u);if(plan)return plan}if(crossing69()&&!leader(1))return regroup69(u);
+function orders62(u,tactics){const rope273=pull273(u);if(rope273)return rope273;if(bols234()&&still234(u))return {q:u.q,r:u.r};if(kitchen81())return assault81(u);if(s.hild68?.calm87&&!chief66(u)){if(s.turn<=s.hild68.calm87&&!enemies62(u.side).some(a=>distance(a.q,a.r,u.q,u.r)<=4))return {q:u.q,r:u.r};s.hild68.calm87=0}if(u.patrol72){const plan=patrol72(u);if(plan)return plan}if(crossing69()&&!leader(1))return regroup69(u);
  if(tactics?.assault?.a===u){const x=tactics.assault;return {q:x.q,r:x.r,attack:x.e,weaponIndex:x.w.i,assault:true}}
  if(crossing69()&&u.side===1&&!chief66(u)&&!u.meneur66){const plan=perspective27(1,()=>pursue163(u));if(plan)return plan}
  if(crossing69()&&s.hild68.watch156&&!s.hild68.secure&&u.side===1&&!chief66(u)){const plan=perspective27(1,()=>ridge156(u));if(plan)return plan}
@@ -11670,7 +11892,7 @@ const cliffs105=["img/aa2e49ddfe4969c9.webp","img/1c4d3ed053936317.webp","img/0d
 // V1.87 · décor du XI : porte marine, mer, quai, rayon de jour, fontaine, balcon, maison condamnée, barricade, cordages
 const props187=["img/98b5a2ac0ab00bfc.webp","img/411135b458f21892.webp","img/bd4c45fe5a0259fa.webp","img/851a59eee834b922.webp","img/0e693fb92cdbfc19.webp","img/3cad970f60c96e3b.webp","img/3dcfc8a3ad8f37d6.webp","img/69d49658129c813e.webp","img/52ce228b016f162e.webp"]
 function defs611(){
- return defsForts263()+defs261()+(wooded259()?mounts260.map((src,i)=>'<image id="mount260_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(wooded259()?woods259.map((w,i)=>'<image id="wood259_'+i+'" href="'+w[1]+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.sun92?cliffs105.map((src,i)=>'<image id="ledge105_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(snow234()?urls228.map((src,i)=>'<image id="ice228_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([12,13,14].includes(s.hild68?.index)?cage216.map((src,i)=>'<image id="cage216_'+i+'" href="'+src+'" width="100" height="100"/>').join(''):'')+([12,13,14,15,16].includes(s.hild68?.index)?urls212.map((src,i)=>'<image id="port212_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.index===11?urls200.map((src,i)=>'<image id="salt200_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.index===10?props187.map((src,i)=>'<image id="prop187_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([2,4,7,8].includes(s.hild68?.index)?props104.map((src,i)=>'<image id="prop104_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(station71()?housing75+defs77():"")+(s.hild68?.index===2?'<image id="lamp104" href="'+mines71[9]+'" width="36" height="36"/ >'.replace("/ >", "/>"):"")+(station71()?mines71.map((src,i)=>'<symbol id="mine71_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(""):"")+(s.hild68?reliefSet70.map((src,i)=>'<symbol id="ridge70_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(''):'')+'<radialGradient id="sun611"><stop stop-color="#ffe087" stop-opacity=".85"/><stop offset=".76" stop-color="#ffdc66" stop-opacity=".45"/><stop offset="1" stop-color="#ffdf73" stop-opacity="0"/></radialGradient>'+tiles611.map((img,id)=>'<image id="scene611_'+id+'" href="'+img+'" width="100" height="100"/>').join('')
+ return defsForts263()+defs261()+(wooded259()?mounts260.map((src,i)=>'<image id="mount260_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(wooded259()?woods259.map((w,i)=>'<image id="wood259_'+i+'" href="'+w[1]+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.sun92?cliffs105.map((src,i)=>'<image id="ledge105_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(snow234()?urls228.map((src,i)=>'<image id="ice228_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([12,13,14].includes(s.hild68?.index)?cage216.map((src,i)=>'<image id="cage216_'+i+'" href="'+src+'" width="100" height="100"/>').join(''):'')+([12,13,14,15,16].includes(s.hild68?.index)?urls212.map((src,i)=>'<image id="port212_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.index===11?urls200.map((src,i)=>'<image id="salt200_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([10,17].includes(s.hild68?.index)?props187.map((src,i)=>'<image id="prop187_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([2,4,7,8,12,13,14].includes(s.hild68?.index)?props104.map((src,i)=>'<image id="prop104_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(station71()?housing75+defs77():"")+(s.hild68?.index===2?'<image id="lamp104" href="'+mines71[9]+'" width="36" height="36"/ >'.replace("/ >", "/>"):"")+(station71()?mines71.map((src,i)=>'<symbol id="mine71_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(""):"")+(s.hild68?reliefSet70.map((src,i)=>'<symbol id="ridge70_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(''):'')+'<radialGradient id="sun611"><stop stop-color="#ffe087" stop-opacity=".85"/><stop offset=".76" stop-color="#ffdc66" stop-opacity=".45"/><stop offset="1" stop-color="#ffdf73" stop-opacity="0"/></radialGradient>'+tiles611.map((img,id)=>'<image id="scene611_'+id+'" href="'+img+'" width="100" height="100"/>').join('')
 }
 function art61(a){
  if(a.type==='camp62')return campArt62(a.camp)

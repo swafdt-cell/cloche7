@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.75</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.77</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -2364,14 +2364,7 @@ function rail72(g,w,h){
   const [x,y]=center(q,r)
   g.beginPath();for(let i=0;i<6;i++)g.lineTo(x+33*Math.cos(i*Math.PI/3),y+33*Math.sin(i*Math.PI/3));g.closePath();g.fill()
  }
- for(const [i,road] of (mouth164()||quar273()||kitchen81()||lake95()||salt200()?[]:yard74()?lines74:gare90()?plan90.tracks:picket103()?plan103.tracks:tracks72).entries()){
-  g.beginPath()
-  road.forEach(p=>g.lineTo(...center(...p)))
-  g.lineJoin='round'
-  for(const [width,col,dash] of [[29,'#251918',[6,8]],[24,'#916345',[4,10]],[18,'#211d20',[]],[15,i?'#907e6a':'#d6b788',[]],[11,'#443531',[]]]){
-   g.lineWidth=width;g.strokeStyle=col;g.setLineDash(dash);g.stroke()
-  }
- }
+
  for(const p of (salt200()?plan200.lights:quar273()?plan273.lights:mouth164()?lamps164:kitchen81()?lamps81:lake95()?plan95.lights:yard74()?lamps74:gare90()?plan90.lights:picket103()?plan103.lights:lights72)){
   const [x,y]=center(...p),l=g.createRadialGradient(x,y,0,x,y,145)
   l.addColorStop(0,'#ffcb60c9');l.addColorStop(.42,'#ffa43860');l.addColorStop(1,'#ff902000')
@@ -2875,8 +2868,6 @@ floor71=function(g,w,h,rand){
  if(!lake95())return out
  g.save()
  water104(g,rand,w,h)
- const f=plan95.forge,rill=[f.wall,f.slab,[f.slab[0]+1,f.slab[1]+1]].map(p=>center(...p))
- g.lineCap='round';for(const [width,col] of [[11,'#120d1299'],[6,'#3d5b66aa'],[2,'#9fd3dc66']]){g.lineWidth=width;g.strokeStyle=col;g.beginPath();rill.forEach(p=>g.lineTo(...p));g.stroke()}
  g.restore()
  return out
 }
@@ -2887,9 +2878,11 @@ mining71=function(k,q,r,x,y,a,n){
  if(k==='k')return '<g pointer-events="none" transform="translate('+x+' '+(y-8)+')"><ellipse cy="16" rx="24" ry="9" fill="#0b1a2390"/><use href="#mine71_4" x="-36" y="-34" width="52" height="52"/><use href="#mine71_5" x="-14" y="-34" width="52" height="52"/><path d="M-22 -18Q0 -46 22 -18" fill="none" stroke="#bde9ff" stroke-width="3" opacity=".75"/></g>'
  const f=plan95.forge,on=p=>p[0]===q&&p[1]===r
  let o=''
- if(on(f.slab))o+='<g pointer-events="none" transform="translate('+(x+9)+' '+(y+9)+') scale(.8)"><path d="M-10 -3H7Q11 -3 12 -6H15Q14 1 7 2H4V5H7V8H-7V5H-4V2H-10Z" fill="#3b3638" stroke="#a59a90" stroke-width="1.2"/></g>'
- if(on(f.wall)&&k==='d')o+='<g pointer-events="none" transform="translate('+x+' '+y+')" fill="#9b8f86" stroke="#3a3034" stroke-width="1.2"><circle cx="-12" cy="6" r="6"/><circle cx="8" cy="9" r="5"/><circle cx="2" cy="-6" r="7"/><circle cx="14" cy="-4" r="4"/></g>'
- if(f.sheaths.some(on))o+='<g pointer-events="none" transform="translate('+x+' '+(y-2)+')" stroke="#2a1a12" stroke-width="1.2" fill="#6b4a2c">'+[-12,-4,4,12].map(c=>'<path d="M'+(c-2)+' -14h4l-1 26h-2z"/>').join('')+'</g>'
+ const put=(id,w,dx,dy,rx=0)=>'<g pointer-events="none" transform="translate('+x+' '+y+')">'+(rx?'<ellipse cy="15" rx="'+rx+'" ry="7" fill="#120d14" opacity=".45"/>':'')+'<use href="#'+id+'" transform="translate('+(dx-w/2)+' '+(dy-w)+') scale('+w/100+')"/></g>'
+ if(on(f.slab))o+=put('anvil276',a?38:50,a?-13:0,a?6:23)
+ if(on(f.wall)&&k==='d')o+=put('salt276',50,0,42)
+ const rack=f.sheaths.findIndex(on)
+ if(rack>=0)o+=put('rack276'+(rack%3===1?'b':'a'),a?36:48,a?-13:0,a?8:22,a?0:22)
  return o+art95(k,q,r,x,y,a,n)
 }
 const station71=()=>s?.hild68?.index>=4
@@ -4282,6 +4275,141 @@ g.restore()
 
 
 
+const art276={"Butoir":"img/f2b10af493e2debb.webp","Eboulis_sel":"img/8e7abf34e64f498a.webp","Enclume":"img/68f926140dab1fc6.webp","Herse_Ete":"img/dc5dd9c015c0a396.webp","Herse_Hiver":"img/fdac395b11cbf925.webp","Ratelier_vide":"img/845244b5ffc8aec7.webp","Ratelier_vide_2":"img/15287dcbe57d0c0d.webp","Rempart_montant_Ete":"img/584db6471cd5746d.webp","Rempart_descendant_Ete":"img/1efa5f9baab80bd0.webp","Rail_droit":"img/286bb4d6e7e7b9e4.webp","Traverse":"img/c78e6ac8de2c8be0.webp","Quai_plancher":"img/3a25a26cf06dc203.webp","Quai_bord":"img/b3b1b83ca3400d43.webp","Quai_bout":"img/be788bf0e3ead0e0.webp","Rigole_trempe":"img/0003b2485e8f78c4.webp","Ravin_III":"img/471e0d9baf0a72cd.webp"}
+const ravin276={"x":612,"w":336,"h":1374,"sign":"13,0;13,1;13,5;13,6;14,0;14,1;14,11;14,12;14,2;14,4;14,5;14,6;14,7;14,8;15,10;15,11;15,12;15,13;15,17;15,18;15,2;15,4;15,5;15,7;15,8;15,9;16,10;16,12;16,13;16,14;16,15;16,16;16,17;16,18;16,19;16,20;16,21;16,22;16,23;16,8;16,9;17,14;17,15;17,16;17,17;17,19;17,20;17,21;17,22;17,23;18,21"}
+const tracks276=()=>!station71()||mouth164()||quar273()||kitchen81()||lake95()||salt200()?[]:yard74()?lines74:gare90()?plan90.tracks:picket103()?plan103.tracks:lamps72()?tracks72:[]
+const forge276=()=>s.hild68?.index===8
+const quays276=()=>port212()?plan212.quay:isle223()?plan223.quay:[]
+// Le ravin du III est une seule image : elle ne sert que si la carte est celle d’origine.
+let same276={}
+function gorge276(){
+ if(!crossing69())return false
+ if(same276.tiles!==s.tiles)same276={tiles:s.tiles,ok:Object.keys(s.tiles).filter(id=>'xb'.includes(s.tiles[id].kind)&&!cliff104(...parse(id))).sort().join(';')===ravin276.sign}
+ return same276.ok
+}
+const art277={"tour":"img/3e319497190cc093.webp","h":"img/343988acafa13953.webp","d":"img/a501019636b974e6.webp","m":"img/e807da1cb1e46544.webp"}
+// Murs des châteaux humains du IV : un pan par arête de case, du fond vers l’avant.
+const donjon277=f=>f===2&&toll69()
+function donjons277(){
+ const parts=[]
+ for(const id in s.tiles)if(s.tiles[id].kind==='c'){
+  const [q,r]=parse(id);if(!donjon277(race47(q,r)))continue
+  const [x,y]=center(q,r),c=Array.from({length:6},(_,i)=>[x+R*Math.cos(i*Math.PI/3),y+R*Math.sin(i*Math.PI/3)])
+  for(let i=0;i<6;i++){
+   let A=c[i],B=c[(i+1)%6];const X=A[0]+B[0]-x,Y=A[1]+B[1]-y
+   if(neighbors(q,r).some(p=>{const [u,v]=center(...p);return Math.hypot(u-X,v-Y)<1&&tile(...p).kind==='c'}))continue
+   if(A[0]>B[0])[A,B]=[B,A]
+   const flat=Math.abs(A[1]-B[1])<1,down=B[1]>A[1]
+   // Les images font 100 unités de côté : pied du mur sur l’arête, pente ramenée à celle de la case.
+   const [n,a,b,d,px,py]=flat?['h',.4,0,.42,50,65.4]:down?['d',.4335,.157,.41,30.7,40]:['m',.4335,-.157,.41,69.3,40]
+   const [tx,ty]=flat?[(A[0]+B[0])/2,A[1]+3]:down?[A[0],A[1]+3]:[B[0],B[1]+3]
+   parts.push([Math.max(A[1],B[1]),'<use href="#donjon277'+n+'" transform="matrix('+[a,b,0,d,n276(tx-a*px),n276(ty-b*px-d*py)].join(' ')+')"/>'])
+  }
+ }
+ return parts.sort((a,b)=>a[0]-b[0]).map(p=>p[1]).join('')
+}
+function defs276(){
+ if(!s.hild68)return ''
+ const pic=(id,n)=>'<image id="'+id+'" href="'+art276[n]+'" width="100" height="100"/>'
+ // Motif répété : largeur et hauteur de l’image en unités de la carte.
+ const tilePattern=(id,n,w,h)=>'<pattern id="'+id+'" patternUnits="userSpaceOnUse" width="'+w+'" height="'+h+'"><image href="'+art276[n]+'" width="'+w+'" height="'+h+'" preserveAspectRatio="none"/></pattern>'
+ let o=''
+ if([2,3].includes(s.hild68.index))o+=pic('gate276e','Herse_Ete')+pic('gate276h','Herse_Hiver')
+ if(toll69())o+=Object.entries(art277).map(([n,u])=>'<image id="'+(n==='tour'?'tower277':'donjon277'+n)+'" href="'+u+'" width="100" height="100"/>').join('')+pic('wall276m','Rempart_montant_Ete')+pic('wall276d','Rempart_descendant_Ete')+'<clipPath id="post276"><path d="M3 10H21.4V100H3Z"/></clipPath><clipPath id="arch276"><path d="M22 20H76V80H22Z"/></clipPath>'
+ if(tracks276().length)o+=tilePattern('rail276','Rail_droit',124.96,31.24)+'<image id="tie276" href="'+art276.Traverse+'" x="-15.8" y="-15.8" width="31.6" height="31.6"/>'+pic('stop276','Butoir')
+ if(forge276())o+=tilePattern('rill276','Rigole_trempe',52,104)+pic('anvil276','Enclume')+pic('salt276','Eboulis_sel')+pic('rack276a','Ratelier_vide')+pic('rack276b','Ratelier_vide_2')
+ if(quays276().length)o+=tilePattern('plank276','Quai_plancher',106,106)+tilePattern('pile276','Quai_bord',29.5,118)
+ return o
+}
+function decor276(){
+ if(!s.hild68)return ''
+ const o=rails276()+quay276()+(toll69()?walls276()+donjons277():'')+(forge276()?rill276():'')
+  +(gorge276()?'<image href="'+art276.Ravin_III+'" x="'+ravin276.x+'" y="0" width="'+ravin276.w+'" height="'+ravin276.h+'"/>':'')
+ return o&&'<g id="decor276" pointer-events="none">'+o+'</g>'
+}
+const n276=v=>+v.toFixed(2)
+// Voies : tronçons droits, puis traverses et rails cintrés dans les virages.
+function rails276(){
+ const tracks=tracks276(),STEP=11.36,GAUGE=7.3
+ let ties='',steel='',straight='',stops=''
+ tracks.forEach((road,n)=>{
+  const pts=road.map(p=>center(...p)),cut=pts.map((p,i)=>i&&i<pts.length-1?Math.min(34,Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1])/2.4,Math.hypot(p[0]-pts[i+1][0],p[1]-pts[i+1][1])/2.4):0)
+  const toward=(a,b,d)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [a[0]+(b[0]-a[0])*d/l,a[1]+(b[1]-a[1])*d/l]}
+  for(let i=1;i<pts.length;i++){
+   const A=toward(pts[i-1],pts[i],cut[i-1]),B=toward(pts[i],pts[i-1],cut[i]),l=Math.hypot(B[0]-A[0],B[1]-A[1]),k=Math.max(1,Math.round(l/STEP))
+   straight+='<rect width="'+n276(k*STEP)+'" height="31.24" fill="url(#rail276)" transform="translate('+n276(A[0])+' '+n276(A[1])+') rotate('+n276(Math.atan2(B[1]-A[1],B[0]-A[0])*180/Math.PI)+') scale('+(l/k/STEP).toFixed(4)+' 1) translate(0 -15.62)"/>'
+   if(i===pts.length-1)continue
+   const P=pts[i],C=toward(P,pts[i+1],cut[i]),at=t=>[(1-t)**2*B[0]+2*t*(1-t)*P[0]+t*t*C[0],(1-t)**2*B[1]+2*t*(1-t)*P[1]+t*t*C[1]],dir=t=>Math.atan2((1-t)*(P[1]-B[1])+t*(C[1]-P[1]),(1-t)*(P[0]-B[0])+t*(C[0]-P[0]))
+   let len=0;for(let j=1;j<=12;j++){const a=at((j-1)/12),b=at(j/12);len+=Math.hypot(b[0]-a[0],b[1]-a[1])}
+   const m=Math.max(1,Math.round(len/STEP))
+   for(let j=0;j<m;j++){const t=(j+.5)/m,[x,y]=at(t);ties+='<use href="#tie276" transform="translate('+n276(x)+' '+n276(y)+') rotate('+n276(dir(t)*180/Math.PI)+')"/>'}
+   for(const side of [-1,1])steel+='M'+Array.from({length:13},(_,j)=>{const t=j/12,[x,y]=at(t),a=dir(t);return n276(x-Math.sin(a)*GAUGE*side)+' '+n276(y+Math.cos(a)*GAUGE*side)}).join('L')
+  }
+  // Butoir au bout d’une voie qui n’en rejoint aucune autre, hors camp et village.
+  for(const p of [road[0],road.at(-1)]){
+   if(tracks.some((r,m)=>r.some((c,i)=>c[0]===p[0]&&c[1]===p[1]&&(m!==n||i&&i<r.length-1)))||tile(...p).kind!=='d')continue
+   const [x,y]=center(...p);stops+='<use href="#stop276" transform="translate('+n276(x-18)+' '+n276(y-19)+') scale(.36)"/>'
+  }
+ })
+ return straight+ties+(steel?'<g fill="none"><path d="'+steel+'" stroke="#2b2428" stroke-width="2.7"/><path d="'+steel+'" stroke="#8f8886" stroke-width="1.3"/></g>':'')+stops
+}
+// Quais : un plancher à bords droits, la poutre de rive et les pilotis du côté de l’eau.
+function quay276(){
+ const left=new Set(quays276().map(String));let o=''
+ const water=(x,y)=>{let best=1e9,k=null;for(let q=Math.max(0,Math.floor((x-84)/48));q<=Math.min(W-1,Math.ceil((x+12)/48));q++)for(let r=0;r<H;r++){const [a,b]=center(q,r),d=Math.hypot(a-x,b-y);if(d<best){best=d;k=tile(q,r).kind}}return best<34&&k==='n'}
+ while(left.size){
+  const group=[],todo=[[...left][0]];left.delete(todo[0])
+  while(todo.length){const c=todo.pop().split(',').map(Number);group.push(c);for(const p of neighbors(...c)){const k=String(p);if(left.delete(k))todo.push(k)}}
+  const cols=[...new Set(group.map(c=>c[0]))].sort((a,b)=>a-b),ys=cols.map(q=>{const rs=group.filter(c=>c[0]===q).map(c=>center(...c)[1]);return [Math.min(...rs)-27.7,Math.max(...rs)+27.7]})
+  const mean=n=>ys.reduce((t,y)=>t+y[n],0)/ys.length,x0=center(cols[0],0)[0]-25,x1=center(cols.at(-1),0)[0]+25,y0=Math.min(...ys.map(y=>y[0])),y1=mean(1),w=x1-x0,h=y1-y0
+  // Ombre dans l’eau, plancher, puis bords.
+  o+='<rect x="'+n276(x0+5)+'" y="'+n276(y0+6)+'" width="'+n276(w+3)+'" height="'+n276(h+5)+'" rx="3" fill="#0d2029" opacity=".45"/><rect x="'+n276(x0)+'" y="'+n276(y0)+'" width="'+n276(w)+'" height="'+n276(h)+'" fill="url(#plank276)"/><path d="M'+n276(x0)+' '+n276(y1)+'V'+n276(y0)+'H'+n276(x1)+'V'+n276(y1)+'" fill="none" stroke="#2b1a10" stroke-width="1.6"/>'
+  for(const side of [-1,1]){
+   const x=side>0?x1:x0;let from=null
+   for(let y=y0;y<=y1+.1;y+=h/Math.round(h/14)){
+    const wet=water(x+side*17,Math.min(y+7,y1-4))&&y<y1-1
+    if(wet&&from===null)from=y
+    if(!wet&&from!==null){o+='<g transform="translate('+n276(x)+' '+n276(from)+') scale('+side+' 1)"><rect width="29.5" height="'+n276(y-from)+'" fill="url(#pile276)" transform="translate(-11.5 0)"/></g>';from=null}
+   }
+  }
+  if(water((x0+x1)/2,y1+22)){
+   // Bout de quai : les deux bittes gardent leur forme, la poutre s’allonge.
+   const S=.116,H0=256*S,part=(a,b,x,w)=>'<svg x="'+n276(x)+'" y="'+n276(y1-H0*.56)+'" width="'+n276(w)+'" height="'+n276(H0)+'" viewBox="'+a+' 0 '+(b-a)+' 256" preserveAspectRatio="none"><image href="'+art276.Quai_bout+'" width="1024" height="256" preserveAspectRatio="none"/></svg>'
+   const a=230*S,b=230*S,X=x0-5,WW=w+10
+   o+=part(420,600,X+a-1,WW-a-b+2)+part(26,256,X,a)+part(770,1000,X+WW-b,b)
+  }
+ }
+ return o
+}
+// Rempart de Mirrange : un pan par pas oblique, des créneaux empilés pour les pans verticaux.
+function walls276(){
+ const path=chain70(ring70),parts=[]
+ const solid=p=>tile(...p).kind==='z'
+ for(let j=1;j<path.length;j++){
+  let p=path[j-1],q=path[j];if(p[0]>q[0]||p[0]===q[0]&&p[1]>q[1])[p,q]=[q,p]
+  const [x,y]=center(...p),[X,Y]=center(...q),a=solid(p),b=solid(q);if(!a&&!b)continue
+  if(x===X){
+   const from=a?0:2,to=b?6:5
+   for(let i=from;i<=to;i++){if(i===to&&b&&path.some(c=>c[0]===q[0]&&c[1]===q[1]+1))continue;parts.push([y+i*(Y-y)/6,'<use href="#wall276m" clip-path="url(#post276)" transform="translate('+n276(x-7.6)+' '+n276(y+i*(Y-y)/6-54.5)+') scale(.64 .68)"/>'])}
+   continue
+  }
+  const up=Y<y,id='cut276_'+j,cut=a&&b?'':'<clipPath id="'+id+'"><rect x="'+(a?0:50)+'" width="50" height="100"/></clipPath>'
+  parts.push([Math.max(y,Y)-6,cut+'<use href="#wall276'+(up?'m':'d')+'"'+(cut?' clip-path="url(#'+id+')"':'')+' transform="translate('+n276((x+X)/2-31.6)+' '+n276((y+Y)/2-36)+') scale(.632 .665)"/>'])
+ }
+ return parts.sort((a,b)=>a[0]-b[0]).map(p=>p[1]).join('')
+}
+// Porte fortifiée. Dans la ceinture de Mirrange, les ailes suivent les remparts voisins ou disparaissent.
+function gate276(q,r,plain,done){
+ const cold=s.hild68.index===2&&r<8,w=plain?94:90
+ return '<ellipse cy="13" rx="'+(plain?24:30)+'" ry="7" fill="#192c27" opacity=".3"/><g'+(plain?' clip-path="url(#arch276)"':'')+' transform="translate('+(-w/2)+' '+n276(15-w*.72)+') scale('+w/100+')"><use href="#gate276'+(cold?'h':'e')+'"/></g>'
+  +(done===undefined?'':'<g transform="translate(6 -4) scale(.7)"><path d="M13 -7V-29" stroke="#432e19" stroke-width="2"/><circle cx="13" cy="-29" r="1.7" fill="#ffda91"/><path class="flag22" d="M13 -27Q17 -29 22 -27L29 -27L25 -22L29 -17Q24 -16 21 -17Q17 -19 13 -17Z" stroke="#332c24" stroke-width="1" fill="'+(done?color(0):'#ffcf47')+'"/></g>')
+}
+// Rigole de trempe : du mur à la dalle, puis vers le lac.
+function rill276(){
+ const f=plan95.forge,pts=[f.wall,f.slab,[f.slab[0]+1,f.slab[1]+1]].map(p=>center(...p));let o=''
+ for(let i=1;i<pts.length;i++){const [x,y]=pts[i-1],[X,Y]=pts[i];o+='<rect width="52" height="'+n276(Math.hypot(X-x,Y-y)*(i===2?.68:1.03))+'" fill="url(#rill276)" transform="translate('+n276(x)+' '+n276(y)+') rotate('+n276(Math.atan2(Y-y,X-x)*180/Math.PI-90)+') translate(-26 0)"/>'}
+ return o
+}
 let ledge108
 function corniche108(){
  if(!s.hild68?.sun92||s.hild68.index!==2)return ''
@@ -4294,7 +4422,7 @@ function marks68(mini){
  let html='<g pointer-events="none">'
  for(const [q,r,type,name] of map.places){if(station71()&&!known27(0,q,r))continue;
   const [x,y]=center(q,r),busy=!type||tile(q,r).kind==='v'&&['farm','mill','hamlet'].includes(type)||type==='bridge'||(s.hild68?.index===2&&s.hild68.sun92&&q===30&&(r===2||r===4));if(station71()&&at(q,r)&&!mini)continue
-  html+='<g transform="translate('+x+' '+y+')">'+(mini?'<circle r="16" fill="#ffd974" stroke="#392315" stroke-width="4"/>':(busy?'':'<g transform="translate(0 -5) scale(.87)">'+art61({type})+'</g>')+'<g transform="translate(0 '+(name==='Crête des bergers'?4:26)+')"><text class="place128" fill="#27190f" style="text-shadow:none;'+(type==='bridge'||quar273()||outer275()?'stroke:#f6e6bd;stroke-width:2.8px;stroke-linejoin:round;paint-order:stroke;':'stroke:none;')+'filter:none;font-family:Georgia,serif;font-style:italic" font-size="10" text-anchor="middle" font-weight="600">'+name+'</text></g>')+'</g>'
+  html+='<g transform="translate('+x+' '+y+')">'+(mini?'<circle r="16" fill="#ffd974" stroke="#392315" stroke-width="4"/>':(busy?'':'<g transform="translate(0 -5) scale(.87)">'+(type==='gate'&&s.hild68.index<4?gate276(q,r,false,false):art61({type}))+'</g>')+'<g transform="translate(0 '+(name==='Crête des bergers'?4:26)+')"><text class="place128" fill="#27190f" style="text-shadow:none;'+(type==='bridge'||quar273()||outer275()?'stroke:#f6e6bd;stroke-width:2.8px;stroke-linejoin:round;paint-order:stroke;':'stroke:none;')+'filter:none;font-family:Georgia,serif;font-style:italic" font-size="10" text-anchor="middle" font-weight="600">'+name+'</text></g>')+'</g>'
  }
  return html+'</g>'
 }
@@ -4657,7 +4785,7 @@ const art111=[
  "img/c849de1c2042b3f2.webp", // XV : les six cloches. Le refus a sa propre image (interlude111).
  "img/7683f3770bf2b5da.webp", // XVI : les bols retournés
  "img/bc6614c0ea5d7ef0.webp", // XVII : trois coups sous le bol
- "img/b9fafe5ef43c991c.webp" // XVIII : illustration provisoire (celle du XI)
+ "img/f2b665ca16e38444.webp" // XVIII : la cloche reste. Le départ a sa propre image (picture257).
 ]
 const finale194=["img/b9fafe5ef43c991c.webp","img/fc98d394975131c3.webp"] // V1.94 : fin de la première partie
 const closing194="Au matin, les familles descendent jusqu’à la porte marine. Trois barques pour tout un quartier. Hild embarque avec la compagnie.\n\nHild — Gardez la cloche, et sonnez-la. Je reviens avec des navires." // V1.99
@@ -7667,7 +7795,7 @@ function gallery28(f=1){
 const numbers257=rows=>'<div class="stats122">'+rows.map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join('')+'</div>'
 // L'image du récit de fin de chapitre, avec les variantes du XIII et du XV.
 const resume267=h=>h.index?picture257({...h,index:h.index-1}):art111[0]
-const picture257=h=>h.index===14&&h.promise223==='refusee'?"img/193f948b57e34a03.webp":h.choice212==='captifs'&&h.index===12?"img/d8751efe71d7ee6f.webp":art111[h.index]
+const picture257=h=>h.index===17?h.bell273==="varka"?"img/f4eef2ff29b6e0cc.webp":"img/f2b665ca16e38444.webp":h.index===14&&h.promise223==='refusee'?"img/193f948b57e34a03.webp":h.choice212==='captifs'&&h.index===12?"img/d8751efe71d7ee6f.webp":art111[h.index]
 function skirmish257(won,reason){
  showModal('result','<div class="night257 '+(won?'':'lost257')+'"><div class="eyebrow">Fin de bataille · Escarmouche</div><h2>'+(won?'Victoire':'Défaite')+'</h2><p>'+reason+'</p>'
   +numbers257([['Tours',s.turn],['Ennemis vaincus',s.stats.kills],['Soldats perdus',s.stats.lost],['Promotions',s.stats.promoted]])
@@ -8002,10 +8130,10 @@ function battlements70(g,line){
 function citadel70(q,r,k,image,a){
  if(k==='z'){
   const tower=ring70.some(([x,y])=>x===q&&y===r)||gates70.some(p=>distance(q,r,...p)===1)
-  return tower?'<g transform="translate(0 -8) scale(1.55)">'+tower47(2)+'</g>':''
+  return tower?'<ellipse cx="2" cy="12" rx="20" ry="7" fill="#171a24" opacity=".34"/><use href="#tower277" transform="translate(-32 -42.6) scale(.64)"/>':''
  }
  if(k!=='p'||a)return ''
- if(gates70.some(([x,y])=>x===q&&r===y))return art61({type:'gate',done:true})
+ if(gates70.some(([x,y])=>x===q&&r===y))return gate276(q,r,!(ring70.some(([x,y])=>x===q&&y===r)&&[[q-1,r-1+q%2],[q+1,r-1+q%2]].every(p=>tile(...p)?.kind==='z')),true)
  const j=town70.findIndex(([x,y])=>x===q&&y===r)
  if(j<0)return ''
  return '<g opacity=".97">'+image(j%3?30:28,38,-8,-6)+image(29+(j%2),31,11,6)+'</g>'
@@ -8489,22 +8617,7 @@ const names212=["Dune","Récif","Varech","Barque","Navire de Varka","Corsaire","
    else if(k===2)for(let i=0;i<7;i++){const a=x+rand()*50-25,b=y+rand()*44-22,z=.6+rand()*1.3;dot(a,b+.5,z*1.3,z*.7,'#7d674466');dot(a,b,z,z*.65,rand()<.3?'#f3e6c6':'#a58c63')}
   }
   court275(g,rand)
-  // quais : tablier continu sur pilotis
-  const hex=(x,y,n)=>{g.beginPath();for(let i=0;i<6;i++)g.lineTo(x+n*Math.cos(i*Math.PI/3),y+n*Math.sin(i*Math.PI/3));g.closePath()}
-  const deck=m.quay.map(p=>[...center(...p),...p])
-  for(const [x,y] of deck){g.save();g.translate(0,8);hex(x,y,34);g.fillStyle='#10232c88';g.fill();g.restore()}
-  for(const [x,y,q,r] of deck)if(!has(m.quay,q,r+1)&&kind(q,r+1)==='n')for(const dx of [-13,0,13]){g.fillStyle='#33241a';g.fillRect(x+dx-3,y+22,6,17);g.fillStyle='#6d4e31';g.fillRect(x+dx-3,y+22,2.5,16)}
-  g.save();g.beginPath();for(const [x,y] of deck){for(let i=0;i<6;i++){const a=x+33*Math.cos(i*Math.PI/3),b=y+33*Math.sin(i*Math.PI/3);i?g.lineTo(a,b):g.moveTo(a,b)}g.closePath()}g.clip()
-  for(const [x,y] of deck){g.fillStyle='#4a3322';g.fillRect(x-34,y-30,68,60)}
-  for(const [x,y] of deck)for(let j=Math.floor((y-34)/7);j<=(y+34)/7;j++){
-   const t=Math.abs(Math.sin(j*12.9898)*43758.5453)%1
-   g.fillStyle=['#8a6440','#97704a','#7d5938','#a07a50'][Math.floor(t*4)];g.fillRect(x-34,j*7,68,5.8);g.fillStyle='#c29a6855';g.fillRect(x-34,j*7,68,1.1)
-   for(let i=0;i<3;i++){g.fillStyle='#3d291b77';g.fillRect(x-30+rand()*58,j*7+1.5+rand()*3,3+rand()*8,.7)}
-  }
-  g.restore()
-  // rebord des quais
-  for(const [x,y,q,r] of deck)for(let i=0;i<6;i++){const A=[x+33*Math.cos(i*Math.PI/3),y+33*Math.sin(i*Math.PI/3)],B=[x+33*Math.cos((i+1)*Math.PI/3),y+33*Math.sin((i+1)*Math.PI/3)],M=[A[0]+B[0]-x,A[1]+B[1]-y]
-   if(!neighbors(q,r).some(p=>{const [a,b]=center(...p);return Math.hypot(a-M[0],b-M[1])<8&&kind(...p)!=='n'})){g.lineCap='round';g.strokeStyle='#2f2016';g.lineWidth=5;g.beginPath();g.moveTo(...A);g.lineTo(...B);g.stroke();g.strokeStyle='#b58c5b';g.lineWidth=2;g.beginPath();g.moveTo(A[0],A[1]-1);g.lineTo(B[0],B[1]-1);g.stroke()}}
+  // Le tablier est posé par quay276().
  }
 }
 
@@ -9126,7 +9239,7 @@ function landscape(w,h){
   })
  }
  if(homed261()){snow263(g);walls.sort((a,b)=>a[0][1]+a[1][1]-b[0][1]-b[1][1])}
- for(const [[x,y],[X,Y],f,cold] of walls)homed261()?wall263(g,line,x,y,X,Y,f,cold):wall47(g,line,x,y,X,Y,f)
+ for(const [[x,y],[X,Y],f,cold] of walls)if(!donjon277(f))homed261()?wall263(g,line,x,y,X,Y,f,cold):wall47(g,line,x,y,X,Y,f)
  if(water.length){
  let mask=document.createElement('canvas');mask.width=cv.width;mask.height=cv.height;
  let m=mask.getContext('2d');m.scale(density,density);m.lineCap='round';m.lineWidth=48;m.strokeStyle='white';
@@ -9183,7 +9296,7 @@ function landscape(w,h){
  for(let [x,y] of water)for(let j=0;j<10;j++)spot(x+rand()*28-14,y+rand()*32-16,rand()*4+.6,.3+rand()*.65,'#ccffff8a');
  }
  // Cut through the plateau. Only the outside edges of a contiguous chasm get cliff rims.
- if(s.map===7||s.map===9||crossing69()){
+ if(s.map===7||s.map===9||crossing69()&&!gorge276()){
   const abyss=new Path2D(),edges=[]
   for(const id in s.tiles)if(s.tiles[id].kind==='x'||crossing69()&&s.tiles[id].kind==='b'){
    const [q,r]=parse(id),[x,y]=center(q,r)
@@ -9215,7 +9328,7 @@ function landscape(w,h){
   g.restore()
   for(const edge of edges){line(edge,4,sky?'#664931':'#544471');line(edge,1.4,sky?'#ffdc96':'#76bace')}
  }
- if(toll69())battlements70(g,line);groundCache={map:s.map,url:cv.toDataURL('image/webp',.94)};cv.width=cv.height=0;return groundCache.url;
+ groundCache={map:s.map,url:cv.toDataURL('image/webp',.94)};cv.width=cv.height=0;return groundCache.url;
 }
 
 // Le trajet est une intention d'interface. Seule une validation modifie la partie.
@@ -9511,7 +9624,7 @@ function flush250(){if(save250)save()}
 window.addEventListener('pagehide',flush250)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush250()})
 function renderBoard(){scan27();fogEvents27();$('dangerBtn').setAttribute('aria-pressed',String(!!dangerView));let b=$('board'),u=by(selected),e=by(target);reach=u&&u.side===0&&!u.walked&&!u.acted&&!busy?paths(u):{};const foe126=u&&u.side!==0&&!busy?paths(u,u.maxMp):{};let [lastX,lastY]=center(W-1,H-1);const sol=$('sol249'),span249=`0 0 ${lastX+R+4} ${lastY+R*SQ/2+4}`;if(b.getAttribute('viewBox')!==span249){b.setAttribute('viewBox',span249);sol.setAttribute('viewBox',span249)}let threatCells=new Set();if(dangerView)perspective27(0,()=>{for(let e of enemies62())for(let k of attackEnvelope(e,dangerView===2).keys())threatCells.add(k)});let fresh=!groundCache||groundCache!==b.cache23;
- if(fresh){sol.innerHTML=`<defs>${defs611()}<linearGradient id="mist27" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#293f48"/><stop offset=".46" stop-color="#192f39"/><stop offset="1" stop-color="#11232e"/></linearGradient>${art.map((_,i)=>i).map(i=>`<symbol id="land${i}" viewBox="0 0 100 100"><image href="${art[i]}" ${[28,29,30,31,36,38,40,42,44,46].includes(i)?'x="-5" y="-5" width="110" height="110"':'width="100" height="100"'}/></symbol>`).join("")}</defs><image pointer-events="none" width="${lastX+R+4}" height="${lastY+R*SQ/2+4}" preserveAspectRatio="none" href="${landscape(lastX+R+4,lastY+R*SQ/2+4)}"/><rect id="sky40" width="100%" height="100%" pointer-events="none"/>${corniche108()}<g id="cells23"></g>`;b.innerHTML='<g id="marks249"></g><g id="fog27" pointer-events="none"></g><g id="units23"></g>';marks249='';
+ if(fresh){sol.innerHTML=`<defs>${defs611()}<linearGradient id="mist27" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#293f48"/><stop offset=".46" stop-color="#192f39"/><stop offset="1" stop-color="#11232e"/></linearGradient>${art.map((_,i)=>i).map(i=>`<symbol id="land${i}" viewBox="0 0 100 100"><image href="${art[i]}" ${[28,29,30,31,36,38,40,42,44,46].includes(i)?'x="-5" y="-5" width="110" height="110"':'width="100" height="100"'}/></symbol>`).join("")}</defs><image pointer-events="none" width="${lastX+R+4}" height="${lastY+R*SQ/2+4}" preserveAspectRatio="none" href="${landscape(lastX+R+4,lastY+R*SQ/2+4)}"/><rect id="sky40" width="100%" height="100%" pointer-events="none"/>${decor276()}${corniche108()}<g id="cells23"></g>`;b.innerHTML='<g id="marks249"></g><g id="fog27" pointer-events="none"></g><g id="units23"></g>';marks249='';
  b.cache23=groundCache;b.tiles23=new Map();
  }
  const light40=moment40();
@@ -9805,7 +9918,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.75</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.77</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 18 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
@@ -11892,7 +12005,7 @@ const cliffs105=["img/aa2e49ddfe4969c9.webp","img/1c4d3ed053936317.webp","img/0d
 // V1.87 · décor du XI : porte marine, mer, quai, rayon de jour, fontaine, balcon, maison condamnée, barricade, cordages
 const props187=["img/98b5a2ac0ab00bfc.webp","img/411135b458f21892.webp","img/bd4c45fe5a0259fa.webp","img/851a59eee834b922.webp","img/0e693fb92cdbfc19.webp","img/3cad970f60c96e3b.webp","img/3dcfc8a3ad8f37d6.webp","img/69d49658129c813e.webp","img/52ce228b016f162e.webp"]
 function defs611(){
- return defsForts263()+defs261()+(wooded259()?mounts260.map((src,i)=>'<image id="mount260_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(wooded259()?woods259.map((w,i)=>'<image id="wood259_'+i+'" href="'+w[1]+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.sun92?cliffs105.map((src,i)=>'<image id="ledge105_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(snow234()?urls228.map((src,i)=>'<image id="ice228_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([12,13,14].includes(s.hild68?.index)?cage216.map((src,i)=>'<image id="cage216_'+i+'" href="'+src+'" width="100" height="100"/>').join(''):'')+([12,13,14,15,16].includes(s.hild68?.index)?urls212.map((src,i)=>'<image id="port212_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.index===11?urls200.map((src,i)=>'<image id="salt200_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([10,17].includes(s.hild68?.index)?props187.map((src,i)=>'<image id="prop187_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([2,4,7,8,12,13,14].includes(s.hild68?.index)?props104.map((src,i)=>'<image id="prop104_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(station71()?housing75+defs77():"")+(s.hild68?.index===2?'<image id="lamp104" href="'+mines71[9]+'" width="36" height="36"/ >'.replace("/ >", "/>"):"")+(station71()?mines71.map((src,i)=>'<symbol id="mine71_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(""):"")+(s.hild68?reliefSet70.map((src,i)=>'<symbol id="ridge70_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(''):'')+'<radialGradient id="sun611"><stop stop-color="#ffe087" stop-opacity=".85"/><stop offset=".76" stop-color="#ffdc66" stop-opacity=".45"/><stop offset="1" stop-color="#ffdf73" stop-opacity="0"/></radialGradient>'+tiles611.map((img,id)=>'<image id="scene611_'+id+'" href="'+img+'" width="100" height="100"/>').join('')
+ return defs276()+defsForts263()+defs261()+(wooded259()?mounts260.map((src,i)=>'<image id="mount260_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(wooded259()?woods259.map((w,i)=>'<image id="wood259_'+i+'" href="'+w[1]+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.sun92?cliffs105.map((src,i)=>'<image id="ledge105_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(snow234()?urls228.map((src,i)=>'<image id="ice228_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([12,13,14].includes(s.hild68?.index)?cage216.map((src,i)=>'<image id="cage216_'+i+'" href="'+src+'" width="100" height="100"/>').join(''):'')+([12,13,14,15,16].includes(s.hild68?.index)?urls212.map((src,i)=>'<image id="port212_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(s.hild68?.index===11?urls200.map((src,i)=>'<image id="salt200_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([10,17].includes(s.hild68?.index)?props187.map((src,i)=>'<image id="prop187_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+([2,4,7,8,12,13,14].includes(s.hild68?.index)?props104.map((src,i)=>'<image id="prop104_'+i+'" href="'+src+'" width="100" height="100" preserveAspectRatio="none"/>').join(''):'')+(station71()?housing75+defs77():"")+(s.hild68?.index===2?'<image id="lamp104" href="'+mines71[9]+'" width="36" height="36"/ >'.replace("/ >", "/>"):"")+(station71()?mines71.map((src,i)=>'<symbol id="mine71_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(""):"")+(s.hild68?reliefSet70.map((src,i)=>'<symbol id="ridge70_'+i+'" viewBox="0 0 100 100"><image href="'+src+'" width="100" height="100"/></symbol>').join(''):'')+'<radialGradient id="sun611"><stop stop-color="#ffe087" stop-opacity=".85"/><stop offset=".76" stop-color="#ffdc66" stop-opacity=".45"/><stop offset="1" stop-color="#ffdf73" stop-opacity="0"/></radialGradient>'+tiles611.map((img,id)=>'<image id="scene611_'+id+'" href="'+img+'" width="100" height="100"/>').join('')
 }
 function art61(a){
  if(a.type==='camp62')return campArt62(a.camp)
@@ -12037,7 +12150,7 @@ function scenes54(){
  if(!d.queue.length)return false
  read54();return true
 }
-const portraits108={"Skarn":"img/4ee004c25c3ecd64.webp","Drezga":"img/3f83c71fb08b1fa4.webp","Vharok":"img/edbed44df44c7126.webp","Kezrath":"img/b28e53ca59209e68.webp","Orso":"img/b14f4ec7e6d76502.webp","Varka":"img/86b8f172a1ea1de1.webp","Caldris":"img/cca58f6f82cd4072.webp","Ilvaren":"img/8e7a992751bc721f.webp","Saelis":"img/009d06b3a8e85825.webp","Thalwen":"img/52d607052bd5e4a3.webp","Osmond":"img/708e9280edab6d9b.webp","Varn":"img/1ad2b81127df187b.webp","Hild":"img/26e6f17f266afb9e.webp","Dagna":"img/07dc6d876dd7fce9.webp","La vieille Naine":"img/6234bb25ef55f45b.webp","Runa":"img/acf7980de154c5a9.webp","La cuisinière":"img/27b5d7275fe2637f.webp","Garek":"img/df8000dbf5dba3a1.webp","Varg":"img/aa1e5aadcc4b51aa.webp","Sareth":"img/36c6c8b7d56baaf3.webp","Aldren":"img/bbe31f9232a8a99d.webp","Maëlys":"img/c9222203d4390231.webp","Garin":"img/ed71ef7fc79800f9.webp","Grimoald":"img/2a66eeb3f972957f.webp","Keld":"img/66a4d6c3053bb606.webp","Morne":"img/9184d0aaf5b19de5.webp","Brann":"img/e4d9f00a5b17b1ca.webp","Sigvald":"img/4901f4e78b6776f6.webp","Bertil":"img/69b7121692fe57e6.webp","Ragna":"img/b85d08cffd6d8074.webp","Le lampiste":"img/5ed098e56d1e259f.webp","Le gréviste":"img/1c04e939b4c645e4.webp"}
+const portraits108={"Hurgan":"img/939a2f43601d4bcd.webp","Skarn":"img/4ee004c25c3ecd64.webp","Drezga":"img/3f83c71fb08b1fa4.webp","Vharok":"img/edbed44df44c7126.webp","Kezrath":"img/b28e53ca59209e68.webp","Orso":"img/b14f4ec7e6d76502.webp","Varka":"img/86b8f172a1ea1de1.webp","Caldris":"img/cca58f6f82cd4072.webp","Ilvaren":"img/8e7a992751bc721f.webp","Saelis":"img/009d06b3a8e85825.webp","Thalwen":"img/52d607052bd5e4a3.webp","Osmond":"img/708e9280edab6d9b.webp","Varn":"img/1ad2b81127df187b.webp","Hild":"img/26e6f17f266afb9e.webp","Dagna":"img/07dc6d876dd7fce9.webp","La vieille Naine":"img/6234bb25ef55f45b.webp","Runa":"img/acf7980de154c5a9.webp","La cuisinière":"img/27b5d7275fe2637f.webp","Garek":"img/df8000dbf5dba3a1.webp","Varg":"img/aa1e5aadcc4b51aa.webp","Sareth":"img/36c6c8b7d56baaf3.webp","Aldren":"img/bbe31f9232a8a99d.webp","Maëlys":"img/c9222203d4390231.webp","Garin":"img/ed71ef7fc79800f9.webp","Grimoald":"img/2a66eeb3f972957f.webp","Keld":"img/66a4d6c3053bb606.webp","Morne":"img/9184d0aaf5b19de5.webp","Brann":"img/e4d9f00a5b17b1ca.webp","Sigvald":"img/4901f4e78b6776f6.webp","Bertil":"img/69b7121692fe57e6.webp","Ragna":"img/b85d08cffd6d8074.webp","Le lampiste":"img/5ed098e56d1e259f.webp","Le gréviste":"img/1c04e939b4c645e4.webp"}
 function read54(){
  const d=talks101(),q=d.queue[0],sc=q.scene
  let [name,words]=sc.lines[q.pos],last=q.pos===sc.lines.length-1;name=name.replace(/ [0-9]+(?= · |$)/g,'')

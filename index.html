@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.84</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.85</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -1794,7 +1794,7 @@ function volley(u,w){
  const count=fast?2+lv:heavy?2+(lv===3?1:0):3+(lv>=2?1:0);
  return {...w,count,power:w.base+[0,0,1,3,6,8][Math.min(5,u.level||1)]+Number(has33(u,w.mode==="melee"?"strong":"precise"))+Math.min([0,0,3,4][lv],Math.round(w.base*[0,0,.20,.42][lv]))}
 }
-const weapons=u=>(u.guide69?[['Hachette','slash','melee',0,1],['Filet lesté','impact','ranged',-5,2]]:relic95(u,WEAPONS[origin53(u)][u.role])).map(([name,type,mode,offset,range],i)=>volley(u,{i,name,type,mode,base:Math.max(1,u.atk+offset+perk(u,i===0?'primary':'secondary')),range:range+(mode==='ranged'?perk(u,'range'):0)}));
+const weapons=u=>relic95(u,arms285(u)).map(([name,type,mode,offset,range],i)=>volley(u,{i,name,type,mode,base:Math.max(1,u.atk+offset+perk(u,i===0?'primary':'secondary')),range:range+(mode==='ranged'?perk(u,'range'):0)}));
 const special=(u,w)=>{if(u.guide69)return w.i===1?'slow':null;
  if(w.i===1&&perk(u,'status2'))return perk(u,'status2');
  if(origin53(u)>=4)return WEAPONS[origin53(u)][u.role][w.i][5]||null;
@@ -2764,8 +2764,8 @@ function picket103setup(){
 }
 function lakeMap95(){return {rows:[...plan95.rows],starts:copy(chapters68[8].starts),variant:6809,beacons:[]}}
 // Reliques : l'arme remplace un profil complet de l'individu, sans toucher la table de la faction.
-const relics95={chanteverre:{name:'Chanteverre',slot:{guard:0,bow:0},weapon:['Chanteverre','slash','melee',2,1],pierce:15},
- sansrepos:{name:'Sans-Repos',slot:{guard:0,spear:0,rider:0,leader:0},weapon:['Sans-Repos','slash','melee',0,1],drain:.5}} // V2.08 : la lame de Varn
+const relics95={chanteverre:{name:'Chanteverre',weapon:['Chanteverre','slash','melee',2,1],pierce:15},
+ sansrepos:{name:'Sans-Repos',weapon:['Sans-Repos','slash','melee',0,1],drain:.5}} // V2.08 : la lame de Varn
 const art210={chanteverre:'img/58367c27e6faffd5.webp',sansrepos:'img/54202a4a7c4e6272.webp'}
 const mark208=(id,x,y,n)=>'<image href="'+art210[id]+'" x="'+x+'" y="'+y+'" width="'+n+'" height="'+n+'"/>'
 const lore208=o=>o.drain?{ground:'une lame dans une main de cendre',take:' retire la lame des doigts de Varn. Elle est encore tiède.',effect:'une attaque tranchante au contact, qui rend au porteur la moitié des PV retirés',short:'tranchante, vol de vie '+Math.round(o.drain*100)+' %'}
@@ -2780,11 +2780,37 @@ function fall208(u){
  const seen=seen27(u);(h.ground95??=[]).push({id:'sansrepos',q:u.q,r:u.r,seen})
  if(seen){log('Sans-Repos tombe sur le sol.');notify('La lame de Varn est tombée.')}
 }
-function relicFits95(u,id){const o=relics95[id];return !!o&&u.side===0&&origin53(u)===3&&!u.guide69&&!u.summoned&&o.slot[u.role]!==undefined}
+// V2.85 · Aucun porteur imposé. Seuls les invités et les créatures invoquées, qui quittent la compagnie, ne la prennent pas.
+function relicFits95(u,id){return !!relics95[id]&&u.side===0&&!u.summoned&&!u.guest221}
+const guideArms285=[['Hachette','slash','melee',0,1],['Filet lesté','impact','ranged',-5,2]]
+const arms285=u=>u.guide69?guideArms285:WEAPONS[origin53(u)][u.role]
+const slot285=u=>{const list=arms285(u),i=list.findIndex(w=>w[2]==='melee');return i<0?list.length-1:i}
+// Donner ou échanger : une fois par tour et par lame, jamais après avoir frappé avec elle.
+const moved285=u=>!!u.relic95&&s.hild68?.handed285?.[u.relic95]===s.turn
+const free285=u=>relicFits95(u,u.relic95)&&!u.acted&&!moved285(u)
+function takers285(u){
+ if(!s?.hild68||s.side!==0||s.winner!==null||u.hp<=0||!free285(u))return []
+ return living(0).filter(a=>a!==u&&distance(a.q,a.r,u.q,u.r)===1&&relicFits95(a,u.relic95)&&(!a.relic95||free285(a)))
+}
+function give285(u,a){
+ if(busy||!takers285(u).includes(a))return false
+ const mine=u.relic95,other=a.relic95,h=s.hild68
+ a.relic95=mine;if(other)u.relic95=other;else delete u.relic95
+ h.handed285={...h.handed285,[mine]:s.turn,...(other?{[other]:s.turn}:{})}
+ log(u.first+' donne '+relics95[mine].name+' à '+a.first+(other?' contre '+relics95[other].name:'')+'.')
+ return true
+}
+function blade285(u){
+ const o=relics95[u.relic95]
+ if(!o)return ''
+ const near=takers285(u)
+ return '<p><b>'+o.name+'</b> · '+lore208(o).short+'. Remplace '+arms285(u)[slot285(u)][0]+'. Tombe au sol à la mort.</p>'+
+  near.map(a=>'<button class="wide" style="min-height:44px;margin:4px 0;border:2px solid #8c6a3f!important;border-radius:8px;background:#f6ead0!important;font-weight:700" data-give285="'+a.id+'">Donner '+o.name+' à '+text160(a.first)+(a.relic95?' contre '+relics95[a.relic95].name:'')+'</button>').join('')
+}
 function relic95(u,list){
  const o=u.relic95&&relics95[u.relic95]
  if(!o||!relicFits95(u,u.relic95))return list
- const out=[...list];out[o.slot[u.role]]=o.weapon;return out
+ const out=[...list];out[slot285(u)]=o.weapon;return out
 }
 // Une relique au sol n'apparaît qu'une fois sa case aperçue.
 function relicAt95(q,r){
@@ -2797,8 +2823,8 @@ function relicText95(q,r,u){
  if(!a)return ''
  const o=relics95[a.id]
  if(!u||u.side!==0)return o.name+' · '+lore208(o).ground
- if(!relicFits95(u,a.id))return o.name+' · '+u.first+' ne peut pas la porter'
- return o.name+' · remplace '+WEAPONS[origin53(u)][u.role][o.slot[u.role]][0]+' : '+lore208(o).short
+ if(!relicFits95(u,a.id))return o.name+' · seule la compagnie peut la prendre'
+ return o.name+' · remplace '+arms285(u)[slot285(u)][0]+' : '+lore208(o).short
 }
 function drop95(u){
  if(!u.relic95||!s.hild68)return
@@ -2849,8 +2875,8 @@ function offer95(){
   else{
    const u=by(next.id),o=u&&relics95[u.relic95]
    if(!o){save();return offer95()}
-   const list=WEAPONS[origin53(u)][u.role],slot=o.slot[u.role],other=list[1-slot]
-   showModal('intro53',head+'<h2>'+o.name+'</h2><img alt="" src="'+art210[u.relic95]+'" style="float:left;width:84px;height:84px;margin:2px 12px 4px 0"><p>'+u.first+lore208(o).take+'</p><p class="small">'+o.name+' remplace '+list[slot][0]+' : '+lore208(o).effect+'. '+(other?other[0]+' reste disponible. ':'')+'Elle reste à '+u.first+' après une promotion, un rappel ou un changement de chapitre. Si '+u.first+' tombe, la lame reste là où elle est tombée.</p><button class="primary wide" id="ok95">Continuer</button>')
+   const list=arms285(u),slot=slot285(u),other=list[1-slot]
+   showModal('intro53',head+'<h2>'+o.name+'</h2><img alt="" src="'+art210[u.relic95]+'" style="float:left;width:84px;height:84px;margin:2px 12px 4px 0"><p>'+u.first+lore208(o).take+'</p><p class="small">'+o.name+' remplace '+list[slot][0]+' : '+lore208(o).effect+'. '+(other?other[0]+' reste disponible. ':'')+'Elle reste à '+u.first+' après une promotion, un rappel ou un changement de chapitre. Depuis sa fiche, '+u.first+' peut la donner à une unité voisine avant d’attaquer. Si '+u.first+' tombe, la lame reste là où elle est tombée.</p><button class="primary wide" id="ok95">Continuer</button>')
   }
   $('ok95').onclick=done
   return true
@@ -5292,7 +5318,7 @@ function sheet155(u){
 }
 function relics256(u){
  if(!eligible155(u))return ''
- return (u.scale155?'<p><b>Écaille de Sareth</b> · +15 points de résistance physique, +20 de protection. Renvoie 3 dégâts par coup reçu en mêlée. Perdue à la mort.</p>':'')+
+ return blade285(u)+(u.scale155?'<p><b>Écaille de Sareth</b> · +15 points de résistance physique, +20 de protection. Renvoie 3 dégâts par coup reçu en mêlée. Perdue à la mort.</p>':'')+
  (chief66(u)&&s.hild68.pot155?'<p><b>Marmite des Veilleurs</b> · Hild et ses voisins alliés récupèrent 4 PV au début du tour. Seul le meilleur soin entre marmite et village s’applique, le soigneur s’y ajoute.</p>':'')
 }
 function reward155(h){
@@ -8084,6 +8110,11 @@ function sheet39(u){
  const top141=document.createElement('div');top141.className='top139';top141.append($('back39'));$('modal').prepend(top141)
  const leaf=$('modal').querySelector('.leaf256'),tabBtns=[...$('modal').querySelectorAll('[data-tab256]')]
  for(const b of tabBtns)b.onclick=()=>{tabBtns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));leaf.querySelectorAll('[data-leaf256]').forEach(x=>{x.hidden=x.dataset.leaf256!==b.dataset.tab256});leaf.scrollTop=0}
+ for(const b of $('modal').querySelectorAll('[data-give285]'))b.onclick=()=>{
+  const a=by(+b.dataset.give285),name=relics95[u.relic95]?.name
+  if(!a||!order451(()=>give285(u,a),name+' donnée à '+a.first))return
+  closeModal();save();render();notify(a.first+' porte '+name+'.');checkModal()
+ }
  if($('service160'))$('service160').onclick=()=>memory160(()=>sheet39(u),u)
  if($('title155'))$('title155').onchange=ev=>{u.title155=ev.target.value;$('name256').textContent=name();save();render()}
  $('back39').onclick=$('leave39').onclick=()=>{closeModal();checkModal()}
@@ -10169,7 +10200,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.84</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.85</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 19 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>

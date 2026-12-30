@@ -21,7 +21,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
  m.content=c.replace('maximum-scale=1,','maximum-scale=1.0,')
  requestAnimationFrame(()=>{m.content=c})
 })
-</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.83</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
+</script><meta name="robots" content="noindex,nofollow"><title>Les Terres Fracturées — V2.84</title><link rel="icon" sizes="48x48" href="img/658e14e258b815ca.webp"><meta name="theme-color" content="#111a1b"><script>
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icone-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.active?.postMessage('images'),6000)).catch(()=>{})})
@@ -3735,6 +3735,17 @@ function post223(u,q,r){
 // Levée de Caldris : elle nourrit l’assaut, puis garde une recrue sur trois au camp.
 const levy223=()=>me98!==1?0:Math.round(({easy:2,hard:5}[s.difficulty]||4)*(.7+.3*s.hild68.force221))
 // La promesse d’Orso : le choix se fait après la victoire, avant l’intermède.
+function after284(v,beds,crew){
+ const hild=leader(0),orso=leader(2),varka=leader(3),no=v==='refusee',one=(beds.length||crew.length)===1,u=beds[0]||crew[0]
+ // Un vétéran alité n’est pas sur la carte : il parle depuis la maison commune.
+ const say=text=>{const l=line63(u.first,text,beds.length?plan223.hall:u);if(beds.length)l[2]=[origin53(u),u.role,u.level,u.branch||0];return l}
+ if(no)scene223('Une parole reprise',[line63('Hild','La cloche reste à ceux du fond.',hild),line63('Varka','Alors ne compte plus sur moi, Hild. Ni sur mes navires.',varka),
+  ...(u?[say(beds.length?one?'Souveraine ! Je tiens debout. Je remonte avec toi.':'Souveraine ! On tient debout. On remonte avec toi.':one?'Je sais tenir une hache. Je remonte avec toi, Souveraine.':'On sait tenir une hache. On remonte avec toi, Souveraine.'),line63('Hild',one?'Alors fais ton sac.':'Alors faites vos sacs.',hild)]
+   :[line63('Orso','Je n’ai personne à te donner. Les miens sont tombés aux portes.',orso)])])
+ else scene223('Une parole tenue',[line63('Hild','Tu auras ta cloche, Varka. Quand le dernier sera sorti.',hild),line63('Varka','Alors je te dois un bout de route.',varka),
+  ...(beds.length?[say(one?'Moi, je reste. Orso doit préparer les navires et il manque de bras.':'Nous, on reste. Orso doit préparer les navires et il manque de bras.'),line63('Hild',one?'Alors reviens avec eux.':'Alors revenez avec eux.',hild)]
+   :[line63('Orso',crew.length?'Les miens restent aussi. Il faut préparer les navires pour les familles.':'Moi, je reste. Il faut préparer les navires pour les familles.',orso),line63('Hild','Alors reviens avec eux.',hild)])])
+}
 function promise223(h){
  if(!isle223()||h.promise223)return false
  const beds=beds226(),lost=beds.length>0,crew=lost?beds:living(2).filter(a=>!chief66(a)),n=crew.length,names=list226(beds.map(a=>a.first)),many=n>1
@@ -3747,7 +3758,7 @@ function promise223(h){
    if(v==='refusee'){h.sea200=h.sea200.filter(a=>!beds.includes(a));for(const a of beds)h.reserve.push(Object.assign(a,{side:0,hp:a.maxHp,poison:false,slow:false}))}
    else h.aboard226=beds.map(a=>a.id)
   }else if(v==='refusee')for(const a of crew){a.side=0;delete a.fort69;a.acted=a.walked=true}
-  save();closeModal();end68()
+  after284(v,beds,lost?[]:crew);save();closeModal();if(!talk100())end68()
  }
  $('keep223').onclick=()=>done('tenue');$('break223').onclick=()=>done('refusee')
  return true
@@ -3755,11 +3766,11 @@ function promise223(h){
 const ending223=()=>{
  const no=s.hild68.promise223==='refusee',l=s.hild68.names226||[],who=list226(l),many=l.length>1
  return ['Le soir, les six cloches sonnent, l’une après l’autre. Orso pose la main sur chaque poteau pour l’arrêter.',
-  ...(no?['Hild — La cloche reste à ceux du fond.','Varka ne crie pas.','Varka — J’ai porté tes gens. J’ai saigné sur ton île. Un Nain m’a donné sa parole, et tu la reprends.','Varka — Cette cloche est à moi. J’irai la prendre à Roncefer. Ne sois pas devant.',
+  ...(no?['Varka ne crie pas.','Varka — J’ai porté tes gens. J’ai saigné sur ton île. Un Nain m’a donné sa parole, et tu la reprends.','Varka — Cette cloche est à moi. J’irai la prendre à Roncefer. Ne sois pas devant.',
    'Son navire quitte le port avant la nuit.'+(who?' Sur le quai, '+who+(many?' ont déjà fait leur sac.':' a déjà fait son sac.'):s.hild68.joined223!==0?' Sur le quai, des Nains de l’île ont déjà fait leur sac.':''),
    'Il reste les navires de Caldris, et un pilote corsaire qui tient à la vie. Sans balise, il n’entrera dans la passe qu’à l’oreille, un soir où le vent porte la cloche de Roncefer. Le vent souffle de la mer. Le pilote déposera la compagnie de l’autre côté du massif, au pied des glaces.']
-  :['Hild — Tu auras ta cloche, Varka. Quand le dernier sera sorti.','Elles se serrent la main. Orso regarde ses pieds, puis sa mère.',
-   ...(who?[who+(many?' restent':' reste')+' sur l’île. Il faut préparer les navires pour les familles, et Orso manque de bras.']:[]),
+  :['Hild et Varka se serrent la main. Orso regarde ses pieds, puis sa mère.',
+   ...(who?[who+(many?' restent':' reste')+' sur l’île avec Orso.']:[]),
    'Sans la dernière balise, la passe reste fermée aux navires chargés. Un équipage seul la tenterait à l’oreille, un soir où le vent porte la cloche de Roncefer. Ce soir, il souffle de la mer. Varka déposera la compagnie de l’autre côté du massif, au pied des glaces.']),
   'Il faudra remonter à pied jusqu’au col.','Hild — Combien de lits ?','Orso regarde la montagne.','Orso — Tous.'].join('\n\n')
 }
@@ -3844,7 +3855,7 @@ function finish228(){
 const bearer228=()=>[...living(0),...s.hild68.reserve].find(a=>a.scale155)
 function scale228(b){
  const h=s.hild68
- showModal('intro53','<div class="eyebrow">Le glacier qui marche</div><h2>L’Écaille de Sareth</h2><p>Vharok se pose à dix pas, seul. Il ne regarde pas les haches. Il regarde l’écaille que porte '+text160(b.first)+'.</p><p>« Elle est à Sareth. Rendez-la, et mon clan quitte la glace. Kezrath fera ce qu’elle voudra. »</p><button id="give228" class="wide primary">Rendre l’Écaille<small> · les Drakes de Vharok se retirent, l’Écaille est perdue</small></button><button id="keep228" class="wide">Garder l’Écaille<small> · Vharok se battra</small></button>')
+ showModal('intro53','<div class="eyebrow">Le glacier qui marche</div><h2>L’Écaille de Sareth</h2><p>Vharok se pose à dix pas, seul. Il ne regarde pas les haches. Il regarde l’écaille que porte '+text160(b.first)+'.</p><p>« Elle est à Sareth. Rendez-la, et mon clan quitte la glace. Kezrath fera ce qu’elle voudra. »</p><button id="give228" class="wide primary">Rendre l’Écaille<small> · Elle retourne à Sareth</small></button><button id="keep228" class="wide">Garder l’Écaille<small> · Elle protège '+text160(b.first)+'</small></button>')
  const vha=leader(2),kez=leader(1),hild=leader(0)
  $('give228').onclick=()=>{
   if(h.scale228)return
@@ -3852,13 +3863,13 @@ function scale228(b){
   s.units=s.units.filter(a=>a.side!==2);s.gold[2]=0
   for(const t of Object.values(s.tiles))if(t.owner===2)t.owner=null
   scan27();log('Hild rend l’Écaille de Sareth. Les Drakes de Vharok quittent la glace.')
-  scene228('Une écaille rendue',[line63('Vharok','Elle est encore chaude. Passez.',vha),line63('Kezrath','Tu pars pour une écaille ?',kez),line63('Vharok','Pour l’une des nôtres.',vha)])
+  scene228('Une écaille rendue',[line63('Vharok','Elle est encore chaude. Mon clan quitte la glace.',vha),line63('Kezrath','Tu pars pour une écaille ? Et la source ?',kez),line63('Vharok','Garde-la seule. Moi, je rentre avec l’une des nôtres.',vha),line63('Hild',b.first+', il faudra te battre sans elle.',hild)])
   closeModal();save();render();checkModal()
  }
  $('keep228').onclick=()=>{
   if(h.scale228)return
   h.scale228='gardée'
-  scene228('Une écaille gardée',[line63('Hild','Elle protège l’un des miens. Je ne peux pas.',hild),line63('Vharok','Alors je la reprendrai.',vha)])
+  scene228('Une écaille gardée',[line63('Hild','Elle protège '+b.first+'. Je la garde.',hild),line63('Vharok','Alors mon clan reste sur la glace. Je viendrai la reprendre.',vha),line63('Kezrath','Deux clans contre une compagnie. Ça me va.',kez),line63('Hild','Serrez les rangs. Ils viendront des deux côtés.',hild)])
   closeModal();save();render();checkModal()
  }
 }
@@ -10158,7 +10169,7 @@ function closeModal(){remount();modalMode='';$('overlay').hidden=true;}
 function setup(initial=false){if(!initial)remember26();
  let pick=initial?0:s?.factions[0]??0,mode='skirmish',enemy=initial?1:s?.factions[1]??1
  const legacy=readSlot('campaign'),savedS=readSlot('skirmish'),slots37=[];let savedC=legacy,original=false
- showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.83</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
+ showModal('setup',`<section><div class="banner"><img id="allyFace" src="${pic(0,'leader',3,0)}"><div><div class="eyebrow">CHRONIQUES · V2.84</div><h2>Les Terres<br>Fracturées</h2></div><img id="foeFace" src="${pic(1,'leader',3,1)}"></div>
  <div class="choices" id="modeChoices" hidden></div>
  <button class="wide primary" id="start53">Les Deux Sceaux · Campagne complète</button><button class="wide" style="border-color:#bb9556;color:#ffdea0" id="start68">La Septième Cloche · 19 chapitres</button><div id="modeInfo" class="campaignNote"></div>
  <button id="original37" class="wide"></button><button id="elf28">Mes évolutions découvertes</button><div id="resumeBox"></div>
